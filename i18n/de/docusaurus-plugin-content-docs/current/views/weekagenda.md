@@ -14,7 +14,7 @@ Die Week-Agenda-Ansicht kombiniert Elemente der Week- und Agenda-Ansichten und z
 ![weekagenda_view](/img/weekagenda_view.png)
 
 
-[WeekAgenda view](https://docs.dhtmlx.com/scheduler/samples/03_extensions/24_week_agenda.html)
+[Week Agenda view](https://docs.dhtmlx.com/scheduler/samples/03_extensions/24_week_agenda.html)
 
 
 ## Initialisierung
@@ -32,7 +32,7 @@ scheduler.plugins({
 <div id="scheduler_here" class="dhx_cal_container" ...>
     <div class="dhx_cal_navline">
        ...
-       <div class="dhx_cal_tab" name="week_agenda_tab"></div>
+       <div class="dhx_cal_tab" name="week_agenda_tab" style="right:280px;"></div>
     </div>
     ...    
 </div>
@@ -44,7 +44,7 @@ scheduler.locale.labels.week_agenda_tab = "Week Agenda";
 ~~~
 
 
-[WeekAgenda view](https://docs.dhtmlx.com/scheduler/samples/03_extensions/24_week_agenda.html)
+[Week Agenda view](https://docs.dhtmlx.com/scheduler/samples/03_extensions/24_week_agenda.html)
 
 
 ## GUI-Details
@@ -57,7 +57,7 @@ scheduler.locale.labels.week_agenda_tab = "Week Agenda";
 ## Verwandte Anleitungen
 
 - [Allgemeine Konfigurationsanweisungen](guides/configuration.md)
-- [WeekAgenda-Ansichtsvorlagen](views/weekagenda-view-templates.md)
+- [Week-Agenda-Ansichtsvorlagen](views/weekagenda-view-templates.md)
 - [Daten laden](guides/loading-data.md)
 - [Skins](guides/skins.md)
 - [Lokalisierung](guides/localization.md)

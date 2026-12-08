@@ -17,6 +17,7 @@ Es gibt weitere Tutorials zur Integration mit anderen Plattformen und Frameworks
 - [dhtmlxScheduler mit ASP.NET Core](/integrations/dotnet/howtostart-dotnet-core.md)
 - [dhtmlxScheduler mit ASP.NET MVC](/integrations/dotnet/howtostart-dotnet.md)
 - [dhtmlxScheduler mit Node.js](/integrations/node/howtostart-nodejs.md)
+- [dhtmlxScheduler mit FastAPI](/integrations/python/howtostart-fastapi.md)
 - [dhtmlxScheduler mit PHP](/integrations/php/howtostart-plain-php.md)
 - [dhtmlxScheduler mit PHP:Laravel](/integrations/php/howtostart-php-laravel.md)
 - [dhtmlxScheduler mit SalesForce LWC](/integrations/salesforce/howtostart-salesforce.md)
@@ -88,7 +89,7 @@ Erstellen Sie eine Datei *basic.html* im Verzeichnis `app/templates`:
         </div> 
         <script>
             scheduler.config.xml_date="%Y-%m-%d %H:%i";
-            scheduler.init('scheduler_here', new Date(2019,0,20), "week");
+            scheduler.init('scheduler_here', new Date(2027,0,20), "week");
             scheduler.load("/events");
  
             var dp = scheduler.createDataProcessor("/events");
@@ -216,7 +217,7 @@ Um das dynamische Laden auf der Clientseite zu aktivieren, verwenden Sie die Met
 
 ~~~js
 scheduler.config.xml_date="%Y-%m-%d %H:%i";
-scheduler.init("scheduler_here", new Date(2019, 0, 20), "week");
+scheduler.init("scheduler_here", new Date(2027, 0, 20), "week");
 scheduler.setLoadMode("day");
 scheduler.load("/events");
 ~~~
@@ -353,7 +354,7 @@ Abschließend muss die Client-Seite so konfiguriert werden, dass sie mit der ger
 ~~~js title="public/basic.phtml"
 
 scheduler.config.xml_date="%Y-%m-%d %H:%i";
-scheduler.init("scheduler_here", new Date(2019, 0, 20), "week");
+scheduler.init("scheduler_here", new Date(2027, 0, 20), "week");
 scheduler.setLoadMode("day");
  
 // Daten vom Backend abrufen
@@ -382,7 +383,7 @@ Um wiederkehrende Ereignisse (wie tägliche Wiederholungen) zu unterstützen, bi
             recurring: true /*!*/
         });
         scheduler.config.xml_date="%Y-%m-%d %H:%i";
-        scheduler.init("scheduler_here", new Date(2019, 0, 20), "week");
+        scheduler.init("scheduler_here", new Date(2027, 0, 20), "week");
         ...
    </script> 
 </body>

@@ -172,7 +172,7 @@ Verwenden Sie die Methode **setRange()**, um den Skalenbereich zu definieren. Si
 timeline.setRange(startDate, endDate);
 ~~~
 
-### Spalten des linken Panels festlegen
+### Spalten des linken Panels festlegen {#specifying-columns-of-the-left-hand-panel}
 
 Der Inhalt des linken Panels kann auf zwei Arten definiert werden.
 
@@ -245,7 +245,7 @@ timeline.scrollTo({left:300, top:500});
 ~~~
 
 
-### Koordinaten einer bestimmten Position abrufen
+### Koordinaten einer bestimmten Position abrufen {#getting-coordinates-of-a-specific-position}
 
 - Um die X-Koordinate für ein bestimmtes Datum auf der Skala zu erhalten, verwenden Sie **posFromDate()** mit einem Date-Parameter:
 

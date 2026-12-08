@@ -34,7 +34,7 @@ scheduler.templates.calendar_date = function (date) {
 ### Details
 
 :::note
- 该模板仅在启用[minical](guides/extensions-list.md#minicalendardatepicker)插件时生效。 
+ 该模板仅在启用[minical](guides/extensions-list.md#mini-calendar-date-picker)插件时生效。 
 ::: 
 
 ![mini_calendar_templates](/img/mini_calendar_templates.png)

@@ -1,4 +1,4 @@
-﻿---
+---
 title: "dhtmlxScheduler 与 PHP 集成教程"
 sidebar_label: "dhtmlxScheduler 与 PHP 集成教程"
 ---
@@ -11,14 +11,15 @@ sidebar_label: "dhtmlxScheduler 与 PHP 集成教程"
 
 如果您想了解如何在其它平台或框架下进行服务端集成，可以参考以下教程:
 
-- [dhtmlxScheduler와 ASP.NET Core](integrations/dotnet/howtostart-dotnet-core.md)
-- [dhtmlxScheduler와 ASP.NET MVC](integrations/dotnet/howtostart-dotnet.md)
-- [dhtmlxScheduler와 Node.js](integrations/node/howtostart-nodejs.md)
-- [dhtmlxScheduler와 PHP:Slim](integrations/php/howtostart-php-slim4.md)
-- [dhtmlxScheduler와 PHP:Laravel 연동하기](integrations/php/howtostart-php-laravel.md)
-- [dhtmlxScheduler와 SalesForce LWC 통합하기](integrations/salesforce/howtostart-salesforce.md)
-- [dhtmlxScheduler와 Ruby on Rails 연동하기](integrations/other/howtostart-ruby.md)
-- [dhtmlxScheduler와 dhtmlxConnector 연동하기](integrations/other/howtostart-connector.md)
+- [dhtmlxScheduler 与 ASP.NET Core](integrations/dotnet/howtostart-dotnet-core.md)
+- [dhtmlxScheduler 与 ASP.NET MVC](integrations/dotnet/howtostart-dotnet.md)
+- [dhtmlxScheduler 与 Node.js](integrations/node/howtostart-nodejs.md)
+- [dhtmlxScheduler 与 FastAPI](integrations/python/howtostart-fastapi.md)
+- [dhtmlxScheduler 与 PHP:Slim](integrations/php/howtostart-php-slim4.md)
+- [dhtmlxScheduler 与 PHP:Laravel](integrations/php/howtostart-php-laravel.md)
+- [dhtmlxScheduler 与 SalesForce LWC](integrations/salesforce/howtostart-salesforce.md)
+- [dhtmlxScheduler 与 Ruby on Rails](integrations/other/howtostart-ruby.md)
+- [dhtmlxScheduler 与 dhtmlxConnector](integrations/other/howtostart-connector.md)
 
 您还可以访问 [GitHub 上的完整演示](https://github.com/DHTMLX/scheduler-howto-php-plain)，按照分步说明搭建应用。
 
@@ -38,7 +39,7 @@ sidebar_label: "dhtmlxScheduler 与 PHP 集成教程"
 
 在 `scheduler-howto-php-plain` 文件夹内，创建一个 `index.html` 文件，并添加以下内容:
 
-~~~js title="scheduler-howto-php-plain/index.html"
+~~~html title="scheduler-howto-php-plain/index.html"
 <!doctype html>
 <html>
     <head>
@@ -57,7 +58,7 @@ sidebar_label: "dhtmlxScheduler 与 PHP 集成教程"
         </style> 
     </head> 
     <body> 
-    <div id="scheduler_here" class="dhx_cal_container"> 
+    <div id="scheduler_here" class="dhx_cal_container" style='width:100%; height:100%;'> 
         <div class="dhx_cal_navline"> 
             <div class="dhx_cal_prev_button">&nbsp;</div> 
             <div class="dhx_cal_next_button">&nbsp;</div> 
@@ -71,7 +72,7 @@ sidebar_label: "dhtmlxScheduler 与 PHP 集成教程"
     <div class="dhx_cal_data"></div> 
     </div> 
     <script>
-        scheduler.init('scheduler_here', new Date(2019,0,20), "week");
+        scheduler.init('scheduler_here', new Date(2026,0,20), "week");
         scheduler.load("data/api.php");
     </script> 
     </body> 
@@ -90,7 +91,7 @@ sidebar_label: "dhtmlxScheduler 与 PHP 集成教程"
 
 您可以通过常用的 MySQL 客户端（如 phpMyAdmin），或使用命令行来创建数据库。使用以下 SQL 语句新建数据库和事件表:
 
-~~~
+~~~js
 CREATE DATABASE  IF NOT EXISTS `scheduler_howto_php`;
 USE `scheduler_howto_php`;
  
@@ -182,10 +183,10 @@ echo json_encode($result);
 
 为避免这种情况，可以启用动态加载。scheduler 会将当前显示的日期范围作为参数发送，服务端只返回该范围内的事件。每次用户切换日期范围时，scheduler 只请求相关的数据。
 
-要在客户端启用动态加载，使用 *setLoadMode* 选项，并设置为 "day"、"week" 或 "month"。例如，在客户端代码中添加:
+要在客户端启用动态加载，使用 *setLoadMode* 选项，并设置为 "day"、"week" 或 "month"。首先，使用 [setLoadMode](api/method/setloadmode.md) 方法在客户端启用动态加载:
 
 ~~~js title="index.html"
-scheduler.init("scheduler_here", new Date(2019, 0, 20), "week");
+scheduler.init("scheduler_here", new Date(2026, 0, 20), "week");
 scheduler.setLoadMode("day"); /*!*/
 
 // load data from the backend
@@ -217,7 +218,7 @@ function read($db, $requestParams){
 
 目前，scheduler 已能从后端读取数据。下一步是支持将更改保存回数据库。
 
-客户端以 JSON 模式工作，通过 POST 请求提交事件操作。关于请求格式和路由的详细信息，请参阅 [Server-Side Integration](guides/server-integration.md#request-and-response-details)。
+客户端以 JSON 模式工作，通过 POST 请求提交事件操作。关于请求格式和路由的详细信息，请参阅 [Server-Side Integration](guides/server-integration.md#request-parameters)。
 
 为数据库中的事件添加创建、更新和删除功能。
 
@@ -306,14 +307,13 @@ echo json_encode($result);
 接下来，将设置客户端以配合我们刚刚创建的 API 工作:
 
 ~~~js title="index.html"
-scheduler.init("scheduler_here", new Date(2019, 0, 20), "week");
-scheduler.setLoadMode("day");
- 
+scheduler.init('scheduler_here', new Date(2026, 0, 20), "week");
+
 // 从后端加载数据
 scheduler.load("data/api.php"); /*!*/
- 
+
 // 将更新发送到后端
-var dp = scheduler.createDataProcessor({ /*!*/
+const dp = scheduler.createDataProcessor({ /*!*/
     url: "data/api.php", /*!*/
     mode: "JSON" /*!*/
 }); /*!*/
@@ -327,6 +327,10 @@ var dp = scheduler.createDataProcessor({ /*!*/
 
 ## 循环事件
 
+:::note
+该实现适用于 Scheduler v7.1 及更高版本，使用基于 `rrule` 的循环事件格式。如果您仍在使用 v7.1 之前的旧版循环事件（`rec_type`、`event_pid`、`event_length`），之前使用这些列的方式对已有数据仍然有效。
+:::
+
 要启用循环事件（如"每日重复事件"），需要在调度器页面添加相应的扩展:
 
 ~~~html
@@ -337,7 +341,7 @@ var dp = scheduler.createDataProcessor({ /*!*/
         scheduler.plugins({
             recurring: true /*!*/
         });
-        scheduler.init('scheduler_here', new Date(2019,0,20), "week");
+        scheduler.init('scheduler_here', new Date(2026,0,20), "week");
         ...
     </script> 
 </body>
@@ -345,56 +349,61 @@ var dp = scheduler.createDataProcessor({ /*!*/
 
 "events" 表需要增加额外的列来存储循环事件的信息。以下 SQL 查询用于创建支持循环事件的表:
 
-~~~
-CREATE DATABASE  IF NOT EXISTS `scheduler_howto_php`;
-USE `scheduler_howto_php`;
- 
-DROP TABLE IF EXISTS `events`;
+~~~js
 CREATE TABLE `events` (
-  `id` int(11) AUTO_INCREMENT,
+  `id` bigint(20) unsigned AUTO_INCREMENT,
+  `text` varchar(255) DEFAULT NULL,
   `start_date` datetime NOT NULL,
   `end_date` datetime NOT NULL,
-  `text` varchar(255) DEFAULT NULL,
-  `event_pid` int(11) DEFAULT 0,  
-  `event_length` bigint(20) unsigned DEFAULT 0,
-  `rec_type` varchar(25) DEFAULT '',
+  `duration` bigint(20) unsigned DEFAULT NULL,
+  `rrule` varchar(255) DEFAULT NULL,
+  `recurring_event_id` varchar(255) DEFAULT NULL,
+  `original_start` varchar(255) DEFAULT NULL,
+  `deleted` BOOLEAN DEFAULT NULL,
   PRIMARY KEY (`id`)
-) DEFAULT CHARSET="utf8;"
+) DEFAULT CHARSET=utf8;
 ~~~
 
-或者，您也可以用以下语句对前一步的 events 表进行升级:
+或者，您也可以用以下语句对前一步创建的 events 表进行升级:
 
-~~~
-ALTER TABLE `events` ADD COLUMN `event_pid` int(11) DEFAULT '0';
-ALTER TABLE `events` ADD COLUMN `event_length` bigint(20) unsigned DEFAULT '0';
-ALTER TABLE `events` ADD COLUMN `rec_type` varchar(25) DEFAULT '';
+~~~js
+ALTER TABLE `events` ADD COLUMN `duration` bigint(20) unsigned DEFAULT NULL;
+ALTER TABLE `events` ADD COLUMN `rrule` varchar(255) DEFAULT NULL;
+ALTER TABLE `events` ADD COLUMN `recurring_event_id` varchar(255) DEFAULT NULL;
+ALTER TABLE `events` ADD COLUMN `original_start` varchar(255) DEFAULT NULL;
+ALTER TABLE `events` ADD COLUMN `deleted` tinyint(1) DEFAULT NULL;
 ~~~
 
 ### 后端更新
 
-PHP 脚本需要做一些调整。
+PHP 脚本也需要做一些调整。
 
-首先，更新 `INSERT` 操作的 SQL 查询以包含新列。
+首先，来看 `INSERT` 操作。这里需要更新 SQL 查询，以添加新列。
 
-接着，处理循环事件的特殊情况:删除循环系列中的单个事件时，需要新建一条记录，因此客户端会调用 *insert* 操作:
+其次，需要处理循环事件的特殊情况：删除循环系列中的某个特定事件时，需要新建一条数据库记录，因此客户端会为其调用 *insert* 操作:
 
 ~~~js title="data/api.php"
+// 创建新事件
 function create($db, $event){
     $queryText = "INSERT INTO `events` SET
         `start_date`=?,
         `end_date`=?,
         `text`=?,
-        `event_pid`=?,  /*!*/
-        `event_length`=?,  /*!*/
-        `rec_type`=?";  /*!*/
+        `duration`=?, /*!*/
+        `rrule`=?, /*!*/
+        `recurring_event_id`=?, /*!*/
+        `original_start`=?, /*!*/
+        `deleted`=?"; /*!*/
     $queryParams = [
         $event["start_date"],
         $event["end_date"],
         $event["text"],
         // 循环事件相关列
-        $event["event_pid"] ? $event["event_pid"] : 0,  /*!*/
-        $event["event_length"] ? $event["event_length"] : 0,  /*!*/
-        $event["rec_type"]  /*!*/
+        $event["duration"] ? $event["duration"] : null, /*!*/
+        $event["rrule"] ? $event["rrule"] : null, /*!*/
+        $event["recurring_event_id"] ? $event["recurring_event_id"] : null, /*!*/
+        $event["original_start"] ? $event["original_start"] : null, /*!*/
+        $event["deleted"] = array_key_exists("deleted", $event) ? $event["deleted"] : null, /*!*/
     ];
     $query = $db->prepare($queryText);
     $query->execute($queryParams);
@@ -402,13 +411,13 @@ function create($db, $event){
 }
 ~~~
 
-`POST` 请求处理器也需要更新，因为客户端期望服务器在插入跳过的循环事件后返回 "deleted" 状态:
+`POST` 请求处理器也需要更新，因为客户端要求服务器在插入被跳过的循环事件后返回 "deleted" 状态:
 
 ~~~js title="data/api.php"
 switch ($_SERVER["REQUEST_METHOD"]) {
     case "GET":
         $result = read($db, $_GET);
-    break;
+        break;
     case "POST":
         $requestPayload = json_decode(file_get_contents("php://input"));
         $id = $requestPayload->id;
@@ -421,8 +430,8 @@ switch ($_SERVER["REQUEST_METHOD"]) {
             $databaseId = create($db, $body);
             $result["tid"] = $databaseId;
             // 删除循环系列中的单个事件
-            if ($body["rec_type"] === "none") {
-                $result["action"] = "deleted";/*!*/
+            if ($body["deleted"]) { /*!*/
+                $result["action"] = "deleted"; /*!*/
             }
         } elseif($action == "updated") {
             update($db, $body, $id);
@@ -430,69 +439,75 @@ switch ($_SERVER["REQUEST_METHOD"]) {
             delete($db, $id);
         }
     break;
-    default: 
-        throw new Exception("Unexpected Method"); 
+    default:
+        throw new Exception("Unexpected Method");
     break;
 }
 ~~~
 
-update 处理器的 SQL 查询也需要类似的更改。此外，修改循环系列时，必须删除该系列所有已修改的事件:
+update 处理器的 SQL 查询也需要做相同的修改。此外，还需要处理另一种特殊情况：修改循环系列时，必须删除该系列中所有已修改的事件:
 
 ~~~js title="data/api.php"
+// 更新事件
 function update($db, $event, $id){
     $queryText = "UPDATE `events` SET
         `start_date`=?,
         `end_date`=?,
         `text`=?,
-        `event_pid`=?, /*!*/
-        `event_length`=?, /*!*/
-        `rec_type`=? /*!*/
+        `duration`=?, /*!*/
+        `rrule`=?, /*!*/
+        `recurring_event_id`=?, /*!*/
+        `original_start`=?, /*!*/
+        `deleted`=? /*!*/
         WHERE `id`=?";
     $queryParams = [
         $event["start_date"],
         $event["end_date"],
         $event["text"],
-        $event["event_pid"] ? $event["event_pid"] : 0, /*!*/
-        $event["event_length"] ? $event["event_length"] : 0, /*!*/
-        $event["rec_type"], /*!*/
+        $event["duration"] ? $event["duration"] : null, /*!*/
+        $event["rrule"] ? $event["rrule"] : null, /*!*/
+        $event["recurring_event_id"] ? $event["recurring_event_id"] : null, /*!*/
+        $event["original_start"] ? $event["original_start"] : null, /*!*/
+        $event["deleted"] ? $event["deleted"] : null, /*!*/
         $id
     ];
-    if ($event["rec_type"] && $event["rec_type"] != "none") { /*!*/
-        // 更新循环系列时，必须删除所有已修改的事件 /*!*/
-        //https://docs.dhtmlx.com/scheduler/ server_integration.html#recurringevents /*!*/
-        $subQueryText = "DELETE FROM `events` WHERE `event_pid`=? ;"; /*!*/
-        $subQuery = $db->prepare($subQueryText); /*!*/
-        $subQuery->execute([$id]); /*!*/
-    } /*!*/
+    if ($event["rrule"] && $event["recurring_event_id"] == null) { /*!*/
+        // 更新循环系列时，必须删除该系列所有已修改的事件
+        //https://docs.dhtmlx.com/scheduler/server_integration.html#recurringevents
+        $subQueryText = "DELETE FROM `events` WHERE `recurring_event_id`=? ;"; /*!*/
+        $subQuery = $db->prepare($subQueryText);
+        $subQuery->execute([$id]);
+    }
     $query = $db->prepare($queryText);
     $query->execute($queryParams);
 }
 ~~~
 
 最后，`DELETE` 操作需要处理两种特殊情况:
-  
-- 如果事件的 `event_pid` 字段非空，表示正在删除循环系列的某个已修改实例。此时不应直接删除记录，而是将 `rec_type='none'`，这样调度器会跳过该事件。
-  
-- 删除整个循环系列时，也应删除该系列所有已修改的实例。
+
+- 如果要删除的事件是循环系列中的已修改实例，则不应直接删除，而应将其更新为 `deleted` 标记，使调度器跳过该事件。
+
+- 如果用户删除整个循环系列，还需要删除该系列中所有已修改的实例。
 
 ~~~js title="data/api.php"
+// 删除事件
 function delete($db, $id){
-    // 针对循环事件的特殊逻辑
+    // 循环事件相关的特殊处理逻辑
     // https://docs.dhtmlx.com/scheduler/server_integration.html#recurringevents
-    $subQueryText = "SELECT * FROM `events` WHERE id="?" LIMIT 1;";
+    $subQueryText = "SELECT * FROM `events` WHERE id=? LIMIT 1;";
     $subQuery = $db->prepare($subQueryText);
     $subQuery->execute([$id]);
     $event = $subQuery->fetch();
-    if ($event["event_pid"]) {
-        // 删除循环系列中的已修改实例
-        // 如果 event_pid 不为空，则用 rec_type==none 更新，而不是直接删除
-        $subQueryText="UPDATE `events` SET `rec_type`='none' WHERE `id`=?;";
+    if ($event["recurring_event_id"]) { /*!*/
+        // 删除循环系列中已修改的实例
+        // 不直接删除，而是将记录更新为 deleted（软删除）
+        $subQueryText="UPDATE `events` SET `deleted`= 1 WHERE `id`=?;"; /*!*/
         $subQuery = $db->prepare($subQueryText);
         $subQuery->execute([$id]);
     }else{
-        if ($event["rec_type"] && $event["rec_type"] != "none") { /*!*/
-            // 删除整个循环系列时，同时删除所有已修改的实例
-            $subQueryText = "DELETE FROM `events` WHERE `event_pid`=? ;";
+        if ($event["rrule"]) { /*!*/
+            // 删除整个循环系列时，同时删除该系列所有已修改的实例
+            $subQueryText = "DELETE FROM `events` WHERE `recurring_event_id`=? ;"; /*!*/
             $subQuery = $db->prepare($subQueryText);
             $subQuery->execute([$id]);
         }
@@ -540,7 +555,7 @@ function read($db, $requestParams){
 
 ## 错误处理
 
-当后端无法执行某操作时，客户端期望收到 "error" 状态的响应。
+当后端无法执行某操作时，客户端期望收到 ["error" 状态的响应](guides/server-integration.md#errorhandling)。
 
 可以通过 try-catch 包裹方法调用实现。在 `data/app.php` 文件中，将 `switch-case` 块替换为如下内容:
 
@@ -562,7 +577,7 @@ try {
                 $databaseId = create($db, $body);
                 $result["tid"] = $databaseId;
                 // 删除循环系列中的单个事件
-                if ($body["rec_type"] === "none") {
+                if ($body["deleted"]) {
                     $result["action"] = "deleted";/*!*/
                 }
             } elseif($action == "updated") {
@@ -597,11 +612,11 @@ dp.attachEvent("onAfterUpdate", function(id, action, tid, response){
 
 ## 故障排除
 
-如果在完成上述 PHP 集成步骤后调度器未能显示事件，请参阅 [백엔드 통합 문제 해결](guides/troubleshooting.md) 文章以获取排查指导。
+如果在完成上述 PHP 集成步骤后调度器未能显示事件，请参阅 [后端集成问题排查](guides/troubleshooting.md) 文章以获取排查指导。
 
 ## 后续步骤
 
 现在，您已经拥有了一个完整可用的 Scheduler，可以在 [GitHub](https://github.com/DHTMLX/scheduler-howto-php-plain) 上获取完整代码，克隆或下载以用于您的项目。
 
-此外，您还可以查阅 [Scheduler 各项功能指南](/guides/) 或关于 [与其他后端框架集成的教程](/integrations/howtostart-guides/)。
+此外，您还可以查阅 [Scheduler 各项功能指南](/guides/) 或关于 [与其他后端框架集成的教程](integrations/howtostart-guides.md)。
 

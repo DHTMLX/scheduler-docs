@@ -5,12 +5,14 @@ sidebar_label: "dhtmlxScheduler mit ASP.NET MVC"
 
 # dhtmlxScheduler mit ASP.NET MVC
 
-Diese Anleitung führt Sie durch die Erstellung eines Schedulers mit [ASP.NET](https://dotnet.microsoft.com/apps/aspnet) und einer REST-API auf der Serverseite.
+Diese Anleitung führt Sie durch die Erstellung eines Schedulers mit [ASP.NET](https://dotnet.microsoft.com/en-us/apps/aspnet) und einer REST-API auf der Serverseite.
 
 Wenn Sie sich für andere serverseitige Integrationen mit dem Scheduler interessieren, können Sie folgende Tutorials ansehen:
 
 - [dhtmlxScheduler mit ASP.NET Core](/integrations/dotnet/howtostart-dotnet-core.md)
+- [dhtmlxScheduler mit Blazor](integrations/dotnet/howtostart-blazor.md)
 - [dhtmlxScheduler mit Node.js](/integrations/node/howtostart-nodejs.md)
+- [dhtmlxScheduler mit FastAPI](integrations/python/howtostart-fastapi.md)
 - [dhtmlxScheduler mit PHP](/integrations/php/howtostart-plain-php.md)
 - [dhtmlxScheduler mit PHP:Slim](/integrations/php/howtostart-php-slim4.md)
 - [dhtmlxScheduler mit PHP:Laravel](/integrations/php/howtostart-php-laravel.md)
@@ -94,21 +96,20 @@ Als nächstes erstellen Sie die Index-Seite. Navigieren Sie zu Views/Home und f�
     <script>
         document.addEventListener("DOMContentLoaded", function(event) {
             // initializing scheduler
-            scheduler.init("scheduler_here", new Date(2022,0,15));
+            scheduler.init("scheduler_here", new Date(2027,0,15));
 
-            // initiating data loading
+            // load data from backend
             scheduler.load("/api/scheduler");
-            // initializing dataProcessor
-            var dp = scheduler.createDataProcessor("/api/scheduler");
-            // and attaching it to scheduler
-            dp.init(scheduler);
-            // setting the REST mode for dataProcessor
-            dp.setTransactionMode("REST");
+            // connect backend to scheduler
+            const dp = scheduler.createDataProcessor({
+                url: "/api/scheduler",
+                mode: "REST"
+            });
         });
     </script>
 </head>
 <body>
-  <div id="scheduler_here" class="dhx_cal_container">
+  <div id="scheduler_here" class="dhx_cal_container" style='width:100%; height:100vh;'>
         <div class="dhx_cal_navline">
             <div class="dhx_cal_prev_button">&nbsp;</div>
             <div class="dhx_cal_next_button">&nbsp;</div>
@@ -134,13 +135,13 @@ Das passiert hier:
 Außerdem wird der Scheduler so konfiguriert, dass er mit einem RESTful API-Backend unter ["/api/scheduler/"](/guides/server-integration.md#technique) arbeitet, um Daten beim Laden sowie als Standard-Route abzurufen:
 
 ~~~js title="Views/Home/Index.cshtml"
+// load data from backend
 scheduler.load("/api/scheduler");
-// initializing dataProcessor
-var dp = scheduler.createDataProcessor("/api/scheduler");
-// and attaching it to scheduler
-dp.init(scheduler);
-// setting the REST mode for dataProcessor
-dp.setTransactionMode("REST");
+// connect backend to scheduler
+const dp = scheduler.createDataProcessor({
+    url: "/api/scheduler",
+    mode: "REST"
+});
 ~~~
 
 Die serverseitige Implementierung folgt später. Für den Moment können Sie die Anwendung starten und den Scheduler angezeigt sehen.
@@ -243,22 +244,22 @@ namespace DHX.Scheduler.Web.App_Start
                 {
                     Id = 1,
                     Text = "Event 1",
-                    StartDate = new DateTime(2022, 1, 11, 2, 0, 0),
-                    EndDate = new DateTime(2022, 1, 11, 4, 0, 0)
+                    StartDate = new DateTime(2027, 1, 11, 2, 0, 0),
+                    EndDate = new DateTime(2027, 1, 11, 4, 0, 0)
                 },
                 new SchedulerEvent()
                 {
                     Id = 2,
                     Text = "Event 2",
-                    StartDate = new DateTime(2022, 1, 14, 3, 0, 0),
-                    EndDate = new DateTime(2022, 1, 14, 6, 0, 0)
+                    StartDate = new DateTime(2027, 1, 14, 3, 0, 0),
+                    EndDate = new DateTime(2027, 1, 14, 6, 0, 0)
                 },
                 new SchedulerEvent()
                 {
                     Id = 3,
                     Text = "Multiday event",
-                    StartDate = new DateTime(2022, 1, 11, 0, 0, 0),
-                    EndDate = new DateTime(2022, 1, 16, 0, 0, 0)
+                    StartDate = new DateTime(2027, 1, 11, 0, 0, 0),
+                    EndDate = new DateTime(2027, 1, 16, 0, 0, 0)
                 }
             };
 
@@ -506,7 +507,218 @@ scheduler.plugins({
 
 ### Aktualisierung der Modelle
 
-Auch das Modell muss aktualisiert werden, um Wiederholungsinformationen zu speichern:
+Außerdem muss das Modell aktualisiert werden, damit die Wiederholungsinformationen gespeichert werden können:
+
+~~~js title="Models/SchedulerEvent.cs"
+using System;
+
+namespace DHX.Scheduler.Web.Models
+{
+    public class SchedulerEvent
+    {
+        public int Id { get; set; }
+        public string Text { get; set; }
+        public DateTime StartDate { get; set; }
+        public DateTime EndDate { get; set; }
+        public int? Duration { get; set; } /*!*/
+        public string Rrule { get; set; } /*!*/
+        public string RecurringEventId { get; set; } /*!*/
+        public string OriginalStart { get; set; } /*!*/
+        public bool? Deleted { get; set; } /*!*/
+    }
+}
+~~~
+
+Ebenso muss das DTO angepasst werden:
+
+~~~js title="Models/WebAPIEvent.cs"
+using System;
+
+namespace DHX.Scheduler.Web.Models
+{
+    public class WebAPIEvent
+    {
+        public int id { get; set; }
+        public string text { get; set; }
+        public string start_date { get; set; }
+        public string end_date { get; set; }
+        public int? duration { get; set; } /*!*/
+        public string rrule { get; set; } /*!*/
+        public string recurring_event_id { get; set; } /*!*/
+        public string original_start { get; set; } /*!*/
+        public bool? deleted { get; set; } /*!*/
+
+        public static explicit operator WebAPIEvent(SchedulerEvent schedulerEvent)
+        {
+            return new WebAPIEvent
+            {
+                id = schedulerEvent.Id,
+                text = schedulerEvent.Text,
+                start_date = schedulerEvent.StartDate.ToString("yyyy-MM-dd HH:mm"),
+                end_date = schedulerEvent.EndDate.ToString("yyyy-MM-dd HH:mm"),
+                duration = schedulerEvent.Duration, /*!*/
+                rrule = schedulerEvent.Rrule, /*!*/
+                recurring_event_id = schedulerEvent.RecurringEventId, /*!*/
+                original_start = schedulerEvent.OriginalStart, /*!*/
+                deleted = schedulerEvent.Deleted /*!*/
+            };
+        }
+
+        public static explicit operator SchedulerEvent(WebAPIEvent schedulerEvent)
+        {
+            return new SchedulerEvent
+            {
+                Id = schedulerEvent.id,
+                Text = schedulerEvent.text,
+                StartDate = DateTime.Parse(
+                    schedulerEvent.start_date,
+                    System.Globalization.CultureInfo.InvariantCulture),
+                EndDate = DateTime.Parse(
+                    schedulerEvent.end_date,
+                    System.Globalization.CultureInfo.InvariantCulture),
+                Duration = schedulerEvent.duration, /*!*/
+                Rrule = schedulerEvent.rrule, /*!*/
+                RecurringEventId = schedulerEvent.recurring_event_id, /*!*/
+                OriginalStart = schedulerEvent.original_start, /*!*/
+                Deleted = schedulerEvent.deleted /*!*/
+            };
+        }
+    }
+}
+~~~
+
+:::note
+Wenn die Datenbank Änderungen an einem Scheduler-Ereignis nicht übernimmt, löschen Sie die Datenbank, damit die Änderungen beim nächsten Start des Projekts angewendet werden.
+:::
+
+### Aktualisierung des API Controllers
+
+Abschließend müssen die PUT-, POST- und DELETE-Aktionen angepasst werden, um [besondere Regeln für wiederkehrende Ereignisse](guides/recurring-events.md#editingdeleting-a-certain-occurrence-in-the-series) zu behandeln.
+
+Beginnen wir mit der POST-Aktion. Ein Sonderfall bei wiederkehrenden Ereignissen ist das Löschen eines einzelnen Vorkommens aus der Serie: Dafür muss ein neuer Datensatz in der Datenbank angelegt werden, und der Client ruft dafür die insert-Aktion auf:
+
+~~~js title="Controllers/SchedulerController.cs"
+// POST: api/scheduler/5
+[HttpPost]
+public IHttpActionResult CreateSchedulerEvent(WebAPIEvent webAPIEvent)
+{
+    var newSchedulerEvent = (SchedulerEvent)webAPIEvent;
+    var action = "inserted";
+    if (webAPIEvent.deleted == true) /*!*/
+    {
+        // Ein einzelnes Vorkommen aus einer wiederkehrenden Serie löschen
+        action = "deleted"; /*!*/
+    }
+    db.SchedulerEvents.Add(newSchedulerEvent);
+    db.SaveChanges();
+
+    return Ok(new
+    {
+        tid = newSchedulerEvent.Id,
+        action
+    });
+}
+~~~
+
+In der PUT-Aktion ist es wichtig, alle Eigenschaften des Modells zu aktualisieren. Zusätzlich gibt es einen weiteren Sonderfall: Wird eine wiederkehrende Serie geändert, müssen alle geänderten Vorkommen dieser Serie gelöscht werden:
+
+~~~js title="Controllers/SchedulerController.cs"
+// PUT: api/scheduler/5
+[HttpPut]
+public IHttpActionResult EditSchedulerEvent(int id, WebAPIEvent webAPIEvent)
+{
+    var updatedSchedulerEvent = (SchedulerEvent)webAPIEvent;
+    var dbEvent = db.SchedulerEvents.Find(id);
+    if (dbEvent == null)
+    {
+        return NotFound();
+    }
+    dbEvent.Text = updatedSchedulerEvent.Text;
+    dbEvent.StartDate = updatedSchedulerEvent.StartDate;
+    dbEvent.EndDate = updatedSchedulerEvent.EndDate;
+    dbEvent.Duration = updatedSchedulerEvent.Duration; /*!*/
+    dbEvent.Rrule = updatedSchedulerEvent.Rrule; /*!*/
+    dbEvent.RecurringEventId = updatedSchedulerEvent.RecurringEventId; /*!*/
+    dbEvent.OriginalStart = updatedSchedulerEvent.OriginalStart; /*!*/
+    if (!string.IsNullOrEmpty(dbEvent.Rrule) && dbEvent.RecurringEventId == null) /*!*/
+    {
+        // Alle geänderten Vorkommen müssen gelöscht werden, wenn eine wiederkehrende Serie geändert wird
+        // https://docs.dhtmlx.com/scheduler/server_integration.html#savingrecurringevents
+        var eventsToDelete = db.SchedulerEvents
+            .Where(e => !string.IsNullOrEmpty(e.RecurringEventId)
+                && e.RecurringEventId == dbEvent.Id.ToString())
+            .ToList();
+        db.SchedulerEvents.RemoveRange(eventsToDelete);
+    }
+
+    db.SaveChanges();
+
+    return Ok(new
+    {
+        action = "updated"
+    });
+}
+~~~
+
+Abschließend muss die DELETE-Aktion zwei besondere Situationen abdecken:
+
+- Wenn das zu löschende Ereignis ein geändertes Vorkommen einer wiederkehrenden Serie ist, wird es nicht entfernt, sondern mit dem Flag `deleted` markiert.
+- Wenn ein Benutzer eine ganze wiederkehrende Serie löscht, müssen auch alle geänderten Vorkommen dieser Serie gelöscht werden.
+
+~~~js title="Controllers/SchedulerController.cs"
+// DELETE: api/scheduler/5
+[HttpDelete]
+public IHttpActionResult DeleteSchedulerEvent(int id)
+{
+    var dbEvent = db.SchedulerEvents.Find(id);
+    if (dbEvent != null)
+    {
+        if (dbEvent.RecurringEventId != null) /*!*/
+        {
+            // Löschen eines geänderten Vorkommens aus einer wiederkehrenden Serie.
+            // Ein Ereignis mit recurring_event_id wird mit .deleted = true markiert statt gelöscht.
+            dbEvent.Deleted = true; /*!*/
+        }
+        else
+        {
+            if (dbEvent.Rrule != null) /*!*/
+            {
+                // Wenn eine wiederkehrende Serie gelöscht wird, alle geänderten Vorkommen dieser Serie löschen
+                var eventsToDelete = db.SchedulerEvents
+                    .Where(e => !string.IsNullOrEmpty(e.RecurringEventId)
+                        && e.RecurringEventId == dbEvent.Id.ToString())
+                    .ToList();
+                db.SchedulerEvents.RemoveRange(eventsToDelete);
+            }
+            db.SchedulerEvents.Remove(dbEvent);
+        }
+        db.SaveChanges();
+    }
+
+    return Ok(new
+    {
+        action = "deleted"
+    });
+}
+~~~
+
+### Wiederkehrende Ereignisse (Legacy, vor 7.1)
+
+:::note
+Der folgende Ansatz gilt für Ereignisse im Legacy-Format vor 7.1 (`event_pid`, `rec_type`, `event_length`). Verwenden Sie ihn nur, wenn Sie noch Daten mit diesen Feldern pflegen; neue Projekte sollten die oben beschriebene rrule-basierte Engine verwenden. Siehe den [Migrationsleitfaden](migration.md#new-engine-for-recurring-events) und den [Legacy-Leitfaden für wiederkehrende Ereignisse](guides/recurring-events-legacy.md).
+:::
+
+Um bei der Legacy-Engine zu bleiben, aktivieren Sie das Plugin `recurring_legacy` anstelle von `recurring`:
+
+~~~js
+scheduler.plugins({
+    recurring_legacy: true
+});
+~~~
+
+#### Aktualisierung der Modelle
+
+Die Legacy-Engine speichert die Wiederholungsinformationen in drei Spalten – `event_pid`, `rec_type`, `event_length`:
 
 ~~~js title="Models/SchedulerEvent.cs"
 using System;
@@ -585,11 +797,9 @@ namespace DHX.Scheduler.Web.Models
 }
 ~~~
 
-### Aktualisierung des API Controllers
+#### Aktualisierung des API Controllers
 
-Abschließend müssen die PUT/POST/DELETE-Aktionen angepasst werden, um [Sonderregeln für wiederkehrende Ereignisse](/guides/recurring-events.md#editingdeleting-a-certain-occurrence-in-the-series) korrekt zu unterstützen.
-
-Beginnen wir mit der POST-Aktion, die einen besonderen Fall für wiederkehrende Ereignisse behandelt: Wenn ein einzelnes Vorkommen aus einer Serie gelöscht wird, muss ein neuer Datensatz in der Datenbank erstellt werden und der Client löst die Insert-Aktion aus:
+Die Legacy-Aktionen POST, PUT und DELETE folgen demselben Prinzip, arbeiten aber mit `rec_type` und `event_pid`. Zuerst die `POST`-Aktion: Ein gelöschtes Vorkommen einer wiederkehrenden Serie wird als neuer Datensatz mit `rec_type == "none"` angelegt:
 
 ~~~js title="Controllers/SchedulerController.cs"
 // POST: api/scheduler/5
@@ -615,7 +825,7 @@ public IHttpActionResult CreateSchedulerEvent(WebAPIEvent webAPIEvent)
 }
 ~~~
 
-In der PUT-Aktion ist es wichtig, alle Modelleigenschaften zu aktualisieren. Außerdem müssen beim Ändern einer wiederkehrenden Serie alle geänderten Vorkommen dieser Serie gelöscht werden:
+Bei der `PUT`-Aktion müssen alle Eigenschaften des Modells aktualisiert werden. Wird eine wiederkehrende Serie geändert, müssen alle geänderten Vorkommen dieser Serie gelöscht werden:
 
 ~~~js title="Controllers/SchedulerController.cs"
 // PUT: api/scheduler/5
@@ -646,10 +856,10 @@ public IHttpActionResult EditSchedulerEvent(int id, WebAPIEvent webAPIEvent)
 }
 ~~~
 
-Abschließend muss die DELETE-Aktion zwei besondere Situationen abdecken:
+Abschließend die `DELETE`-Aktion. Zwei Sonderfälle:
 
-- Wenn das zu löschende Ereignis ein nicht-leeres `event_pid` besitzt, handelt es sich um eine geänderte Instanz einer wiederkehrenden Serie. Anstatt den Datensatz zu entfernen, sollte dessen `rec_type` auf `'none'` gesetzt werden, damit der Scheduler dieses Vorkommen ignoriert.
-- Beim Löschen einer ganzen Serie müssen auch alle geänderten Instanzen dieser Serie entfernt werden.
+- Hat das zu löschende Ereignis einen nicht leeren `event_pid`, handelt es sich um ein geändertes Vorkommen der Serie. Statt den Datensatz zu löschen, setzen Sie `rec_type='none'`, damit der Scheduler dieses Vorkommen überspringt.
+- Wird eine ganze wiederkehrende Serie gelöscht, müssen auch alle geänderten Vorkommen dieser Serie gelöscht werden.
 
 ~~~js title="Controllers/SchedulerController.cs"
 // DELETE: api/scheduler/5
@@ -696,7 +906,6 @@ public IHttpActionResult DeleteSchedulerEvent(int id)
 }
 ~~~
 
-
 ### Wiederkehrende Serien parsen
 
 Ein wiederkehrendes Ereignis wird in der Datenbank als einzelner Datensatz gespeichert, den der Scheduler auf der Client-Seite in einzelne Vorkommen aufteilt. Wenn Sie die Termine einzelner Ereignisse auf der Server-Seite extrahieren müssen, steht eine Hilfsbibliothek zum Parsen von dhtmlxScheduler-Wiederholungsevents in ASP.NET zur Verfügung.
@@ -706,7 +915,7 @@ Die [einsatzbereite Bibliothek finden Sie auf GitHub](https://github.com/DHTMLX/
 
 ## Fehlerbehandlung
 
-[Exception filters](https://learn.microsoft.com/en-us/previous-versions/aspnet/gg416513(v="vs.98))" bieten eine Möglichkeit, Ausnahmen in CRUD-Handlern abzufangen und Antworten zurückzugeben, die der clientseitige Scheduler versteht, wie in [Fehlerbehandlung](/guides/server-integration.md#errorhandling) beschrieben.
+[Exception filters](https://learn.microsoft.com/en-us/previous-versions/aspnet) bieten eine Möglichkeit, Ausnahmen in CRUD-Handlern abzufangen und Antworten zurückzugeben, die der clientseitige Scheduler versteht, wie in [Fehlerbehandlung](/guides/server-integration.md#errorhandling) beschrieben.
 
 Um die Fehlerbehandlung für den Scheduler einzurichten, gehen Sie wie folgt vor:
 

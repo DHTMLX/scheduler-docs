@@ -39,4 +39,9 @@ Wenn Sie eine Zustandsverwaltungsbibliothek verwenden, zeigen die Anleitungen in
 
 ## Beispiele und Evaluationsressourcen
 
+In den öffentlichen React-Scheduler-Beispielen finden Sie lauffähige Demos des Wrappers:
+
+- [Live-Demo](https://dhtmlx.github.io/react-scheduler-examples/)
+- [GitHub-Repository](https://github.com/DHTMLX/react-scheduler-examples)
+
 Wenn Sie React Scheduler evaluieren, bietet die Evaluationsseite technischen Support während der Evaluierungsphase. Siehe [Installation](integrations/react/installation.md).

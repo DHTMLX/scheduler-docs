@@ -15,7 +15,7 @@ v6.0 버전에서 확장 기능 코드 파일은 스케줄러 코드베이스의
 dhtmlxScheduler 5.3 및 그 이전 버전의 경우, [마이그레이션 문서](migration.md#53---60)를 확인하십시오.
 :::
 
-## 활성 링크 (Active Links)
+## 활성 링크 (Active Links) {#active-links}
 
 월 보기와 주 보기에서 날짜 수를 클릭 가능한 링크로 표시하여 지정된 보기에서 관련 날짜를 엽니다.
 
@@ -33,7 +33,7 @@ API: [active_link_view](api/config/active_link_view.md)
 
 샘플: [링크로 표시된 월 일수](https://docs.dhtmlx.com/scheduler/samples/03_extensions/06_links_plugin.html)
 
-## 아젠다 뷰 (Agenda View)
+## 아젠다 뷰 (Agenda View) {#agenda-view}
 
 Agenda 뷰의 코드 파일.
 
@@ -65,7 +65,7 @@ API: [all_timed](api/config/all_timed.md)
 
 샘플: [다중 날짜 이벤트를 일반 방식으로 표시](https://docs.dhtmlx.com/scheduler/samples/03_extensions/26_multi_day_visible.html)
 
-## 충돌 관리 (Collision)
+## 충돌 관리 (Collision) {#collision}
 
 시간 슬롯 내 이벤트 수를 관리합니다.
 
@@ -81,7 +81,7 @@ scheduler.plugins({
 
 샘플: [타임 슬롯 내 이벤트 수 제어](https://docs.dhtmlx.com/scheduler/samples/03_extensions/15_collision.html)
 
-## 컨테이너 자동 크기 조정 (Container Autoresize)
+## 컨테이너 자동 크기 조정 (Container Autoresize) {#container-autoresize}
 
 스케줄러 컨테이너에 대한 자동 리사이즈를 활성화합니다(콘텐츠에 맞춰 크기가 변경됨).
 
@@ -99,7 +99,7 @@ API: [container_autoresize](api/config/container_autoresize.md)
 
 샘플: [스케줄러 컨테이너의 자동 크기 조정](https://docs.dhtmlx.com/scheduler/samples/03_extensions/28_container_autoresize.html)
 
-## 쿠키 (Cookie)
+## 쿠키 (Cookie) {#cookie}
 
 스케줄러의 현재 상태(모드 및 날짜)를 쿠키에 저장합니다.
 
@@ -167,7 +167,7 @@ scheduler.plugins({
 
 샘플: [라이트박스의 라디오 버튼](https://docs.dhtmlx.com/scheduler/samples/02_customization/14_radio_buttons_section.html)
 
-## 확장 (Expand)
+## 확장 (Expand) {#expand}
 
 스케줄러의 오른쪽 구석에 "expand" 아이콘을 추가합니다. 이 아이콘을 클릭하면 스케줄러의 크기가 원래 크기에서 '전체 화면'으로, 다시 원래 크기로 변경됩니다.
 
@@ -185,7 +185,7 @@ API: [`expand()`](api/method/expand.md), [`collapse()`](api/method/collapse.md)
 
 샘플: [전체 화면 뷰](https://docs.dhtmlx.com/scheduler/samples/03_extensions/05_expand_plugin.html)
 
-## Export 서비스 (Export service)
+## Export 서비스 (Export service) {#export-service}
 
 온라인 내보내기 서비스를 활성화할 수 있는 가능성을 제공합니다.
 
@@ -201,7 +201,7 @@ scheduler.plugins({
 
 샘플: [PDF/PNG로 내보내기](https://docs.dhtmlx.com/scheduler/samples/04_export/06_online_export.html)
 
-## Grid 뷰 (Grid View)
+## Grid 뷰 (Grid View) {#grid-view}
 
 :::info
 이 확장 기능은 PRO 버전에서만 사용할 수 있습니다.
@@ -221,7 +221,7 @@ scheduler.plugins({
 
 샘플: [그리드 뷰](https://docs.dhtmlx.com/scheduler/samples/03_extensions/27_grid_view.html)
 
-## HTML 템플릿 (HTML Templates)
+## HTML 템플릿 (HTML Templates) {#html-templates}
 
 HTML 코드로 템플릿 정의를 허용합니다.
 
@@ -237,7 +237,7 @@ scheduler.plugins({
 
 샘플: [HTML로 템플릿 지정](https://docs.dhtmlx.com/scheduler/samples/03_extensions/09_html_templates_plugin.html)
 
-## 키보드 네비게이션 (Keyboard Navigation)
+## 키보드 네비게이션 (Keyboard Navigation) {#keyboard-navigation}
 
 키보드 네비게이션을 활성화합니다.
 
@@ -255,7 +255,7 @@ scheduler.plugins({
 
 샘플: [스케줄러의 키보드 네비게이션](https://docs.dhtmlx.com/scheduler/samples/03_extensions/07_navigation_plugin.html)
 
-## 레거시 (Legacy)
+## 레거시 (Legacy) {#legacy}
 
 더 이상 사용되지 않는 API를 활성화합니다.
 
@@ -269,7 +269,7 @@ scheduler.plugins({
 
 문서: [이전 버전에서의 마이그레이션](migration.md)
 
-## 제한 (Limit)
+## 제한 (Limit) {#limit}
 
 날짜 차단 및 하이라이팅 기능을 제공합니다.
 
@@ -285,7 +285,7 @@ scheduler.plugins({
 
 샘플: [이벤트 생성을 위한 날짜 제한](https://docs.dhtmlx.com/scheduler/samples/03_extensions/16_limitation.html)
 
-## 맵 뷰 (Map View)
+## 맵 뷰 (Map View) {#map-view}
 
 맵 뷰 코드 파일.
 
@@ -301,7 +301,7 @@ scheduler.plugins({
 
 샘플: [맵 뷰](https://docs.dhtmlx.com/scheduler/samples/03_extensions/19_map_view.html)
 
-## 미니 달력(날짜 선택기) (Mini Calendar (Date Picker))
+## 미니 달력(날짜 선택기) (Mini Calendar (Date Picker)) {#mini-calendar-date-picker}
 
 미니 달력용 플러그인.
 
@@ -317,7 +317,7 @@ scheduler.plugins({
 
 샘플: [스케줄러 헤더의 미니 달력](https://docs.dhtmlx.com/scheduler/samples/05_calendar/01_select.html)
 
-## 다중 섹션 (Multisection)
+## 다중 섹션 (Multisection) {#multisection}
 
 :::info
 이 확장 기능은 PRO 버전에서만 사용할 수 있습니다.
@@ -395,7 +395,7 @@ PDF 문서로의 내보내기를 제공합니다.
 
 - [PDF로 내보내기(버전 4.1 이상)](export/pdf.md)
 
-## 빠른 정보 (Quick Info)
+## 빠른 정보 (Quick Info) {#quick-info}
 
 이벤트 세부 정보를 담은 팝업을 제공합니다.
 
@@ -411,7 +411,7 @@ scheduler.plugins({
 
 샘플: [터치형 일정 관리기](https://docs.dhtmlx.com/scheduler/samples/03_extensions/29_quick_info.html)
 
-## 읽기 전용(Readonly)
+## 읽기 전용(Readonly) {#readonly}
 
 라이트박스 및 특정 이벤트에 대해 읽기 전용 모드를 제공합니다.
 
@@ -427,7 +427,7 @@ scheduler.plugins({
 
 샘플: [읽기 전용 라이트박스](https://docs.dhtmlx.com/scheduler/samples/03_extensions/12_readonly_form.html)
 
-## 반복 (Recurring)
+## 반복 (Recurring) {#recurring}
 
 반복 이벤트를 지원합니다.
 
@@ -457,7 +457,7 @@ scheduler.plugins({
 
 문서: [반복 이벤트(버전 v7.1까지)](guides/recurring-events-legacy.md)
 
-## 직렬화 (Serialize)
+## 직렬화 (Serialize) {#serialize}
 
 ICal, XML, JSON 형식으로 직렬화하는 기능을 제공합니다.
 
@@ -473,7 +473,7 @@ scheduler.plugins({
 
 샘플: [스케줄러 이벤트 직렬화](https://docs.dhtmlx.com/scheduler/samples/04_export/01_serialize_data.html)
 
-## 타임라인 (Timeline)
+## 타임라인 (Timeline) {#timeline}
 
 :::info
 이 확장 기능은 PRO 버전에서만 사용할 수 있습니다.
@@ -493,7 +493,7 @@ scheduler.plugins({
 
 샘플: [막대 모드](https://docs.dhtmlx.com/scheduler/samples/06_timeline/02_lines.html)
 
-## 툴팁 (Tooltip)
+## 툴팁 (Tooltip) {#tooltip}
 
 이벤트에 툴팁을 활성화합니다.
 
@@ -509,7 +509,7 @@ scheduler.plugins({
 
 샘플: [툴팁](https://docs.dhtmlx.com/scheduler/samples/03_extensions/20_tooltip.html)
 
-## 트리타임라인 (Treetimeline)
+## 트리타임라인 (Treetimeline) {#treetimeline}
 
 :::info
 이 확장 기능은 PRO 버전에서만 사용할 수 있습니다.
@@ -529,7 +529,7 @@ scheduler.plugins({
 
 샘플: [트리 모드](https://docs.dhtmlx.com/scheduler/samples/06_timeline/03_tree.html)
 
-## 단위 (Units)
+## 단위 (Units) {#units}
 
 :::info
 이 확장 기능은 PRO 버전에서만 사용할 수 있습니다.
@@ -570,7 +570,7 @@ scheduler.plugins({
 
 샘플: [URL에 스케줄러 상태 저장](https://docs.dhtmlx.com/scheduler/samples/03_extensions/10_url_date_plugin.html)
 
-## 주간 아젠다 (Week Agenda)
+## 주간 아젠다 (Week Agenda) {#week-agenda}
 
 :::info
 이 확장 기능은 PRO 버전에서만 사용할 수 있습니다.
@@ -590,7 +590,7 @@ scheduler.plugins({
 
 샘플: [WeekAgenda 뷰](https://docs.dhtmlx.com/scheduler/samples/03_extensions/24_week_agenda.html)
 
-## 연도 뷰 (Year)
+## 연도 뷰 (Year) {#year}
 
 연도 뷰 코드 파일.
 

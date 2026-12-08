@@ -128,10 +128,10 @@ scheduler.init('scheduler_here', new Date(),"month");
 - **text** - (*string*) описание события.
 
 ~~~js
-var events = [
-{id:1, text:"Meeting",   start_date:"2019-11-14 14:00",end_date:"2019-11-14 17:00"},
-{id:2, text:"Conference",start_date:"2019-11-13 12:00",end_date:"2019-11-13 19:00"},
-{id:3, text:"Interview", start_date:"2019-11-14 09:00",end_date:"2019-11-14 10:00"}
+const events = [
+{id:1, text:"Meeting",   start_date:"2027-11-14 14:00",end_date:"2027-11-14 17:00"},
+{id:2, text:"Conference",start_date:"2027-11-13 12:00",end_date:"2027-11-13 19:00"},
+{id:3, text:"Interview", start_date:"2027-11-14 09:00",end_date:"2027-11-14 10:00"}
 ];
 
 scheduler.parse(events);//указываем источник данных и формат
@@ -237,7 +237,7 @@ $connector->render_table("events","id","event_start,event_end,event_text");
 Использовать dataProcessor просто: инициализируйте его и свяжите с планировщиком.
 
 ~~~js
-var dp = scheduler.createDataProcessor("data/connector.php");
+const dp = scheduler.createDataProcessor("data/connector.php");
 dp.init(scheduler);
 ~~~
 

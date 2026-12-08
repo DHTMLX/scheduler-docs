@@ -34,7 +34,7 @@ scheduler.templates.map_text = function(start,end,ev){
 ### Details
 
 :::note
- Для работы шаблона требуется включение плагина [map_view](guides/extensions-list.md#mapview). 
+ Для работы шаблона требуется включение плагина [map_view](guides/extensions-list.md#map-view). 
 :::
 
 Обратите внимание, что если шаблон [map_text](api/template/map_text.md) не определён, дата ('d-m-y'), отображаемая в popup-маркере Google Maps, будет форматироваться согласно шаблону [day_date](api/template/day_date.md).

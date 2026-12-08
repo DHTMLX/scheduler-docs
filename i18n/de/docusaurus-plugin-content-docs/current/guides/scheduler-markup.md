@@ -25,7 +25,7 @@ Die Markup des Standard-Schedulers sieht so aus:
 
 ![markup](/img/markup.png)
 
-## Tabs-Positionierung
+## Tabs-Positionierung {#tabs-positioning}
 
 Ab Version 7.0 ist das Element **.dhx_cal_navline** ein Flex-Container und Tabs befinden sich entsprechend der **order**-Eigenschaft.
 
@@ -121,7 +121,7 @@ Ausblenden der Navigations-Schaltflächen in der Kopfzeile:
 ~~~
 
 
-## Verbergen des Scheduler-Headers
+## Verbergen des Scheduler-Headers {#hiding-the-header-of-scheduler}
 
 Um den gesamten Scheduler-Header zu verbergen, setzen Sie *'display:none'*: 
 

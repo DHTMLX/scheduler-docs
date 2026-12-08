@@ -74,7 +74,8 @@ $ composer require illuminate/database "~5.1"
         </style>
     </head>
     <body>
-        <div id="scheduler_here" class="dhx_cal_container">
+        <div id="scheduler_here" class="dhx_cal_container" 
+            style='width:100%; height:100%;'>
             <div class="dhx_cal_navline">
                 <div class="dhx_cal_prev_button">&nbsp;</div>
                 <div class="dhx_cal_next_button">&nbsp;</div>
@@ -89,7 +90,7 @@ $ composer require illuminate/database "~5.1"
         </div>
         <script>
             scheduler.config.xml_date="%Y-%m-%d %H:%i";
-            scheduler.init('scheduler_here', new Date(2019,0,20), "week");
+            scheduler.init('scheduler_here', new Date(2027,0,20), "week");
             scheduler.load("/events");
 
             var dp = scheduler.createDataProcessor("/events");
@@ -209,11 +210,11 @@ $app->group('/events', function () {
 
 동적 로딩을 사용하면 현재 화면에 보이는 날짜 범위의 이벤트만 요청합니다. 사용자가 뷰를 변경할 때마다 스케줄러는 해당 기간의 데이터만 불러옵니다.
 
-이를 위해, 클라이언트에서 *setLoadMode* 옵션을 "day", "week" 또는 "month"로 설정하세요:
+이를 위해, 클라이언트에서 *setLoadMode* 옵션을 "day", "week" 또는 "month"로 설정하세요. 먼저 [setLoadMode](api/method/setloadmode.md) 메서드를 사용하여 클라이언트에서 동적 로딩을 활성화하세요:
 
 ~~~js
 scheduler.config.xml_date="%Y-%m-%d %H:%i";
-scheduler.init("scheduler_here", new Date(2019, 0, 20), "week");
+scheduler.init("scheduler_here", new Date(2027, 0, 20), "week");
 scheduler.setLoadMode("day");
 scheduler.load("/events");
 ~~~
@@ -346,7 +347,7 @@ $this->delete('/{id}', function (Request $request, Response $response, array $ar
 
 ~~~js title="templates/basic.phtml"
 scheduler.config.xml_date="%Y-%m-%d %H:%i";
-scheduler.init("scheduler_here", new Date(2019, 0, 20), "week");
+scheduler.init("scheduler_here", new Date(2027, 0, 20), "week");
 scheduler.setLoadMode("day");
 
 // 백엔드에서 데이터 로드
@@ -377,7 +378,7 @@ dp.setTransactionMode("REST");/*!*/
         scheduler.plugins({
             recurring: true /*!*/
         });
-        scheduler.init('scheduler_here', new Date(2019,0,20), "week");
+        scheduler.init('scheduler_here', new Date(2027,0,20), "week");
         ...
        </script> 
 </body>
@@ -532,13 +533,14 @@ $this->delete('/{id}', function (Request $request, Response $response, array $ar
         // 삭제 대신 해당 이벤트의 rec_type을 'none'으로 업데이트
        $subQueryText='UPDATE `recurring_events` SET `rec_type`='none' WHERE `id`=?;';
        $subQuery = $db->prepare($subQueryText);
-       $subQuery->execute([$id]);
+       $query->execute($queryParams);
 
         $result = [
             'action' => 'deleted'
         ];
 
-        return $response->withJson($result);
+        $response->withJson($result);
+        return;
     }
 
     if ($event['rec_type'] && $event['rec_type'] != 'none') {//!

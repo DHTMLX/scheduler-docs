@@ -64,7 +64,7 @@ scheduler.templates.tooltip_text = function(start,end,event) {
 - **setContent()**- 将 HTML 内容放入 tooltip。参数为：
     - **html** - (*string*) Tooltip 的 HTML 内容字符串
 
-### 方法
+### 方法 {#methods}
 
 有若干方法可以在将鼠标悬停在 DOM 元素上时控制 tooltip 的行为。
 

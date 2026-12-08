@@ -28,7 +28,7 @@ scheduler.createGridView({
         {id:"date",     label:'Author',     width:100},
         {id:"text",     label:'Votes',         width:200,    align:'left',    sort:'int'}
     ],
-    from:new  Date(2000, 00, 01),
+    from:new  Date(2026, 00, 01),
     to:new Date(2027, 00, 01)
 });
 ~~~
@@ -52,7 +52,7 @@ Das Konfigurationsobjekt der Grid-Ansicht unterstützt folgende Eigenschaften:
   <td>(<i>string</i>) Bezeichner für die Ansicht</td>
   </tr>
   <tr>
-  <td class="webixdoc_links0"><b>fields</b></td>
+  <td class="webixdoc_links0" style="vertical-align: top;"><b>fields</b></td>
   <td>(<i>Array von Objekten</i>) definiert die Spalten des Grids.<br> Jedes Objekt in diesem Array repräsentiert eine Spalte und kann folgende Eigenschaften enthalten:<ul><li><b>id</b> - (<i>string</i>) die ID der Spalte, die mit dem entsprechenden Datenfeldnamen übereinstimmen sollte</li><li><b>label</b> - (<i>string</i>) der Header-Text der Spalte</li><li><b>width</b> - (<i>string</i>) die Breite der Spalte. '*' bewirkt, dass die Spalte den verbleibenden Platz einnimmt. Bei mehreren '*' Spalten wird der verbleibende Platz gleichmäßig aufgeteilt.</li><li><b>align</b> - (<i>right, center oder left</i>) horizontale Textausrichtung</li><li><b>valign</b> - (<i>top, middle oder bottom</i>) vertikale Textausrichtung</li><li><b>template</b> - (<i>function</i>) benutzerdefinierte Template-Funktion für die Zellinhalte</li><li><b>sort</b> - (<i>'int','date','str' oder benutzerdefinierte Funktion</i>) aktiviert die Sortierung der Spalte (durch Klick auf den Header) mit vordefinierten Typen oder einer benutzerdefinierten Sortierfunktion</li><li><b>css</b> - (<i>string</i>) CSS-Klassenname, der auf die Spalte angewendet wird</li></ul></td>
   </tr>
   <tr>

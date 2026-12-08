@@ -89,7 +89,7 @@ Erstellen Sie eine Datei *scheduler.phtml* im Ordner `templates`:
         </div>
         <script>
             scheduler.config.xml_date="%Y-%m-%d %H:%i";
-            scheduler.init('scheduler_here', new Date(2019,0,20), "week");
+            scheduler.init('scheduler_here', new Date(2027,0,20), "week");
             scheduler.load("/events");
 
             var dp = scheduler.createDataProcessor("/events");
@@ -213,7 +213,7 @@ Aktivieren Sie dies, indem Sie die Option *setLoadMode* auf "day", "week" oder "
 
 ~~~js
 scheduler.config.xml_date="%Y-%m-%d %H:%i";
-scheduler.init("scheduler_here", new Date(2019, 0, 20), "week");
+scheduler.init("scheduler_here", new Date(2027, 0, 20), "week");
 scheduler.setLoadMode("day");
 scheduler.load("/events");
 ~~~
@@ -346,7 +346,7 @@ Als Nächstes richten wir die Client-Seite so ein, dass sie mit der gerade erste
 ~~~js title="templates/basic.phtml"
 
 scheduler.config.xml_date="%Y-%m-%d %H:%i";
-scheduler.init("scheduler_here", new Date(2019, 0, 20), "week");
+scheduler.init("scheduler_here", new Date(2027, 0, 20), "week");
 scheduler.setLoadMode("day");
 
 // Daten vom Backend laden
@@ -377,7 +377,7 @@ Um Wiederholungsfunktionen (wie „Termin täglich wiederholen") zu aktivieren, 
         scheduler.plugins({
             recurring: true /*!*/
         });
-        scheduler.init('scheduler_here', new Date(2019,0,20), "week");
+        scheduler.init('scheduler_here', new Date(2027,0,20), "week");
         ...
        </script> 
 </body>

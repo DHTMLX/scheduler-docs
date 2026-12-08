@@ -36,7 +36,7 @@ scheduler.templates.grid_date = function(start, end){
 ### Details
 
 :::note
- Этот шаблон работает только при включенном плагине [grid_view](guides/extensions-list.md#gridview). 
+ Этот шаблон работает только при включенном плагине [grid_view](guides/extensions-list.md#grid-view). 
 :::
 
 ### Related Guides

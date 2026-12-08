@@ -15,13 +15,21 @@ Diese Seite beschreibt die von **React Scheduler** akzeptierten Props und wie si
 | `events` | `Event[]` | Zu rendernde Scheduler-Ereignisse. |
 | `view` | `"day" \| "week" \| "month" \| "year" \| ...` | Aktive Scheduler-Ansicht. |
 | `date` | `Date` | Aktives Datum, das verwendet wird, um die ausgewählte Ansicht zu rendern. |
+| `markers` | `Marker[]` | Zeitmarker (z. B. Blöcke für arbeitsfreie Zeit). |
+| `plugins` | `SchedulerPlugins` | Aktiviert Scheduler-Plugins wie `recurring`, `collision`, `timeline`, `units`, `tooltip`, `quick_info` usw. Übergabe als `{ recurring: true, collision: true }`. |
+| `data` | `{ load?: string \| (() => Promise<any>); save?: string \| SaveHandler; batchSave?: BatchSaveHandler }` | Datenlade- und Änderungs-Callback/URLs. |
+| `locale` | `string \| Locale` | Aktive Lokalisierung (z. B. `"en"`, `"es"`). Standardmäßig `"en"`. |
+| `theme` | `string` | Aktiver Skin: `"terrace"` (Standard), `"dark"`, `"material"`, `"flat"`, `"contrast_black"`, `"contrast_white"`. |
 | `templates` | `SchedulerTemplates` | Ordnet Scheduler-Vorlagen zu (z. B. Ereignis-Stil/ Text-Darstellung). |
 | `config` | `SchedulerConfig` | Ordnet Scheduler-Konfigurationsoptionen zu. |
 | `xy` | `Record<string, number>` | UI-Größeneinstellungen (z. B. Ausblenden der eingebauten Navigation mit `nav_height: 0`). |
-| `data` | `{ load?: string \| (() => Promise<any>); save?: string \| SaveHandler; batchSave?: BatchSaveHandler }` | Datenlade- und Änderungs-Callback/URLs. |
-| `customLightbox` | `ReactElement \| null` | Ersetzt die integrierte Lightbox durch Ihre React-Komponente. |
-| `modals` | `SchedulerModals` | Überschreibt integrierte Bestätigungsdialoge (z. B. Bestätigung der Ereignislöschung). |
 | `filter` | `(event: Event) => boolean` | Filtert in Scheduler angezeigte Ereignisse. |
+| `modals` | `SchedulerModals` | Überschreibt integrierte Bestätigungsdialoge (z. B. Bestätigung der Ereignislöschung und von Wiederholungen). |
+| `eventBoxRenderer` | `EventBoxRenderer \| null` | Benutzerdefinierter Renderer für das Ereignisbox-Element. |
+| `views` | `any[]` | Registriert Konfigurationen für die verfügbaren Ansichten. Verwenden Sie die Formen `TimelineViewConfig`, `UnitsViewConfig` oder `GridViewConfig`. |
+| `customViews` | `any[]` | Registriert benutzerdefinierte Ansichtsdefinitionen. |
+| `customLightbox` | `ReactElement \| null` | Ersetzt die integrierte Lightbox durch Ihre React-Komponente. |
+| `templateWrapper` | `(element: ReactElement) => ReactElement` | Umschließt React-Elemente von Vorlagen mit Providern auf App-Ebene (z. B. einem ThemeProvider), um Flackern beim serverseitigen Rendern zu vermeiden. |
 | `on<EventName>` Props | `(...args) => any` | Event-Handler, die den Scheduler-Ereignissen zugeordnet sind (`onViewChange`, `onBeforeLightbox`, etc.). |
 
 ## Basisbeispiel

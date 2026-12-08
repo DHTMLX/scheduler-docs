@@ -28,7 +28,7 @@ scheduler.init('scheduler_here',new Date(2027,0,10),"agenda_week");
 ### Details
 
 :::note
- 此属性需要激活 [week_agenda](guides/extensions-list.md#weekagenda) 插件。 
+ 此属性需要激活 [week_agenda](guides/extensions-list.md#week-agenda) 插件。 
 :::
 
 ![week_agenda_select](/img/week_agenda_select.png)

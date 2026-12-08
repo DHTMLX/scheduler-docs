@@ -57,7 +57,7 @@ scheduler.focus();
 </style>
 ~~~
 
-## 作用域 (Scopes)
+## 作用域 (Scopes) {#scopes}
 
 在按键点击时调用的动作取决于上下文。这意味着可以将不同的动作附加到不同的元素（scopes）。
 Scheduler 中有以下上下文元素（scopes）：
@@ -113,7 +113,7 @@ const shortcut_handler = scheduler.getShortcutHandler("shift+w","event");
 
 该方法返回一个函数，表示快捷键调用时的处理程序。
 
-## 快捷键语法
+## 快捷键语法 {#shortcut-syntax}
 
 键盘快捷键可以由以下按键或按键组合组成：
 

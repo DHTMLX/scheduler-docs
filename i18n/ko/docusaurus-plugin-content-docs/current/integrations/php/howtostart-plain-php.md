@@ -14,6 +14,7 @@ sidebar_label: "dhtmlxScheduler와 PHP"
 - ["dhtmlxScheduler와 ASP.NET Core"](integrations/dotnet/howtostart-dotnet-core.md)
 - ["dhtmlxScheduler와 ASP.NET MVC"](integrations/dotnet/howtostart-dotnet.md)
 - ["dhtmlxScheduler와 Node.js"](integrations/node/howtostart-nodejs.md)
+- ["dhtmlxScheduler와 FastAPI"](integrations/python/howtostart-fastapi.md)
 - ["dhtmlxScheduler와 PHP:Slim"](integrations/php/howtostart-php-slim4.md)
 - ["dhtmlxScheduler와 PHP:Laravel 연동하기"](integrations/php/howtostart-php-laravel.md)
 - ["dhtmlxScheduler와 SalesForce LWC 통합하기"](integrations/salesforce/howtostart-salesforce.md)
@@ -38,7 +39,7 @@ sidebar_label: "dhtmlxScheduler와 PHP"
 
 `scheduler-howto-php-plain` 폴더 내에 `index.html` 파일을 만들고 아래 내용을 추가하세요.
 
-~~~js title="scheduler-howto-php-plain/index.html"
+~~~html title="scheduler-howto-php-plain/index.html"
 <!doctype html>
 <html>
     <head>
@@ -57,7 +58,7 @@ sidebar_label: "dhtmlxScheduler와 PHP"
         </style> 
     </head> 
     <body> 
-    <div id="scheduler_here" class="dhx_cal_container"> 
+    <div id="scheduler_here" class="dhx_cal_container" style='width:100%; height:100%;'> 
         <div class="dhx_cal_navline"> 
             <div class="dhx_cal_prev_button">&nbsp;</div> 
             <div class="dhx_cal_next_button">&nbsp;</div> 
@@ -71,20 +72,20 @@ sidebar_label: "dhtmlxScheduler와 PHP"
     <div class="dhx_cal_data"></div> 
     </div> 
     <script>
-        scheduler.init('scheduler_here', new Date(2019,0,20), "week");
+        scheduler.init('scheduler_here', new Date(2026,0,20), "week");
         scheduler.load("data/api.php");
     </script> 
     </body> 
 </html>
 ~~~
 
-앱을 실행하면, 스케줄러가 페이지에 표시됩니다:
+이제 앱을 실행하여 페이지에 스케줄러가 표시되는지 확인할 수 있습니다:
 
 ![Scheduler initialization](/img/php_plain.png)
 
 ## 3단계. 데이터베이스 준비
 
-이 시점에서 스케줄러는 비어 있습니다. 다음 단계는 데이터베이스를 설정하고 애플리케이션과 연결하는 것입니다.
+지금 스케줄러는 비어 있습니다. 이제 데이터베이스를 설정하고 애플리케이션에 연결할 차례입니다.
 
 ### 데이터베이스 생성
 
@@ -182,24 +183,24 @@ echo json_encode($result);
 
 이런 문제는 동적 로딩을 활성화하여 방지할 수 있습니다. 스케줄러가 현재 표시되는 날짜 범위를 파라미터로 서버에 전송하면, 서버는 해당 범위 내의 이벤트만 반환합니다. 사용자가 다른 날짜 범위로 이동할 때마다, 스케줄러는 해당 기간에 해당하는 데이터만 불러옵니다.
 
-클라이언트 측에서 동적 로딩을 활성화하려면 *setLoadMode* 옵션을 "day", "week", "month" 중 하나로 설정하세요. 예를 들어, 아래 코드를 클라이언트 코드에 추가합니다:
+클라이언트 측에서 동적 로딩을 활성화하려면 *setLoadMode* 옵션을 "day", "week", "month" 중 하나로 설정할 수 있습니다. 먼저, [setLoadMode](api/method/setloadmode.md) 메서드를 사용하여 클라이언트 측에서 동적 로딩을 활성화합니다:
 
 ~~~js title="index.html"
-scheduler.init("scheduler_here", new Date(2019, 0, 20), "week");
+scheduler.init("scheduler_here", new Date(2026, 0, 20), "week");
 scheduler.setLoadMode("day"); /*!*/
 
 // load data from the backend
 scheduler.load("data/api.php");
 ~~~
 
-서버 측에서는, `read` 함수를 다음과 같이 수정하여 처리할 수 있습니다:
+서버 측에서는 다음 코드로 이를 올바르게 처리합니다:
 
 ~~~js title="data/api.php"
 function read($db, $requestParams){
     $queryParams = [];
     $queryText = "SELECT * FROM `events`";
  
-    // handle dynamic loading
+    // 동적 로딩 처리
     if (isset($requestParams["from"]) && isset($requestParams["to"])) { /*!*/
         $queryText .= " WHERE `end_date`>=? AND `start_date` < ?;";  /*!*/
         $queryParams = [$requestParams["from"], $requestParams["to"]];  /*!*/
@@ -306,14 +307,13 @@ echo json_encode($result);
 다음으로, 방금 생성한 API와 연동할 수 있도록 클라이언트 측을 설정합니다:
 
 ~~~js title="index.html"
-scheduler.init("scheduler_here", new Date(2019, 0, 20), "week");
-scheduler.setLoadMode("day");
+scheduler.init('scheduler_here', new Date(2026, 0, 20), "week");
  
 // 백엔드에서 데이터 불러오기
 scheduler.load("data/api.php"); /*!*/
  
 // 백엔드로 업데이트 전송
-var dp = scheduler.createDataProcessor({ /*!*/
+const dp = scheduler.createDataProcessor({ /*!*/
     url: "data/api.php", /*!*/
     mode: "JSON" /*!*/
 }); /*!*/
@@ -327,6 +327,10 @@ var dp = scheduler.createDataProcessor({ /*!*/
 
 ## 반복 이벤트
 
+:::note
+아래 구현은 `rrule` 기반 반복 이벤트 형식을 사용하는 Scheduler v7.1 이상에 적용됩니다. v7.1 이전에 사용된 레거시 반복 이벤트(`rec_type`, `event_pid`, `event_length`)를 아직 사용 중이라면, 해당 컬럼을 사용하던 기존 방식이 그 데이터에 대해 계속 동작합니다.
+:::
+
 "매일 반복"과 같은 반복 이벤트를 활성화하려면, 스케줄러 페이지에 적절한 확장 기능을 추가해야 합니다:
 
 ~~~html
@@ -337,7 +341,7 @@ var dp = scheduler.createDataProcessor({ /*!*/
         scheduler.plugins({
             recurring: true /*!*/
         });
-        scheduler.init('scheduler_here', new Date(2019,0,20), "week");
+        scheduler.init('scheduler_here', new Date(2026,0,20), "week");
         ...
     </script> 
 </body>
@@ -346,55 +350,60 @@ var dp = scheduler.createDataProcessor({ /*!*/
 반복 이벤트 정보를 저장하려면 "events" 테이블에 추가 컬럼이 필요합니다. 반복 이벤트를 지원하는 테이블을 생성하는 SQL 쿼리는 다음과 같습니다:
 
 ~~~
-CREATE DATABASE  IF NOT EXISTS `scheduler_howto_php`;
-USE `scheduler_howto_php`;
- 
-DROP TABLE IF EXISTS `events`;
 CREATE TABLE `events` (
-  `id` int(11) AUTO_INCREMENT,
+  `id` bigint(20) unsigned AUTO_INCREMENT,
+  `text` varchar(255) DEFAULT NULL,
   `start_date` datetime NOT NULL,
   `end_date` datetime NOT NULL,
-  `text` varchar(255) DEFAULT NULL,
-  `event_pid` int(11) DEFAULT 0,  
-  `event_length` bigint(20) unsigned DEFAULT 0,
-  `rec_type` varchar(25) DEFAULT '',
+  `duration` bigint(20) unsigned DEFAULT NULL,
+  `rrule` varchar(255) DEFAULT NULL,
+  `recurring_event_id` varchar(255) DEFAULT NULL,
+  `original_start` varchar(255) DEFAULT NULL,
+  `deleted` BOOLEAN DEFAULT NULL,
   PRIMARY KEY (`id`)
-) DEFAULT CHARSET="utf8;"
+) DEFAULT CHARSET=utf8;
 ~~~
 
 또는, 이전 단계의 기존 events 테이블을 다음과 같이 업데이트할 수 있습니다:
 
 ~~~
-ALTER TABLE `events` ADD COLUMN `event_pid` int(11) DEFAULT '0';
-ALTER TABLE `events` ADD COLUMN `event_length` bigint(20) unsigned DEFAULT '0';
-ALTER TABLE `events` ADD COLUMN `rec_type` varchar(25) DEFAULT '';
+ALTER TABLE `events` ADD COLUMN `duration` bigint(20) unsigned DEFAULT NULL;
+ALTER TABLE `events` ADD COLUMN `rrule` varchar(255) DEFAULT NULL;
+ALTER TABLE `events` ADD COLUMN `recurring_event_id` varchar(255) DEFAULT NULL;
+ALTER TABLE `events` ADD COLUMN `original_start` varchar(255) DEFAULT NULL;
+ALTER TABLE `events` ADD COLUMN `deleted` tinyint(1) DEFAULT NULL;
 ~~~
 
 ### 백엔드 업데이트
 
-PHP 스크립트에 몇 가지 조정이 필요합니다.
+`php` 스크립트에 몇 가지 조정이 필요합니다.
 
 먼저, `INSERT` 액션의 SQL 쿼리를 새 컬럼을 포함하도록 수정합니다.
 
 다음으로, 반복 이벤트의 특수한 경우를 처리해야 합니다. 반복 시리즈의 단일 항목을 삭제할 때는 새로운 레코드를 생성해야 하므로, 클라이언트가 *insert* 액션을 호출합니다:
 
 ~~~js title="data/api.php"
+// create a new event
 function create($db, $event){
     $queryText = "INSERT INTO `events` SET
         `start_date`=?,
         `end_date`=?,
         `text`=?,
-        `event_pid`=?,  /*!*/
-        `event_length`=?,  /*!*/
-        `rec_type`=?";  /*!*/
+        `duration`=?, /*!*/
+        `rrule`=?, /*!*/
+        `recurring_event_id`=?, /*!*/
+        `original_start`=?, /*!*/
+        `deleted`=?"; /*!*/
     $queryParams = [
         $event["start_date"],
         $event["end_date"],
         $event["text"],
         // 반복 이벤트 컬럼
-        $event["event_pid"] ? $event["event_pid"] : 0,  /*!*/
-        $event["event_length"] ? $event["event_length"] : 0,  /*!*/
-        $event["rec_type"]  /*!*/
+        $event["duration"] ? $event["duration"] : null, /*!*/
+        $event["rrule"] ? $event["rrule"] : null, /*!*/
+        $event["recurring_event_id"] ? $event["recurring_event_id"] : null, /*!*/
+        $event["original_start"] ? $event["original_start"] : null, /*!*/
+        $event["deleted"] = array_key_exists("deleted", $event) ? $event["deleted"] : null, /*!*/
     ];
     $query = $db->prepare($queryText);
     $query->execute($queryParams);
@@ -408,7 +417,7 @@ function create($db, $event){
 switch ($_SERVER["REQUEST_METHOD"]) {
     case "GET":
         $result = read($db, $_GET);
-    break;
+        break;
     case "POST":
         $requestPayload = json_decode(file_get_contents("php://input"));
         $id = $requestPayload->id;
@@ -421,8 +430,8 @@ switch ($_SERVER["REQUEST_METHOD"]) {
             $databaseId = create($db, $body);
             $result["tid"] = $databaseId;
             // 반복 시리즈에서 단일 항목 삭제
-            if ($body["rec_type"] === "none") {
-                $result["action"] = "deleted";/*!*/
+            if ($body["deleted"]) { /*!*/
+                $result["action"] = "deleted"; /*!*/
             }
         } elseif($action == "updated") {
             update($db, $body, $id);
@@ -430,8 +439,8 @@ switch ($_SERVER["REQUEST_METHOD"]) {
             delete($db, $id);
         }
     break;
-    default: 
-        throw new Exception("Unexpected Method"); 
+    default:
+        throw new Exception("Unexpected Method");
     break;
 }
 ~~~
@@ -439,31 +448,36 @@ switch ($_SERVER["REQUEST_METHOD"]) {
 업데이트 핸들러도 SQL 쿼리에 유사한 변경이 필요합니다. 또한, 반복 시리즈를 수정할 때 해당 시리즈의 모든 수정된 항목을 삭제해야 합니다:
 
 ~~~js title="data/api.php"
+// update an event
 function update($db, $event, $id){
     $queryText = "UPDATE `events` SET
         `start_date`=?,
         `end_date`=?,
         `text`=?,
-        `event_pid`=?, /*!*/
-        `event_length`=?, /*!*/
-        `rec_type`=? /*!*/
+        `duration`=?, /*!*/
+        `rrule`=?, /*!*/
+        `recurring_event_id`=?, /*!*/
+        `original_start`=?, /*!*/
+        `deleted`=? /*!*/
         WHERE `id`=?";
     $queryParams = [
         $event["start_date"],
         $event["end_date"],
         $event["text"],
-        $event["event_pid"] ? $event["event_pid"] : 0, /*!*/
-        $event["event_length"] ? $event["event_length"] : 0, /*!*/
-        $event["rec_type"], /*!*/
+        $event["duration"] ? $event["duration"] : null, /*!*/
+        $event["rrule"] ? $event["rrule"] : null, /*!*/
+        $event["recurring_event_id"] ? $event["recurring_event_id"] : null, /*!*/
+        $event["original_start"] ? $event["original_start"] : null, /*!*/
+        $event["deleted"] ? $event["deleted"] : null, /*!*/
         $id
     ];
-    if ($event["rec_type"] && $event["rec_type"] != "none") { /*!*/
-        // 반복 시리즈를 업데이트할 때 모든 수정된 항목을 삭제해야 함 /*!*/
-        //https://docs.dhtmlx.com/scheduler/ server_integration.html#recurringevents /*!*/
-        $subQueryText = "DELETE FROM `events` WHERE `event_pid`=? ;"; /*!*/
-        $subQuery = $db->prepare($subQueryText); /*!*/
-        $subQuery->execute([$id]); /*!*/
-    } /*!*/
+    if ($event["rrule"] && $event["recurring_event_id"] == null) { /*!*/
+        // 반복 시리즈를 업데이트할 때 모든 수정된 항목을 삭제해야 합니다
+        //https://docs.dhtmlx.com/scheduler/server_integration.html#recurringevents
+        $subQueryText = "DELETE FROM `events` WHERE `recurring_event_id`=? ;"; /*!*/
+        $subQuery = $db->prepare($subQueryText);
+        $subQuery->execute([$id]);
+    }
     $query = $db->prepare($queryText);
     $query->execute($queryParams);
 }
@@ -471,28 +485,29 @@ function update($db, $event, $id){
 
 마지막으로, `DELETE` 액션은 두 가지 특수한 경우를 처리해야 합니다:
   
-- 이벤트의 `event_pid`가 비어 있지 않으면, 반복 시리즈의 수정된 인스턴스를 삭제하는 것입니다. 이 경우 레코드를 삭제하지 않고 `rec_type='none'`으로 설정하여 해당 항목이 스케줄러에서 제외되도록 합니다.
+- 삭제하려는 이벤트가 반복 시리즈의 수정된 인스턴스라면, 레코드를 삭제하지 않고 `deleted`로 표시하도록 업데이트합니다.
   
 - 전체 반복 시리즈를 삭제할 때는, 해당 시리즈의 모든 수정된 인스턴스도 함께 삭제해야 합니다.
 
 ~~~js title="data/api.php"
+// delete an event
 function delete($db, $id){
     // 반복 이벤트 지원을 위한 일부 로직
     // https://docs.dhtmlx.com/scheduler/server_integration.html#recurringevents
-    $subQueryText = "SELECT * FROM `events` WHERE id="?" LIMIT 1;";
+    $subQueryText = "SELECT * FROM `events` WHERE id=? LIMIT 1;";
     $subQuery = $db->prepare($subQueryText);
     $subQuery->execute([$id]);
     $event = $subQuery->fetch();
-    if ($event["event_pid"]) {
+    if ($event["recurring_event_id"]) { /*!*/
         // 반복 시리즈의 수정된 항목 삭제
-        // event_pid 값이 있는 이벤트가 삭제되면, 삭제하는 대신 rec_type==none으로 업데이트해야 함
-        $subQueryText="UPDATE `events` SET `rec_type`='none' WHERE `id`=?;";
+        // 삭제하는 대신 레코드를 deleted로 표시하도록 업데이트합니다(소프트 삭제)
+        $subQueryText="UPDATE `events` SET `deleted`= 1 WHERE `id`=?;"; /*!*/
         $subQuery = $db->prepare($subQueryText);
         $subQuery->execute([$id]);
     }else{
-        if ($event["rec_type"] && $event["rec_type"] != "none") { /*!*/
-            // 반복 시리즈를 삭제하면 해당 시리즈의 모든 수정된 항목도 삭제
-            $subQueryText = "DELETE FROM `events` WHERE `event_pid`=? ;";
+        if ($event["rrule"]) { /*!*/
+            // 반복 시리즈가 삭제되면, 시리즈의 모든 수정된 항목을 삭제
+            $subQueryText = "DELETE FROM `events` WHERE `recurring_event_id`=? ;"; /*!*/
             $subQuery = $db->prepare($subQueryText);
             $subQuery->execute([$id]);
         }
@@ -540,9 +555,9 @@ function read($db, $requestParams){
 
 ## 에러 처리
 
-백엔드에서 작업 수행에 실패할 경우, 클라이언트는 "error" 상태의 응답을 기대합니다.
+백엔드에서 작업 수행에 실패할 경우, 클라이언트는 [액션의 "error" 상태](guides/server-integration.md#error-handling)를 응답으로 기대합니다.
 
-이것은 메서드 호출을 try-catch 블록으로 감싸서 처리할 수 있습니다. `data/app.php` 파일에서 switch-case 블록을 다음과 같이 교체하세요:
+이것은 메서드 호출을 try-catch 블록으로 감싸서 처리할 수 있습니다. `data/app.php` 파일에서 `switch-case` 블록을 다음과 같이 교체하세요:
 
 ~~~js title="data/api.php"
 try {
@@ -562,7 +577,7 @@ try {
                 $databaseId = create($db, $body);
                 $result["tid"] = $databaseId;
                 // 반복 시리즈에서 단일 항목 삭제
-                if ($body["rec_type"] === "none") {
+                if ($body["deleted"]) {
                     $result["action"] = "deleted";/*!*/
                 }
             } elseif($action == "updated") {
@@ -571,8 +586,8 @@ try {
                 delete($db, $id);
             }
         break;
-        default: 
-            throw new Exception("Unexpected Method"); 
+        default:
+            throw new Exception("Unexpected Method");
         break;
     }
 } catch (Exception $e) {

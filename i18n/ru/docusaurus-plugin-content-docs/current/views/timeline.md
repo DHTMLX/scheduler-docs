@@ -175,7 +175,7 @@ scheduler.setCurrentView();
 timeline.setRange(startDate, endDate);
 ~~~
 
-### Задание колонок в левой панели
+### Задание колонок в левой панели {#specifying-columns-of-the-left-hand-panel}
 
 Содержимое левой панели можно задать двумя способами.
 
@@ -248,7 +248,7 @@ timeline.scrollTo({left:300, top:500});
 ~~~
 
 
-### Получение координат определённой позиции
+### Получение координат определённой позиции {#getting-coordinates-of-a-specific-position}
 
 - Для получения X-координаты определённой даты на шкале используйте **posFromDate()** с параметром Date:
 

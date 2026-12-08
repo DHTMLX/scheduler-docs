@@ -7,14 +7,50 @@ sidebar_label: "새로운 기능"
 
 오래된 버전의 Scheduler를 업데이트하는 경우, 자세한 내용은 [이전 버전에서의 마이그레이션](migration.md)을 확인하십시오.
 
+## 7.2.16
+-------------
+<span class='release_date'>2026년 11월 26일. 버그 수정 릴리스</span>
+
+### 수정 사항
+
+- 일광절약시간제(DST) 변경을 가로지르는 이벤트의 종료 날짜에 한 시간이 추가되던 문제를 수정
+- [Month 보기](views/month.md)에서 일광절약시간제 변경을 가로질러 이벤트를 드래그하면 이벤트가 하루 더 길어지던 문제를 수정
+- [Week](views/week.md) 및 [Timeline](views/timeline.md) 보기에서 일광절약시간제 변경을 가로지르는 이벤트 드래그가 잘못 처리되던 문제를 수정
+- 하루가 23시간인 시간대에서 일광절약시간제 변경일의 종일(full-day) 이벤트가 잘못 표시되던 문제를 수정
+- [라이트박스의 미니 캘린더](guides/minicalendar.md#in-the-lightbox)로 일광절약시간제 변경일에 이벤트를 생성하면 이벤트 시간이 한 시간 이동하던 문제를 수정
+
+
+## 7.2.15
+-------------
+<span class='release_date'>2026년 8월 17일. 버그 수정 릴리스</span>
+
+### 수정 사항
+
+- macOS Option 키가 Alt로 인식되지 않아 뷰 전환용 [키보드 네비게이션](guides/keyboard-navigation.md) 단축키가 동작하지 않던 문제를 수정
+- [반복 이벤트](guides/recurring-events.md)를 일반 이벤트로 변환할 때 이벤트 종료 날짜가 전체 시리즈의 종료 날짜로 바뀌던 문제를 수정
+- [다중 섹션 이벤트](views/timeline.md#assignmentofeventstoseveralsections) 샘플에서 이벤트의 배경색과 테두리색이 잘못 표시되던 문제를 수정
+- 한 프레임에 많은 이벤트를 다시 그리는 뷰의 속도가 느려지던 문제를 수정: 이벤트 하나를 다시 그릴 때 렌더링된 모든 이벤트 노드를 검색하던 병목을 제거
+
+
+## 7.2.14
+-------------
+<span class='release_date'>2026년 5월 29일. 버그 수정 릴리스</span>
+
+### 수정 사항
+
+- 게시된 [React Scheduler](integrations/react/overview.md) 패키지에 잘못된 `@dhx/scheduler` 종속성이 표시되던 문제를 수정
+- "All events" 모드에서 [반복 이벤트](guides/recurring-events.md)의 첫 번째 항목을 편집할 때 일부 변경 사항이 적용되지 않던 문제를 수정
+- 정적 분석에서 발생한 오탐(false positive) 결과를 피하도록 [url](guides/extensions-list.md#url) 플러그인을 업데이트
+
+
 ## 7.2.13
 -------------
 <span class='release_date'>2026년 3월 31일. 버그 수정 릴리스</span>
 
 ### 수정 사항
 
-- React Scheduler에서 잘못된 체험 경고를 수정
-- React Scheduler에서 이벤트를 편집할 때 기존 이벤트에 변경 사항이 적용되지 않던 원격 업데이트 관련 회귀를 수정
+- [React Scheduler](integrations/react/overview.md)에서 잘못된 체험 경고를 수정
+- [React Scheduler](integrations/react/overview.md)에서 이벤트를 편집할 때 기존 이벤트에 변경 사항이 적용되지 않던 원격 업데이트 관련 회귀를 수정
 
 
 ## 7.2.12
@@ -23,18 +59,18 @@ sidebar_label: "새로운 기능"
 
 ### 수정 사항
 
-- [cookie] 플러그인이 활성화된 상태에서 비기본 테마를 사용할 때 [React Scheduler](integrations/react/overview.md)에서 페이지를 다시 로드할 때 발생하는 충돌을 수정
+- [cookie](guides/extensions-list.md#cookie) 플러그인이 활성화된 상태에서 비기본 테마를 사용할 때 [React Scheduler](integrations/react/overview.md)에서 페이지를 다시 로드할 때 발생하는 충돌을 수정
 - [React Scheduler](integrations/react/overview.md)에서 data 프롭의 save URL이 올바르게 적용되지 않던 회귀를 수정
-- 이 및 이후의 이벤트 모드에서 반복 이벤트의 두 번째 이후 항목을 편집할 때 모든 [Lightbox](guides/configuring-the-lightbox.md) 필드 변경이 적용되지 않던 문제를 수정
+- 이 및 이후의 이벤트 모드에서 [반복 이벤트](guides/recurring-events.md)의 두 번째 이후 항목을 편집할 때 모든 [Lightbox](guides/configuring-the-lightbox.md) 필드 변경이 적용되지 않던 문제를 수정
 - 이벤트 조건에 따라 동적으로 변경되는 [Quick Info](guides/quick-info.md) 버튼이 팝업을 올바르게 업데이트하지 않던 문제를 수정
 - "This and following events" 모드에서 단일 [recurring event](guides/recurring-events.md) 발생의 텍스트가 이후 항목 편집 후에 덮어써지던 문제를 수정
 - 긴 이벤트 설명을 올바르게 처리하기 위한 [Quick Info](guides/quick-info.md) 팝업의 오버플로우 스타일을 수정
-- [useState] 함수를 통해 기존 데이터 세트에 이벤트를 추가할 때 발생하던 스크립트 오류를 수정
+- [React Scheduler](integrations/react/overview.md)에서 [useState] 함수를 통해 기존 데이터 세트에 이벤트를 추가할 때 발생하던 스크립트 오류를 수정
 
 ### 업데이트
 
 - [recurring event confirmation modal](guides/recurring-events.md#customconfirmationmodal)을 사용자 정의 대화상자로 대체하는 기능을 추가
-- [recurring event confirmation modal](integrations/react/overview.md#customizingtherecurrenceconfirmationmodal)을 React Scheduler에서 modals.onRecurrenceConfirm 속성을 통해 대체하는 기능을 추가
+- [recurring event confirmation modal](integrations/react/overview.md#customizingtherecurrenceconfirmationmodal)을 [React Scheduler](integrations/react/overview.md)에서 modals.onRecurrenceConfirm 속성을 통해 대체하는 기능을 추가
 
 
 ## 7.2.11
@@ -44,12 +80,12 @@ sidebar_label: "새로운 기능"
 ### 수정 사항
 
 - [React Scheduler](integrations/react/overview.md)에서 `save` 핸들러가 새 ID를 반환하지 않는 경우 새 이벤트가 중복 생성되던 문제를 수정
-- [Timeline view](views/timeline.md) 템플릿이 [React Scheduler]( integrations/react/overview.md)에서 적용되지 않던 문제를 수정
-- 필터링이 사용될 때 Timeline 뷰에서 이벤트가 섹션에 잘못 바인딩되던 문제를 수정
+- [Timeline view](views/timeline.md) 템플릿이 [React Scheduler](integrations/react/overview.md)에서 적용되지 않던 문제를 수정
+- 필터링이 사용될 때 [Timeline 뷰](views/timeline.md)에서 이벤트가 섹션에 잘못 바인딩되던 문제를 수정
 - [Agenda view](views/agenda.md)에서 `date` 섹션이 [header 구성](guides/initialization.md#initializing-scheduler-via-header-config)에 포함되지 않았을 때 발생하던 스크립트 오류를 수정
-- [Material skin](guides/skins.md#material-skin)을 사용할 때 Year 뷰와 Agenda 뷰의 헤더 요소가 잘못 표시되던 문제를 수정
+- [Material skin](guides/skins.md#material-skin)을 사용할 때 [Year](views/year.md) 뷰와 [Agenda](views/agenda.md) 뷰의 헤더 요소가 잘못 표시되던 문제를 수정
 - 플러그인 기반 초기 뷰에서 표준 뷰로 전환할 때 [React Scheduler](integrations/react/overview.md)의 레이아웃이 깨지던 문제를 수정
-- 모든-day 반복 이벤트의 지속 시간이 정확히 24시간인 경우 팬텀 이벤트 블록이 나타나던 문제를 수정
+- 모든-day [반복 이벤트](guides/recurring-events.md)의 지속 시간이 정확히 24시간인 경우 팬텀 이벤트 블록이 나타나던 문제를 수정
 - 동일한 날에 드래그로 다중 이벤트를 생성할 때 [Month view](views/month.md)에서 연도 보기(year_view 플러그인 활성화)로 전환한 경우 [Lightbox](guides/configuring-the-lightbox.md)가 열리지 않던 문제를 수정
 
 
@@ -59,8 +95,8 @@ sidebar_label: "새로운 기능"
 
 ### 수정 사항
 
-- 다중 일 단위 보기에서 마지막 열에서 드래그할 때 이벤트가 왼쪽으로 점프하던 문제를 수정
-- 특정 월에서 Month 뷰의 일부 날짜 셀이 누락되던 문제를 수정
+- [다중 일 단위 보기](views/units.md#displayingunitsformultipledays)에서 마지막 열에서 드래그할 때 이벤트가 왼쪽으로 점프하던 문제를 수정
+- 특정 월에서 [Month view](views/month.md)의 일부 날짜 셀이 누락되던 문제를 수정
 - [container_autoresize](guides/extensions-list.md#container-autoresize) 플러그인 사용 시 모바일 기기에서 드래그-생성 문제가 수정
 - 가로 스크롤 후 수평 스크롤에서 드래그-생성이 불가능해지던 [Units view](views/units.md) 문제를 수정
 
@@ -76,7 +112,7 @@ sidebar_label: "새로운 기능"
 - [onScaleDblClick](api/event/onscaledblclick.md)가 기대대로 트리거되지 않던 문제 수정
 - [onEventSave](api/event/oneventsave.md) 및 [DataProcessor](api/method/createdataprocessor.md)의 동작이 [recurring events](guides/recurring-events.md)와 함께 사용할 때 불일치하던 문제 수정
 - [React Scheduler](integrations/react/overview.md)에서 컴포넌트의 여러 인스턴스가 중복된 템플릿을 야기하던 문제 수정
-- React Scheduler에서 events prop 변경 처리의 부정확성 수정
+- [React Scheduler](integrations/react/overview.md)에서 events prop 변경 처리의 부정확성 수정
 
 
 ## 7.2.8
@@ -89,9 +125,9 @@ sidebar_label: "새로운 기능"
 ### 수정 사항
 
 - [recurring event](guides/recurring-events.md)을 삭제한 후 이를 드래그하여 이동할 때 동작이 잘못되던 문제를 수정
-- modified 시리즈 인스턴스에 대해 [lightbox](guides/lightbox-editors.md)의 “Repeat Event” 컨트롤이 비활성화되도록 수정
+- modified [시리즈 인스턴스](guides/recurring-events.md#editingdeleting-a-certain-occurrence-in-the-series)에 대해 [lightbox](guides/lightbox-editors.md)의 “Repeat Event” 컨트롤이 비활성화되도록 수정
 - [recurring events](guides/recurring-events.md)의 레거시 라벨 표시가 잘못되던 문제 수정
-- [max_month_events](api/config/max_month_events.md) 설정과 [multi-day events](views/month.md) 간의 충돌로 Month 뷰에서 이벤트가 사라지거나 겹치던 문제 수정
+- [max_month_events](api/config/max_month_events.md) 설정과 [multi-day events](views/month.md) 간의 충돌로 [Month 뷰](views/month.md)에서 이벤트가 사라지거나 겹치던 문제 수정
 - HTTPS를 통한 Scheduler의 쿠키에 이제 Secure 속성이 포함되도록 보장
 - [event_duration](api/config/event_duration.md) 설정이 구문 분석된 이벤트 데이터를 손상시키던 문제 수정
 - [time_step](api/config/time_step.md) 설정이 구문 분석된 이벤트 데이터를 손상시키던 문제 수정
@@ -104,9 +140,9 @@ sidebar_label: "새로운 기능"
 ### 수정 사항
 
 - 이벤트 타이밍에서 초 단위 정밀도 관련 이슈 수정
-- 짧은 달 동안 Timeline 뷰의 드래그 동작이 잘못되던 문제 수정
-- Timeline 뷰에서 이벤트의 반올림이 잘못되던 문제 수정
-- DataProcessor가 custom router 인수에 !nativeeditor_status 속성을 추가하지 못하게 수정
+- 짧은 달 동안 [Timeline 뷰](views/timeline.md)의 드래그 동작이 잘못되던 문제 수정
+- [Timeline 뷰](views/timeline.md)에서 이벤트의 반올림이 잘못되던 문제 수정
+- [DataProcessor](guides/server-integration.md)가 [custom router](guides/server-integration.md#custom-routing) 인수에 !nativeeditor_status 속성을 추가하지 못하게 수정
 
 
 ## 7.2.5
@@ -418,7 +454,7 @@ sidebar_label: "새로운 기능"
 ### 수정 사항
 
 - Salesforce LWC와의 호환성 개선
-- 툴팁 위치 오류로 인해 잘려 보이던 현상 수정
+- [툴팁](guides/tooltips.md) 위치 오류로 인해 잘려 보이던 현상 수정
 - [Tree Timeline](views/timeline.md) 뷰에서 [columns](views/timeline.md#headerofthesectionscolumn)" 표시 오류 수정
 - [show_quick_info](api/config/show_quick_info.md) 비활성화 시 마우스 클릭으로 [Quick Info](guides/touch-support.md#quick-info-extension) 팝업이 뜨지 않도록 수정 (단, [showQuickInfo](api/method/showquickinfo.md) 메서드를 통한 호출은 허용)
 - 일부 상황에서 [repeat_date](api/config/repeat_date.md) 설정이 잘못 동작하던 현상 수정
@@ -437,7 +473,7 @@ sidebar_label: "새로운 기능"
 
 - [Scheduler 및 DataProcessor 인스턴스용 destructor 추가](guides/multiple-per-page.md#destructor-of-scheduler-and-dataprocessor-instances)
 - [Timeline 섹션의 높이 설정](views/timeline.md#changingheightsofsections) 기능
-- Timeline 왼쪽 패널에서 [여러 컬럼 지정](views/timeline.md#headerofthesectionscolumn)" 지원
+- [Timeline](views/timeline.md) 왼쪽 패널에서 [여러 컬럼 지정](views/timeline.md#specifying-columns-of-the-left-hand-panel) 지원
 - [Timeline object](views/timeline.md#timelineobjectapi)에" **resolvePosition**, **dateFromPos**, **getEventTop** 메서드 추가
 
 ### API
@@ -458,7 +494,7 @@ sidebar_label: "새로운 기능"
 
 - 모든 확장은 이제 [plugins()](api/method/plugins.md) 메서드를 통해 활성화해야 함
 - 로케일 파일 제거, Scheduler 현지화를 위한 새로운 [API](api/other/i18n.md) 도입
-- `Scheduler.getSchedulerInstance`가 새 인스턴스 생성 시 구성 객체를 받을 수 있도록 변경
+- `Scheduler.getSchedulerInstance`가 새 인스턴스 생성 시 [구성 객체를 받을 수](guides/multiple-per-page.md#scheduler-instance-configuration) 있도록 변경
 - CSP 확장 제거, [csp mode가 기본 활성화](api/config/csp.md)
 - [attachEvent()](api/method/attachevent.md) 메서드에 세 번째 파라미터로 `settings` 객체 추가
 - [DataProcessor의 Routing 옵션](guides/server-integration.md#custom-routing) 추가
@@ -487,7 +523,7 @@ sidebar_label: "새로운 기능"
 - 시리즈 이벤트의 `start_date`에 밀리초가 포함된 경우 반복 시리즈 내 [수정된 인스턴스](guides/recurring-events.md#editingdeleting-a-certain-occurrence-in-the-series) 처리를 개선했습니다.
 - 일부 경우 [Keyboard Navigation](guides/keyboard-navigation.md) 모듈로 인해 이벤트 크기 조정 시 스크롤 위치가 이동하는 문제를 수정했습니다.
 - [Keyboard Navigation](guides/keyboard-navigation.md)이 활성화된 경우, [Lightbox](guides/configuring-the-lightbox.md) 및 `dhtmlx.modalbox`에서 modal focus가 tabindex를 올바르게 따르도록 포커스 동작을 개선했습니다.
-- [Week View](views/week.md)에서 "Today" 버튼이 오늘 열의 첫 번째 셀에 포커스되도록 동작을 수정했습니다(기존에는 첫 번째 열의 첫 셀에 포커스됨).
+- [Week View](views/week.md)에서 [Keyboard Navigation](guides/keyboard-navigation.md)이 "Today" 버튼이 오늘 열의 첫 번째 셀에 포커스되도록 동작을 수정했습니다(기존에는 첫 번째 열의 첫 셀에 포커스됨).
 - [Smart Rendering](api/method/createtimelineview.md)이 활성화된 [Timeline view](views/timeline.md#horizontalscroll)에서 [scheduler.showEvent](api/method/showevent.md) 동작 문제를 해결했습니다.
 
 ## 5.3.12
@@ -499,7 +535,7 @@ sidebar_label: "새로운 기능"
 - 섹션 목록에 중복 키가 있을 때 [Tree Timeline](views/timeline.md#dataforyaxissectionsinthetreemode) 뷰에서 무한 루프가 발생하는 문제를 수정했습니다.
 - `After N occurrences` 제한을 사용할 때 월별 [반복 이벤트](guides/recurring-events.md) 동작을 올바르게 수정했습니다.
 - `lastDay` 모드에서 이벤트 인스턴스의 분(minute)과 초(second)를 보존하도록 [recurring_overflow_instances](api/config/recurring_overflow_instances.md) 설정을 수정했습니다.
-- [onBeforeEventDragOut](api/event/onbeforeeventdragout.md)에서 `false`를 반환할 때 드래그된 이벤트가 스케줄러 밖으로 이동하지 못하는 문제를 해결했습니다.
+- [onBeforeEventDragOut](api/event/onbeforeeventdragout.md)에서 `false`를 반환할 때 [드래그된 이벤트가 스케줄러 밖으로 이동하지 못하는](guides/drag-between.md) 문제를 해결했습니다.
 - 긴 레이블에서 원치 않는 줄 바꿈이 발생하지 않도록 [Tree Timeline](views/timeline.md#dataforyaxissectionsinthetreemode) 섹션 [labels](api/template/timelinename_scale_label.md)에 대한 기본 CSS를 업데이트했습니다.
 
 ## 5.3.11
@@ -792,7 +828,7 @@ Timeline view의 HTML 구조가 크게 변경되었습니다. 마이그레이션
 
 - [Timeline 오브젝트의 API](views/timeline.md#timelineobjectapi) 업데이트.
 - [Timeline view에서 자동 스크롤](views/timeline.md#autoscrollconfiguration) 지원 추가.
-- 타임라인 뷰에서 섹션이 있는 열의 헤더에 라벨 추가 기능 지원.
+- [타임라인 뷰에서 섹션이 있는 열의 헤더에 라벨 추가](views/timeline.md#headerofthesectionscolumn) 기능 지원.
 
 ## <b>5.0</b>
 
@@ -851,16 +887,17 @@ Timeline view의 HTML 구조가 크게 변경되었습니다. 마이그레이션
 1. [키보드 네비게이션](guides/keyboard-navigation.md) 추가.
 2. [WAI-ARIA 지원](guides/accessibility.md#wai-aria-attributes) 도입.
 3. [고대비 테마](guides/accessibility.md#high-contrast-themes) 추가.
+4. Content Security Policy 초기 지원 도입.
 
 
 ### 부가 변경점
 
-- Month view에서 markTimespan 사용 가능.
-- 특정 날짜에서 반복 마커 제거 기능 추가.
-- Year view에서 요일 건너뛰기 옵션 도입.
-- Multiselect 컨트롤에 *delimiter* 옵션 추가.
-- 최신 dhtmlxSuite와의 외부 드래그 앤 드롭 호환성 업데이트.
-- 퍼블릭 저장소의 CSP 개선 사항 병합.
+- [Month view에서 markTimespan 사용 가능](api/method/marktimespan.md).
+- [특정 날짜에서 반복 마커 제거 기능 추가](guides/limits.md).
+- [Year view에서 요일 건너뛰기 옵션 도입](guides/custom-scales.md).
+- [Multiselect 컨트롤에 *delimiter* 옵션 추가](guides/multiselect.md#properties).
+- [최신 dhtmlxSuite와의 외부 드래그 앤 드롭 호환성 업데이트](integrations/legacy/dhtmlx-dnd.md).
+- 퍼블릭 저장소의 [CSP 개선 사항](https://github.com/DHTMLX/scheduler/pull/11/) 병합.
 - [Timeline](views/timeline.md) 성능 소폭 개선.
 - z-index 값 정규화 및 최신 [dhtmlxCombo](guides/combo.md) 스타일 업데이트.
 
@@ -868,7 +905,7 @@ Timeline view의 HTML 구조가 크게 변경되었습니다. 마이그레이션
 
 - addEventNow가 새 이벤트의 ID를 반환하도록 보장.
 - Week view에서 드래그 앤 드롭 및 무시된 열 문제 수정.
-- 정의되지 않은 터치 이벤트에 대한 체크 추가.
+- 정의되지 않은 터치 이벤트에 대한 체크 추가 https://github.com/DHTMLX/scheduler/pull/21
 - iPad에서 클릭 및 키보드 포커스 문제 해결.
 - scheduler.clearAll 이후 dataprocessor 상태 초기화.
 - SVG 요소에서 발생하는 이벤트 핸들러 JS 오류 수정.
@@ -1020,7 +1057,7 @@ Timeline view의 HTML 구조가 크게 변경되었습니다. 마이그레이션
 6. 상세 정보 폼에 사용자 정의 버튼 추가 ([details](guides/changing-lightbox-buttons.md))
 7. Day 및 Week 보기에서 현재 시간 표시 마커 추가
 8. Timeline 보기에서 다중 행 헤더 지원
-9. 근무 시간 한계 설정 가능 ([details](guides/collisions.md#activating-the-monitoring-for-collisions))
+9. 근무 시간 한계 설정 가능 ([details](guides/custom-scales.md#technique))
 10. lightbox 값 접근을 위한 API 제공 ([details](guides/lightbox-editors-manipulations.md))
 
 ## 2.3
@@ -1040,10 +1077,10 @@ Timeline view의 HTML 구조가 크게 변경되었습니다. 마이그레이션
 ### 사소한 변경 사항
 
 - 주 번호 형식 옵션 추가 ([details](guides/settings-format.md))
-- full_day 구성 옵션 추가 ([details](guides/custom-details-form.md))
-- event_duration 및 auto_end_date 구성 옵션 추가 ([details](guides/custom-details-form.md))
-- 상세 정보 폼에 다중 선택 섹션 추가 ([details](guides/custom-details-form.md))
-- 상세 정보 폼에 체크박스, 콤보, 라디오 섹션 추가 ([details](guides/custom-details-form.md))
+- full_day 구성 옵션 추가 ([details](guides/lightbox-editors-manipulations.md#automatic-end-date-in-the-time-control))
+- event_duration 및 auto_end_date 구성 옵션 추가 ([details](guides/lightbox-editors-manipulations.md#automatic-end-date-in-the-time-control))
+- 상세 정보 폼에 다중 선택 섹션 추가 ([details](guides/lightbox-editors.md#sections-controls))
+- 상세 정보 폼에 체크박스, 콤보, 라디오 섹션 추가 ([details](guides/lightbox-editors.md#sections-controls))
 - 반복 이벤트 충돌 방지 기능 추가
 - 타임라인 관련 핸들러에 추가 파라미터 지원
 - 미니캘린더 확장 API 확장 ([details](guides/minicalendar.md))
@@ -1064,7 +1101,7 @@ Timeline view의 HTML 구조가 크게 변경되었습니다. 마이그레이션
 2. PDF 내보내기 기능 추가 ([details](export/pdf.md))
 3. JSON 데이터 로딩 지원 ([details](guides/data-formats.md))
 4. 'Collision detection' 확장 추가 ([details](guides/collisions.md))
-5. 'Date-scale limitation' 확장 추가 ([details](guides/collisions.md#activating-the-monitoring-for-collisions))
+5. 'Date-scale limitation' 확장 추가 ([details](guides/limits.md))
 6. 미니캘린더 확장 추가 ([details](guides/minicalendar.md))
 7. Timeline 보기 추가 ([details](views/timeline.md))
 8. 서버에서 옵션 리스트 자동 가져오기 지원 ([details](guides/select.md#populating-the-control-with-data))

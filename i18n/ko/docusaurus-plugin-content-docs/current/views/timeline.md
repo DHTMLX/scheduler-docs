@@ -175,7 +175,7 @@ scheduler.setCurrentView();
 timeline.setRange(startDate, endDate);
 ~~~
 
-### 왼쪽 패널의 컬럼 지정
+### 왼쪽 패널의 컬럼 지정 {#specifying-columns-of-the-left-hand-panel}
 
 왼쪽 패널의 내용은 두 가지 방법으로 설정할 수 있습니다.
 

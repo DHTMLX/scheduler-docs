@@ -129,7 +129,7 @@ scheduler.init('scheduler_here', new Date(), "month");
  
 :::
 
-## Иллюстративные изображения
+## Иллюстративные изображения {#illustration-images}
 
 ### Month view {#month}
 ![month_xy_property](/img/month_xy_property.png)

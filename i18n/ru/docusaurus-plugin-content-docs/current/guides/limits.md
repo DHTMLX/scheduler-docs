@@ -41,7 +41,7 @@ scheduler.plugins({
 
 Если планировщик обнаружит попытку создать/изменить событие с недопустимой датой, будет сгенерировано событие [onLimitViolation](api/event/onlimitviolation.md).
 
-## Как заблокировать определенные даты?
+## Как заблокировать определенные даты? {#how-to-block-certain-dates}
 
 Существует несколько способов задать ограничение в планировщике:
 
@@ -53,7 +53,7 @@ scheduler.plugins({
 [Blocking dates](https://docs.dhtmlx.com/scheduler/samples/03_extensions/25_advanced_limitation.html)
 
 
-## Как пометить определенные даты?
+## Как пометить определенные даты? {#how-to-mark-certain-dates}
 
 Существует два метода, которые можно использовать для пометки указанных даты(й):
 
@@ -77,7 +77,7 @@ scheduler.plugins({
 [Handling the pointer highlighting](https://docs.dhtmlx.com/scheduler/samples/09_api/06_hightlight_and_single_click_create.html)
 
 
-## Приоритет блокировки
+## Приоритет блокировки {#blocking-priority}
 
 Когда вы вызываете методы 'blocking' несколько раз и блокируете разные диапазоны, блокировка будет следовать такому порядку приоритетов (с наивысшего к наименьшему):
 

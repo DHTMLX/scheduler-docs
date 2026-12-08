@@ -13,7 +13,7 @@ sidebar_label: "自定义事件的颜色"
 
 ![自定义事件颜色](/img/custom_event_color.png)
 
-## 在事件对象的属性中指定颜色
+## 在事件对象的属性中指定颜色 {#specifying-colors-in-properties-of-the-event-object}
 
 要为事件指定自定义颜色，只需在数据对象中添加 2 个额外属性（或仅添加其中一个）：
 
@@ -43,7 +43,7 @@ ev.color = "red";
 ev.color = "rgb(255,0,0)";
 ~~~
 
-## 为事件附加额外的 CSS 类
+## 为事件附加额外的 CSS 类 {#attaching-additional-css-classes-to-an-event}
 
 第二种为事件着色的方法是为其应用额外的 CSS 类。
 
@@ -133,7 +133,7 @@ scheduler.templates.event_class = function (start, end, event) {
 
 [使用模板来样式化事件](https://docs.dhtmlx.com/scheduler/samples/02_customization/06_templates.html)
 
-## 使用数据加载颜色
+## 使用数据加载颜色 {#loading-colors-with-data}
 
 如果颜色是来自后端数据的一部分，例如任务颜色与阶段相关，或分配给任务的资源无法在页面上硬编码，那么手动从数据生成样式可能是一个不错的解决方法。
 

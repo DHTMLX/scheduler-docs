@@ -49,7 +49,7 @@ console.log(date);
 
 v7.1 更新包含若干重大变更。
 
-### 新的周期性事件引擎
+### 新的周期性事件引擎 {#new-engine-for-recurring-events}
 
 启用 `recurring` 插件时，会使用新的[周期性事件](guides/recurring-events.md)引擎:
 

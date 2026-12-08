@@ -7,6 +7,7 @@ sidebar_label: "dhtmlxScheduler с Node.js"
 
 В этом руководстве описывается процесс создания Scheduler с использованием Node.js и REST API на стороне сервера. Если вы работаете с другими технологиями, ознакомьтесь с вариантами интеграции, приведёнными ниже:
 
+- [dhtmlxScheduler с FastAPI](integrations/python/howtostart-fastapi.md)
 - [dhtmlxScheduler с ASP.NET Core](integrations/dotnet/howtostart-dotnet-core.md)
 - [dhtmlxScheduler с ASP.NET MVC](integrations/dotnet/howtostart-dotnet.md)
 - [dhtmlxScheduler с PHP](integrations/php/howtostart-plain-php.md)
@@ -187,7 +188,7 @@ $ mkdir ./public
         </div>
         <script>
             scheduler.config.load_date="%Y-%m-%d %H:%i";
-            scheduler.init("scheduler_here", new Date(2022, 0, 20), "week");
+            scheduler.init("scheduler_here", new Date(2027, 0, 20), "week");
             scheduler.setLoadMode("day");
  
             // загрузка данных с бэкенда
@@ -436,7 +437,7 @@ router.setRoutes(app, "/events", storage);
 
 ~~~js title="public/index.html"
 scheduler.config.load_date="%Y-%m-%d %H:%i";
-scheduler.init("scheduler_here", new Date(2022, 0, 20), "week");
+scheduler.init("scheduler_here", new Date(2027, 0, 20), "week");
 scheduler.setLoadMode("day"); /*!*/
  
 // загружаем данные с сервера
@@ -517,7 +518,7 @@ CREATE TABLE `events` (
 
 ### Обновление backend
 
-Наконец, обновите [методы storage](guides/recurring-events.md#editingdeletingacertainoccurrenceintheseries) для поддержки повторяющихся событий.
+Наконец, обновите [методы storage](guides/recurring-events.md#editingdeleting-a-certain-occurrence-in-the-series) для поддержки повторяющихся событий.
 
 Сначала обновите метод `insert`, чтобы добавить новые столбцы в SQL-запрос.
 

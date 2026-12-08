@@ -9,7 +9,7 @@ description: App Router를 사용하여 Next.js에 DHTMLX React Scheduler를 통
 이 튜토리얼은 간단한 **Next.js** 애플리케이션을 만들고 페이지에 **DHTMLX React Scheduler**를 렌더링하는 방법을 보여줍니다.
 
 :::note
-전체 소스 코드는 [GitHub에서 확인 가능](https://github.com/dhtmlx/react-scheduler-nextjs-starter)합니다.
+전체 소스 코드는 [GitHub에서 확인 가능](https://github.com/DHTMLX/react-scheduler-nextjs-starter)합니다.
 :::
 
 ## 준비물
@@ -243,7 +243,7 @@ export default function HomePage() {
 npm run dev
 ~~~
 
-그런 다음 브라우저에서 http://localhost:3000 를 열어보면 Next.js 애플리케이션 안에서 초기 데이터와 함께 작동하는 Scheduler를 볼 수 있습니다.
+그런 다음 브라우저에서 `http://localhost:3000`을 열어보면 Next.js 애플리케이션 안에서 초기 데이터와 함께 작동하는 Scheduler를 볼 수 있습니다.
 
 ## 요약
 

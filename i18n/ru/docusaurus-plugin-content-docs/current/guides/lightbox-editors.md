@@ -7,7 +7,7 @@ sidebar_label: "Контролы Lightbox"
 
 Lightbox - это форма редактирования, предназначенная для изменения деталей события. Стандартный Lightbox показан на изображении ниже.
 
-![lightbox](/img/lightbox.png)
+![lightbox](/img/standard_form.png)
 
 ## Структура Lightbox
 
@@ -16,7 +16,7 @@ Lightbox - это форма редактирования, предназнач�
 
 ~~~js
 // стандартное определение lightbox
-scheduler.config.lightbox.sections="["
+scheduler.config.lightbox.sections = [
     {name:"description", height:200, map_to:"text", type:"textarea" , focus:true},
     {name:"time", height:72, type:"time", map_to:"auto"}
 ];
@@ -25,7 +25,7 @@ scheduler.config.lightbox.sections="["
 Каждый элемент массива **sections** - это объект, который определяет отдельную секцию внутри Lightbox ([доступные свойства секций](api/config/lightbox.md)).
 
 
-### Контролы секций
+### Контролы секций {#sections-controls}
 Каждая секция в Lightbox строится вокруг определённого контрола. В Lightbox можно использовать следующие типы контролов:
 
 - [Textarea](guides/textarea.md) - многострочное текстовое поле ввода

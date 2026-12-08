@@ -38,7 +38,7 @@ scheduler.templates.grid_full_date = function(start,end,event){
 ### Details
 
 :::note
- Этот template зависит от включенного плагина [grid_view](guides/extensions-list.md#gridview). 
+ Этот template зависит от включенного плагина [grid_view](guides/extensions-list.md#grid-view). 
 :::
 
 ### Related API

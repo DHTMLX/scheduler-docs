@@ -60,7 +60,7 @@ PRO 에디션에는 Standard 버전의 모든 기능이 포함되어 있으며, 
   <td style="text-align:center;">✔️</td>
   </tr>
   <tr>
-  <td>[Dynamic loading](guides/loading-data#dynamic-loading.md)</td>
+  <td>[Dynamic loading](guides/loading-data.md#dynamic-loading)</td>
   <td style="text-align:center;">✔️</td>
   <td style="text-align:center;">✔️</td>
   </tr>

@@ -43,7 +43,7 @@ scheduler.unmarkCalendar(calendar, new Date(2027,3,1), "my_style");
 ### Details
 
 :::note
- 该方法需要激活 [minical](guides/extensions-list.md#minicalendardatepicker) 插件。 
+ 该方法需要激活 [minical](guides/extensions-list.md#mini-calendar-date-picker) 插件。 
 ::: 
 
 :::note

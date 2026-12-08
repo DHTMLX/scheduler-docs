@@ -15,7 +15,7 @@ dhtmlxScheduler включает ряд расширений, которые д�
 Если вы используете dhtmlxScheduler 5.3 и более ранние версии, ознакомьтесь со статьей миграции migration.md#53---60.
 :::
 
-## Активные ссылки
+## Активные ссылки {#active-links}
 
 Представляет числа дней в режимах просмотра Месяц и Неделя как кликабельные ссылки, которые открывают соответствующий день в указанном виде просмотра.
 
@@ -81,7 +81,7 @@ scheduler.plugins({
 
 Пример: [Контроль количества событий в временном слоте](https://docs.dhtmlx.com/scheduler/samples/03_extensions/15_collision.html)
 
-## Авторазмер контейнера
+## Авторазмер контейнера {#container-autoresize}
 
 Включает автоматическое изменение размера контейнера планировщика (размер подстраивается под содержимое).
 
@@ -93,13 +93,13 @@ scheduler.plugins({
 
 #### Связанные ресурсы
 
-Статья: [dhtmlxScheduler в Plain JS/HTML](guides/initialization.md#scheduler-autoresizing)
+Статья: [dhtmlxScheduler в Plain JS/HTML](guides/initialization.md#containerautoresizing)
 
 API: [container_autoresize](api/config/container_autoresize.md) 
 
 Пример: [Автоизменение размера контейнера планировщика](https://docs.dhtmlx.com/scheduler/samples/03_extensions/28_container_autoresize.html)
 
-## Куки
+## Куки {#cookie}
 
 Сохраняет текущее состояние планировщика (режим и дата) в куки.
 
@@ -152,7 +152,7 @@ scheduler.plugins({
 
 Статья: [Drag-and-drop между планировщиками](guides/drag-between.md)
 
-## Редакторы
+## Редакторы {#editors}
 
 Файл кода для контролов [radio](guides/radio.md), [combo](guides/combo.md), [checkbox](guides/checkbox.md) лайтбокса.
 
@@ -186,7 +186,7 @@ API: [`expand()`](api/method/expand.md), [`collapse()`](api/method/collapse.md)
 
 Пример: [Полноэкранный режим](https://docs.dhtmlx.com/scheduler/samples/03_extensions/05_expand_plugin.html)
 
-## Сервис экспорта
+## Сервис экспорта {#export-service}
 
 Предоставляет возможность включить онлайн-сервис экспорта.
 
@@ -202,7 +202,7 @@ scheduler.plugins({
 
 Пример: [Экспорт в PDF/PNG](https://docs.dhtmlx.com/scheduler/samples/04_export/06_online_export.html)
 
-## Грид-вид
+## Грид-вид {#grid-view}
 
 :::info
 Это расширение доступно только в PRO версии
@@ -222,7 +222,7 @@ scheduler.plugins({
 
 Пример: [Грид-вид](https://docs.dhtmlx.com/scheduler/samples/03_extensions/27_grid_view.html)
 
-## HTML-шаблоны
+## HTML-шаблоны {#html-templates}
 
 Позволяет определять шаблоны как HTML-код.
 
@@ -239,7 +239,7 @@ scheduler.plugins({
 Пример: [Указание шаблонов с HTML](https://docs.dhtmlx.com/scheduler/samples/03_extensions/09_html_templates_plugin.html)
 
 
-## Клавиатурная навигация
+## Клавиатурная навигация {#keyboard-navigation}
 
 Включает клавиатурную навигацию.
 
@@ -257,7 +257,7 @@ scheduler.plugins({
 
 Пример: [Клавиатурная навигация в планировщике](https://docs.dhtmlx.com/scheduler/samples/03_extensions/07_navigation_plugin.html)
 
-## Устаревшее
+## Устаревшее {#legacy}
 
 Включает устаревший API.
 
@@ -271,7 +271,7 @@ scheduler.plugins({
 
 Статья: [Migration From Older Versions](migration.md)
 
-## Ограничение
+## Ограничение {#limit}
 
 Обеспечивает функциональность блокирования и выделения дат.
 
@@ -288,7 +288,7 @@ scheduler.plugins({
 Пример: [Ограничение дат для создания событий](https://docs.dhtmlx.com/scheduler/samples/03_extensions/16_limitation.html)
 
 
-## Вид карты
+## Вид карты {#map-view}
 
 Файл кода вида карты.
 
@@ -305,7 +305,7 @@ scheduler.plugins({
 Пример: [Вид карты](https://docs.dhtmlx.com/scheduler/samples/03_extensions/19_map_view.html)
 
 
-## Мини-календарь (Date Picker)
+## Мини-календарь (Date Picker) {#mini-calendar-date-picker}
 
 Плагин для мини-календаря.
 
@@ -322,7 +322,7 @@ scheduler.plugins({
 Пример: [Мини-календарь в заголовке планировщика](https://docs.dhtmlx.com/scheduler/samples/05_calendar/01_select.html)
 
 
-## Мультирезделение
+## Мультирезделение {#multisection}
 
 :::info
 Это расширение доступно только в PRO версии
@@ -379,7 +379,7 @@ scheduler.plugins({
 Пример: [Загрузка данных из нескольких источников](https://docs.dhtmlx.com/scheduler/samples/03_extensions/13_multisource.html)
 
 
-## Внешнее перетаскивание
+## Внешнее перетаскивание {#outerdrag}
 
 Разрешает перетаскивание событий из внешних компонентов DHTMLX, например dhtmlxTree.
 
@@ -405,7 +405,7 @@ scheduler.plugins({
 - [Export to PDF (version 4.1+)](export/pdf.md)
 
 
-## Быстрая информация
+## Быстрая информация {#quick-info}
 
 Предоставляет всплывающее окно с деталями события.
 
@@ -422,7 +422,7 @@ scheduler.plugins({
 Пример: [Touch-oriented scheduler](https://docs.dhtmlx.com/scheduler/samples/03_extensions/29_quick_info.html)
 
 
-## Только для чтения
+## Только для чтения {#readonly}
 
 Обеспечивает режим только для чтения для лайтбокса и отдельных событий.
 
@@ -439,7 +439,7 @@ scheduler.plugins({
 Пример: [Read-only lightbox](https://docs.dhtmlx.com/scheduler/samples/03_extensions/12_readonly_form.html)
 
 
-## Повторяющиеся
+## Повторяющиеся {#recurring}
 
 Обеспечивает поддержку повторяющихся событий.
 
@@ -470,7 +470,7 @@ scheduler.plugins({
 
 Статья: [Recurring Events (up to v7.1)](guides/recurring-events-legacy.md)
 
-## Сериализация
+## Сериализация {#serialize}
 
 Обеспечивает поддержку сериализации в форматы iCal, XML, JSON.
 
@@ -487,7 +487,7 @@ scheduler.plugins({
 Пример: [Serialize scheduler events](https://docs.dhtmlx.com/scheduler/samples/04_export/01_serialize_data.html)
 
 
-## Таймлайн
+## Таймлайн {#timeline}
 
 :::info
 Это расширение доступно только в PRO версии
@@ -508,7 +508,7 @@ scheduler.plugins({
 Пример: [Bar mode](https://docs.dhtmlx.com/scheduler/samples/06_timeline/02_lines.html)
 
 
-## Тултип
+## Тултип {#tooltip}
 
 Включает тултипы для событий.
 
@@ -525,7 +525,7 @@ scheduler.plugins({
 Пример: [Тултипы](https://docs.dhtmlx.com/scheduler/samples/03_extensions/20_tooltip.html)
 
 
-## Древо-таймлайн
+## Древо-таймлайн {#treetimeline}
 
 :::info
 Это расширение доступно только в PRO версии
@@ -546,7 +546,7 @@ scheduler.plugins({
 Пример: [Режим дерева](https://docs.dhtmlx.com/scheduler/samples/06_timeline/03_tree.html)
 
 
-## Вид единиц
+## Вид единиц {#units}
 
 :::info
 Это расширение доступно только в PRO версии
@@ -588,7 +588,7 @@ scheduler.plugins({
 
 Пример: [Сохранение состояния планировщика в URL](https://docs.dhtmlx.com/scheduler/samples/03_extensions/10_url_date_plugin.html)
 
-## Неделя Agenda
+## Неделя Agenda {#week-agenda}
 
 :::info
 Это расширение доступно только в PRO версии
@@ -609,7 +609,7 @@ scheduler.plugins({
 Пример: [WeekAgenda view](https://docs.dhtmlx.com/scheduler/samples/03_extensions/24_week_agenda.html)
 
 
-## Год
+## Год {#year}
 
 Файл кода вида года.
 

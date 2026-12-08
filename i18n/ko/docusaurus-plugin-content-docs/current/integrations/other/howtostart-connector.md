@@ -67,7 +67,7 @@ dhtmlxScheduler 패키지 구조를 간단히 살펴보면, 각 파일이 어디
 일반적으로 스케줄러에 필요한 div 구성은 다음과 같습니다:
 
 ~~~js
-<div id="scheduler_here" class="dhx_cal_container">
+<div id="scheduler_here" class="dhx_cal_container" style='width:100%; height:100%;'>
     <div class="dhx_cal_navline">
         <div class="dhx_cal_prev_button">&nbsp;</div>
         <div class="dhx_cal_next_button">&nbsp;</div>
@@ -100,7 +100,8 @@ dhtmlxScheduler 패키지 구조를 간단히 살펴보면, 각 파일이 어디
 전체화면 모드를 사용하지 않는 경우, 이 스타일은 필요하지 않습니다. 대신, 메인 **div**에 원하는 CSS를 직접 지정할 수 있습니다:
 
 ~~~js
-<div id="scheduler_here" class="dhx_cal_container">
+<div id="scheduler_here" class="dhx_cal_container" 
+style='width:200px; height:300px; padding:10px;'>
 ...
 ~~~
 
@@ -128,10 +129,10 @@ scheduler.init('scheduler_here', new Date(),"month");
 - **text** - (*string*) 이벤트 설명
 
 ~~~js
-var events = [
-{id:1, text:"Meeting",   start_date:"2019-11-14 14:00",end_date:"2019-11-14 17:00"},
-{id:2, text:"Conference",start_date:"2019-11-13 12:00",end_date:"2019-11-13 19:00"},
-{id:3, text:"Interview", start_date:"2019-11-14 09:00",end_date:"2019-11-14 10:00"}
+const events = [
+{id:1, text:"Meeting",   start_date:"2027-11-14 14:00",end_date:"2027-11-14 17:00"},
+{id:2, text:"Conference",start_date:"2027-11-13 12:00",end_date:"2027-11-13 19:00"},
+{id:3, text:"Interview", start_date:"2027-11-14 09:00",end_date:"2027-11-14 10:00"}
 ];
 
 scheduler.parse(events);//데이터 소스와 포맷 지정
@@ -159,7 +160,7 @@ CREATE TABLE `events` (
 ~~~
 
 이 필드 외에도 필요한 추가 컬럼을 자유롭게 추가할 수 있으며, 
-이 컬럼들은 클라이언트로 전달되어 [스케줄러의 lightbox에 매핑](guides/custom-details-form.md)할 수 있습니다.
+이 컬럼들은 클라이언트로 전달되어 [스케줄러의 lightbox에 매핑](guides/lightbox-editors-manipulations.md#mapping-properties-of-an-event-object-to-the-lightbox-sections)할 수 있습니다.
 
 데이터베이스의 DateTime 포맷 '%Y-%m-%d %H:%i'는 스케줄러의 기본 포맷 '%m/%d/%Y %H:%i'와 다릅니다. 
 이를 올바르게 처리하려면, [date_format](api/config/date_format.md) 옵션을 사용해 스케줄러의 날짜 포맷을 업데이트하세요.
@@ -174,7 +175,7 @@ scheduler.init('scheduler_here',new Date(),"month");
 
 데이터베이스에서 데이터를 가져오려면, [load](api/method/load.md) 메서드에 백엔드 스크립트의 URL을 지정하세요.
 
-직접 백엔드를 구축할 수도 있지만, 이 튜토리얼에서는 빠른 솔루션으로 [PHP connector 라이브러리](https://docs.dhtmlx.com/connector__php__index.html)를 사용합니다.
+[가이드](integrations/howtostart-guides.md)를 참고하여 직접 백엔드를 구축할 수도 있지만, 이 튜토리얼에서는 빠른 솔루션으로 [PHP connector 라이브러리](https://docs.dhtmlx.com/connector__php__index.html)를 사용합니다.
 
 아래와 같이 메서드를 사용하세요:
 
@@ -237,7 +238,7 @@ $connector->render_table("events","id","event_start,event_end,event_text");
 dataProcessor 사용은 매우 간단합니다. 초기화 후 스케줄러와 연결하면 됩니다.
 
 ~~~js
-var dp = scheduler.createDataProcessor("data/connector.php");
+const dp = scheduler.createDataProcessor("data/connector.php");
 dp.init(scheduler);
 ~~~
 

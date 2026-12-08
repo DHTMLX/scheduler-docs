@@ -33,7 +33,7 @@ scheduler.templates.grid_field = function(field_name, event){
 ### Details
 
 :::note
- Этот шаблон работает только если включен плагин [grid_view](guides/extensions-list.md#gridview). 
+ Этот шаблон работает только если включен плагин [grid_view](guides/extensions-list.md#grid-view). 
 :::
 
 Учтите, что этот шаблон не применяется к колонкам с id='date', id='start_date' или id='end_date'. Для этих колонок используются 

@@ -18,11 +18,13 @@ DHTMLX React Scheduler ist der offizielle React-Wrapper für DHTMLX Scheduler. E
 Hauptmerkmale:
 
 - übergeben Sie `events`, `view` und `date` als Props
+- aktivieren Sie Erweiterungen über die `plugins`-Prop (`recurring`, `collision`, `timeline`, `units`, `tooltip`, ...)
+- wechseln Sie das Skin über die `theme`-Prop (`"terrace"`, `"dark"`, `"material"`, `"flat"`, `"contrast_black"`, `"contrast_white"`)
 - Verhalten anpassen mit `config` und `templates`
 - Benutzeränderungen über `data.save` oder `data.batchSave` behandeln
 - verwenden Sie `ref`, um Scheduler-API-Methoden direkt aufzurufen
 
-Wenn Sie neu bei DHTMLX Scheduler sind, sehen Sie sich die DHTMLX Scheduler-Dokumentation an (/guides/) für einen Überblick über seine Funktionen.
+Wenn Sie neu bei DHTMLX Scheduler sind, sehen Sie sich die [DHTMLX Scheduler-Dokumentation](/guides/) für einen Überblick über seine Funktionen an.
 
 ## Installation und npm-Zugriff
 
@@ -42,6 +44,7 @@ import ReactScheduler, {
   type Event,
   type ReactSchedulerRef,
   type SchedulerConfig,
+  type SchedulerPlugins,
   type SchedulerTemplates,
 } from "@dhtmlx/trial-react-scheduler";
 import "@dhtmlx/trial-react-scheduler/dist/react-scheduler.css";
@@ -75,6 +78,14 @@ export default function BasicSchedulerDemo() {
     []
   );
 
+  const plugins: SchedulerPlugins = useMemo(
+    () => ({
+      tooltip: true,
+      quick_info: true,
+    }),
+    []
+  );
+
   return (
     <div style={{ height: "100vh" }}>
       <ReactScheduler
@@ -84,8 +95,53 @@ export default function BasicSchedulerDemo() {
         date={new Date("2025-12-08T00:00:00Z")}
         templates={templates}
         config={config}
+        plugins={plugins}
+        theme="terrace"
       />
     </div>
+  );
+}
+```
+
+### Plugins aktivieren
+
+Erweiterungen wie wiederkehrende Ereignisse, Kollisionsprüfung, die Timeline- und Units-Ansichten, Tooltips und Quick Info werden über die `plugins`-Prop aktiviert:
+
+```tsx
+import ReactScheduler, { type SchedulerPlugins } from "@dhtmlx/trial-react-scheduler";
+
+const plugins: SchedulerPlugins = {
+  recurring: true,
+  collision: true,
+  tooltip: true,
+};
+
+<ReactScheduler events={events} plugins={plugins} />;
+```
+
+Gängige Schlüssel umfassen Features (`recurring`, `collision`, `limit`, `readonly`, `tooltip`, `quick_info`, `multiselect`, `drag_between`, `all_timed`, `active_links`, `container_autoresize`, `key_nav`, `editors`) und Ansichten (`agenda_view`, `daytimeline`, `grid_view`, `map_view`, `minical`, `timeline`, `treetimeline`, `units`, `week_agenda`, `year_view`).
+
+:::note
+Im React-Wrapper konfigurieren Sie Plugins über die `plugins`-**Prop**. Die Instanzmethode `scheduler.plugins({...})` des Kerns ist über die ref weiterhin verfügbar und wird vollständig unterstützt, die Prop-Form ist jedoch übersichtlicher und erfordert weniger Code.
+:::
+
+### Skin wechseln
+
+Übergeben Sie das aktive Skin über die `theme`-Prop. Verfügbare Werte: `"terrace"` (Standard), `"dark"`, `"material"`, `"flat"`, `"contrast_black"`, `"contrast_white"`.
+
+```tsx
+import { useState } from "react";
+
+export default function ThemedScheduler({ events }: { events: any[] }) {
+  const [theme, setTheme] = useState<string>("terrace");
+
+  return (
+    <>
+      <button onClick={() => setTheme((t) => (t === "dark" ? "terrace" : "dark"))}>
+        Toggle theme
+      </button>
+      <ReactScheduler events={events} theme={theme} />
+    </>
   );
 }
 ```

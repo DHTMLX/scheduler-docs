@@ -13,7 +13,7 @@ Wie Sie wahrscheinlich zu Beginn Ihrer Arbeit mit der Bibliothek bemerkt haben, 
 
 Nun, für die PRO-Version sollten wir diese Aussage umformulieren und sagen: _mehrere Instanzen_ von dhtmlxScheduler können auf der Seite existieren. Sie haben immer noch eine Standardinstanz des Schedulers, die über das globale **scheduler**-Objekt zugänglich ist, aber Sie können auch neue Scheduler-Objekte erstellen.
 
-## Scheduler-Instanz-Konfiguration
+## Scheduler-Instanz-Konfiguration {#scheduler-instance-configuration}
 
 Um eine neue Instanz von dhtmlxScheduler zu erstellen, verwenden Sie die Methode `Scheduler.getSchedulerInstance()`:
 
@@ -99,7 +99,7 @@ window.addEventListener("DOMContentLoaded", () => {
 </body>
 ~~~
 
-## Destruktor- von Scheduler- und DataProcessor-Instanzen
+## Destruktor- von Scheduler- und DataProcessor-Instanzen {#destructor-of-scheduler-and-dataprocessor-instances}
 
 Ab Version 6.0 hat das dhtmlxScheduler-Objekt eine [`destructor()`](api/method/destructor.md) Methode, die verwendet werden kann, um unnötige Instanzen des Scheduler zu entsorgen.
 

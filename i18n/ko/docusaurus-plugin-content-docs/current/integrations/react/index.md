@@ -42,4 +42,9 @@ React Scheduler는 두 가지 데이터 바인딩 방식을 지원합니다:
 
 ## 예제 및 평가 리소스
 
+래퍼의 실행 가능한 데모는 공개 React Scheduler 예제에서 확인하세요:
+
+- [라이브 데모](https://dhtmlx.github.io/react-scheduler-examples/)
+- [GitHub 저장소](https://github.com/DHTMLX/react-scheduler-examples)
+
 React Scheduler를 평가 중인 경우, 평가 페이지에서 평가 기간 동안 기술 지원에 접근할 수 있습니다. [설치](integrations/react/installation.md)를 참조하십시오.

@@ -5,7 +5,7 @@ sidebar_label: "WeekAgenda-Ansichtsvorlagen"
 
 # WeekAgenda-Ansichtsvorlagen
 
-![view_templates_week_agenda](/img/view_templates_week_agenda.png)
+![view_templates_week_agenda](/img/weekAgenda_view_templates.png)
 
 - [week_agenda_event_text](api/template/week_agenda_event_text.md) - definiert den Text, der für jedes Ereignis angezeigt wird
 - [week_agenda_scale_date](api/template/week_agenda_scale_date.md) - legt das Datum fest, das in jeder Tageszelle der Ansicht angezeigt wird

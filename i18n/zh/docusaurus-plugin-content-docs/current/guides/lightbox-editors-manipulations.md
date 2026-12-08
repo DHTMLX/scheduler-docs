@@ -21,7 +21,7 @@ scheduler.formSection('description').setValue('abc');
 [Lightbox 控件的设置/获取](https://docs.dhtmlx.com/scheduler/samples/02_customization/22_opertions_with_lightbox.html)
 
 
-## 单击打开 Lightbox
+## 单击打开 Lightbox {#opening-the-lightbox-on-a-single-click}
 
 可以通过单击打开现有的 Lightbox。为此，请使用 [onClick](api/event/onclick.md) 事件和 [showLightbox](api/method/showlightbox.md) 方法：
 
@@ -36,7 +36,7 @@ scheduler.attachEvent("onClick", function (id, e){
 
 当用户在事件框上单击鼠标左键时，Lightbox 将被打开。 
 
-## 检查 Lightbox 是否已打开
+## 检查 Lightbox 是否已打开 {#checking-whether-the-lightbox-is-opened}
 
 要检查 Lightbox 是否当前已打开或已关闭，请使用由 [getState](api/method/getstate.md) 方法返回的状态对象中的 **lightbox_id** 属性。
 如果 Lightbox 已打开，该方法将返回已打开事件的 id，否则将返回 'null' 或 'undefined'：
@@ -86,7 +86,7 @@ scheduler.config.lightbox.sections=[
 
 只有 [time] 和 [recurring] 控件是例外，它们始终映射到固定的属性 (**event.start_date/event.end_date** 和 **event.rec_type/event.event_length/event.event_pid**，分别为）。
 
-## Time 控件中的自动结束日期
+## Time 控件中的自动结束日期 {#automatic-end-date-in-the-time-control}
 
 要设置事件的初始持续时间并使结束日期自动改变以保持该值，请使用
 [event_duration] 与 [auto_end_date] 属性：
@@ -194,7 +194,7 @@ scheduler.config.full_day  = true;
 [整日事件](https://docs.dhtmlx.com/scheduler/samples/02_customization/12_full_day_event.html)
 
 
-## Lightbox 的类型
+## Lightbox 的类型 {#types-of-lightbox}
 
 Lightbox 可以以两种类型之一呈现：
 
@@ -306,7 +306,7 @@ scheduler.config.lightbox.sections= [
 
 The <b>onchange</b> event is fired when a user changes the selected option of the parent section. The options of the child section will change accordingly. 
 
-## Lightbox 分区的动态改变
+## Lightbox 分区的动态改变 {#dynamic-changing-of-the-lightbox-sections}
 
 有可能动态地改变 Lightbox 的分区。这意味着 Lightbox 的分区可以根据指定的配置来隐藏、阻塞或显示。
 

@@ -13,7 +13,7 @@ Es gibt drei Möglichkeiten, einem Ereignis eine benutzerdefinierte Farbe zuzuwe
 
 ![custom_event_color](/img/custom_event_color.png)
 
-## Festlegen der Farben in den Eigenschaften des Ereignis-Objekts
+## Festlegen der Farben in den Eigenschaften des Ereignis-Objekts {#specifying-colors-in-properties-of-the-event-object}
 
 Um eine benutzerdefinierte Farbe für ein Ereignis festzulegen, reichen zwei zusätzliche Eigenschaften im Datenobjekt aus (oder nur eine davon):
 
@@ -43,7 +43,7 @@ ev.color = "red";
 ev.color = "rgb(255,0,0)";
 ~~~
 
-## Hinzufügen zusätzlicher CSS-Klassen zu einem Ereignis
+## Hinzufügen zusätzlicher CSS-Klassen zu einem Ereignis {#attaching-additional-css-classes-to-an-event}
 
 Der zweite Weg, ein Ereignis zu färben, besteht darin, ihm zusätzliche CSS-Klassen anzuwenden.
 
@@ -135,7 +135,7 @@ scheduler.templates.event_class = function (start, end, event) {
 
 [Styling events with templates](https://docs.dhtmlx.com/scheduler/samples/02_customization/06_templates.html)
 
-## Farben mit Daten laden
+## Farben mit Daten laden {#loading-colors-with-data}
 
 Wenn Farben Teil Ihrer Daten sind, die vom Backend stammen, z. B. wenn die Farbe einer Aufgabe mit einer Phase oder einer Ressource verknüpft ist, die einer Aufgabe zugewiesen ist und nicht direkt auf der Seite fest codiert werden kann, kann es sinnvoll sein, Stile manuell aus Ihren Daten zu generieren.
 

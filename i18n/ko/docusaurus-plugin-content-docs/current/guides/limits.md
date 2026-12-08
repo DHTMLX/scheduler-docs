@@ -41,7 +41,7 @@ scheduler.plugins({
 
 스케줄러가 허용되지 않은 날짜로 이벤트를 생성/수정하려는 시도를 감지하면 [onLimitViolation](api/event/onlimitviolation.md) 이벤트가 생성됩니다.
 
-## 특정 날짜를 차단하는 방법은?
+## 특정 날짜를 차단하는 방법은? {#how-to-block-certain-dates}
 
 스케줄러에서 제한을 지정하기 위해 사용할 수 있는 몇 가지 방법이 있습니다:
 
@@ -53,7 +53,7 @@ scheduler.plugins({
 [차단 날짜](https://docs.dhtmlx.com/scheduler/samples/03_extensions/25_advanced_limitation.html)
 
 
-## 특정 날짜를 표시하는 방법은?
+## 특정 날짜를 표시하는 방법은? {#how-to-mark-certain-dates}
 
 지정된 날짜를 표시하는 데 사용할 수 있는 방법은 2가지가 있습니다:
 
@@ -77,7 +77,7 @@ scheduler.plugins({
 [포인터 하이라이트 처리](https://docs.dhtmlx.com/scheduler/samples/09_api/06_hightlight_and_single_click_create.html)
 
 
-## 차단 우선순위
+## 차단 우선순위 {#blocking-priority}
 
 다수의 차단 메서드를 호출하고 서로 다른 구간을 차단하면 차단은 다음과 같은 우선순위로 적용됩니다(가장 높은 우선순위에서 가장 낮은 우선순위로):
 

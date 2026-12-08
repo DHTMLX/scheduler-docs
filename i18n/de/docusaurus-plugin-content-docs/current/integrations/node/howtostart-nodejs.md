@@ -7,6 +7,7 @@ sidebar_label: "dhtmlxScheduler mit Node.js"
 
 Dieses Tutorial führt Sie durch den Aufbau eines Schedulers mit Node.js und einer REST-API auf der Serverseite. Wenn Sie mit anderen Technologien arbeiten, schauen Sie sich die unten aufgeführten Integrationsmöglichkeiten an:
 
+- [dhtmlxScheduler mit FastAPI](/integrations/python/howtostart-fastapi.md)
 - [dhtmlxScheduler mit ASP.NET Core](/integrations/dotnet/howtostart-dotnet-core.md)
 - [dhtmlxScheduler mit ASP.NET MVC](/integrations/dotnet/howtostart-dotnet.md)
 - [dhtmlxScheduler mit PHP](/integrations/php/howtostart-plain-php.md)
@@ -187,7 +188,7 @@ Erstellen Sie im **public**-Ordner eine Datei *index.html* mit folgendem Inhalt:
         </div>
         <script>
             scheduler.config.load_date="%Y-%m-%d %H:%i";
-            scheduler.init("scheduler_here", new Date(2022, 0, 20), "week");
+            scheduler.init("scheduler_here", new Date(2027, 0, 20), "week");
             scheduler.setLoadMode("day");
  
             // Daten vom Backend laden
@@ -436,7 +437,7 @@ Beginnen Sie damit, dynamisches Laden auf der Client-Seite über die [setLoadMod
 
 ~~~js title="public/index.html"
 scheduler.config.load_date="%Y-%m-%d %H:%i";
-scheduler.init("scheduler_here", new Date(2022, 0, 20), "week");
+scheduler.init("scheduler_here", new Date(2027, 0, 20), "week");
 scheduler.setLoadMode("day"); /*!*/
  
 // load data from backend

@@ -13,7 +13,7 @@ sidebar_label: "Общие шаблоны"
 Шаблоны позволяют настраивать текст и цвет событий. Подробнее см. в:
 
 - [Пользовательское содержимое события](guides/custom-events-content.md)
-- [Пользовательский цвет события](guides/custom-events-color.md#attachingadditionalcssclassestoanevent)
+- [Пользовательский цвет события](guides/custom-events-color.md#attaching-additional-css-classes-to-an-event)
 
 ## Lightbox
 

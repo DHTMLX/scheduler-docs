@@ -35,7 +35,7 @@ scheduler.templates.week_agenda_scale_date = function(date) {
 ### Details
 
 :::note
- 此template需要启用[week_agenda](guides/extensions-list.md#weekagenda)插件。 
+ 此template需要启用[week_agenda](guides/extensions-list.md#week-agenda)插件。 
 :::
 
 ### Related Guides

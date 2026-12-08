@@ -61,7 +61,7 @@ scheduler2.init('scheduler_here_2',new Date(2027, 5, 30),"week");
 
 샘플 **"samples/20_multiple/06_drag_between_layout.html"** 은 [Scheduler PRO 패키지](https://dhtmlx.com/docs/products/dhtmlxScheduler/)에 포함되어 있습니다.
 
-### 드래그 이벤트
+### 드래그 이벤트 {#drag-events}
 
 - [onBeforeEventDragOut](api/event/onbeforeeventdragout.md) -  드래그된 이벤트가 스케줄러 밖으로 이동하기 전에 발생합니다
 - [onEventDragOut](api/event/oneventdragout.md) -  드래그된 이벤트가 스케줄러 밖으로 이동할 때 발생합니다

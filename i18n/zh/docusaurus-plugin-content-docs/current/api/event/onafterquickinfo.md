@@ -27,7 +27,7 @@ scheduler.attachEvent("onAfterQuickInfo", function(eventId){
 ### Details
 
 :::note
- 该事件需要激活 [quick_info](guides/extensions-list.md#quickinfo) 插件。 
+ 该事件需要激活 [quick_info](guides/extensions-list.md#quick-info) 插件。 
 :::
 
 ### Related API
@@ -37,7 +37,7 @@ scheduler.attachEvent("onAfterQuickInfo", function(eventId){
 - [quick_info_detached](api/config/quick_info_detached.md)
 
 ### Related Guides
-- [전체 확장 기능 목록](guides/extensions-list.md#quickinfo)
+- [전체 확장 기능 목록](guides/extensions-list.md#quick-info)
 - [Mobile Responsive Scheduler](guides/touch-support.md)
 
 ### Change log

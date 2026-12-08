@@ -14,14 +14,15 @@ sidebar_label: "dhtmlxScheduler 与 PHP:Slim"
 
 此外，还有其他平台和框架集成的教程可供参考:
 
-- [dhtmlxScheduler와 ASP.NET Core](integrations/dotnet/howtostart-dotnet-core.md)
-- [dhtmlxScheduler와 ASP.NET MVC](integrations/dotnet/howtostart-dotnet.md)
-- [dhtmlxScheduler와 Node.js](integrations/node/howtostart-nodejs.md)
-- [dhtmlxScheduler와 PHP](integrations/php/howtostart-plain-php.md)
-- [dhtmlxScheduler와 PHP:Laravel 연동하기](integrations/php/howtostart-php-laravel.md)
-- [dhtmlxScheduler와 SalesForce LWC 통합하기](integrations/salesforce/howtostart-salesforce.md)
-- [dhtmlxScheduler와 Ruby on Rails 연동하기](integrations/other/howtostart-ruby.md)
-- [dhtmlxScheduler와 dhtmlxConnector 연동하기](integrations/other/howtostart-connector.md)
+- [dhtmlxScheduler 与 ASP.NET Core](integrations/dotnet/howtostart-dotnet-core.md)
+- [dhtmlxScheduler 与 ASP.NET MVC](integrations/dotnet/howtostart-dotnet.md)
+- [dhtmlxScheduler 与 Node.js](integrations/node/howtostart-nodejs.md)
+- [dhtmlxScheduler 与 FastAPI](integrations/python/howtostart-fastapi.md)
+- [dhtmlxScheduler 与 PHP](integrations/php/howtostart-plain-php.md)
+- [dhtmlxScheduler 与 PHP:Laravel](integrations/php/howtostart-php-laravel.md)
+- [dhtmlxScheduler 与 SalesForce LWC](integrations/salesforce/howtostart-salesforce.md)
+- [dhtmlxScheduler 与 Ruby on Rails](integrations/other/howtostart-ruby.md)
+- [dhtmlxScheduler 与 dhtmlxConnector](integrations/other/howtostart-connector.md)
 
 在开发 PHP 应用时，通常会采用现有框架，而不是从零开始搭建所有内容。
 
@@ -61,7 +62,7 @@ $ cd scheduler-slim-howto/
     <title> Getting started with dhtmlxScheduler</title>
       <meta charset="utf-8">
        <script src="https://cdn.dhtmlx.com/scheduler/edge/dhtmlxscheduler.js"></script>
-       <link href="https://cdn.dhtmlx.com/scheduler/edge/dhtmlxscheduler.css" 
+       <link href="https://cdn.dhtmlx.com/scheduler/edge/dhtmlxscheduler.css"
             rel="stylesheet" type="text/css" charset="utf-8">
         <style>
             html, body{
@@ -70,32 +71,33 @@ $ cd scheduler-slim-howto/
                 height:100%;
                 overflow:hidden;
             }
-        </style> 
-  </head> 
-  <body> 
-        <div id="scheduler_here" class="dhx_cal_container"> 
-            <div class="dhx_cal_navline"> 
-                <div class="dhx_cal_prev_button">&nbsp;</div> 
-                <div class="dhx_cal_next_button">&nbsp;</div> 
-                <div class="dhx_cal_today_button"></div> 
-                <div class="dhx_cal_date"></div> 
-                <div class="dhx_cal_tab" name="day_tab"></div> 
-                <div class="dhx_cal_tab" name="week_tab"></div> 
-                <div class="dhx_cal_tab" name="month_tab"></div> 
-            </div> 
-            <div class="dhx_cal_header"></div> 
-            <div class="dhx_cal_data"></div> 
-        </div> 
+        </style>
+  </head>
+  <body>
+        <div id="scheduler_here" class="dhx_cal_container"
+            style='width:100%; height:100%;'>
+            <div class="dhx_cal_navline">
+                <div class="dhx_cal_prev_button">&nbsp;</div>
+                <div class="dhx_cal_next_button">&nbsp;</div>
+                <div class="dhx_cal_today_button"></div>
+                <div class="dhx_cal_date"></div>
+                <div class="dhx_cal_tab" name="day_tab"></div>
+                <div class="dhx_cal_tab" name="week_tab"></div>
+                <div class="dhx_cal_tab" name="month_tab"></div>
+            </div>
+            <div class="dhx_cal_header"></div>
+            <div class="dhx_cal_data"></div>
+        </div>
         <script>
             scheduler.config.xml_date="%Y-%m-%d %H:%i";
             scheduler.init('scheduler_here', new Date(2019,0,20), "week");
             scheduler.load("/events");
- 
+
             var dp = scheduler.createDataProcessor("/events");
             dp.init(scheduler);
             dp.setTransactionMode("REST"); // use to transfer data with REST
-        </script> 
-  </body> 
+        </script>
+  </body>
 </html>
 ~~~
 
@@ -416,7 +418,7 @@ ALTER TABLE `events` ADD COLUMN `rec_type` varchar(25) DEFAULT '';
 
 ### 更新后端
 
-接下来，按照[循环事件指南](guides/recurring-events.md#editingdeletingacertainoccurrenceintheseries)中描述，更新处理程序。
+接下来，按照[循环事件指南](guides/recurring-events.md#editingdeleting-a-certain-occurrence-in-the-series)中描述，更新处理程序。
 
 从 `POST` 路由开始，修改 SQL 查询以包含新列。
 
@@ -671,7 +673,7 @@ dp.attachEvent("onAfterUpdate", function(id, action, tid, response){
 
 ## 故障排查
 
-如果你已按照所有步骤将 Scheduler 与 PHP 集成，但页面上未显示事件，请参阅 [백엔드 통합 문제 해결](guides/troubleshooting.md) 文章。 
+如果你已按照所有步骤将 Scheduler 与 PHP 集成，但页面上未显示事件，请参阅 [后端集成问题排查](guides/troubleshooting.md) 文章。 
 该文档将帮助你定位常见问题的根本原因。
 
 ## 接下来

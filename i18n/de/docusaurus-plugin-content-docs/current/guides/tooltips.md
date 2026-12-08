@@ -68,7 +68,7 @@ Sie können auf das Tooltip-Objekt als **scheduler.ext.tooltips.tooltip** zugrei
 - **setContent()**- fügt HTML-Inhalt in den Tooltip ein. Als Parameter wird übergeben:
     - **html** - (*string*) ein String mit HTML-Inhalt für den Tooltip
 
-### Methoden
+### Methoden {#methods}
 
 Es gibt mehrere Methoden, die das Verhalten des Tooltips beim Überfahren von DOM-Elementen steuern können.
 

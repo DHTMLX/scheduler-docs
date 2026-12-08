@@ -28,9 +28,9 @@ scheduler.plugins({
 <div id="scheduler_here" class="dhx_cal_container" ...>
     <div class="dhx_cal_navline">
        ...
-       <div class="dhx_cal_tab" name="unit_tab"></div>
+       <div class="dhx_cal_tab" name="unit_tab" style="right:280px;"></div>
     </div>
-    ...    
+    ...
 </div>
 ~~~
 3. 为选项卡设置标签:
@@ -124,7 +124,7 @@ scheduler.templates.units_second_scale_date = function(date) {
 注意:
 
 1. 第一层刻度照常通过 scale_text_template 定义。其高度可通过 [scale_height](api/other/xy.md) 调整。
-2. 可参考 [뷰의 X축에서 시간 단위 숨기기](guides/custom-scales.md) 中的方法，在第二层横向刻度中隐藏不需要的时间单位。
+2. 可参考 [在视图的 X 轴上隐藏时间单位](guides/custom-scales.md) 中的方法，在第二层横向刻度中隐藏不需要的时间单位。
 3. [size](api/method/createunitsview.md) 和 [step](api/method/createunitsview.md) 参数不适用于多天单位。
 4. PDF 导出仅支持 [新服务](export/pdf.md)，不支持 [旧版导出工具](export/pdf-legacy.md)。
 5. 如需调整显示区间的起始日，请使用 scheduler.date.(units_name)_start 函数:
@@ -138,7 +138,7 @@ scheduler.date.units_start = function (date) {
 
 从 4.1 版本开始，可以将事件同时分配到多个单位。
 
-![multiple_sections](/img/multiple_sections.png)
+![multiple_sections](/img/multiple_sections_units.png)
 
 
 启用此功能的方法:
@@ -328,9 +328,9 @@ scheduler.createUnitsView({
 
 ## 相关指南
 
-- [일반 설정 안내](guides/configuration.md)
-- [Units View 템플릿](views/units-view-templates.md)
-- [데이터 불러오기](guides/loading-data.md)
-- [이벤트 객체 작업](guides/event-object-operations.md)
+- [通用配置说明](guides/configuration.md)
+- [Units 视图模板](views/units-view-templates.md)
+- [加载数据](guides/loading-data.md)
+- [事件对象操作](guides/event-object-operations.md)
 - [Blocking and Marking Dates](guides/limits.md)
-- [스킨(Skins)](guides/skins.md)
+- [皮肤（Skins）](guides/skins.md)

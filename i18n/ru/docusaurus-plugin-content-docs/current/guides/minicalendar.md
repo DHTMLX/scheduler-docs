@@ -68,7 +68,7 @@ function show_minical(){
 
 ![custom_minicalendar](/img/custom_minicalendar.png)
 
-**Related sample** [3rd party Mini Calendar in the header](https://snippet.dhtmlx.com/5/0dca14de9)
+**Related sample** [3rd party Mini Calendar in the header](https://snippet.dhtmlx.com/7rozjr08)
 
 В нашем примере мы добавим мини-календарь на основе [jQuery](https://jquery.com) и [Bootstrap Datepicker](https://bootstrap-datepicker.readthedocs.io/en/latest/). Если вы используете другие библиотеки, вам потребуется изменить код, но общий подход останется тем же:
 
@@ -348,7 +348,7 @@ scheduler.attachEvent("onViewChange", function (newMode , newDate){
 Обратите внимание, что мы не используем этот обработчик в нашем примере кода, поскольку опираемся на встроенный заголовок даты планировщика, который обновляется автоматически. Такой код следует использовать только если вы [скрываете заголовок даты по умолчанию](guides/scheduler-markup.md#hiding-the-header-of-scheduler), или если вам нужно отображать активную дату в нескольких местах.
 
 
-## В окне (lightbox)
+## В окне (lightbox) {#in-the-lightbox}
 
 Мини-календарь (выбор даты) можно использовать во всплывающем окне для выбора дат начала и конца.
 
@@ -427,7 +427,7 @@ const calendar = scheduler.renderCalendar({
 
 ~~~js
 scheduler.templates.calendar_month = scheduler.date.date_to_str("%M, %Y");
-scheduler.init('scheduler_here',new Date(2019,2,1),"day");
+scheduler.init('scheduler_here',new Date(2027,2,1),"day");
 ...
 const calendar = scheduler.renderCalendar({..});
 ~~~
@@ -489,7 +489,7 @@ const calendar = scheduler.renderCalendar({..});
 <script>
     const calendar = scheduler.renderCalendar({...});
      ...
-    scheduler.markCalendar(calendar, new Date(2019,3,1), "my_style");
+    scheduler.markCalendar(calendar, new Date(2027,3,1), "my_style");
 </script>
 ~~~
 
@@ -532,7 +532,7 @@ const calendar = scheduler.renderCalendar({..});
 </table>
 
 
-## Обработчики событий
+## Обработчики событий {#event-handling}
 
 Мини‑календарь предоставляет обратные вызовы для распространённых действий пользователя, таких как изменение отображаемого месяца, наведение на дату и нажатие по датам. Эти обратные вызовы можно задать в свойстве `events` объекта конфигурации:
 

@@ -32,9 +32,9 @@ scheduler.templates.quick_info_title = function(start, end, ev){
 ### Details
 
 :::note
- 该template仅在启用[quick_info](guides/extensions-list.md#quickinfo)插件时才有效。 
+ 该template仅在启用[quick_info](guides/extensions-list.md#quick-info)插件时才有效。 
 :::
 
 ### Related Guides
 - [공통 템플릿](guides/common-templates.md#touch-support)
-- [전체 확장 기능 목록](guides/extensions-list.md#quickinfo)
+- [전체 확장 기능 목록](guides/extensions-list.md#quick-info)

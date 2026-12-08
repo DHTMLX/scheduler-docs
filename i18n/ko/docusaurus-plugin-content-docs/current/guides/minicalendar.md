@@ -67,7 +67,7 @@ function show_minical(){
 
 ![custom_minicalendar](/img/custom_minicalendar.png)
 
-관련 샘플 [3rd party Mini Calendar in the header](https://snippet.dhtmlx.com/5/0dca14de9)
+관련 샘플 [3rd party Mini Calendar in the header](https://snippet.dhtmlx.com/7rozjr08)
 
 샘플에서는 [jQuery](https://jquery.com)와 [Bootstrap Datepicker](https://bootstrap-datepicker.readthedocs.io/en/latest/)를 기반으로 미니 달력을 추가합니다. 다른 라이브러리를 사용하시는 경우에도 코드를 수정해야 할 수 있지만 주된 접근 방식은 동일하게 유지됩니다:
 
@@ -347,7 +347,7 @@ scheduler.attachEvent("onViewChange", function (newMode , newDate){
 참고로, 기본 날짜 헤더가 자동으로 업데이트되도록 코드를 구성하였으므로 본 코드 샘플에서는 이 핸들러를 사용하지 않습니다. 기본 날짜 헤더를 숨겼거나(active date를 여러 위치에 표시해야 하는 경우 등) 이 필요가 있을 때만 이러한 코드를 사용해야 합니다. 
 계속하여 사용하면 됩니다.
 
-## 라이트박스에서
+## 라이트박스에서 {#in-the-lightbox}
 
 미니 달력(날짜 선택기)은 시작 날짜와 종료 날짜를 선택하기 위한 라이트박스에서도 사용할 수 있습니다.
 
@@ -425,7 +425,7 @@ const calendar = scheduler.renderCalendar({
 
 ~~~js
 scheduler.templates.calendar_month = scheduler.date.date_to_str("%M, %Y");
-scheduler.init('scheduler_here',new Date(2019,2,1),"day");
+scheduler.init('scheduler_here',new Date(2027,2,1),"day");
 ...
 const calendar = scheduler.renderCalendar({..});
 ~~~
@@ -486,7 +486,7 @@ const calendar = scheduler.renderCalendar({..});
 <script>
     const calendar = scheduler.renderCalendar({...});
      ...
-    scheduler.markCalendar(calendar, new Date(2019,3,1), "my_style");
+    scheduler.markCalendar(calendar, new Date(2027,3,1), "my_style");
 </script>
 ~~~
 
@@ -529,7 +529,7 @@ const calendar = scheduler.renderCalendar({..});
 </table>
 
 
-## 이벤트 핸들링
+## 이벤트 핸들링 {#event-handling}
 
 미니 달력은 보이는 달을 변경하거나, 날짜 위에 마우스를 올리거나 날짜를 클릭하는 등의 일반적인 사용자 동작에 대한 콜백을 제공합니다. 이러한 콜백은 구성 객체의 `events` 속성에 지정할 수 있습니다:
 

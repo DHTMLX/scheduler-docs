@@ -29,7 +29,7 @@ scheduler.init("scheduler_here");
 ### Связанные образцы
 - [Localization](https://docs.dhtmlx.com/scheduler/samples/01_initialization_loading/07_locale_usage.html)
 
-## Включённые локали
+## Включённые локали {#included-locales}
 
 :::note
 И Common, и Recurring локали хранятся внутри файла `dhtmlxscheduler.js`.

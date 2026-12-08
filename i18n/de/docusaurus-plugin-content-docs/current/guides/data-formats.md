@@ -71,7 +71,7 @@ In diesem Artikel finden Sie Beispiele für alle unterstützten Datenformate.
 ]
 ~~~
 
-## JSON mit Sammlungen
+## JSON mit Sammlungen {#json-with-collections}
 
 Dieses Format ist nützlich, wenn Sie zusätzliche Datensammlungen übermitteln müssen. 
 Zum Beispiel ist es nützlich, wenn Sie die [Timeline- und Units-Sektionen vom Server laden möchten](guides/loading-data.md#collections):

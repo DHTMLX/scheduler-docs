@@ -18,7 +18,7 @@ Scheduler 消息基于 [the fork of the dhtmlxMessage repository](https://github
 - [Modalbox](#modal-box-modal)
 
 
-## 基本弹出消息
+## 基本弹出消息 {#basic-popup-message}
 
 要创建一个基本的模态消息框，请使用 [scheduler.message](api/method/message.md) 方法。该方法的必填参数是消息文本：
 
@@ -103,7 +103,7 @@ scheduler.message.hide("myBox");
 ~~~
 
 
-## 模态消息框
+## 模态消息框 {#modal-message-boxes}
 
 模态消息框会阻塞父应用的工作，直到执行了所需操作（通常是点击按钮）。它在按钮点击后关闭，若有回调函数则会执行。
 
@@ -329,7 +329,7 @@ scheduler.modalbox.hide(box);
 ~~~
 
 
-## 样式
+## 样式 {#styling}
 
 对于任意类型的消息框，你都可以定义自定义样式以实现所需的外观。
 通常，通过 *type* 参数指定相应的 CSS 类：你定义一个 CSS 类并将该参数设置为它的名称。

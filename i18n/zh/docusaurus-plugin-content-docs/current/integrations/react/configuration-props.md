@@ -15,13 +15,21 @@ description: "封装属性的完整参考，映射到 Scheduler 配置、模板�
 | `events` | `Event[]` | 要渲染的 Scheduler 事件。 |
 | `view` | `"day" \| "week" \| "month" \| "year" \| ...` | 活动的 Scheduler 视图。 |
 | `date` | `Date` | 用于渲染所选视图的活动日期。 |
+| `markers` | `Marker[]` | 时间标记（例如，非工作时间块）。 |
+| `plugins` | `SchedulerPlugins` | 启用 Scheduler 插件，例如 `recurring`、`collision`、`timeline`、`units`、`tooltip`、`quick_info` 等。以 `{ recurring: true, collision: true }` 的形式传入。 |
+| `data` | `{ load?: string \| (() => Promise<any>); save?: string \| SaveHandler; batchSave?: BatchSaveHandler }` | 数据加载与变更处理的回调/URL。 |
+| `locale` | `string \| Locale` | 活动的语言区域（例如，`"en"`、`"es"`）。默认为 `"en"`。 |
+| `theme` | `string` | 活动的皮肤：`"terrace"`（默认）、`"dark"`、`"material"`、`"flat"`、`"contrast_black"`、`"contrast_white"`。 |
 | `templates` | `SchedulerTemplates` | 映射到 Scheduler 模板（例如，事件样式/文本渲染）。 |
 | `config` | `SchedulerConfig` | 映射到 Scheduler 配置选项。 |
 | `xy` | `Record<string, number>` | UI 尺寸设置（例如，将内置导航隐藏，`nav_height: 0`）。 |
-| `data` | `{ load?: string \| (() => Promise<any>); save?: string \| SaveHandler; batchSave?: BatchSaveHandler }` | 数据加载与变更处理的回调/URL。 |
-| `customLightbox` | `ReactElement \| null` | 用你自己的 React 组件替换内置 Lightbox。 |
-| `modals` | `SchedulerModals` | 覆盖内置的确认对话框（例如，事件删除确认）。 |
 | `filter` | `(event: Event) => boolean` | 筛选在 Scheduler 中显示的事件。 |
+| `modals` | `SchedulerModals` | 覆盖内置的确认对话框（例如，事件删除和重复事件确认）。 |
+| `eventBoxRenderer` | `EventBoxRenderer \| null` | 事件框元素的自定义渲染器。 |
+| `views` | `any[]` | 注册可用视图的配置。使用 `TimelineViewConfig`、`UnitsViewConfig` 或 `GridViewConfig` 结构。 |
+| `customViews` | `any[]` | 注册用户自定义的视图定义。 |
+| `customLightbox` | `ReactElement \| null` | 用你自己的 React 组件替换内置 Lightbox。 |
+| `templateWrapper` | `(element: ReactElement) => ReactElement` | 用应用级 provider（例如 ThemeProvider）包装模板 React 元素，以避免服务端渲染期间的闪烁。 |
 | `on<EventName>` props | `(...args) => any` | 映射到 Scheduler 事件的事件处理函数（`onViewChange`、`onBeforeLightbox` 等）。 |
 
 ## 基本示例

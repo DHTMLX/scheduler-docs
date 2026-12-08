@@ -31,7 +31,7 @@ scheduler.destroyCalendar(calendar);
 ### Details
 
 :::note
- 该方法需要激活 [minical](guides/extensions-list.md#minicalendardatepicker) 插件。 
+ 该方法需要激活 [minical](guides/extensions-list.md#mini-calendar-date-picker) 插件。 
 :::
 
 ### Related API

@@ -19,7 +19,7 @@ scheduler.formSection('description').setValue('abc');
 
 [Установка/получение значений элементов управления Lightbox](https://docs.dhtmlx.com/scheduler/samples/02_customization/22_opertions_with_lightbox.html)
 
-## Открытие Lightbox одним кликом
+## Открытие Lightbox одним кликом {#opening-the-lightbox-on-a-single-click}
 
 Можно открыть существующий Lightbox одним кликом. Для этого используйте событие [onClick](api/event/onclick.md) и метод [showLightbox](api/method/showlightbox.md):
 
@@ -34,7 +34,7 @@ scheduler.attachEvent("onClick", function (id, e){
 
 Lightbox откроется, когда пользователь нажмет левую кнопку мыши по области события.
 
-## Проверка того, открыт ли Lightbox
+## Проверка того, открыт ли Lightbox {#checking-whether-the-lightbox-is-opened}
 
 Чтобы проверить, открыт ли Lightbox в данный момент, используйте свойство **lightbox_id** объекта состояния, возвращаемого методом [getState](api/method/getstate.md). 
 Если Lightbox открыт, метод вернет id открытого события, в противном случае вернется null или undefined:
@@ -84,7 +84,7 @@ scheduler.config.lightbox.sections=[
 
 Исключения составляют управляющие элементы [time] и [recurring], которые всегда сопоставляются фиксированным свойствам (**event.start_date/event.end_date** и **event.rec_type/event.event_length/event.event_pid** соответственно).
 
-## Автоматическая конечная дата в контроле Time
+## Автоматическая конечная дата в контроле Time {#automatic-end-date-in-the-time-control}
 
 Чтобы задать начальную продолжительность событий и чтобы конечная дата автоматически изменялась, чтобы сохранить это значение, используйте свойства [event_duration](api/config/event_duration.md) и [auto_end_date](api/config/auto_end_date.md):
 
@@ -184,7 +184,7 @@ scheduler.config.full_day  = true;
 
 [Полные события на день](https://docs.dhtmlx.com/scheduler/samples/02_customization/12_full_day_event.html)
 
-## Типы Lightbox
+## Типы Lightbox {#types-of-lightbox}
 
 Lightbox может быть представлен в одном из двух типов:
 
@@ -292,7 +292,7 @@ scheduler.config.lightbox.sections= [
 
 Событие <b>onchange</b> вызывается, когда пользователь изменяет выбранный вариант в родительском разделе. Варианты в дочернем разделе будут изменяться соответствующим образом.
 
-## Динамическое изменение конфигураций Lightbox
+## Динамическое изменение конфигураций Lightbox {#dynamic-changing-of-the-lightbox-sections}
 
 Существует возможность динамически менять секции Lightbox. Это означает, что секции Lightbox могут быть скрыты, заблокированы или отображены в зависимости от заданной конфигурации.
 

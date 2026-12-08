@@ -3,7 +3,7 @@ title: "dhtmlxScheduler와 PHP:Laravel 연동하기"
 sidebar_label: "dhtmlxScheduler와 PHP:Laravel 연동하기"
 ---
 
-# dhtmlxScheduler와 PHP:Laravel 연동하기
+# dhtmlxScheduler와 PHP:Laravel (v11+)
 
 이 가이드는 dhtmlxScheduler를 [Laravel](https://laravel.com/) 애플리케이션에 통합하는 방법을 안내합니다.
 
@@ -12,6 +12,7 @@ sidebar_label: "dhtmlxScheduler와 PHP:Laravel 연동하기"
 - ["dhtmlxScheduler와 ASP.NET Core"](integrations/dotnet/howtostart-dotnet-core.md)
 - ["dhtmlxScheduler와 ASP.NET MVC"](integrations/dotnet/howtostart-dotnet.md)
 - ["dhtmlxScheduler와 Node.js"](integrations/node/howtostart-nodejs.md)
+- ["dhtmlxScheduler와 FastAPI"](integrations/python/howtostart-fastapi.md)
 - ["dhtmlxScheduler와 PHP"](integrations/php/howtostart-plain-php.md)
 - ["dhtmlxScheduler와 PHP:Slim"](integrations/php/howtostart-php-slim4.md)
 - ["dhtmlxScheduler와 SalesForce LWC 통합하기"](integrations/salesforce/howtostart-salesforce.md)
@@ -51,14 +52,14 @@ php artisan serve
 
 이제 애플리케이션에 dhtmlxScheduler가 포함된 새 페이지를 추가합니다. *resources/views* 디렉토리에 *scheduler.blade.php*라는 새 뷰 파일을 생성하세요:
 
-~~~js title="resources/views/scheduler.blade.php"
+~~~html title="resources/views/scheduler.blade.php"
 <!DOCTYPE html>
 <head>
-   <meta http-equiv="Content-type" content="text/html; charset="utf-8"">
+   <meta http-equiv="Content-type" content="text/html; charset=utf-8">
 
    <script src="https://cdn.dhtmlx.com/scheduler/edge/dhtmlxscheduler.js"></script>
    <link href="https://cdn.dhtmlx.com/scheduler/edge/dhtmlxscheduler.css"
-           rel="stylesheet">
+         rel="stylesheet">
 
    <style type="text/css">
        html, body{
@@ -71,7 +72,7 @@ php artisan serve
    </style>
 </head>
 <body>
-<div id="scheduler_here" class="dhx_cal_container">
+<div id="scheduler_here" class="dhx_cal_container" style='width:100%; height:100%;'>
    <div class="dhx_cal_navline">
        <div class="dhx_cal_prev_button">&nbsp;</div>
        <div class="dhx_cal_next_button">&nbsp;</div>
@@ -85,7 +86,7 @@ php artisan serve
    <div class="dhx_cal_data"></div>
 </div>
 <script type="text/javascript">
-   scheduler.init("scheduler_here");
+    scheduler.init("scheduler_here", new Date(2026, 0, 6), "week");
 </script>
 </body>
 ~~~
@@ -100,8 +101,10 @@ body와 스케줄러 컨테이너 모두 100% 높이로 설정된 점에 유의�
 
 *routes/web.php* 파일을 열어 루트 라우트를 다음과 같이 변경하세요:
 
-~~~js title="routes/web.php"
+~~~php title="routes/web.php"
 <?php
+
+use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('scheduler');
@@ -120,31 +123,31 @@ Route::get('/', function () {
 
 먼저 *.env* 파일에서 데이터베이스 연결 정보를 설정하세요. 예시:
 
-~~~js title=".env"
-DB_CONNECTION="mysql"
-DB_HOST="127.0.0.1"
-DB_PORT="3306"
-DB_DATABASE="scheduler-test"
-DB_USERNAME="root"
+~~~php title=".env"
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=scheduler-test
+DB_USERNAME=root
 DB_PASSWORD=
 ~~~
 
 이후 [모델 클래스](https://laravel.com/docs/11.x/eloquent#defining-models)와 [마이그레이션](https://laravel.com/docs/11.x/migrations#generating-migrations)을 Artisan으로 생성합니다:
 
-~~~js
+~~~php
 php artisan make:model Event --migration
 ~~~
 
-이 명령으로 `database/migrations` 폴더에 마이그레이션 파일이 생성됩니다. [Scheduler에서 요구하는 테이블 구조](guides/loading-data.md#database-structure)를 참고하여 스키마를 정의하세요.
+이 명령으로 `database/migrations` 폴더에 마이그레이션 파일이 생성됩니다. 그 다음 [데이터베이스 스키마](https://laravel.com/docs/11.x/migrations#migration-structure)를 정의하고, [Scheduler에서 요구하는 테이블 구조](guides/loading-data.md#database-structure)를 참고하세요.
 
 아래는 Events 테이블 마이그레이션 코드입니다:
 
-~~~js title="database/migrations/_create_events_table.php"
+~~~php title="database/migrations/_create_events_table.php"
 <?php
 
-use IlluminateSupportFacadesSchema;
-use IlluminateDatabaseSchemaBlueprint;
-use IlluminateDatabaseMigrationsMigration;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Database\Migrations\Migration;
 
 class CreateEventsTable extends Migration
 {
@@ -182,32 +185,6 @@ class CreateEventsTable extends Migration
 php artisan migrate
 ~~~
 
-:::note
-만약 "Syntax error or access violation: 1071 Specified key was too long; max key length is 1000 bytes"와 같은 오류가 발생한다면, 아래 방법을 참고하세요.
-:::
-
-이 문제를 해결하려면 `app/Providers/AppServiceProvider.php` 파일을 열고 **AppServiceProvider** 클래스에 다음 코드를 추가하세요:
-
-~~~php
-<?php
-
-namespace AppProviders;
-
-use IlluminateSupportServiceProvider;
-use IlluminateSupportFacadesSchema; /*!*/
-
-class AppServiceProvider extends ServiceProvider
-{
-   public function boot()
-   {
-       Schema::defaultStringLength(191); /*!*/
-   }
-   ...
-}
-~~~
-
-[이 오류에 대한 자세한 정보는 여기에서 확인하세요](https://laravel-news.com/laravel-5-4-key-too-long-error).
-
 다음으로, [seeder](https://laravel.com/docs/11.x/seeding) 클래스를 생성해 샘플 데이터를 추가합니다:
 
 ~~~php
@@ -216,26 +193,30 @@ php artisan make:seeder EventsTableSeeder
 
 **EventsTableSeeder**에 샘플 이벤트를 추가하세요:
 
-~~~js title="database/seeds/EventsTableSeeder.php"
+~~~php title="database/seeds/EventsTableSeeder.php"
 <?php
-use IlluminateDatabaseSeeder;
+namespace Database\Seeders;
+
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
+
 class EventsTableSeeder extends Seeder
 {
    public function run()
    {
        DB::table('events')->insert([
-           ['id'=>1, 'text'=>'Event #1', 'start_date'=>'2018-12-05 08:00:00',
-                'end_date'=>'2018-12-05 12:00:00'],
-           ['id'=>2, 'text'=>'Event #2', 'start_date'=>'2018-12-06 15:00:00',
-                'end_date'=>'2018-12-06 16:30:00'],
-           ['id'=>3, 'text'=>'Event #3', 'start_date'=>'2018-12-04 00:00:00',
-                'end_date'=>'2018-12-20 00:00:00'],
-           ['id'=>4, 'text'=>'Event #4', 'start_date'=>'2018-12-01 08:00:00',
-                'end_date'=>'2018-12-01 12:00:00'],
-           ['id'=>5, 'text'=>'Event #5', 'start_date'=>'2018-12-20 08:00:00',
-                'end_date'=>'2018-12-20 12:00:00'],
-           ['id'=>6, 'text'=>'Event #6', 'start_date'=>'2018-12-25 08:00:00',
-                'end_date'=>'2018-12-25 12:00:00']
+           ['id'=>1, 'text'=>'Event #1', 'start_date'=>'2026-01-05 08:00:00',
+                'end_date'=>'2026-01-05 12:00:00'],
+           ['id'=>2, 'text'=>'Event #2', 'start_date'=>'2026-01-06 15:00:00',
+                'end_date'=>'2026-01-06 16:30:00'],
+           ['id'=>3, 'text'=>'Event #3', 'start_date'=>'2026-01-04 00:00:00',
+                'end_date'=>'2026-01-20 00:00:00'],
+           ['id'=>4, 'text'=>'Event #4', 'start_date'=>'2026-01-07 08:00:00',
+                'end_date'=>'2026-01-07 12:00:00'],
+           ['id'=>5, 'text'=>'Event #5', 'start_date'=>'2026-01-07 08:00:00',
+                'end_date'=>'2026-01-07 12:00:00'],
+           ['id'=>6, 'text'=>'Event #6', 'start_date'=>'2026-01-09 12:00:00',
+                'end_date'=>'2026-01-09 18:00:00']
        ]);
    }
 }
@@ -243,10 +224,12 @@ class EventsTableSeeder extends Seeder
 
 그 다음 **DatabaseSeeder.php**에서 이 seeder를 호출합니다:
 
-~~~js title="database/seeds/DatabaseSeeder.php"
+~~~php title="database/seeds/DatabaseSeeder.php"
 <?php
 
-use IlluminateDatabaseSeeder;
+namespace Database\Seeders;
+
+use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
@@ -279,14 +262,17 @@ php artisan make:controller EventController
 
 **app/Http/Controllers/EventController.php** 파일을 열고 `index` 메서드를 추가합니다:
 
-~~~js title="app/Http/Controllers/EventController.php"
+~~~php title="app/Http/Controllers/EventController.php"
 <?php
-namespace AppHttpControllers;
-use AppEvent; /*!*/
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\Event;
 
 class EventController extends Controller
 {
-    public function index(){ /*!*/
+    public function index(){
         $events = new Event();
 
         return response()->json([
@@ -298,21 +284,63 @@ class EventController extends Controller
 
 클라이언트가 이 액션에 접근할 수 있도록 라우트를 등록합니다. [api.php 라우트 파일](https://laravel.com/docs/8.x/routing#basic-routing)에 아래 코드를 추가하세요:
 
-~~~js title="routes/api.php"
+~~~php title="routes/api.php"
 <?php
 
-use IlluminateHttpRequest;
+use App\Http\Controllers\EventController;
+use Illuminate\Support\Facades\Route;
 
-Route::get('/data', 'EventController@index');
+Route::middleware('api')->group(function () {
+    Route::get('/events', [EventController::class, 'index']);
+});
+~~~
+
+### 라우트 프로바이더 추가
+
+CSRF 토큰 불일치를 방지하기 위해 다음과 같은 라우트 프로바이더를 생성합니다:
+
+~~~php title="app/Providers/RouteServiceProvider.php"
+<?php
+
+namespace App\Providers;
+
+use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;
+use Illuminate\Support\Facades\Route;
+
+class RouteServiceProvider extends ServiceProvider
+{
+    public function boot(): void
+    {
+        $this->routes(function () {
+            Route::middleware('api')
+                ->prefix('api') // /api 접두사 추가
+                ->group(base_path('routes/api.php'));
+
+            Route::middleware('web')
+                ->group(base_path('routes/web.php'));
+        });
+    }
+}
+~~~
+
+그리고 bootstrap 폴더의 providers 저장소에 이 프로바이더를 추가합니다:
+
+~~~php title="bootstrap/providers.php"
+<?php
+
+return [
+    App\Providers\AppServiceProvider::class,
+    App\Providers\RouteServiceProvider::class, // 새로운 라우트 프로바이더
+];
 ~~~
 
 마지막으로, 스케줄러 뷰에서 이 엔드포인트로 데이터를 불러오도록 수정합니다:
 
 ~~~js title="resources/views/scheduler.blade.php"
 scheduler.config.date_format = "%Y-%m-%d %H:%i:%s";
-scheduler.init("scheduler_here", new Date(2018, 11, 3), "week");
+scheduler.init("scheduler_here", new Date(2026, 0, 6), "week");
 
-scheduler.load("/api/data");
+scheduler.load("/api/events", "json");
 ~~~
 
 [scheduler.load](api/method/load.md) 메서드는 지정된 URL로 AJAX 요청을 보내고, 위와 같이 포맷된 JSON 응답을 기대합니다.
@@ -336,13 +364,13 @@ scheduler.config.date_format = "%Y-%m-%d %H:%i:%s";
 
 scheduler.setLoadMode("day"); /*!*/
 
-scheduler.init("scheduler_here", new Date(2018, 5, 6), "week");
-scheduler.load("/api/events");
+scheduler.init("scheduler_here", new Date(2026, 0, 6), "week");
+scheduler.load("/api/events", "json");
 ~~~
 
 컨트롤러도 요청받은 날짜 범위에 따라 이벤트를 필터링하도록 수정합니다:
 
-~~~js title="app/Http/Controllers/EventController.php"
+~~~php title="app/Http/Controllers/EventController.php"
 class EventController extends Controller
 {
     public function index(Request $request){
@@ -370,80 +398,84 @@ class EventController extends Controller
 
 ### 컨트롤러 추가
 
-먼저 컨트롤러를 설정합니다. 각 모델마다 [resource controller](https://laravel.com/docs/controllers#resource-controllers)를 생성하여, 모델 추가/삭제/수정 메서드를 포함시킵니다.
+먼저 컨트롤러를 설정합니다. 각 모델마다 [resource controller](https://laravel.com/docs/12.x/controllers#resource-controllers)를 생성하여, 모델 추가/삭제/수정 메서드를 포함시킵니다.
 
-#### 이벤트용 컨트롤러
-
-~~~php
+~~~php title="app/Http/Controllers/EventController.php"
 <?php
 
-namespace AppHttpControllers;
+namespace App\Http\Controllers;
 
-use IlluminateHttpRequest;
-use AppEvent;
+use Illuminate\Http\Request;
+use App\Models\Event;
 
 class EventController extends Controller
 {
-   public function index(Request $request){
-       $events = new Event();
+    public function index(Request $request){
+        $events = new Event();
 
-       $from = $request->from;
-       $to = $request->to;
+        $from = $request->from;
+        $to = $request->to;
 
-       return response()->json([
-           "data" => $events->
-               where("start_date", "<", $to)->
-               where("end_date", ">=", $from)->get()
-       ]);
-   }
+        return response()->json([
+            "data" => $events->
+                where("start_date", "<", $to)->
+                where("end_date", ">=", $from)->get()
+        ]);
+    }
 
-   public function store(Request $request){
+    public function store(Request $request){
 
-       $event = new Event();
+        $event = new Event();
 
-       $event->text = strip_tags($request->text);
-       $event->start_date = $request->start_date;
-       $event->end_date = $request->end_date;
-       $event->save();
+        $event->text = strip_tags($request->text);
+        $event->start_date = $request->start_date;
+        $event->end_date = $request->end_date;
+        $event->save();
 
-       return response()->json([
-           "action"=> "inserted",
-           "tid" => $event->id
-       ]);
-   }
+        return response()->json([
+            "action"=> "inserted",
+            "tid" => $event->id
+        ]);
+    }
 
-   public function update($id, Request $request){
-       $event = Event::find($id);
+    public function update($id, Request $request){
+        $event = Event::find($id);
 
-       $event->text = strip_tags($request->text);
-       $event->start_date = $request->start_date;
-       $event->end_date = $request->end_date;
-       $event->save();
+        $event->text = strip_tags($request->text);
+        $event->start_date = $request->start_date;
+        $event->end_date = $request->end_date;
+        $event->save();
 
-       return response()->json([
-           "action"=> "updated"
-       ]);
-   }
+        return response()->json([
+            "action"=> "updated"
+        ]);
+    }
 
-   public function destroy($id){
-       $event = Event::find($id);
-       $event->delete();
+    public function destroy($id){
+        $event = Event::find($id);
+        $event->delete();
 
-       return response()->json([
-           "action"=> "deleted"
-       ]);
-   }
+        return response()->json([
+            "action"=> "deleted"
+        ]);
+    }
 }
 ~~~
 
-그리고 다음은 관련 [route](https://laravel.com/docs/controllers#resource-controllers)입니다:
+그리고 관련 [라우트](https://laravel.com/docs/12.x/controllers#resource-controllers)는 다음과 같습니다:
 
-~~~js title="routes/api.php"
+~~~php title="routes/api.php"
 <?php
 
-use IlluminateHttpRequest;
+use App\Http\Controllers\EventController;
+use Illuminate\Support\Facades\Route;
 
-Route::resource('events', 'EventController');
+Route::middleware('api')->group(function () {
+    Route::get('/events', [EventController::class, 'index']);
+    Route::post('/events', [EventController::class, 'store']);
+    Route::put('/events/{id}', [EventController::class, 'update']);
+    Route::delete('/events/{id}', [EventController::class, 'destroy']);
+});
 ~~~
 
 이 코드에 대한 몇 가지 설명:
@@ -459,14 +491,13 @@ Route::resource('events', 'EventController');
 
 ~~~js title="resources/views/scheduler.blade.php"
 scheduler.config.date_format = "%Y-%m-%d %H:%i:%s";
-scheduler.setLoadMode("day"); /*!*/
-
-scheduler.init("scheduler_here", new Date(2018, 11, 3), "week");
-
-scheduler.load("/api/events"); /*!*/
-var dp = scheduler.createDataProcessor("/api/events"); /*!*/
-dp.init(scheduler);
-dp.setTransactionMode("REST");
+scheduler.setLoadMode("day");
+scheduler.init("scheduler_here", new Date(2026, 0, 6), "week");
+scheduler.load("/api/events", "json");
+const dp = scheduler.createDataProcessor({
+    url: "/api/events",
+    mode: "REST"
+});
 ~~~
 
 이렇게 하면 이벤트를 조회, 추가, 수정, 삭제할 수 있는 완전한 인터랙티브 스케줄러가 완성됩니다.
@@ -481,7 +512,7 @@ dp.setTransactionMode("REST");
 
 먼저 **scheduler.blade.php**에서 반복 확장 기능을 활성화합니다:
 
-~~~js title="resourcesviewsscheduler.blade.php"
+~~~html title="resources/views/scheduler.blade.php"
 <!DOCTYPE html>
 ...
 <body>
@@ -490,10 +521,8 @@ dp.setTransactionMode("REST");
         scheduler.plugins({
             recurring: true /*!*/
         });
-        
-        scheduler.config.date_format = "%Y-%m-%d %H:%i:%s";
-        scheduler.init("scheduler_here", new Date(2018, 11, 3), "week");
-    </script> 
+        ...
+    </script>
 </body>
 ~~~
 
@@ -501,81 +530,37 @@ dp.setTransactionMode("REST");
 
 처음부터 시작한다면 전체 스키마는 다음과 같습니다:
 
-~~~php
+~~~php title="database/migrations/yourMigration.php"
+...
 Schema::create('events', function (Blueprint $table) {
     $table->increments('id');
     $table->string('text');
     $table->dateTime('start_date');
     $table->dateTime('end_date');
 
-    $table->string('rec_type')->nullable();
-    $table->bigInteger('event_length')->nullable();
-    $table->string('event_pid')->nullable();
+    $table->integer('duration')->nullable();
+    $table->string('rrule')->nullable();
+    $table->string('recurring_event_id')->nullable();
+    $table->string('original_start')->nullable();
+    $table->boolean('deleted')->nullable();
 
     $table->timestamps();
 });
+...
 ~~~
 
-또는 다음과 같이 마이그레이션을 생성할 수 있습니다:
+마이그레이션을 업데이트하려면 다음 명령어를 사용하세요:
 
 ~~~php
-php artisan make:migration add_recurrings_to_events_table --table="events"
+php artisan migrate:refresh
 ~~~
-
-
-~~~php
-<?php
-
-use IlluminateSupportFacadesSchema;
-use IlluminateDatabaseSchemaBlueprint;
-use IlluminateDatabaseMigrationsMigration;
-
-class AddRecurringsToEventsTable extends Migration
-{
-    /**
-     * Run the migrations.
-     *
-     * @return void
-     */
-    public function up()
-    {
-        Schema::table('events', function (Blueprint $table) {
-            $table->string('rec_type')->nullable();
-            $table->bigInteger('event_length')->nullable()->default(null);
-            $table->string('event_pid')->nullable();
-        });
-    }
-
-    /**
-     * Reverse the migrations.
-     *
-     * @return void
-     */
-    public function down()
-    {
-        Schema::table('events', function (Blueprint $table) {
-            $table->dropColumn('rec_type');
-            $table->dropColumn('event_length');
-            $table->dropColumn('event_pid');
-        });
-    }
-}
-~~~
-
-이제 마이그레이션을 실행하세요:
-
-~~~php
-php artisan migrate
-~~~
-
-이제 컨트롤러를 업데이트합니다.
 
 데이터 로딩 부분은 변경할 필요가 없지만, 쓰기 작업에서는 반복 시리즈 편집이
 [특정 단계가 필요하기 때문에](guides/recurring-events.md#editingdeleting-a-certain-occurrence-in-the-series) 일부 수정을 해야 합니다.
 
-먼저 "store"와 "update" 메서드에 새 Event 모델 속성을 포함하세요:
+반복 시리즈 자체는 하나의 레코드로 저장되며, 시리즈 내에서 삭제된 인스턴스는 'deleted'로 표시된, 시리즈와 연결된 개별 레코드로 저장됩니다. 현재 구현 방식상, 서버가 이러한 항목을 추가할 때 "deleted" 상태로 응답해야 합니다. 이러한 레코드는 `$event->deleted` 값이 true인지 확인하여 감지할 수 있습니다:
 
-~~~php
+~~~php title="app/Http/Controllers/EventController.php"
 public function store(Request $request){
 
     $event = new Event();
@@ -583,53 +568,17 @@ public function store(Request $request){
     $event->text = strip_tags($request->text);
     $event->start_date = $request->start_date;
     $event->end_date = $request->end_date;
-    $event->rec_type = $request->rec_type;
-    $event->event_length = $request->event_length;
-    $event->event_pid = $request->event_pid;
-    $event->save();
 
-    return response()->json([
-        "action"=> "inserted",
-        "tid" => $event->id
-    ]);
-}
+    $event->duration = $request->duration;
+    $event->rrule = $request->rrule;
+    $event->recurring_event_id = $request->recurring_event_id;
+    $event->original_start = $request->original_start;
+    $event->deleted = $request->deleted;
 
-public function update($id, Request $request){
-    $event = Event::find($id);
-
-    $event->text = strip_tags($request->text);
-    $event->start_date = $request->start_date;
-    $event->end_date = $request->end_date;
-    $event->rec_type = $request->rec_type;
-    $event->event_length = $request->event_length;
-    $event->event_pid = $request->event_pid;
-    $event->save();
-
-    return response()->json([
-        "action"=> "updated"
-    ]);
-}
-~~~
-
-추가로 처리해야 할 세 가지 경우가 더 있습니다.
-
-반복 시리즈 자체는 하나의 레코드로 저장되며, 시리즈 내에서 삭제된 인스턴스는 시리즈와 연결된 개별 레코드로 저장되고 'deleted'로 표시됩니다. 서버가 이러한 항목을 만나면 "deleted" 상태로 응답해야 합니다. 이 레코드는 **$event->rec_type == "none"** 인지 확인하여 감지할 수 있습니다:
-
-~~~php
-public function store(Request $request){
-
-    $event = new Event();
-
-    $event->text = strip_tags($request->text);
-    $event->start_date = $request->start_date;
-    $event->end_date = $request->end_date;
-    $event->rec_type = $request->rec_type;
-    $event->event_length = $request->event_length;
-    $event->event_pid = $request->event_pid;
     $event->save();
 
     $status = "inserted";
-    if($event->rec_type == "none"){
+    if($event->deleted){
         $status = "deleted";
     }
 
@@ -640,77 +589,62 @@ public function store(Request $request){
 }
 ~~~
 
-수정된 반복 인스턴스 역시 반복 시리즈와 연결된 개별 레코드로 저장되며, 타임스탬프로 원래 인스턴스의 렌더링을 방지합니다. 사용자가 수정된 인스턴스를 삭제할 때는 실제로 삭제하지 않고 *rec_type*을 "none"으로 설정해야 합니다:
+수정된 반복 인스턴스 역시 반복 시리즈와 연결된 개별 레코드로 저장되며, 타임스탬프로 원래 인스턴스가 렌더링되지 않도록 합니다. 추가로, 반복 시리즈가 수정되면 해당 시리즈의 모든 수정된 인스턴스를 삭제해야 하는 특수한 경우도 처리해야 합니다:
 
-~~~js
+~~~php
+public function update($id, Request $request){
+    $event = Event::find($id);
+
+    $event->text = strip_tags($request->text);
+    $event->start_date = $request->start_date;
+    $event->end_date = $request->end_date;
+
+    $event->duration = $request->duration;
+    $event->rrule = $request->rrule;
+    $event->recurring_event_id = $request->recurring_event_id;
+    $event->original_start = $request->original_start;
+    $event->deleted = $request->deleted;
+
+    $event->save();
+
+    // rrule이 설정되어 있고 recurring_event_id가 null이면 수정된 인스턴스를 삭제
+    if ($event->rrule && $event->recurring_event_id === null) {
+        Event::where('recurring_event_id', $id)->delete();
+    }
+
+    return response()->json([
+        "action" => "updated"
+    ]);
+}
+~~~
+
+마지막으로 `DELETE` 액션입니다. 여기서는 두 가지 특수한 경우를 확인해야 합니다:
+
+- 삭제하려는 이벤트가 반복 시리즈의 수정된 인스턴스인 경우, 삭제하는 대신 `deleted`로 표시하도록 레코드를 업데이트합니다.
+- 사용자가 반복 시리즈 전체를 삭제하는 경우, 해당 시리즈의 모든 수정된 인스턴스도 함께 삭제해야 합니다.
+
+~~~php
 public function destroy($id){
     $event = Event::find($id);
 
     // 반복 시리즈의 수정된 인스턴스 삭제
-    if($event->event_pid){
-        $event->rec_type = "none";
-        $event->save();
-    }else{
-        // 일반 인스턴스 삭제
+    if ($event->recurring_event_id) {
+        // 반복 시리즈의 수정된 인스턴스 삭제 시
+        // 삭제하는 대신 deleted를 true로 표시(소프트 삭제)
+        Event::where('id', $id)->update(['deleted' => 1]);
+    } else {
+        if ($event->rrule) {
+            // 반복 시리즈를 삭제하는 경우 수정된 인스턴스를 모두 삭제
+            Event::where('recurring_event_id', $id)->delete();
+        }
         $event->delete();
     }
 
-    $this->deleteRelated($event);
     return response()->json([
         "action"=> "deleted"
     ]);
 }
 ~~~
-
-마지막으로, 반복 시리즈가 업데이트되거나 삭제될 때, 해당 시리즈의 모든 수정된 인스턴스도 함께 삭제해야 합니다. 수정된 인스턴스는 타임스탬프로 원본과 연결되어 있으므로 이 단계가 필요합니다:
-
-~~~php
-private function deleteRelated($event){
-  if($event->event_pid && $event->event_pid !== "none"){
-      Event::where("event_pid", $event->id)->delete();
-  }
-}
-
-public function update($id, Request $request){
-        $event = Event::find($id);
-
-        $event->text = strip_tags($request->text);
-        $event->start_date = $request->start_date;
-        $event->end_date = $request->end_date;
-        $event->rec_type = $request->rec_type;
-        $event->event_length = $request->event_length;
-        $event->event_pid = $request->event_pid;
-        $event->save();
-        $this->deleteRelated($event); /*!*/
-        return response()->json([
-        "action"=> "updated"
-    ]);
-}
-
-public function destroy($id){
-    $event = Event::find($id);
-
-       // 반복 시리즈의 수정된 인스턴스 삭제
-    if($event->event_pid){
-        $event->rec_type = "none";
-        $event->save();
-    }else{
-         // 일반 인스턴스 삭제
-        $event->delete();
-    }
-    $this->deleteRelated($event);/*!*/
-    return response()->json([
-          "action"=> "deleted"
-    ]);
-}
-~~~
-
-### 반복 시리즈 파싱
-
-반복 이벤트는 데이터베이스에 하나의 레코드로 저장되지만, 클라이언트 측의 Scheduler에서는 개별 인스턴스로 분리할 수 있습니다. 서버에서 각각의 이벤트 날짜가 필요하다면, PHP에서 반복 이벤트를 파싱할 수 있는 헬퍼 라이브러리를 사용하는 것을 고려해보세요. 
-
-
-[GitHub에서 제공하는 라이브러리](https://github.com/DHTMLX/scheduler-helper-php)를 참고할 수 있습니다.
 
 ## 애플리케이션 보안
 

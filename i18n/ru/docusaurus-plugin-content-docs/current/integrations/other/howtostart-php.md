@@ -89,7 +89,7 @@ $ composer require illuminate/database "~5.1"
         </div>
         <script>
             scheduler.config.xml_date="%Y-%m-%d %H:%i";
-            scheduler.init('scheduler_here', new Date(2019,0,20), "week");
+            scheduler.init('scheduler_here', new Date(2027,0,20), "week");
             scheduler.load("/events");
 
             var dp = scheduler.createDataProcessor("/events");
@@ -214,7 +214,7 @@ $app->group('/events', function () {
 
 ~~~js
 scheduler.config.xml_date="%Y-%m-%d %H:%i";
-scheduler.init("scheduler_here", new Date(2019, 0, 20), "week");
+scheduler.init("scheduler_here", new Date(2027, 0, 20), "week");
 scheduler.setLoadMode("day");
 scheduler.load("/events");
 ~~~
@@ -347,7 +347,7 @@ $this->delete('/{id}', function (Request $request, Response $response, array $ar
 ~~~js title="templates/basic.phtml"
 ~~~js
 scheduler.config.xml_date="%Y-%m-%d %H:%i";
-scheduler.init("scheduler_here", new Date(2019, 0, 20), "week");
+scheduler.init("scheduler_here", new Date(2027, 0, 20), "week");
 scheduler.setLoadMode("day");
 
 // загрузка данных с backend
@@ -377,7 +377,7 @@ dp.setTransactionMode("REST");/*!*/
   scheduler.plugins({
   recurring: true /*!*/
   });
-  scheduler.init('scheduler_here', new Date(2019,0,20), "week");
+  scheduler.init('scheduler_here', new Date(2027,0,20), "week");
   ...
   </script> 
 </body>
@@ -412,7 +412,7 @@ ALTER TABLE `events` ADD COLUMN `rec_type` varchar(25) DEFAULT '';
 
 ###  Обновление backend
 
-Также необходимо обновить обработчики на сервере, как описано в [этом разделе](guides/recurring-events.md#editingdeletingacertainoccurrenceintheseries).
+Также необходимо обновить обработчики на сервере, как описано в [этом разделе](guides/recurring-events.md#editingdeleting-a-certain-occurrence-in-the-series).
 
 Начнем с маршрута `POST`: обновите SQL-запрос, чтобы добавить новые столбцы.
 

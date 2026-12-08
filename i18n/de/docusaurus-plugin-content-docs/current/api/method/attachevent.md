@@ -45,7 +45,7 @@ Ereignis-Handler werden in derselben Reihenfolge verarbeitet, in der sie angehä
 
 Alle Event-Listener, die mit [`event()`](api/method/event.md) angehängt wurden, werden automatisch entfernt, wenn [`destructor()`](api/method/destructor.md) aufgerufen wird.
 
-## Eigenschaften des Settings-Objekts
+## Eigenschaften des Settings-Objekts {#properties-of-settings-object}
 
 Das Settings-Objekt kann zwei Eigenschaften enthalten:
 

@@ -42,4 +42,9 @@ React Scheduler поддерживает два подхода к привязк
 
 ## Примеры и ресурсы для оценки
 
+Просмотрите публичные примеры React Scheduler с готовыми к запуску демонстрациями обёртки:
+
+- [Живая демонстрация](https://dhtmlx.github.io/react-scheduler-examples/)
+- [Репозиторий GitHub](https://github.com/DHTMLX/react-scheduler-examples)
+
 Если вы оцениваете React Scheduler, страница оценки предоставляет доступ к технической поддержке на период оценки. См. [Установка](integrations/react/installation.md).

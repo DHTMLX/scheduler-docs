@@ -12,6 +12,7 @@ Falls Sie mit einer anderen Technologie arbeiten, finden Sie unten weitere Integ
 - [dhtmlxScheduler mit ASP.NET Core](/integrations/dotnet/howtostart-dotnet-core.md)
 - [dhtmlxScheduler mit ASP.NET MVC](/integrations/dotnet/howtostart-dotnet.md)
 - [dhtmlxScheduler mit Node.js](/integrations/node/howtostart-nodejs.md)
+- [dhtmlxScheduler mit FastAPI](/integrations/python/howtostart-fastapi.md)
 - [dhtmlxScheduler mit PHP](/integrations/php/howtostart-plain-php.md)
 - [dhtmlxScheduler mit PHP:Slim](/integrations/php/howtostart-php-slim4.md)
 - [dhtmlxScheduler mit PHP:Laravel](/integrations/php/howtostart-php-laravel.md)
@@ -30,7 +31,7 @@ Um ein neues Projekt zu erstellen, führen Sie folgenden Befehl im Terminal aus:
 rails new path/to/your/project
 ~~~
 
-## Schritt 2. Erstellen eines Controllers
+## Schritt 2. Erstellen eines Controllers {#step-2-creating-a-controller}
 
 Fügen Sie als Nächstes einen Controller hinzu, der Benutzeranfragen an den Server innerhalb der Anwendung verarbeitet. Da die Anfragen je nach Typ variieren, empfiehlt es sich, für verschiedene Anfragearten separate Controller zu verwenden.
 
@@ -143,7 +144,7 @@ Wenn kein spezifisches Layout für einen Controller existiert, verwendet Rails *
 </html>
 ~~~
 
-Legen Sie anschließend eine View für den zuvor erstellten "home"-Controller aus [Schritt 2](/integrations/other/howtostart-ruby.md#step2creatingacontroller) an. Öffnen Sie *app/views/home/index.html.erb* und fügen Sie einen Container für den Scheduler sowie Initialisierungscode hinzu:
+Legen Sie anschließend eine View für den zuvor erstellten "home"-Controller aus [Schritt 2](/integrations/other/howtostart-ruby.md#step-2-creating-a-controller) an. Öffnen Sie *app/views/home/index.html.erb* und fügen Sie einen Container für den Scheduler sowie Initialisierungscode hinzu:
 
 ~~~html
 <div id="scheduler_here" class="dhx_cal_container">
@@ -173,7 +174,7 @@ Wenn Sie nun *http://localhost:3000/* in Ihrem Browser öffnen, sehen Sie einen 
 
 An diesem Punkt ermöglicht der Scheduler das Hinzufügen und Bearbeiten von Ereignissen, speichert diese jedoch noch nicht. Um das Speichern zu aktivieren, müssen Sie Modelle erstellen.
 
-## Schritt 6. Erstellen von Modellen
+## Schritt 6. Erstellen von Modellen {#step-6-creating-models}
 
 Da der Scheduler mit Event-Entitäten arbeitet, benötigen Sie ein Modell für Events.
 
@@ -183,7 +184,7 @@ Erstellen Sie ein Event-Modell mit folgenden Eigenschaften, indem Sie ausführen
 rails generate model Event start_date:datetime end_date:datetime text:string
 ~~~
 
-Eine Liste der erforderlichen Eigenschaften des Event-Objekts und deren Beschreibung finden Sie im [zugehörigen Artikel](/guides/loading-data.md#dataproperties).
+Eine Liste der erforderlichen Eigenschaften des Event-Objekts und deren Beschreibung finden Sie im [zugehörigen Artikel](/guides/loading-data.md#data-properties).
 
 Nachdem Sie das Modell generiert haben, legen Sie die Datenbank mit folgendem Befehl an:
 
@@ -311,7 +312,7 @@ Dieser Code richtet den Scheduler ein und ermöglicht das Laden und Speichern vo
 
 ![ruby_ready_scheduler](/img/ruby_ready_scheduler.png)
 
-Hier wird ein Event im Scheduler angezeigt. Dieses Event wurde zuvor in [Schritt 6](/integrations/other/howtostart-ruby.md#step6creatingmodels) hinzugefügt. Sie können jetzt Events hinzufügen oder bearbeiten, wobei alle Änderungen in der Datenbank gespeichert werden.
+Hier wird ein Event im Scheduler angezeigt. Dieses Event wurde zuvor in [Schritt 6](/integrations/other/howtostart-ruby.md#step-6-creating-models) hinzugefügt. Sie können jetzt Events hinzufügen oder bearbeiten, wobei alle Änderungen in der Datenbank gespeichert werden.
 
 ## Wiederkehrende Events
 

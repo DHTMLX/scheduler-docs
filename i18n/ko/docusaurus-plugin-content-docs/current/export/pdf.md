@@ -15,7 +15,7 @@ sidebar_label: "PDF로 내보내기"
 서비스는 무료이지만, 출력된 PDF 파일에는 GPL 라이선스 아래 라이브러리 워터마크가 포함됩니다. 라이선스를 구입하는 경우, 유효한 지원 기간(모든 PRO 라이선스에 대해 12개월) 동안 워터마크 없이 내보내기 결과를 사용할 수 있습니다.
 :::
 
-## 내보내기 서비스 사용하기
+## 내보내기 서비스 사용하기 {#using-export-services}
 
 다양한 내보내기 서비스가 제공됩니다. 이를 컴퓨터에 설치하고 Scheduler를 로컬에서 PDF로 내보낼 수 있습니다.
 
@@ -27,7 +27,7 @@ sidebar_label: "PDF로 내보내기"
 공통 API 엔드포인트 `https://export.dhtmlx.com/scheduler`가 있으며, 이 엔드포인트는 `exportToPDF()` 및 `exportToPNG()`와 같은 내보내기 메서드를 제공합니다. 최대 요청 크기는 10 MB입니다.
 
 
-## 기본 PDF 내보내기
+## 기본 PDF 내보내기 {#default-export-to-pdf}
 
 스케줄러를 PDF 문서로 내보내려면 아래 단계를 완료하십시오:
 
@@ -59,7 +59,7 @@ Scheduler 버전이 7.0 미만인 경우 온라인 내보내기 서비스를 활
 - [Export to PDF/PNG](https://docs.dhtmlx.com/scheduler/samples/04_export/06_online_export.html)
 
 
-## 내보내기 메서드의 매개변수
+## 내보내기 메서드의 매개변수 {#parameters-of-the-export-method}
 
 [`exportToPDF()`](api/method/exporttopdf.md) 메서드는 여러 속성을 가진 객체를 매개변수로 받습니다. 모든 속성은 선택적입니다:
 

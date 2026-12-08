@@ -96,7 +96,7 @@ scheduler.load("/data");
 - [服务器端集成](guides/server-integration.md)
 
 
-## 从多个来源加载数据
+## 从多个来源加载数据 {#loading-data-from-multiple-sources}
 
 要从多个来源加载数据，在调用 [`parse()`](api/method/parse.md) 之前，请请求所需的端点并合并结果：
 
@@ -118,7 +118,7 @@ Promise.all([
 - [- 数据格式](guides/data-formats.md)
 
 
-## 数据属性
+## 数据属性 {#data-properties}
 
 ### 必填属性
 
@@ -155,7 +155,7 @@ scheduler.init("scheduler_here", new Date(2027, 4, 18), "week");
 - [事件对象](guides/event-object-operations.md)
 
 
-## 数据库结构
+## 数据库结构 {#database-structure}
 
 当您设置数据库时，调度事件的期望结构如下：
 
@@ -180,7 +180,7 @@ scheduler.init("scheduler_here", new Date(2027, 4, 18), "week");
 - [重复事件](guides/recurring-events.md)
 
 
-## 动态加载
+## 动态加载 {#dynamic-loading}
 
 默认情况下，dhtmlxScheduler 会一次性加载所有数据。当您使用大型事件集合时，可能会带来问题。  
 在这种情况下，您可以使用动态加载模式并按部分加载数据，以填充调度器当前可见区域所需。

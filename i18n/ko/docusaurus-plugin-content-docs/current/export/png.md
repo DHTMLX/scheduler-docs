@@ -21,7 +21,7 @@ sidebar_label: "PNG로 내보내기"
 
 공통 API 엔드포인트 `https://export.dhtmlx.com/scheduler` 는 내보내기 방법들(exportToPDF, exportToPNG 등)을 제공합니다. **최대 요청 크기 10 MB**입니다.
 
-## 기본 PNG 내보내기
+## 기본 PNG 내보내기 {#default-export-to-png}
 
 스케줄러를 PNG 이미지로 내보내려면 다음 단계를 따라야 합니다:
 
@@ -50,7 +50,7 @@ Scheduler 버전이 7.0 미만인 경우, 온라인 내보내기 서비스를 �
 
 [Export to PDF/PNG](https://docs.dhtmlx.com/scheduler/samples/04_export/06_online_export.html)
 
-## export 메서드의 매개변수
+## export 메서드의 매개변수 {#parameters-of-the-export-method}
 
 [exportToPNG()](api/method/exporttopng.md) 메서드는 여러 속성을 가진 객체를 매개로 받습니다(모든 속성은 선택적입니다):
 

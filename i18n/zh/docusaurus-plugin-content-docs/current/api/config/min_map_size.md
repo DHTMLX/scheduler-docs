@@ -23,7 +23,7 @@ scheduler.config.min_map_size = 450;
 ### Details
 
 :::note
- 该属性仅在启用 [container_autoresize](guides/extensions-list.md#containerautoresize) 插件时生效。 
+ 该属性仅在启用 [container_autoresize](guides/extensions-list.md#container-autoresize) 插件时生效。 
 :::
 
 ### Related API
@@ -31,7 +31,7 @@ scheduler.config.min_map_size = 450;
 - [min_grid_size](api/config/min_grid_size.md)
 
 ### Related Guides
-- [전체 확장 기능 목록](guides/extensions-list.md#containerautoresize)
+- [전체 확장 기능 목록](guides/extensions-list.md#container-autoresize)
 - [Map View](views/map.md#maprelatedconfigurationoptions)
 
 ### Change log

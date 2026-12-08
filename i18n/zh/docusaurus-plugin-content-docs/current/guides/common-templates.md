@@ -12,7 +12,7 @@ sidebar_label: "通用模板"
 模板允许您自定义事件的文本和颜色。更多详情请参考:
 
 - [커스텀 이벤트 내용](guides/custom-events-content.md)
-- [Custom Event's Color](guides/custom-events-color.md#attachingadditionalcssclassestoanevent)
+- [Custom Event's Color](guides/custom-events-color.md#attaching-additional-css-classes-to-an-event)
 
 
 ## Lightbox

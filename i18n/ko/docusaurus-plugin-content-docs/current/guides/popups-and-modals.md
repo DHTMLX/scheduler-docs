@@ -17,7 +17,7 @@ Scheduler 메시지는 [dhtmlxMessage 저장소의 포크 버전](https://github
 - [확인 메시지 박스](#confirm-message-box-confirm)
 - [모달박스](#modal-box-modal)
 
-## 기본 팝업 메시지
+## 기본 팝업 메시지 {#basic-popup-message}
 
 기본 팝업 메시지 박스를 만들려면 [scheduler.message](api/method/message.md) 메서드를 사용합니다. 메서드의 필수 매개변수는 메시지의 텍스트입니다:
 
@@ -101,7 +101,7 @@ scheduler.message({
 scheduler.message.hide("myBox");
 ~~~
 
-## 모달 메시지 박스
+## 모달 메시지 박스 {#modal-message-boxes}
 
 모달 메시지 박스는 필요한 동작이 수행될 때까지(일반적으로 버튼 클릭) 상위 앱의 작업을 차단합니다. 버튼 클릭으로 닫히며, 실행되는 경우 콜백 함수가 있습니다.
 
@@ -325,7 +325,7 @@ const box = scheduler.confirm({
 scheduler.modalbox.hide(box);
 ~~~
 
-## 스타일링
+## 스타일링 {#styling}
 
 어떤 유형의 메시지 박스든 원하는 모양을 얻기 위해 사용자 정의 스타일을 정의할 수 있습니다. 일반적으로 적절한 CSS 클래스는 *type* 매개변수를 통해 지정됩니다: CSS 클래스를 정의하고 매개변수를 그 이름으로 설정합니다.
 

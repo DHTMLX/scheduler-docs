@@ -13,7 +13,7 @@ sidebar_label: "공통 템플릿"
 템플릿을 사용하면 이벤트의 텍스트와 색상을 조정할 수 있습니다. 자세한 내용은 다음 문서를 참고하세요:
 
 - ["커스텀 이벤트 내용"](guides/custom-events-content.md)
-- ["Custom Event's Color"](guides/custom-events-color.md#attachingadditionalcssclassestoanevent)
+- ["Custom Event's Color"](guides/custom-events-color.md#attaching-additional-css-classes-to-an-event)
 
 ## 라이트박스 {#lightbox}
 

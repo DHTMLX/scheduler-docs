@@ -56,7 +56,7 @@ Wenn Sie den Fokus auf eine Zelle setzen, wird sie in Grau/Gelb hervorgehoben. F
 </style>
 ~~~
 
-## Geltungsbereiche
+## Geltungsbereiche {#scopes}
 
 Eine durch einen Tastendruck ausgelöste Aktion hängt vom Kontext ab. Das bedeutet, dass verschiedene Aktionen an verschiedene Elemente (Geltungsbereiche) angehängt werden können. Im Scheduler gibt es folgende Kontext-Elemente (Geltungsbereiche):
 
@@ -111,7 +111,7 @@ const shortcut_handler = scheduler.getShortcutHandler("shift+w","event");
 
 Die Methode gibt eine Funktion zurück, die den Handler des Aufrufs der Tastenkombination darstellt.
 
-## Syntax der Tastenkombination
+## Syntax der Tastenkombination {#shortcut-syntax}
 
 Eine Tastenkombination kann aus den folgenden Tasten oder Tastenkombinationen bestehen:
 

@@ -143,7 +143,7 @@ scheduler.config.lightbox.sections = [
 
 被删除实例的 **text**、**start_date** 和 **end_date** 也会被忽略，这些字段的值不会影响 Scheduler 的行为。
 
-## 编辑/删除序列中的某个特定发生
+## 编辑/删除序列中的某个特定发生 {#editingdeleting-a-certain-occurrence-in-the-series}
 
 可以在序列中删除或编辑某个特定的发生。
 
@@ -153,7 +153,7 @@ scheduler.config.lightbox.sections = [
 - 具体发生通过 **recurring_event_id** 属性与父事件相关联。
 - 一旦你在序列中编辑了某个发生，更新的 **original_start** 字段将存储若该事件未被编辑时应发生的日期，而不是实际事件长度。所以若该发生在 2027 年 7 月 27 日 15:00 已发生并被移动到 2027 年 7 月 30 日 15:00，则时间戳将反映最初的日期。
 
-### 服务器端逻辑
+### 服务器端逻辑 {#server-side-logic}
 
 除了额外字段外，服务器端控制器还需要添加一套特定的逻辑：
 
@@ -168,7 +168,7 @@ scheduler.config.lightbox.sections = [
 完整代码示例请参阅 [integrations/howtostart-guides.md](integrations/howtostart-guides.md)
 :::
 
-## 自定义弹出框的重复块
+## 自定义弹出框的重复块 {#custom-control-for-the-lightboxs-recurring-block}
 
 从版本 4.2 开始，Scheduler 允许你为弹出框中的 “recurring” 块指定自定义 HTML。
 
@@ -487,7 +487,7 @@ context 对象具有以下属性：
 
 该函数必须返回 `"occurrence"`、`"following"`、`"series"`，或 `null` 以取消。也可以直接返回值，或作为 Promise 返回。
 
-如需在 React 实现，请参阅 [React Scheduler 文档](integrations/react/overview.md#customizing-the-recurrence-confirmation-modal)。
+如需在 React 实现，请参阅 [React Scheduler 文档](integrations/react/overview.md#customizingtherecurrenceconfirmationmodal)。
 
 
 ## 旧版重复事件格式

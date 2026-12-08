@@ -9,7 +9,7 @@ description: Remix (React Router v7)와 함께 DHTMLX React Scheduler를 통합�
 이 튜토리얼은 간단한 **Remix** 애플리케이션을 생성하고 페이지에 **DHTMLX React Scheduler**를 렌더링하는 방법을 보여줍니다.
 
 :::note
-전체 소스 코드는 [GitHub에서 확인할 수 있습니다](https://github.com/dhtmlx/react-scheduler-remix-starter).
+전체 소스 코드는 [GitHub에서 확인할 수 있습니다](https://github.com/DHTMLX/react-scheduler-remix-starter).
 :::
 
 ## 사전 요구사항
@@ -249,7 +249,7 @@ export default function Home() {
 npm run dev
 ~~~
 
-그런 다음 브라우저에서 http://localhost:5173 를 열어보세요. Remix 애플리케이션 안에서 초기 데이터와 함께 작동하는 Scheduler가 표시되는 것을 확인할 수 있습니다.
+그런 다음 브라우저에서 `http://localhost:5173`을 열어보세요. Remix 애플리케이션 안에서 초기 데이터와 함께 작동하는 Scheduler가 표시되는 것을 확인할 수 있습니다.
 
 ## 요약
 

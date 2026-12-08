@@ -7,6 +7,7 @@ sidebar_label: "dhtmlxScheduler와 Node.js"
 
 이 튜토리얼에서는 Node.js를 사용하여 서버 측에 REST API를 기반으로 Scheduler를 구축하는 방법을 안내합니다. 만약 다른 기술을 사용하고 있다면, 아래에 나열된 통합 옵션을 참고하시기 바랍니다:
 
+- ["dhtmlxScheduler와 FastAPI"](integrations/python/howtostart-fastapi.md)
 - ["dhtmlxScheduler와 ASP.NET Core"](integrations/dotnet/howtostart-dotnet-core.md)
 - ["dhtmlxScheduler와 ASP.NET MVC"](integrations/dotnet/howtostart-dotnet.md)
 - ["dhtmlxScheduler와 PHP"](integrations/php/howtostart-plain-php.md)
@@ -18,7 +19,7 @@ sidebar_label: "dhtmlxScheduler와 Node.js"
 
 Node.js Scheduler 설정은 서버와의 통신을 위해 REST API에 의존합니다. 다행히 Node.js에는 이미 준비된 여러 솔루션이 있으므로 모든 것을 처음부터 만들 필요는 없습니다.
 
-이 튜토리얼에서는 [Express](http://expressjs.com/) 프레임워크와 MySQL을 데이터 저장소로 사용합니다.
+이 튜토리얼에서는 [Express](https://expressjs.com/) 프레임워크와 MySQL을 데이터 저장소로 사용합니다.
 
 :::note
 전체 소스 코드는 [GitHub에서 확인할 수 있습니다](https://github.com/DHTMLX/scheduler-howto-node).
@@ -64,7 +65,7 @@ $ success Saved package.json
 
 ### 의존성 추가 및 모듈 설치
 
-앞서 언급한 대로, 데모에서는 [Express](http://expressjs.com/)와 MySQL을 사용합니다.
+앞서 언급한 대로, 데모에서는 [Express](https://expressjs.com/)와 MySQL을 사용합니다.
 
 :::note
 MySQL 서버가 준비되어 있거나, [Free MySQL Hosting](https://www.freemysqlhosting.net/)과 같은 서비스를 사용하는 것도 고려해보세요.
@@ -172,7 +173,8 @@ $ mkdir ./public
         </style>
     </head>
     <body>
-        <div id="scheduler_here" class="dhx_cal_container">
+        <div id="scheduler_here" class="dhx_cal_container"
+            style='width:100%; height:100%;'>
             <div class="dhx_cal_navline">
                 <div class="dhx_cal_prev_button">&nbsp;</div>
                 <div class="dhx_cal_next_button">&nbsp;</div>
@@ -187,7 +189,7 @@ $ mkdir ./public
         </div>
         <script>
             scheduler.config.load_date="%Y-%m-%d %H:%i";
-            scheduler.init("scheduler_here", new Date(2022, 0, 20), "week");
+            scheduler.init("scheduler_here", new Date(2027, 0, 20), "week");
             scheduler.setLoadMode("day");
  
             // load data from backend
@@ -400,7 +402,7 @@ module.exports = {
 
 이 모듈은 애플리케이션이 스케줄러에서 보내는 요청 URL을 감지하고, 해당 storage 메서드를 호출하도록 구성합니다.
 
-모든 메서드는 `try-catch` 블록으로 감싸져 있어, 에러 발생 시 클라이언트에 적절한 에러 응답을 반환합니다. 자세한 내용은 [에러 처리](https://docs.dhtmlx.com/scheduler/server_integration.html#error-handling)에서 확인할 수 있습니다.
+모든 메서드는 `try-catch` 블록으로 감싸져 있어, 에러 발생 시 클라이언트에 적절한 에러 응답을 반환합니다. 자세한 내용은 [에러 처리](https://docs.dhtmlx.com/scheduler/server_integration.html#errorhandling)에서 확인할 수 있습니다.
 
 또한, 예외 메시지가 API 응답에 직접 포함된다는 점에 유의하세요. 개발 중에는 유용하지만, 운영 환경에서는 MySQL 오류 등 민감한 정보 노출을 방지하기 위해 메시지 노출을 제한하는 것이 좋습니다.
 
@@ -437,7 +439,7 @@ router.setRoutes(app, "/events", storage);
 
 ~~~js title="public/index.html"
 scheduler.config.load_date="%Y-%m-%d %H:%i";
-scheduler.init("scheduler_here", new Date(2022, 0, 20), "week");
+scheduler.init("scheduler_here", new Date(2027, 0, 20), "week");
 scheduler.setLoadMode("day"); /*!*/
  
 // 백엔드에서 데이터 불러오기

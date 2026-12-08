@@ -25,7 +25,7 @@ sidebar_label: "스케줄러 마크업"
 
 ![markup](/img/markup.png)
 
-## 탭 위치 지정
+## 탭 위치 지정 {#tabs-positioning}
 
 버전 7.0부터, **.dhx_cal_navline** 요소는 플렉스 컨테이너이며 탭은 **order** 스타일에 따라 배치됩니다.
 

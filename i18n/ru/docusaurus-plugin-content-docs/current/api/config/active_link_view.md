@@ -37,4 +37,4 @@ scheduler.init('scheduler_here',new Date(2012,7,6),"month");
 Свойство должно быть установлено на имя представления, в котором вы хотите открыть дни месяца.
 
 ### Related Guides
-- [Месячный просмотр](views/month.md#presenting-days-numbers-as-clickable-links)
+- [Месячный просмотр](views/month.md#presentingdaysnumbersasclickablelinks)

@@ -19,7 +19,7 @@ Vite로 Svelte 프로젝트를 시작하려면 다음 명령어를 실행하세�
 npm create vite@latest
 ~~~
 
-자세한 내용은 [관련 문서](https://svelte.dev/docs/introduction#start-a-new-project-alternatives-to-sveltekit)를 참고하세요.
+자세한 내용은 [관련 문서](https://svelte.dev/docs/svelte/overview)를 참고하세요.
 
 ### 의존성 설치
 
@@ -114,13 +114,13 @@ Scheduler를 표시하려면 렌더링할 컨테이너 엘리먼트를 정의해
     onMount(() => {
         scheduler = Scheduler.getSchedulerInstance();
         scheduler.skin = "terrace";
-        scheduler.init(container, new Date(2023, 9, 6), "week");
+        scheduler.init(container, new Date(2027, 9, 6), "week");
 
         return () => scheduler.destructor();
     });
 </script>
 
-<div bind:this="{container}"></div>
+<div bind:this="{container}" style="width: 100%; height: 100vh;"></div>
 ~~~
 
 Scheduler 컨테이너가 전체 body를 채우도록 하려면, ***src/***의 ***app.css***에서 기본 스타일을 제거하고 아래와 같이 추가하세요:
@@ -158,14 +158,14 @@ body {
 export function getData() {
     const data = [
         {
-            start_date: "2024-06-10 6:00",
-            end_date: "2024-06-10 8:00",
+            start_date: "2027-06-10 6:00",
+            end_date: "2027-06-10 8:00",
             text: "Event 1",
             id: 1,
         },
         {
-            start_date: "2024-06-13 10:00",
-            end_date: "2024-06-13 18:00",
+            start_date: "2027-06-13 10:00",
+            end_date: "2027-06-13 18:00",
             text: "Event 2",
             id: 2,
         },
@@ -174,7 +174,7 @@ export function getData() {
 }
 ~~~
 
-그런 다음, 이 데이터를 ***App.svelte***에서 Scheduler 컴포넌트에 prop으로 전달하세요:
+그런 다음, 이 데이터를 ***App.svelte***에서 Scheduler 컴포넌트에 [prop(데이터)으로 전달](https://svelte.dev/tutorial/svelte/declaring-props)하세요:
 
 ~~~js title="App.svelte"
 <script>
@@ -182,7 +182,7 @@ export function getData() {
   import { getData } from "./data.js";
 </script>
 
-<Scheduler data="{getData()}" />
+<Scheduler data={getData()} />
 ~~~
 
 ***Scheduler.svelte*** 내부에서 **scheduler.parse()**를 사용해 prop을 적용합니다:
@@ -200,7 +200,7 @@ export function getData() {
     onMount(() => {
         scheduler = Scheduler.getSchedulerInstance();
         scheduler.skin = "terrace"
-        scheduler.init(container, new Date(2024, 5, 10), "week");
+        scheduler.init(container, new Date(2027, 5, 10), "week");
 
         return () => scheduler.destructor();
     });
@@ -208,7 +208,7 @@ export function getData() {
     $: scheduler?.parse(data); /*!*/
 </script>
 
-<div bind:this="{container}"></div>
+<div bind:this="{container}" style="width: 100%; height: 100vh;"></div>
 ~~~
 
 앱을 새로고침하면 이벤트가 표시된 Scheduler가 나타납니다:

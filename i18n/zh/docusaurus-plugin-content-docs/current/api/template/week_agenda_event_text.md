@@ -38,7 +38,7 @@ scheduler.templates.week_agenda_event_text = function(start,end,event,cellDate,p
 ### Details
 
 :::note
- 该模板仅在启用 [week_agenda](guides/extensions-list.md#weekagenda) 插件时有效。 
+ 该模板仅在启用 [week_agenda](guides/extensions-list.md#week-agenda) 插件时有效。 
 :::
 
 ### Related Guides

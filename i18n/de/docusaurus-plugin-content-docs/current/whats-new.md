@@ -7,6 +7,42 @@ sidebar_label: "Was ist neu"
 
 Wenn Sie Scheduler von einer älteren Version aktualisieren, lesen Sie [Migration von älteren Versionen](migration.md) für Details.
 
+7.2.16
+-------------
+<span class='release_date'>26. November 2026. Bugfix-Veröffentlichung</span>
+
+### Fehlerbehebungen
+
+- Behebt das Problem, dass einem Ereignis, das eine Sommerzeitumstellung überquerte, eine zusätzliche Stunde am Ende hinzugefügt wurde
+- Behebt das Problem, dass das Ziehen eines Ereignisses über eine Sommerzeitumstellung in der [Monatsansicht](views/month.md) das Ereignis einen Tag länger machte
+- Behebt das fehlerhafte Ziehen von Ereignissen über eine Sommerzeitumstellung in der [Wochen](views/week.md)- und [Timeline](views/timeline.md)-Ansicht
+- Behebt die fehlerhafte Anzeige ganztägiger Ereignisse an einem Sommerzeitumstellungstag in Zeitzonen, in denen dieser Tag 23 Stunden hat
+- Behebt das Problem, dass das Erstellen eines Ereignisses an einem Sommerzeitumstellungstag mit dem [Mini-Kalender im Lightbox](guides/minicalendar.md#in-the-lightbox) die Uhrzeit des Ereignisses um eine Stunde verschob
+
+
+7.2.15
+-------------
+<span class='release_date'>17. August 2026. Bugfix-Veröffentlichung</span>
+
+### Fehlerbehebungen
+
+- Behebt das Problem, dass die macOS-Option-Taste nicht als Alt erkannt wurde, sodass die Tastenkürzel der [Tastaturnavigation](guides/keyboard-navigation.md) zum Wechseln der Ansichten nicht funktionierten
+- Behebt das Problem, dass das Umwandeln eines [wiederkehrenden Ereignisses](guides/recurring-events.md) in ein reguläres Ereignis das Enddatum des Ereignisses durch das Enddatum der gesamten Serie ersetzte
+- Behebt die fehlerhaften Hintergrund- und Rahmenfarben der Ereignisse im Beispiel der [Ereignisse in mehreren Sektionen](views/timeline.md#assignment-of-events-to-several-sections)
+- Behebt den Performance-Engpass, bei dem das Neuzeichnen eines einzelnen Ereignisses alle gerenderten Ereignisknoten durchsuchte, was Ansichten mit vielen neu gezeichneten Ereignissen pro Frame verlangsamte
+
+
+7.2.14
+-------------
+<span class='release_date'>29. Mai 2026. Bugfix-Veröffentlichung</span>
+
+### Fehlerbehebungen
+
+- Behebt die fehlerhafte Abhängigkeit `@dhx/scheduler`, die im veröffentlichten [React Scheduler](integrations/react/overview.md)-Paket angegeben war
+- Behebt das Problem, dass nicht alle Änderungen übernommen wurden, wenn der erste Vorkommen eines [wiederkehrenden Ereignisses](guides/recurring-events.md) im Modus "Alle Ereignisse" bearbeitet wurde
+- Aktualisiert das [url](guides/extensions-list.md#url)-Plugin, um einen Fehlalarm der statischen Analyse zu vermeiden
+
+
 7.2.13
 -------------
 <span class='release_date'>31. März 2026. Bugfix-Veröffentlichung</span>
@@ -418,8 +454,8 @@ Dieses Release bringt Änderungen an der Struktur des Scheduler-Pakets und im Fu
 ### Fehlerbehebungen
 
 - Kompatibilität mit Salesforce LWC verbessert
-- Platzierungsprobleme von Tooltips behoben, die in einigen Fällen zu abgeschnittenen Anzeigen führten
-- Anzeige von [Spalten](views/timeline.md#specifying-columns-of-the-left-hand-panel in der [Tree Timeline](views/timeline.md) Ansicht korrigiert
+- Platzierungsprobleme von [Tooltips](guides/tooltips.md) behoben, die in einigen Fällen zu abgeschnittenen Anzeigen führten
+- Anzeige von [Spalten](views/timeline.md#specifying-columns-of-the-left-hand-panel) in der [Tree Timeline](views/timeline.md) Ansicht korrigiert
 - Das Deaktivieren von [show_quick_info](api/config/show_quick_info.md) verhindert nun das Erscheinen des [Quick Info](guides/touch-support.md#quick-info-extension) Popups bei Mausklick, erlaubt aber weiterhin das Öffnen über die [showQuickInfo](api/method/showquickinfo.md) Methode
 - Falsches Verhalten der [repeat_date](api/config/repeat_date.md) Einstellung in bestimmten Fällen behoben
 
@@ -437,8 +473,8 @@ Diese Version bringt Änderungen an der Struktur und Funktionalität des Schedul
 
 - [Destruktoren für Scheduler- und DataProcessor-Instanzen](guides/multiple-per-page.md#destructor-of-scheduler-and-dataprocessor-instances) hinzugefügt
 - Möglichkeit, die [Höhe von Timeline-Sektionen](views/timeline.md#changingheightsofsections) festzulegen
-- Unterstützung für die Angabe von [mehreren Spalten](views/timeline.md#specifying-columns-of-the-left-hand-panel im linken Panel der Timeline
-- Neue Methoden **resolvePosition**, **dateFromPos**, **getEventTop** im [Timeline-Objekt](views/timeline.md#getting-coordinates-of-a-specific-position eingeführt
+- Unterstützung für die Angabe von [mehreren Spalten](views/timeline.md#specifying-columns-of-the-left-hand-panel) im linken Panel der [Timeline-Ansicht](views/timeline.md)
+- Neue Methoden **resolvePosition**, **dateFromPos**, **getEventTop** im [Timeline-Objekt](views/timeline.md#getting-coordinates-of-a-specific-position) eingeführt
 
 ### API
 
@@ -458,7 +494,7 @@ Diese Version bringt Änderungen an der Struktur und Funktionalität des Schedul
 
 - Alle Erweiterungen müssen jetzt über die [plugins()](api/method/plugins.md) Methode aktiviert werden
 - Lokalisierungsdateien entfernt; neue [API](api/other/i18n.md) für die Scheduler-Lokalisierung eingeführt
-- `Scheduler.getSchedulerInstance` kann jetzt ein Konfigurationsobjekt beim Erstellen einer neuen Scheduler-Instanz akzeptieren
+- `Scheduler.getSchedulerInstance` kann jetzt [ein Konfigurationsobjekt](guides/multiple-per-page.md#scheduler-instance-configuration) beim Erstellen einer neuen Scheduler-Instanz akzeptieren
 - CSP-Erweiterung entfernt; [csp mode ist jetzt standardmäßig aktiviert](api/config/csp.md)
 - `settings` Objekt als dritter Parameter für die [attachEvent()](api/method/attachevent.md) Methode hinzugefügt
 - [Routing-Optionen für DataProcessor](guides/server-integration.md#custom-routing) hinzugefügt
@@ -487,7 +523,7 @@ Diese Version bringt Änderungen an der Struktur und Funktionalität des Schedul
 - Verbesserte Behandlung von [geänderten Instanzen](guides/recurring-events.md#editingdeleting-a-certain-occurrence-in-the-series) in Serienterminen, wenn das `start_date` des Serientermins Millisekunden enthält.
 - Behoben: Verschiebung der Scrollposition durch das [Keyboard Navigation](guides/keyboard-navigation.md)-Modul beim Ändern der Eventgröße in bestimmten Fällen.
 - Verbesserte Fokussierung, wenn die [Keyboard Navigation](guides/keyboard-navigation.md) aktiviert ist, sodass der modale Fokus das tabindex für die [Lightbox](guides/configuring-the-lightbox.md) und `dhtmlx.modalbox` beachtet.
-- Anpassung des "Heute"-Buttons: Der Fokus liegt nun auf der ersten Zelle der Heute-Spalte statt auf der ersten Zelle der ersten Spalte in der [Wochenansicht](views/week.md).
+- Anpassung des "Heute"-Buttons: Der Fokus liegt nun bei aktivierter [Tastaturnavigation](guides/keyboard-navigation.md) auf der ersten Zelle der Heute-Spalte statt auf der ersten Zelle der ersten Spalte in der [Wochenansicht](views/week.md).
 - Probleme mit [scheduler.showEvent](api/method/showevent.md) in der [Timeline-Ansicht](views/timeline.md#horizontal-scroll) bei aktiviertem [Smart Rendering](api/method/createtimelineview.md) behoben.
 
 ## 5.3.12
@@ -499,7 +535,7 @@ Diese Version bringt Änderungen an der Struktur und Funktionalität des Schedul
 - Behoben: Endlosschleife in der [Tree Timeline](views/timeline.md#dataforyaxissectionsinthetreemode)-Ansicht durch doppelte Schlüssel in der Abschnittsliste.
 - Korrigiertes Verhalten monatlicher [Serientermine](guides/recurring-events.md) bei Verwendung des Limits `After N occurrences`.
 - Die [recurring_overflow_instances](api/config/recurring_overflow_instances.md)-Konfiguration im `lastDay`-Modus behält nun Minuten und Sekunden der Termininstanzen bei.
-- Problem behoben, das das Verschieben von Terminen aus dem Scheduler verhinderte, wenn `false` von [onBeforeEventDragOut](api/event/onbeforeeventdragout.md) zurückgegeben wurde.
+- Problem behoben, das das [Verschieben von Terminen aus dem Scheduler](guides/drag-between.md) verhinderte, wenn `false` von [onBeforeEventDragOut](api/event/onbeforeeventdragout.md) zurückgegeben wurde.
 - Standard-CSS für [Tree Timeline](views/timeline.md#dataforyaxissectionsinthetreemode)-Abschnitts-[Labels](api/template/timelinename_scale_label.md) aktualisiert, um unerwünschte Zeilenumbrüche bei langen Labels zu vermeiden.
 
 ## 5.3.11
@@ -791,7 +827,7 @@ Die HTML-Struktur der Timeline-Ansicht wurde stark überarbeitet; für die Migra
 
 - [API des Timeline-Objekts](views/timeline.md#timeline-object-api) aktualisiert.
 - Unterstützung für [Autoscroll in der Timeline-Ansicht](views/timeline.md#autoscrollconfiguration) hinzugefügt.
-- Möglichkeit, eine Beschriftung für die Kopfzeile der Spalte mit Abschnitten in der Timeline-Ansicht hinzuzufügen.
+- Möglichkeit, eine [Beschriftung für die Kopfzeile der Spalte mit Abschnitten](views/timeline.md#headerofthesectionscolumn) in der Timeline-Ansicht hinzuzufügen.
 
 ## <b>5.0</b>
 
@@ -854,12 +890,12 @@ Die HTML-Struktur der Timeline-Ansicht wurde stark überarbeitet; für die Migra
 
 ### Kleine Änderungen
 
-- Möglichkeit zum Aktivieren von markTimespan für die Monatsansicht.
-- Möglichkeit, wiederkehrende Marker an bestimmten Daten zu entfernen.
-- Option zum Überspringen von Tagen in der Jahresansicht hinzugefügt.
-- Die *delimiter*-Option für das Multiselect-Steuerelement eingeführt.
-- Kompatibilität von externem Drag-n-Drop mit der neuesten dhtmlxSuite aktualisiert.
-- CSP-Verbesserungen aus dem öffentlichen Repository übernommen.
+- Möglichkeit zum Aktivieren von [markTimespan](api/method/marktimespan.md) für die Monatsansicht.
+- Möglichkeit, [wiederkehrende Marker](guides/limits.md) an bestimmten Daten zu entfernen.
+- Option zum [Überspringen von Tagen in der Jahresansicht](guides/custom-scales.md) hinzugefügt.
+- Die [*delimiter*-Option](guides/multiselect.md#properties) für das Multiselect-Steuerelement eingeführt.
+- Kompatibilität von [externem Drag-n-Drop](integrations/legacy/dhtmlx-dnd.md) mit der neuesten dhtmlxSuite aktualisiert.
+- [CSP-Verbesserungen](https://github.com/DHTMLX/scheduler/pull/11/) aus dem öffentlichen Repository übernommen.
 - Kleine Performance-Verbesserungen für die [Timeline](views/timeline.md).
 - Z-Index-Werte normalisiert und Styles für die neueste [dhtmlxCombo](guides/combo.md) aktualisiert.
 
@@ -867,7 +903,7 @@ Die HTML-Struktur der Timeline-Ansicht wurde stark überarbeitet; für die Migra
 
 - addEventNow gibt nun die ID des neuen Ereignisses zurück.
 - Drag-n-Drop-Probleme und ignorierte Spalten in der Wochenansicht behoben.
-- Überprüfungen für undefinierte Touch-Events hinzugefügt.
+- Überprüfungen für undefinierte Touch-Events hinzugefügt https://github.com/DHTMLX/scheduler/pull/21
 - Klick- und Tastaturfokusprobleme auf dem iPad behoben.
 - Dataprocessor-Status nach scheduler.clearAll gelöscht.
 - JS-Fehler in Event-Handlern von SVG-Elementen behoben.
@@ -1034,7 +1070,7 @@ Die HTML-Struktur der Timeline-Ansicht wurde stark überarbeitet; für die Migra
 4. Tooltips für alle Ansichten hinzugefügt ([details](guides/tooltips.md))
 5. Neue Events per Doppelklick oder Drag & Drop im Timeline-Modus erstellen ermöglicht
 6. Verschieben von Events per Drag & Drop im Timeline-Modus ermöglicht
-7. Unterstützung für das Erstellen neuer Events per externem Drag & Drop hinzugefügt ([details](guides/drag-between.md))
+7. Unterstützung für das Erstellen neuer Events per externem Drag & Drop hinzugefügt ([details](integrations/legacy/dhtmlx-dnd.md))
 
 ### Weitere Änderungen
 

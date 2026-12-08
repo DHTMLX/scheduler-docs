@@ -17,6 +17,7 @@ sidebar_label: "dhtmlxScheduler с PHP: Slim"
 - [dhtmlxScheduler с ASP.NET Core](integrations/dotnet/howtostart-dotnet-core.md)
 - [dhtmlxScheduler с ASP.NET MVC](integrations/dotnet/howtostart-dotnet.md)
 - [dhtmlxScheduler с Node.js](integrations/node/howtostart-nodejs.md)
+- [dhtmlxScheduler с FastAPI](integrations/python/howtostart-fastapi.md)
 - [dhtmlxScheduler с PHP](integrations/php/howtostart-plain-php.md)
 - [dhtmlxScheduler с PHP:Laravel](integrations/php/howtostart-php-laravel.md)
 - [dhtmlxScheduler с SalesForce LWC](integrations/salesforce/howtostart-salesforce.md)
@@ -418,7 +419,7 @@ ALTER TABLE `events` ADD COLUMN `rec_type` varchar(25) DEFAULT '';
 
 ### Обновление серверной логики
 
-Теперь обновите обработчики согласно [инструкции по повторяющимся событиям](guides/recurring-events.md#editingdeletingacertainoccurrenceintheseries).
+Теперь обновите обработчики согласно [инструкции по повторяющимся событиям](guides/recurring-events.md#editingdeleting-a-certain-occurrence-in-the-series).
 
 Для маршрута `POST` измените SQL-запрос, чтобы добавить новые столбцы.
 

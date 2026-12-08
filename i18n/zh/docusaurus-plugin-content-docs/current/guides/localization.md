@@ -29,7 +29,7 @@ scheduler.init("scheduler_here");
 ### 相关示例
 - [Localization](https://docs.dhtmlx.com/scheduler/samples/01_initialization_loading/07_locale_usage.html)
 
-## 已包含的区域设置
+## 已包含的区域设置 {#included-locales}
 
 :::note
 Common 区域设置文件和 Recurring 区域设置文件都位于 `dhtmlxscheduler.js` 文件中。

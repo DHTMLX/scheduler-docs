@@ -317,7 +317,7 @@ scheduler.plugins({
 
 #### Verwandte Ressourcen
 
-Artikel: [Mini Calendar (Date Picker)](guides/minicalendar.md), [Time and Date](guides/time.md#mini-calendar-in-the-lightbox)
+Artikel: [Mini Calendar (Date Picker)](guides/minicalendar.md), [Time and Date](guides/time.md#minicalendarinthelightbox)
 
 Beispiel: [Mini-Kalender im Scheduler-Header](https://docs.dhtmlx.com/scheduler/samples/05_calendar/01_select.html)
 

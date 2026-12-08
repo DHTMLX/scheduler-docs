@@ -50,7 +50,7 @@ npm start
 ## 步骤 1. 安装包
 
 库的 PRO 版本可通过 **npm/yarn** 从我们的私有仓库获取。请参阅
-[此说明](guides/installation.md#npmevaluationandproversions) 以获取访问权限。
+[此说明](guides/installation.md#npm---evaluation-and-pro-versions) 以获取访问权限。
 
 获得 Evaluation 版本后，使用以下命令安装:
 
@@ -67,7 +67,7 @@ yarn add @dhx/trial-scheduler
 ~~~
 
 另外，由于库的 zip 包结构为 **npm** 模块，你也可以
-[从本地文件夹安装](guides/installation.md#install-from-local-folder)。
+[从本地文件夹安装](guides/installation.md#installing-the-package-from-a-local-folder)。
 
 ## 步骤 2. 创建组件
 

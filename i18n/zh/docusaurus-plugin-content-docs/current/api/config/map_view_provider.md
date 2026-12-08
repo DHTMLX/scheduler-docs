@@ -25,7 +25,7 @@ scheduler.init('scheduler_here', new Date(2027, 05, 11), "map");
 ### Details
 
 :::note
- 此属性仅在启用 [map_view](guides/extensions-list.md#mapview) 插件时有效。 
+ 此属性仅在启用 [map_view](guides/extensions-list.md#map-view) 插件时有效。 
 :::
 
 也可以在 [map_settings](api/config/map_settings.md) 配置对象中设置地图提供商。

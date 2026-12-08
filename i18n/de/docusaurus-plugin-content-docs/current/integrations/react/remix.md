@@ -9,7 +9,7 @@ description: Erfahren Sie, wie Sie den DHTMLX React Scheduler mit Remix (React R
 Dieses Tutorial zeigt, wie man eine einfache **Remix**-Anwendung erstellt und einen **DHTMLX React Scheduler** auf einer Seite rendert.
 
 :::note
-Der vollständige Quellcode ist [auf GitHub verfügbar](https://github.com/dhtmlx/react-scheduler-remix-starter).
+Der vollständige Quellcode ist [auf GitHub verfügbar](https://github.com/DHTMLX/react-scheduler-remix-starter).
 :::
 
 ## Voraussetzungen

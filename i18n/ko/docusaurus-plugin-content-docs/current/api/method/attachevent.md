@@ -45,7 +45,7 @@ scheduler.attachEvent("onEventSave", (id, ev) => {
 
 All event listeners attached using [`event()`](api/method/event.md) will be detached automatically when the [`destructor()`](api/method/destructor.md) is called.
 
-## 설정 객체의 속성
+## 설정 객체의 속성 {#properties-of-settings-object}
 
 설정 객체에는 두 개의 속성이 포함될 수 있습니다:
 

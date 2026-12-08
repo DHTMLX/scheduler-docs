@@ -17,7 +17,7 @@ sidebar_label: "스케일 및 이벤트 박스 크기 조정 (v6.0)"
 
 **Problem 4:** [기본 스케일 간격은 1시간입니다. 이를 변경해 예를 들어 30분으로 만들고 싶습니다.](guides/sizing-legacy.md#how-to-change-the-scale-spacing)
 
-## 짧은 이벤트를 스케일에 맞추는 방법
+## 짧은 이벤트를 스케일에 맞추는 방법 {#how-to-make-short-events-fit-the-scale}
 
 먼저 이벤트 박스의 기본 동작을 살펴보겠습니다:
 
@@ -63,7 +63,7 @@ scheduler.renderEvent = function(container, ev) {
 
 [Custom event box](https://docs.dhtmlx.com/scheduler/samples/02_customization/27_custom_event_box.html)
 
-## 짧은 이벤트가 겹치지 않게 하기
+## 짧은 이벤트가 겹치지 않게 하기 {#preventing-short-events-from-overlapping}
 
 짧은 이벤트를 서로 구분되게 표시하고 겹칠 가능성을 없애려면 [separate_short_events](api/config/separate_short_events.md) 옵션을 *true*로 설정해야 합니다:
 
@@ -73,7 +73,7 @@ scheduler.config.separate_short_events = true;
 
 ![overlapping.png](/img/overlapping.png)
 
-## 설정된 스케일에 따라 배경을 변경하는 방법
+## 설정된 스케일에 따라 배경을 변경하는 방법 {#how-to-change-the-background-according-to-the-set-scale}
 
 스케줄러의 배경은 단순 이미지로 설정됩니다. 배경 이미지를 변경하려면 관련 CSS 클래스를 재정의해야 하는데, 이 클래스는 **.dhx_scale_holder** 입니다:
 
@@ -91,7 +91,7 @@ scheduler.init(...);
 
 ![changing_background.png](/img/changing_background.png)
 
-## 스케일 간격 변경 방법
+## 스케일 간격 변경 방법 {#how-to-change-the-scale-spacing}
 
 기본 스케일 간격을 변경하려면 [hour_scale](api/template/hour_scale.md) 템플릿을 재작성해야 합니다. 간격을 30분으로 맞추려면 아래와 같이 템플릿을 재작성할 수 있습니다:
 

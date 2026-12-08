@@ -33,7 +33,7 @@ scheduler.config.overwrite_marked_timespans = false;
 ~~~
 
 ### Related Guides
-- [Blocking and Marking Dates](guides/limits.md#blockingpriority)
+- [Blocking and Marking Dates](guides/limits.md#blocking-priority)
 
 ### Change log
 - 6.0 版本新增

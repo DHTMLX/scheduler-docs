@@ -7,7 +7,7 @@ sidebar_label: "导出为 PDF（版本 4.0）"
 
 *本文介绍了 dhtmlxScheduler 4.0 及更早版本的导出功能。4.1 及以上版本请参阅[这里](export/pdf.md)。*
 
-从 4.1 版本开始，dhtmlxScheduler 引入了新的 PDF 导出方法 -- [在线导出服务](export/pdf.md#defaultexporttopdf)。
+从 4.1 版本开始，dhtmlxScheduler 引入了新的 PDF 导出方法 -- [在线导出服务](export/pdf.md#default-export-to-pdf)。
 
 ## 安装
 
@@ -54,15 +54,15 @@ scheduler.toPDF(path, color, header, footer);
 
 **参数说明:**
 
-- _**path**_ - (_url_) 指向负责生成 PDF 的 PHP 文件的 URL。详见[下文](export/pdf.md#usingexportservices)。
+- _**path**_ - (_url_) 指向负责生成 PDF 的 PHP 文件的 URL。详见[下文](export/pdf.md#using-export-services)。
 - _**color**_ - (_'color', 'gray', 'bw', 'custom', 'fullcolor'_) 决定配色方案:
     * '_color_' - 全彩色（默认）。
     * '_gray_' - 灰度。
     * '_bw_' - 仅黑白。
-    * '_custom_' - 允许自定义色表（需要 PHP 端自定义，详见[下文](export/pdf.md#usingexportservices)）。
+    * '_custom_' - 允许自定义色表（需要 PHP 端自定义，详见[下文](export/pdf.md#using-export-services)）。
     * '_fullcolor_' - 使用调度器中的实际背景和文本颜色。
-- _**header**_ - (_boolean_，可选) 是否在页面上包含页眉。默认为 _false_。详见[下文](export/pdf.md#headerfooteroftheoutputfile)。
-- _**footer**_ - (_boolean_，可选) 是否在页面上包含页脚。默认为 _false_。详见[下文](export/pdf.md#headerfooteroftheoutputfile)。
+- _**header**_ - (_boolean_，可选) 是否在页面上包含页眉。默认为 _false_。详见[下文](export/pdf.md#headerfooter-of-the-output-file)。
+- _**footer**_ - (_boolean_，可选) 是否在页面上包含页脚。默认为 _false_。详见[下文](export/pdf.md#headerfooter-of-the-output-file)。
 
 例如，在 HTML 页面中添加如下代码将以灰度配色调用 **toPDF()**:
 

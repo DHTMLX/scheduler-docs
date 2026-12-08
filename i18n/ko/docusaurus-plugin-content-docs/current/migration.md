@@ -49,7 +49,7 @@ console.log(date);
 
 v7.1 업데이트에는 여러 주요 변경 사항이 포함되어 있습니다.
 
-### 반복 이벤트를 위한 새로운 엔진
+### 반복 이벤트를 위한 새로운 엔진 {#new-engine-for-recurring-events}
 
 `recurring` 플러그인이 활성화되면 [Recurring events](guides/recurring-events.md)를 위한 새로운 엔진이 사용됩니다:
 

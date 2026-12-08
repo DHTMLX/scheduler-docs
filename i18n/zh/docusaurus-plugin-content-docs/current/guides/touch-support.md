@@ -17,7 +17,7 @@ _调度器同样可以在智能手机上运行，但由于屏幕空间有限，�
 
 + 触控支持默认开启，并适用于所有调度器模式。
 + 针对触控设备开发应用时，强烈推荐使用 ['material' 皮肤](guides/skins.md#material-skin)，因为它提供了更大、更易点击的按钮。
-+ 如果你的用户群包含移动端用户，建议添加 [Quick Info](guides/extensions-list.md#quickinfo) 功能。
++ 如果你的用户群包含移动端用户，建议添加 [Quick Info](guides/extensions-list.md#quick-info) 功能。
 + 在页面中添加如下 meta 标签，可让所有调度器元素变大，更易于操作:
 
 ~~~js
@@ -143,11 +143,11 @@ scheduler.config.responsive_lightbox = true; // 默认关闭
 
 ## 'Quick info' 扩展 {#quickinfoextension}
 
-为提升触控体验，库内置了 ["Quick Info" 扩展](guides/extensions-list.md#quickinfo)。
+为提升触控体验，库内置了 ["Quick Info" 扩展](guides/extensions-list.md#quick-info)。
 
 该扩展会用更大、更友好的控件替换标准侧边栏按钮和小型编辑表单（在触控设备上不易点击）。
 
-要启用大按钮调度器，只需在页面中引入 ["Quick Info"](guides/extensions-list.md#quickinfo) 扩展:
+要启用大按钮调度器，只需在页面中引入 ["Quick Info"](guides/extensions-list.md#quick-info) 扩展:
 
 ~~~js
 <script>

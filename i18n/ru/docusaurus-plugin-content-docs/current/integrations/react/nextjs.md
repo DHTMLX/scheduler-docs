@@ -9,7 +9,7 @@ description: Узнайте, как интегрировать DHTMLX React Sche
 Это руководство показывает, как создать простое приложение на **Next.js** и отобразить **DHTMLX React Scheduler** на странице.
 
 :::note
-Полный исходный код [доступен на GitHub](https://github.com/dhtmlx/react-scheduler-nextjs-starter).
+Полный исходный код [доступен на GitHub](https://github.com/DHTMLX/react-scheduler-nextjs-starter).
 :::
 
 ## Требования

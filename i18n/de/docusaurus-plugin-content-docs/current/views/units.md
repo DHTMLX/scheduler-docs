@@ -139,7 +139,7 @@ scheduler.date.units_start = function (date) {
 
 Ab Version 4.1 ist es möglich, Ereignisse gleichzeitig mehreren Units zuzuweisen.
 
-![multiple_sections](/img/multiple_sections.png)
+![multiple_sections](/img/multiple_sections_units.png)
 
 
 So aktivieren Sie diese Funktion:

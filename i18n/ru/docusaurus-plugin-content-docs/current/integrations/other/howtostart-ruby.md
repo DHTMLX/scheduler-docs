@@ -12,6 +12,7 @@ sidebar_label: "dhtmlxScheduler с Ruby on Rails"
 - [dhtmlxScheduler с ASP.NET Core](integrations/dotnet/howtostart-dotnet-core.md)
 - [dhtmlxScheduler с ASP.NET MVC](integrations/dotnet/howtostart-dotnet.md)
 - [dhtmlxScheduler с Node.js](integrations/node/howtostart-nodejs.md)
+- [dhtmlxScheduler с FastAPI](integrations/python/howtostart-fastapi.md)
 - [dhtmlxScheduler с PHP](integrations/php/howtostart-plain-php.md)
 - [dhtmlxScheduler с PHP: Slim](integrations/php/howtostart-php-slim4.md)
 - [dhtmlxScheduler с PHP:Laravel](integrations/php/howtostart-php-laravel.md)
@@ -183,7 +184,7 @@ Rails.application.config.assets.precompile += %w( dhtmlxscheduler.js )
 rails generate model Event start_date:datetime end_date:datetime text:string
 ~~~
 
-Список необходимых свойств объекта Event и их описание вы найдете в [связной статье](guides/loading-data.md#dataproperties).
+Список необходимых свойств объекта Event и их описание вы найдете в [связной статье](guides/loading-data.md#data-properties).
 
 После генерации модели создайте базу данных командой:
 

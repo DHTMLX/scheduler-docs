@@ -28,7 +28,7 @@ scheduler.init('scheduler_here', new Date(2027, 7, 5), "week");
 ### Details
 
 :::note
- 此属性需要启用 [minical](guides/extensions-list.md#minicalendardatepicker) 插件。 
+ 此属性需要启用 [minical](guides/extensions-list.md#mini-calendar-date-picker) 插件。 
 ::: 
 
 minicalendar 对象包含一个属性:

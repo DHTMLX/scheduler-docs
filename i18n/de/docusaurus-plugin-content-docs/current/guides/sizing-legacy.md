@@ -17,7 +17,7 @@ In diesem Artikel möchten wir das Größenverhalten von Skala und Ereignisboxen
   
 **Problem 4:** [Der Standardabstand der Skala beträgt 1 Stunde. Ich möchte ihn ändern und beispielsweise 30 Minuten festlegen.](guides/sizing-legacy.md#how-to-change-the-scale-spacing)
 
-## Wie kurze Ereignisse in die Skala passen
+## Wie kurze Ereignisse in die Skala passen {#how-to-make-short-events-fit-the-scale}
 
 Zuerst schauen wir uns das Standardverhalten der Ereignisboxen an:
 
@@ -67,7 +67,7 @@ Lesen Sie die Details im entsprechenden Kapitel - [Eigene Ereignisbox](guides/cu
 [Eigene Ereignisbox](https://docs.dhtmlx.com/scheduler/samples/02_customization/27_custom_event_box.html)
 
 
-## Verhindern des Überlappens kurzer Ereignisse
+## Verhindern des Überlappens kurzer Ereignisse {#preventing-short-events-from-overlapping}
 
 Um kurze Ereignisse separat anzuzeigen und die Möglichkeit ihres Überlappens zu vermeiden, setzen Sie die Option [separate_short_events](api/config/separate_short_events.md) auf *true*:
 
@@ -77,7 +77,7 @@ scheduler.config.separate_short_events = true;
 
 ![overlapping.png](/img/overlapping.png)
 
-## Hintergrund entsprechend der festgelegten Skala ändern
+## Hintergrund entsprechend der festgelegten Skala ändern {#how-to-change-the-background-according-to-the-set-scale}
 
 Der Scheduler-Hintergrund wird durch ein einfaches Bild festgelegt. Um das Hintergrundbild zu ändern, definieren Sie die zugehörige CSS-Klasse neu, die **.dhx_scale_holder** lautet:
 
@@ -95,7 +95,7 @@ scheduler.init(...);
 
 ![changing_background.png](/img/changing_background.png)
 
-## Wie der Skalenabstand geändert wird
+## Wie der Skalenabstand geändert wird {#how-to-change-the-scale-spacing}
 
 Um den Standard-Skalenabstand zu ändern, muss die [hour_scale](api/template/hour_scale.md) Vorlage neu geschrieben werden. Um den Skalenabstand auf 30 Minuten festzulegen, schreiben Sie die Vorlage wie folgt neu:
 

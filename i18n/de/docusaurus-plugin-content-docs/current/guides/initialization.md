@@ -25,7 +25,7 @@ Dieser Leitfaden beschreibt die Initialisierung von dhtmlxScheduler in reinem JS
     <FrameworkIcon name="angular" className="framework-icon" />
     <div className="framework-title">Angular</div>
     <div className="framework-desc">
-      In Angular-Projekten den Scheduler mithilfe einer dünnen Wrapper-Schicht integrieren.
+      Scheduler in Angular-Projekte mithilfe des fertigen Wrappers integrieren.
     </div>
   </a>
 
@@ -33,7 +33,7 @@ Dieser Leitfaden beschreibt die Initialisierung von dhtmlxScheduler in reinem JS
     <FrameworkIcon name="vue" className="framework-icon" />
     <div className="framework-title">Vue</div>
     <div className="framework-desc">
-      Verwenden Sie Scheduler in Vue-Apps mit einem kleinen Wrapper und reaktiver Konfiguration.
+      Verwenden Sie Scheduler in Vue-Apps mit der <code>VueGantt</code>-Komponente und reaktiver Konfiguration.
     </div>
   </a>
 
@@ -61,7 +61,7 @@ Es gibt zwei Möglichkeiten, den Scheduler auf einer Seite zu initialisieren:
 - [über das Markup des Schedulers](#initializing-scheduler-via-markup)
 - [über die Header-Konfigurations-Eigenschaft](#initializing-scheduler-via-header-config)
 
-## Scheduler-Initialisierung über Markup
+## Scheduler-Initialisierung über Markup {#initializing-scheduler-via-markup}
 
 Um einen grundlegenden Scheduler über das Markup auf der Seite anzuzeigen, befolgen Sie drei Schritte: 
 
@@ -79,7 +79,7 @@ Um einen grundlegenden Scheduler über das Markup auf der Seite anzuzeigen, befo
 </head>
 <body>
     <!--Container für Scheduler und das Standard-Set an 'divs'-->
-   <div id="scheduler_here" class="dhx_cal_container">
+   <div id="scheduler_here" class="dhx_cal_container" style='width:100%; height:100vh;'>
         <div class="dhx_cal_navline">
             <div class="dhx_cal_prev_button">&nbsp;</div>
             <div class="dhx_cal_next_button">&nbsp;</div>
@@ -105,7 +105,7 @@ Um einen grundlegenden Scheduler über das Markup auf der Seite anzuzeigen, befo
 [Grundlegende Initialisierung](https://docs.dhtmlx.com/scheduler/samples/01_initialization_loading/01_basic_init.html)
 
 
-## Scheduler-Initialisierung über Header-Konfiguration
+## Scheduler-Initialisierung über Header-Konfiguration {#initializing-scheduler-via-header-config}
 
 Sie müssen Scheduler auf diese Weise initialisieren, um ihn [responsiv](guides/initialization.md#making-scheduler-responsive) zu machen.
 
@@ -126,7 +126,7 @@ Um einen grundlegenden Scheduler auf der Seite anzuzeigen, gehen Sie wie folgt v
 </head>
 <body>
    <!--Container für Scheduler-->
-   <div id="scheduler_here">
+   <div id="scheduler_here" style='width:100%; height:100%;'>
    </div>
 </body>   
 <script>
@@ -149,7 +149,7 @@ Um einen grundlegenden Scheduler auf der Seite anzuzeigen, gehen Sie wie folgt v
 [Responsive scheduler](https://docs.dhtmlx.com/scheduler/samples/01_initialization_loading/13_touch_ui.html)
 
  
-## Erforderliche Code-Dateien 
+## Erforderliche Code-Dateien {#required-code-files}
 
 Die erforderlichen Code-Dateien sind:
 
@@ -225,7 +225,7 @@ oder:
 <div id="scheduler_here" class="dhx_cal_container" style="width:100%; height:800px;">
 ~~~
 
-### Scheduler-Autoren resizing
+### Scheduler-Autoren resizing {#scheduler-autoresizing}
 
 Die **container_autoresize**-Erweiterung für dhtmlxScheduler ändert das Standardverhalten der Größenanpassung des Schedulers. Standardmäßig passt sich dhtmlxScheduler automatisch an seinen Container an und verwendet interne Bildlaufleisten, um alle Daten im festen Größenbereich zugänglich zu machen.
 
@@ -300,14 +300,14 @@ Schauen Sie sich die vollständige Demo im untenstehenden Snippet an:
 
 **Zugehöriges Beispiel** [Container autoresize und sticky header]
 
-## Scheduler responsiv machen
+## Scheduler responsiv machen {#making-scheduler-responsive}
 
 Wenn Sie Scheduler über [die Header-Konfigurations-Eigenschaft](#initializing-scheduler-via-header-config) initialisieren, können Sie die Header-Struktur auswählen, die zur Bildschirmgröße des Clients passt.
 Es wendet außerdem bestimmte Stile an, die Elemente und Schriftgrößen auf kleinen Bildschirmen responsive machen.
 
 Weitere Details finden Sie in einem separaten Artikel: [Mobile Responsive Scheduler](guides/touch-support.md).
 
-## Dateien importieren in ES6/7- und TypeScript-Apps
+## Dateien importieren in ES6/7- und TypeScript-Apps {#import-files-into-es67-and-typescript-apps}
 
 Verwenden Sie folgenden Befehl, um Dateien zu importieren:
 

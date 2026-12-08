@@ -38,7 +38,7 @@ scheduler.templates.week_agenda_event_text = function(start,end,event,cellDate,p
 ### Details
 
 :::note
- Этот шаблон работает только при включенном плагине [week_agenda](guides/extensions-list.md#weekagenda). 
+ Этот шаблон работает только при включенном плагине [week_agenda](guides/extensions-list.md#week-agenda). 
 :::
 
 ### Related Guides

@@ -21,19 +21,19 @@ import { FrameworkIcon } from '@site/src/components/FrameworkIcon';
     </div>
   </a>
 
-  <a className="framework-card" href="../../integrations/angular/js-scheduler-angular/">
+  <a className="framework-card" href="../../integrations/angular/quick-start/">
     <FrameworkIcon name="angular" className="framework-icon" />
     <div className="framework-title">Angular</div>
     <div className="framework-desc">
-      通过一个薄包装器将 Scheduler 集成到 Angular 项目中。
+      通过现成的包装器将 Scheduler 集成到 Angular 项目中。
     </div>
   </a>
 
-  <a className="framework-card" href="../../integrations/vue/js-scheduler-vue/">
+  <a className="framework-card" href="../../integrations/vue/quick-start/">
     <FrameworkIcon name="vue" className="framework-icon" />
     <div className="framework-title">Vue</div>
     <div className="framework-desc">
-      在 Vue 应用中使用 Scheduler，配合一个小包装和响应式配置。
+      在 Vue 应用中使用 Scheduler，配合 <code>VueGantt</code> 组件和响应式配置。
     </div>
   </a>
 
@@ -61,7 +61,7 @@ import { FrameworkIcon } from '@site/src/components/FrameworkIcon';
 - [通过 scheduler 的标记](#initializing-scheduler-via-markup)
 - [通过 header 配置属性](#initializing-scheduler-via-header-config)
 
-## 通过标记初始化 Scheduler
+## 通过标记初始化 Scheduler {#initializing-scheduler-via-markup}
 
 通过标记在页面上显示一个基本的 Scheduler，请按照 3 个步骤：
 
@@ -79,7 +79,7 @@ import { FrameworkIcon } from '@site/src/components/FrameworkIcon';
 </head>
 <body>
     <!--Scheduler 的容器及标准的 'div' 结构-->
-   <div id="scheduler_here" class="dhx_cal_container">
+   <div id="scheduler_here" class="dhx_cal_container" style='width:100%; height:100vh;'>
         <div class="dhx_cal_navline">
             <div class="dhx_cal_prev_button">&nbsp;</div>
             <div class="dhx_cal_next_button">&nbsp;</div>
@@ -105,7 +105,7 @@ import { FrameworkIcon } from '@site/src/components/FrameworkIcon';
 [Basic initialization](https://docs.dhtmlx.com/scheduler/samples/01_initialization_loading/01_basic_init.html)
 
 
-## 通过 header 配置初始化 Scheduler
+## 通过 header 配置初始化 Scheduler {#initializing-scheduler-via-header-config}
 
 你需要通过这种方式初始化 scheduler 以实现 [响应式](guides/initialization.md#making-scheduler-responsive)。
 
@@ -126,7 +126,7 @@ import { FrameworkIcon } from '@site/src/components/FrameworkIcon';
 </head>
 <body>
    <!--Scheduler 的容器-->
-   <div id="scheduler_here">
+   <div id="scheduler_here" style='width:100%; height:100%;'>
    </div>
 </body>   
 <script>
@@ -149,7 +149,7 @@ import { FrameworkIcon } from '@site/src/components/FrameworkIcon';
 [Responsive scheduler](https://docs.dhtmlx.com/scheduler/samples/01_initialization_loading/13_touch_ui.html)
 
  
-## 需要的代码文件
+## 需要的代码文件 {#required-code-files}
 
 所需的代码文件是：
 
@@ -224,7 +224,7 @@ Scheduler 会占据其容器元素的全部尺寸（上面的示例中的 *sched
 <div id="scheduler_here" class="dhx_cal_container" style="width:100%; height:800px;">
 ~~~
 
-### Scheduler 自适应
+### Scheduler 自适应 {#scheduler-autoresizing}
 
 dhtmlxScheduler 的 **container_autoresize** 扩展会改变调度器的默认大小调整行为。默认情况下，dhtmlxScheduler 会自动调整以适应其容器的大小，并使用内部滚动条在固定大小的容器内显示所有数据。
 
@@ -299,13 +299,13 @@ scheduler.attachEvent("onViewChange", function(){
 
 **相关示例** [Container autoresize and sticky header](https://snippet.dhtmlx.com/syo8wm9s)
 
-## 让 Scheduler 响应式
+## 让 Scheduler 响应式 {#making-scheduler-responsive}
 
-当你通过 [header 配置属性](#initializing-scheduler-via-header-config) 初始化 Scheduler 时，你将能够选择适合客户端屏幕尺寸的头部结构。它 também 会应用某些样式，使小屏设备上的元素与字体尺寸具有响应性。
+当你通过 [header 配置属性](#initializing-scheduler-via-header-config) 初始化 Scheduler 时，你将能够选择适合客户端屏幕尺寸的头部结构。它还会应用某些样式，使小屏设备上的元素与字体尺寸具有响应性。
 
 你可以在单独的文章中找到更多细节：[Mobile Responsive Scheduler](guides/touch-support.md).
 
-## 将文件导入 ES6/7 与 TypeScript 应用
+## 将文件导入 ES6/7 与 TypeScript 应用 {#import-files-into-es67-and-typescript-apps}
 
 使用以下命令导入文件：
 

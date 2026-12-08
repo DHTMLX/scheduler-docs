@@ -21,7 +21,7 @@ scheduler.formSection('description').setValue('abc');
 [Setzen/Abrufen von Werten der Lightbox-Steuerelemente](https://docs.dhtmlx.com/scheduler/samples/02_customization/22_opertions_with_lightbox.html)
 
 
-## Öffnen der Lightbox mit einem Klick
+## Öffnen der Lightbox mit einem Klick {#opening-the-lightbox-on-a-single-click}
 
 Es ist möglich, die vorhandene Lightbox mit einem einzigen Klick zu öffnen. Dazu verwenden Sie das [onClick](api/event/onclick.md) Event und die [showLightbox](api/method/showlightbox.md) Methode:
 
@@ -36,7 +36,7 @@ scheduler.attachEvent("onClick", function (id, e){
 
 Die Lightbox wird geöffnet, wenn der Benutzer mit der linken Maustaste auf das Ereignisfenster klickt. 
 
-## Überprüfung, ob die Lightbox geöffnet ist
+## Überprüfung, ob die Lightbox geöffnet ist {#checking-whether-the-lightbox-is-opened}
 
 Um zu prüfen, ob die Lightbox derzeit geöffnet oder geschlossen ist, verwenden Sie die **lightbox_id**-Eigenschaft des Statusobjekts, das durch die [getState](api/method/getstate.md) Methode zurückgegeben wird. 
 Wird die Lightbox geöffnet, gibt die Methode die ID des geöffneten Ereignisses zurück, andernfalls wird 'null' oder 'undefined' zurückgegeben:
@@ -49,7 +49,7 @@ if (scheduler.getState().lightbox_id){
 }
 ~~~
 
-## Zuordnung von Eigenschaften eines Ereignisobjekts zu den Lightbox-Abschnitten
+## Zuordnung von Eigenschaften eines Ereignisobjekts zu den Lightbox-Abschnitten {#mapping-properties-of-an-event-object-to-the-lightbox-sections}
 
 Um eine Eigenschaft eines Ereignisobjekts einem Lightbox-Abschnitt zuzuordnen, gehen Sie wie folgt vor:
 
@@ -86,7 +86,7 @@ scheduler.config.lightbox.sections=[
 
 Nur Ausnahmen sind die [time](guides/time.md)- und die [recurring](guides/recurring-events.md#recurring-lightbox)-Steuerelemente, die immer festen Eigenschaften zugeordnet sind (**event.start_date/event.end_date** und **event.rec_type/event.event_length/event.event_pid**) entsprechend.
 
-## Automatisches Enddatum im Time-Control
+## Automatisches Enddatum im Time-Control {#automatic-end-date-in-the-time-control}
 
 Um die anfängliche Dauer von Ereignissen festzulegen und das Enddatum automatisch anzupassen, verwenden Sie die Eigenschaften **event_duration** und **auto_end_date**:
 
@@ -190,7 +190,7 @@ Sobald die [full_day](api/config/full_day.md) Option aktiviert ist, wird das Kon
 [Full day events](https://docs.dhtmlx.com/scheduler/samples/02_customization/12_full_day_event.html)
 
 
-## Arten der Lightbox
+## Arten der Lightbox {#types-of-lightbox}
 
 Die Lightbox kann in einem von 2 Typen dargestellt werden:
 
@@ -302,7 +302,7 @@ scheduler.config.lightbox.sections= [
 
 Das <b>onchange</b>-Ereignis wird ausgelöst, wenn der Benutzer die ausgewählte Option des übergeordneten Abschnitts ändert. Die Optionen des untergeordneten Abschnitts ändern sich entsprechend. 
 
-## Dynamische Änderungen der Lightbox-Abschnitte
+## Dynamische Änderungen der Lightbox-Abschnitte {#dynamic-changing-of-the-lightbox-sections}
 
 Es besteht die Möglichkeit, die Lightbox-Abschnitte dynamisch zu ändern. Das bedeutet, dass die Abschnitte der Lightbox je nach konfigurierten Vorgaben ausgeblendet, blockiert oder angezeigt werden können.
 

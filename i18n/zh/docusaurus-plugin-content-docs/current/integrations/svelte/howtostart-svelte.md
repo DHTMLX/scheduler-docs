@@ -56,7 +56,7 @@ npm run dev
 ## 步骤 1. 安装包
 
 库的 PRO 版本可通过 **npm/yarn** 从我们的私有仓库获取。请按照
-[此说明](guides/installation.md#npmevaluationandproversions) 获取访问权限。
+[此说明](guides/installation.md#npm---evaluation-and-pro-versions) 获取访问权限。
 
 获得 Evaluation 版本后，使用以下命令安装:
 
@@ -73,7 +73,7 @@ yarn add @dhx/trial-scheduler
 ~~~
 
 另外，由于库的 zip 包结构为 **npm** 模块，您也可以
-[从本地文件夹安装](guides/installation.md#install-from-local-folder)。
+[从本地文件夹安装](guides/installation.md#installing-the-package-from-a-local-folder)。
 
 ## 步骤 2. 创建组件
 
@@ -114,13 +114,13 @@ import "@dhx/trial-scheduler/codebase/dhtmlxscheduler.css";
     onMount(() => {
         scheduler = Scheduler.getSchedulerInstance();
         scheduler.skin = "terrace";
-        scheduler.init(container, new Date(2023, 9, 6), "week");
+        scheduler.init(container, new Date(2027, 9, 6), "week");
 
         return () => scheduler.destructor();
     });
 </script>
 
-<div bind:this="{container}"></div>
+<div bind:this="{container}" style="width: 100%; height: 100vh;"></div>
 ~~~
 
 如需让 Scheduler 容器填满整个页面，请移除 ***src/*** 下 ***app.css*** 的默认样式，并添加:
@@ -158,14 +158,14 @@ body {
 export function getData() {
     const data = [
         {
-            start_date: "2024-06-10 6:00",
-            end_date: "2024-06-10 8:00",
+            start_date: "2027-06-10 6:00",
+            end_date: "2027-06-10 8:00",
             text: "Event 1",
             id: 1,
         },
         {
-            start_date: "2024-06-13 10:00",
-            end_date: "2024-06-13 18:00",
+            start_date: "2027-06-13 10:00",
+            end_date: "2027-06-13 18:00",
             text: "Event 2",
             id: 2,
         },
@@ -182,7 +182,7 @@ export function getData() {
   import { getData } from "./data.js";
 </script>
 
-<Scheduler data="{getData()}" />
+<Scheduler data={getData()} />
 ~~~
 
 在 ***Scheduler.svelte*** 内，使用该 prop 并通过 **scheduler.parse()** 加载数据:
@@ -190,7 +190,7 @@ export function getData() {
 ~~~js title="Scheduler.svelte"
 <script>
     import { onMount } from "svelte";
-    
+
     import { Scheduler } from "@dhx/trial-scheduler";
     import "@dhx/trial-scheduler/codebase/dhtmlxscheduler.css"
     export let data; /*!*/
@@ -200,7 +200,7 @@ export function getData() {
     onMount(() => {
         scheduler = Scheduler.getSchedulerInstance();
         scheduler.skin = "terrace"
-        scheduler.init(container, new Date(2024, 5, 10), "week");
+        scheduler.init(container, new Date(2027, 5, 10), "week");
 
         return () => scheduler.destructor();
     });
@@ -208,7 +208,7 @@ export function getData() {
     $: scheduler?.parse(data); /*!*/
 </script>
 
-<div bind:this="{container}"></div>
+<div bind:this="{container}" style="width: 100%; height: 100vh;"></div>
 ~~~
 
 重新加载应用后，Scheduler 中将显示事件:

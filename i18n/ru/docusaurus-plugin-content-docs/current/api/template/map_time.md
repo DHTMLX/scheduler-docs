@@ -39,7 +39,7 @@ scheduler.templates.map_time = function(start,end,ev){
 ### Details
 
 :::note
- Шаблон требует включения плагина [map_view](guides/extensions-list.md#mapview). 
+ Шаблон требует включения плагина [map_view](guides/extensions-list.md#map-view). 
 :::
 
 ### Related Guides

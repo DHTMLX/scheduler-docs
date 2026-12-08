@@ -34,7 +34,7 @@ scheduler.templates.marker_date = function(date){
 ### Details
 
 :::note
- 此模板仅在启用 [map_view](guides/extensions-list.md#mapview) 插件时有效。 
+ 此模板仅在启用 [map_view](guides/extensions-list.md#map-view) 插件时有效。 
 :::
 
 ### Related Guides

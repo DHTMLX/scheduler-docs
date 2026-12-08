@@ -40,7 +40,7 @@ Die Erweiterung bietet Ihnen folgende Konfigurationsoptionen:
 
 Wenn der Scheduler versucht, ein Ereignis mit einem nicht zulässigen Datum zu erstellen oder zu ändern, wird das Ereignis [onLimitViolation](api/event/onlimitviolation.md) generiert.
 
-## Wie blockiert man bestimmte Termine?
+## Wie blockiert man bestimmte Termine? {#how-to-block-certain-dates}
 
 Es gibt mehrere Methoden, mit denen Sie im Scheduler ein Limit festlegen können:
 
@@ -52,7 +52,7 @@ Es gibt mehrere Methoden, mit denen Sie im Scheduler ein Limit festlegen können
 [Blocking dates](https://docs.dhtmlx.com/scheduler/samples/03_extensions/25_advanced_limitation.html)
 
 
-## Wie markiert man bestimmte Termine?
+## Wie markiert man bestimmte Termine? {#how-to-mark-certain-dates}
 
 Es gibt zwei Methoden, die verwendet werden können, um die angegebenen Datum(e) zu markieren:
 
@@ -76,7 +76,7 @@ Es gibt mehrere Methoden, mit denen Sie die derzeit markierten/blokkierten Zeits
 [Handling the pointer highlighting](https://docs.dhtmlx.com/scheduler/samples/09_api/06_hightlight_and_single_click_create.html)
 
 
-## Blockierpriorität
+## Blockierpriorität {#blocking-priority}
 
 Wenn Sie die 'Blocking'-Methoden mehrmals aufrufen und verschiedene Bereiche blockieren, folgt die Blockierung dieser Priorität (von hoch nach niedrig):
 

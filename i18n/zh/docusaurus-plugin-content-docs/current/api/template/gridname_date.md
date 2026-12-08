@@ -38,7 +38,7 @@ scheduler.templates.grid_date = function(start, end){
 ### Details
 
 :::note
- 该模板仅在启用[grid_view](guides/extensions-list.md#gridview)插件时生效。 
+ 该模板仅在启用[grid_view](guides/extensions-list.md#grid-view)插件时生效。 
 :::
 
 ### Related Guides

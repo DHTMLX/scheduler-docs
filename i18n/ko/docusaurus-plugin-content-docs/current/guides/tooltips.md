@@ -64,7 +64,7 @@ scheduler.templates.tooltip_text = function(start,end,event) {
 - **setContent()**- 툴팁에 HTML 콘텐츠를 넣습니다. 매개변수:
     - **html** - (*string*) 툴팁의 HTML 콘텐츠 문자열
 
-### 메서드
+### 메서드 {#methods}
 
 DOM 요소 위에서 마우스를 hover 할 때 툴팁의 동작을 제어할 수 있는 여러 메서드가 있습니다.
 

@@ -80,7 +80,9 @@ sidebar_label: "皮肤自定义"
 
 
 
-所有变量都可以在包中的 **codebase/sources/LESS/src/themes/variables.less** 文件中找到。
+所有变量都可以在包中的 **codebase/sources/less/src/themes/variables.less** 文件中找到。您也可以在 Scheduler 标准版的 Github 仓库中查看：[https://github.com/DHTMLX/scheduler/blob/master/codebase/sources/less/src/themes/variables.less](https://github.com/DHTMLX/scheduler/blob/master/codebase/sources/less/src/themes/variables.less)。
+
+有关主要主题变量及其默认继承关系的简明参考，请参阅 [主题 CSS 变量](guides/theme-css-variables.md)。
 
 ## 如何自定义皮肤
 

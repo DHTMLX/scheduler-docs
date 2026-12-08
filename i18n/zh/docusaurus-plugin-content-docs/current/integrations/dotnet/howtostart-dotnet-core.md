@@ -1,4 +1,4 @@
-﻿---
+---
 title: "dhtmlxScheduler 与 ASP.NET Core"
 sidebar_label: "dhtmlxScheduler 与 ASP.NET Core"
 ---
@@ -9,14 +9,16 @@ sidebar_label: "dhtmlxScheduler 与 ASP.NET Core"
 
 您还可以参考其他服务端平台的教程:
 
-- [dhtmlxScheduler와 ASP.NET MVC](integrations/dotnet/howtostart-dotnet.md)
-- [dhtmlxScheduler와 Node.js](integrations/node/howtostart-nodejs.md)
-- [dhtmlxScheduler와 PHP](integrations/php/howtostart-plain-php.md)
-- [dhtmlxScheduler와 PHP:Slim](integrations/php/howtostart-php-slim4.md)
-- [dhtmlxScheduler와 PHP:Laravel 연동하기](integrations/php/howtostart-php-laravel.md)
-- [dhtmlxScheduler와 SalesForce LWC 통합하기](integrations/salesforce/howtostart-salesforce.md)
-- [dhtmlxScheduler와 Ruby on Rails 연동하기](integrations/other/howtostart-ruby.md)
-- [dhtmlxScheduler와 dhtmlxConnector 연동하기](integrations/other/howtostart-connector.md)
+- [dhtmlxScheduler 与 ASP.NET MVC](integrations/dotnet/howtostart-dotnet.md)
+- [dhtmlxScheduler 与 Blazor](integrations/dotnet/howtostart-blazor.md)
+- [dhtmlxScheduler 与 Node.js](integrations/node/howtostart-nodejs.md)
+- [dhtmlxScheduler 与 FastAPI](integrations/python/howtostart-fastapi.md)
+- [dhtmlxScheduler 与 PHP](integrations/php/howtostart-plain-php.md)
+- [dhtmlxScheduler 与 PHP:Slim](integrations/php/howtostart-php-slim4.md)
+- [dhtmlxScheduler 与 PHP:Laravel 集成](integrations/php/howtostart-php-laravel.md)
+- [dhtmlxScheduler 与 SalesForce LWC 集成](integrations/salesforce/howtostart-salesforce.md)
+- [dhtmlxScheduler 与 Ruby on Rails 集成](integrations/other/howtostart-ruby.md)
+- [dhtmlxScheduler 与 dhtmlxConnector 集成](integrations/other/howtostart-connector.md)
 
 数据库交互通过 [Entity Framework Core](https://learn.microsoft.com/en-us/ef/core/) 实现。示例基于 Visual Studio 2022 开发。
 
@@ -49,7 +51,7 @@ sidebar_label: "dhtmlxScheduler 与 ASP.NET Core"
 在该文件中，构建一个简单页面用于展示 scheduler。
 
 请注意，本例中 scheduler 文件通过 [CDN](guides/installation.md#cdn) 加载。如果您使用的是 Professional 版本，需要
-[手动将 scheduler 文件添加到项目](guides/installation.md#addingproeditionintoproject)。
+[手动将 scheduler 文件添加到项目](guides/installation.md#adding-pro-edition-into-project)。
 
 ~~~js title="index.html"
 <!DOCTYPE html>
@@ -68,7 +70,7 @@ sidebar_label: "dhtmlxScheduler 与 ASP.NET Core"
     </style>
 </head>
 <body>
-  <div id="scheduler_here" class="dhx_cal_container">
+  <div id="scheduler_here" class="dhx_cal_container" style='width:100%; height:100vh;'>
         <div class="dhx_cal_navline">
             <div class="dhx_cal_prev_button">&nbsp;</div>
             <div class="dhx_cal_next_button">&nbsp;</div>
@@ -82,7 +84,7 @@ sidebar_label: "dhtmlxScheduler 与 ASP.NET Core"
         <div class="dhx_cal_data"></div>
   </div>
     <script>
-        scheduler.init('scheduler_here', new Date(2019, 0, 20), "week");
+        scheduler.init('scheduler_here', new Date(2027, 0, 20), "week");
     </script>
 </body>
 </html>
@@ -90,7 +92,7 @@ sidebar_label: "dhtmlxScheduler 与 ASP.NET Core"
 
 然后，打开 **Program.cs**，配置应用以通过 *wwwroot* 文件夹启用静态文件，从而提供 **index.html** 页面。
 添加 `app.UseDefaultFiles()` 方法。
-更多细节可参考 [官方文档](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/static-files?view=aspnetcore-2.1&tabs=aspnetcore2x)。
+更多细节可参考 [官方文档](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/static-files?view=aspnetcore-9.0)。
 
 ~~~js title="Program.cs"
 var builder = WebApplication.CreateBuilder(args);
@@ -141,7 +143,7 @@ app.Run();
 
 接下来的步骤将指导您创建后端 API 并将 scheduler 连接到后端。
 
-## 步骤 3. 创建模型和数据库
+## 步骤 3. 创建模型和数据库 {#step-3-creating-models-and-database}
 
 首先定义数据模型。scheduler 的事件需要有类表示。由于 dhtmlxScheduler 使用了与 .NET 规范不同的[非标准属性名](guides/data-formats.md#json)，
 因此采用 [数据传输对象（DTO）](https://learn.microsoft.com/en-us/aspnet/web-api/overview/data/using-web-api-with-entity-framework/part-5) 模式。即:
@@ -242,20 +244,20 @@ namespace SchedulerApp.Models
                 new SchedulerEvent
                 {
                     Name = "Event 1",
-                    StartDate = new DateTime(2019, 1, 15, 2, 0, 0),
-                    EndDate = new DateTime(2019, 1, 15, 4, 0, 0)
+                    StartDate = new DateTime(2027, 1, 15, 2, 0, 0),
+                    EndDate = new DateTime(2027, 1, 15, 4, 0, 0)
                 },
                 new SchedulerEvent()
                 {
                     Name = "Event 2",
-                    StartDate = new DateTime(2019, 1, 17, 3, 0, 0),
-                    EndDate = new DateTime(2019, 1, 17, 6, 0, 0)
+                    StartDate = new DateTime(2027, 1, 17, 3, 0, 0),
+                    EndDate = new DateTime(2027, 1, 17, 6, 0, 0)
                 },
                 new SchedulerEvent()
                 {
                     Name = "Multiday event",
-                    StartDate = new DateTime(2019, 1, 15, 0, 0, 0),
-                    EndDate = new DateTime(2019, 1, 20, 0, 0, 0)
+                    StartDate = new DateTime(2027, 1, 15, 0, 0, 0),
+                    EndDate = new DateTime(2027, 1, 20, 0, 0, 0)
                 }
             };
 
@@ -270,7 +272,7 @@ namespace SchedulerApp.Models
 ### 注册数据库
 
 下一步是在 **Program.cs** 中注册数据库。在此之前，需要准备一个连接字符串。该字符串将保存在
-[应用程序设置的 JSON 文件中](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/configuration/?view=aspnetcore-2.1&tabs=basicconfiguration#configuration-by-environment)。
+[应用程序设置的 JSON 文件中](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/configuration/?view=aspnetcore-9.0)。
 如果你的项目是通过 `API` 模板创建的，那么该文件应该已存在于项目文件夹中。如果是使用 `Empty template` 创建的，则需要手动创建此文件。
 
 创建 *appsettings.json* 文件（如果已存在则直接打开），并添加数据库的连接字符串:
@@ -284,7 +286,7 @@ namespace SchedulerApp.Models
 ~~~
 
 之后，通过
-[依赖注入](https://learn.microsoft.com/en-us/aspnet/core/data/ef-rp/intro?view=aspnetcore-2.1&tabs=visual-studio)
+[依赖注入](https://learn.microsoft.com/en-us/aspnet/core/data/ef-rp/intro?view=aspnetcore-9.0&tabs=visual-studio)
 注册数据库上下文。
 
 在 **Program.cs** 文件中添加以下命名空间:
@@ -397,7 +399,7 @@ app.InitializeDatabase();
 
 至此，这部分内容完成；接下来，将关注 Scheduler 的实现。
 
-### 定义 DTO 与映射
+### 定义 DTO 与映射 {#define-dtos-and-mapping}
 
 现在需要为 Web API 定义 DTO 类。首先为 SchedulerEvent 定义 DTO 类。在 **Models** 文件夹下创建文件并定义 **WebAPIEvent.cs** 类:
 
@@ -481,7 +483,7 @@ namespace SchedulerApp.Controllers
                 .Select(e => (WebAPIEvent)e);
         }
 
-        // GET api/events/5.md
+        // GET api/events/5
         [HttpGet("{id}")]
         public SchedulerEvent? Get(int id)
         {
@@ -492,7 +494,7 @@ namespace SchedulerApp.Controllers
 
         // POST api/events
         [HttpPost]
-        public ObjectResult Post([FromForm] WebAPIEvent apiEvent)
+        public ObjectResult Post([FromBody] WebAPIEvent apiEvent)
         {
             var newEvent = (SchedulerEvent)apiEvent;
 
@@ -506,9 +508,9 @@ namespace SchedulerApp.Controllers
             });
         }
 
-        // PUT api/events/5.md
+        // PUT api/events/5
         [HttpPut("{id}")]
-        public ObjectResult? Put(int id, [FromForm] WebAPIEvent apiEvent)
+        public ObjectResult? Put(int id, [FromBody] WebAPIEvent apiEvent)
         {
             var updatedEvent = (SchedulerEvent)apiEvent;
             var dbEvent = _context.Events.Find(id);
@@ -527,7 +529,7 @@ namespace SchedulerApp.Controllers
             });
         }
 
-        // DELETE api/events/5.md
+        // DELETE api/events/5
         [HttpDelete("{id}")]
         public ObjectResult DeleteEvent(int id)
         {
@@ -554,22 +556,22 @@ Web API 准备好后，返回 HTML 页面并配置 scheduler 以与其配合使�
 
 ~~~js title="wwwroot/index.html"
 scheduler.config.date_format = "%Y-%m-%d %H:%i";
-scheduler.init("scheduler_here", new Date(2019, 0, 20), "week");
+scheduler.init("scheduler_here", new Date(2027, 0, 20), "week");
 
 // load data from backend
-scheduler.load("/api/events");
+scheduler.load("/api/events", "json");
 // connect backend to scheduler
-var dp = scheduler.createDataProcessor("/api/events");
-dp.init(scheduler);
-// set data exchange mode
-dp.setTransactionMode("REST");
+const dp = scheduler.createDataProcessor({
+    url: "/api/events",
+    mode: "REST-JSON"
+});
 ~~~
 
 现在一切就绪。运行应用程序后，将显示一个功能完整的 Scheduler。
 
 ![Scheduler CRUD](/img/howtostart_dotnetcore_webapi.png)
 
-## 动态加载
+## 动态加载 {#dynamic-loading}
 
 目前，每次 scheduler 调用 `GET` 操作时，都会获取整个事件表。虽然一开始这样没问题，但随着应用使用时间变长，传输的数据量会显著增加。
 实现动态加载后，scheduler 只会获取所需范围内的事件。
@@ -597,7 +599,7 @@ public IEnumerable<WebAPIEvent> Get([FromQuery] DateTime from, [FromQuery] DateT
 }
 ~~~
 
-## 循环事件
+## 循环事件 {#recurring-events}
 
 如果需要支持循环事件（例如"每天重复事件"），只需在 scheduler 页面启用相应扩展:
 
@@ -609,7 +611,238 @@ scheduler.plugins({
 
 ### 更新模型
 
-模型需要更新以正确处理重复事件的信息:
+我们还需要更新模型，以便存储重复信息:
+
+~~~js title="Models/SchedulerEvent.cs"
+using System.ComponentModel.DataAnnotations.Schema;
+using System.ComponentModel.DataAnnotations;
+
+namespace SchedulerApp.Models
+{
+    public class SchedulerEvent
+    {
+        [Key]
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+        public int Id { get; set; }
+        public string? Name { get; set; }
+        public DateTime StartDate { get; set; }
+        public DateTime EndDate { get; set; }
+        public int? Duration { get; set; } /*!*/
+        public string? Rrule { get; set; } /*!*/
+        public string? RecurringEventId { get; set; } /*!*/
+        public string? OriginalStart { get; set; } /*!*/
+        public bool? Deleted { get; set; } /*!*/
+    }
+}
+~~~
+
+同样，数据传输对象也需要更新:
+
+~~~js title="Models/WebAPIEvent.cs"
+using System;
+using System.Text.Json.Serialization;
+
+namespace SchedulerApp.Models
+{
+    public class WebAPIEvent
+    {
+        [JsonPropertyName("id")]
+        public int id { get; set; }
+        public string? text { get; set; }
+        public string? start_date { get; set; }
+        public string? end_date { get; set; }
+        public int? duration { get; set; } /*!*/
+        public string? rrule { get; set; } /*!*/
+        public string? recurring_event_id { get; set; } /*!*/
+        public string? original_start { get; set; } /*!*/
+        public bool? deleted { get; set; } /*!*/
+
+        public static explicit operator WebAPIEvent(SchedulerEvent ev)
+        {
+            return new WebAPIEvent
+            {
+                id = ev.Id,
+                text = ev.Name,
+                start_date = ev.StartDate.ToString("yyyy-MM-dd HH:mm"),
+                end_date = ev.EndDate.ToString("yyyy-MM-dd HH:mm"),
+                duration = ev.Duration, /*!*/
+                rrule = ev.Rrule, /*!*/
+                recurring_event_id = ev.RecurringEventId, /*!*/
+                original_start = ev.OriginalStart, /*!*/
+                deleted = ev.Deleted /*!*/
+            };
+        }
+
+        public static explicit operator SchedulerEvent(WebAPIEvent ev)
+        {
+            return new SchedulerEvent
+            {
+                Id = ev.id,
+                Name = ev.text,
+                StartDate = ev.start_date != null ? DateTime.Parse(ev.start_date,
+                  System.Globalization.CultureInfo.InvariantCulture) : new DateTime(),
+                EndDate = ev.end_date != null ? DateTime.Parse(ev.end_date,
+                  System.Globalization.CultureInfo.InvariantCulture) : new DateTime(),
+                Duration = ev.duration, /*!*/
+                Rrule = ev.rrule, /*!*/
+                RecurringEventId = ev.recurring_event_id, /*!*/
+                OriginalStart = ev.original_start, /*!*/
+                Deleted = ev.deleted /*!*/
+            };
+        }
+    }
+}
+~~~
+
+:::note
+如果数据库没有应用对 Scheduler 事件所做的更改，需要删除数据库，以便在下次运行项目时应用这些更改。
+:::
+
+此外，以下是支持重复事件的更新版 `[dbo].SchedulerEvents` 表:
+
+~~~sql
+[dbo].SchedulerEvents
+(
+    [Id] INT NOT NULL IDENTITY(1,1) PRIMARY KEY,
+    [Name] NVARCHAR(MAX) NULL,
+    [StartDate] DATETIME2 NULL,
+    [EndDate] DATETIME2 NULL,
+    [Duration] INT NULL,
+    [Rrule] NVARCHAR(MAX) NULL,
+    [OriginalStart] NVARCHAR(MAX) NULL,
+    [RecurringEventId] NVARCHAR(MAX) NULL,
+    [Deleted] BIT NULL
+)
+~~~
+
+### 更新 API 控制器
+
+最后，需要修改 PUT/POST/DELETE 操作，以便[处理重复事件的特殊规则](guides/recurring-events.md#editingdeleting-a-certain-occurrence-in-the-series)。
+首先看 `POST` 操作。对于重复系列中某个特定实例的删除，需要创建一条新的数据库记录，客户端会为此调用 `insert` 操作:
+
+~~~js title="Controllers/EventsController.cs"
+// POST api/events
+[HttpPost]
+public ObjectResult Post([FromBody] WebAPIEvent apiEvent)
+{
+    var newEvent = (SchedulerEvent)apiEvent;
+    var action = "inserted";
+    if (apiEvent.deleted == true) /*!*/
+    {
+        // delete a single occurrence from a recurring series
+        action = "deleted"; /*!*/
+    }
+    _context.Events.Add(newEvent);
+    _context.SaveChanges();
+
+    return Ok(new
+    {
+        tid = newEvent.Id,
+        action
+    });
+}
+~~~
+
+在 `PUT` 操作中需要更新模型的所有属性。此外，还需处理另一种特殊情况：修改重复系列时，必须删除该系列的所有已修改实例:
+
+~~~js title="Controllers/EventsController.cs"
+// PUT api/events/5
+[HttpPut("{id}")]
+public ObjectResult? Put(int id, [FromBody] WebAPIEvent apiEvent)
+{
+    var updatedEvent = (SchedulerEvent)apiEvent;
+    var dbEvent = _context.Events.Find(id);
+    if (dbEvent == null)
+    {
+        return null;
+    }
+    dbEvent.Name = updatedEvent.Name;
+    dbEvent.StartDate = updatedEvent.StartDate;
+    dbEvent.EndDate = updatedEvent.EndDate;
+    dbEvent.Duration = updatedEvent.Duration; /*!*/
+    dbEvent.Rrule = updatedEvent.Rrule; /*!*/
+    dbEvent.RecurringEventId = updatedEvent.RecurringEventId; /*!*/
+    dbEvent.OriginalStart = updatedEvent.OriginalStart; /*!*/
+
+    if (!string.IsNullOrEmpty(dbEvent.Rrule) && dbEvent.RecurringEventId == null) /*!*/
+    {
+        // all modified occurrences must be deleted when we update a recurring series
+        // https://docs.dhtmlx.com/scheduler/server_integration.html#savingrecurringevents
+        var eventsToDelete = _context.Events
+            .Where(e => !string.IsNullOrEmpty(e.RecurringEventId)
+                && e.RecurringEventId == dbEvent.Id.ToString())
+            .ToList();
+        _context.Events.RemoveRange(eventsToDelete);
+    }
+    _context.SaveChanges();
+
+    return Ok(new
+    {
+        action = "updated"
+    });
+}
+~~~
+
+最后是 `DELETE` 操作，需要检查两种特殊情况:
+
+- 如果要删除的事件是重复系列的已修改实例，不应直接删除，而应更新该记录并将其标记为 `deleted`。
+- 如果用户删除整个重复系列，还需删除该系列的所有已修改实例。
+
+~~~js title="Controllers/EventsController.cs"
+// DELETE api/events/5
+[HttpDelete("{id}")]
+public ObjectResult DeleteEvent(int id)
+{
+    var dbEvent = _context.Events.Find(id);
+    if (dbEvent != null)
+    {
+        if (dbEvent.RecurringEventId != null) /*!*/
+        {
+            // deleting a modified occurrence from a recurring series.
+            // An event with a recurring_event_id value should be marked
+            // with .deleted = true instead of being deleted.
+            dbEvent.Deleted = true; /*!*/
+        }
+        else
+        {
+            if (dbEvent.Rrule != null) /*!*/
+            {
+                // if a recurring series was deleted, delete all modified occurrences of the series
+                var eventsToDelete = _context.Events
+                    .Where(e => !string.IsNullOrEmpty(e.RecurringEventId)
+                        && e.RecurringEventId == dbEvent.Id.ToString())
+                    .ToList();
+                _context.Events.RemoveRange(eventsToDelete);
+            }
+            _context.Events.Remove(dbEvent);
+        }
+        _context.SaveChanges();
+    }
+
+    return Ok(new
+    {
+        action = "deleted"
+    });
+}
+~~~
+
+### 循环事件（旧版，7.1 之前）
+
+:::note
+以下方法适用于以旧版 7.1 之前格式（`event_pid`、`rec_type`、`event_length`）存储的事件。仅当您仍在维护使用这些字段的数据时才需要使用；新项目应使用上文介绍的基于 rrule 的引擎。背景信息请参阅[迁移指南](migration.md#new-engine-for-recurring-events)和[旧版循环事件指南](guides/recurring-events-legacy.md)。
+:::
+
+要继续使用旧版引擎，请启用 `recurring_legacy` 插件，而不是 `recurring`:
+
+~~~js
+scheduler.plugins({
+    recurring_legacy: true
+});
+~~~
+
+#### 更新模型
+
+旧版引擎将重复信息存储在三列中 - `event_pid`、`rec_type`、`event_length`:
 
 ~~~js title="Models/SchedulerEvent.cs"
 using System;
@@ -674,7 +907,6 @@ namespace SchedulerApp.Models
                   System.Globalization.CultureInfo.InvariantCulture) : new DateTime(),
                 EndDate = ev.end_date != null ? DateTime.Parse(ev.end_date,
                   System.Globalization.CultureInfo.InvariantCulture) : new DateTime(),
-    ///
                 EventPID = ev.event_pid != null ? ev.event_pid.Value : 0, 
                 EventLength = ev.event_length != null ? ev.event_length.Value : 0,
                 RecType = ev.rec_type
@@ -684,11 +916,11 @@ namespace SchedulerApp.Models
 }
 ~~~
 
-### 更新 API 控制器
+#### 更新 API 控制器
 
-PUT、POST 和 DELETE 操作需要调整，以正确管理与重复事件相关的特殊情况，详细说明请见 [handling recurring events](guides/recurring-events.md#editingdeletingacertainoccurrenceintheseries)。
+旧版的 POST/PUT/DELETE 操作思路相同，但依据 `rec_type` 和 `event_pid` 判断。
 
-首先是 `POST` 操作。当需要从重复系列中删除单个事件时，需要添加一条新的数据库记录。在这种情况下，客户端会调用 `insert` 操作:
+首先是 `POST` 操作：重复系列中被删除的实例会以 `rec_type == "none"` 的新记录形式创建:
 
 ~~~js title="Controllers/EventsController.cs"
 // POST api/events
@@ -715,10 +947,10 @@ public ObjectResult Post([FromForm] WebAPIEvent apiEvent)
 }
 ~~~
 
-对于 `PUT` 操作，重要的是要更新所有模型属性。此外，当修改重复事件系列时，必须删除该系列的所有已修改事件:
+在 `PUT` 操作中需要更新模型的所有属性。修改重复系列时，必须删除该系列所有已修改的实例:
 
 ~~~js title="Controllers/EventsController.cs"
-// PUT api/events/5.md
+// PUT api/events/5
 [HttpPut("{id}")]
 public ObjectResult? Put(int id, [FromForm] WebAPIEvent apiEvent)
 {
@@ -808,9 +1040,9 @@ public ObjectResult DeleteEvent(int id)
 
 该库可在 [GitHub](https://github.com/DHTMLX/scheduler-recurring-events-dotnet) 获取。
 
-## 错误处理
+## 错误处理 {#error-handling}
 
-为了有效管理错误，应创建一个中间件类。该中间件用于捕获运行时异常并对响应进行格式化。创建完成后，需要将其添加到应用的请求管道中。步骤如下:
+为了有效管理错误，应创建一个[中间件类](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/startup?view=aspnetcore-9.0)。该中间件用于捕获运行时异常并对响应进行格式化。创建完成后，需要将其添加到应用的请求管道中。步骤如下:
 
 1. 在项目文件夹中创建一个中间件类（可使用模板）。
 
@@ -870,7 +1102,7 @@ using SchedulerApp;
 app.UseSchedulerErrorMiddleware();
 ~~~
 
-## 应用安全
+## 应用安全 {#application-security}
 
 Scheduler 本身不提供对 SQL 注入、XSS 或 CSRF 等常见安全威胁的内置防护。确保应用安全是后端开发者的责任。详细内容可参考[专门的文章](guides/app-security.md)。
 
@@ -897,11 +1129,11 @@ public static explicit operator WebAPIEvent(SchedulerEvent ev)
 
 ## 故障排查
 
-如果已经完成了 Scheduler 与 ASP.NET Core 的集成步骤，但页面上未能正确渲染事件，请参阅 [백엔드 통합 문제 해결](guides/troubleshooting.md) 文章，了解常见问题的诊断和解决方法。
+如果已经完成了 Scheduler 与 ASP.NET Core 的集成步骤，但页面上未能正确渲染事件，请参阅 [后端集成问题排查](guides/troubleshooting.md) 文章，了解常见问题的诊断和解决方法。
 
 ## 后续步骤
 
 至此，Scheduler 应已可以正常运行。完整源码可在 [GitHub](https://github.com/DHTMLX/scheduler-howto-dotnet-core) 获取，方便克隆或下载以支持您的项目开发。
 
-更多资源包括 [Scheduler 各项功能的指南](/guides/) 以及 [与其他后端框架集成的教程](/integrations/howtostart-guides/)。
+更多资源包括 [Scheduler 各项功能的指南](/guides/) 以及 [与其他后端框架集成的教程](integrations/howtostart-guides.md)。
 

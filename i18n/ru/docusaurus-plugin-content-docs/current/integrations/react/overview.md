@@ -7,22 +7,24 @@ description: "Обзор обёртки React Scheduler, режимы привя
 # React Scheduler
 
 :::note
-React Scheduler доступен по лицензиям [Commercial, Enterprise и Ultimate].
+React Scheduler доступен по лицензиям [Commercial, Enterprise и Ultimate](https://dhtmlx.com/docs/products/licenses.shtml)
 Если вы используете Individuals или GPL-версии Scheduler, используйте [dhtmlxScheduler with React](integrations/react/js-scheduler-react.md).
 :::
 
 ## Обзор
 
-DHTMLX React Scheduler — официальный обёртка для DHTMLX Scheduler на React. Он предоставляет декларативный API для рендеринга и настройки Scheduler, при этом по‑прежнему обеспечивает доступ к встроенному экземпляру Scheduler, когда нужен более тонкий контроль.
+DHTMLX React Scheduler — официальная обёртка для DHTMLX Scheduler на React. Он предоставляет декларативный API для рендеринга и настройки Scheduler, при этом по‑прежнему обеспечивает доступ к встроенному экземпляру Scheduler, когда нужен более тонкий контроль.
 
 **Ключевые особенности:**
 
 - передавайте `events`, `view` и `date` как пропсы
+- включайте расширения через пропс `plugins` (`recurring`, `collision`, `timeline`, `units`, `tooltip`, ...)
+- переключайте скин через пропс `theme` (`"terrace"`, `"dark"`, `"material"`, `"flat"`, `"contrast_black"`, `"contrast_white"`)
 - настраивайте поведение через `config` и `templates`
 - обрабатывайте изменения пользователя через `data.save` или `data.batchSave`
 - используйте `ref` для прямого доступа к методам API Scheduler
 
-Если вы новичок в DHTMLX Scheduler, смотрите документацию DHTMLX Scheduler [документацию DHTMLX Scheduler](/guides/) для обзора возможностей.
+Если вы новичок в DHTMLX Scheduler, смотрите [документацию DHTMLX Scheduler](/guides/) для обзора возможностей.
 
 ## Установка и доступ к npm
 
@@ -42,6 +44,7 @@ import ReactScheduler, {
   type Event,
   type ReactSchedulerRef,
   type SchedulerConfig,
+  type SchedulerPlugins,
   type SchedulerTemplates,
 } from "@dhtmlx/trial-react-scheduler";
 import "@dhtmlx/trial-react-scheduler/dist/react-scheduler.css";
@@ -75,6 +78,14 @@ export default function BasicSchedulerDemo() {
     []
   );
 
+  const plugins: SchedulerPlugins = useMemo(
+    () => ({
+      tooltip: true,
+      quick_info: true,
+    }),
+    []
+  );
+
   return (
     <div style={{ height: "100vh" }}>
       <ReactScheduler
@@ -84,8 +95,53 @@ export default function BasicSchedulerDemo() {
         date={new Date("2025-12-08T00:00:00Z")}
         templates={templates}
         config={config}
+        plugins={plugins}
+        theme="terrace"
       />
     </div>
+  );
+}
+```
+
+### Включение плагинов
+
+Расширения, такие как повторяющиеся события, проверка коллизий, представления timeline и units, подсказки (tooltip) и быстрый просмотр (quick info), активируются через пропс `plugins`:
+
+```tsx
+import ReactScheduler, { type SchedulerPlugins } from "@dhtmlx/trial-react-scheduler";
+
+const plugins: SchedulerPlugins = {
+  recurring: true,
+  collision: true,
+  tooltip: true,
+};
+
+<ReactScheduler events={events} plugins={plugins} />;
+```
+
+Общие ключи включают функции (`recurring`, `collision`, `limit`, `readonly`, `tooltip`, `quick_info`, `multiselect`, `drag_between`, `all_timed`, `active_links`, `container_autoresize`, `key_nav`, `editors`) и представления (`agenda_view`, `daytimeline`, `grid_view`, `map_view`, `minical`, `timeline`, `treetimeline`, `units`, `week_agenda`, `year_view`).
+
+:::note
+В React-обёртке настраивайте плагины через **пропс** `plugins`. Метод экземпляра ядра `scheduler.plugins({...})` по-прежнему доступен через ref и полностью поддерживается, но форма с пропсом удобнее и требует меньше кода.
+:::
+
+### Переключение скина
+
+Передавайте активный скин через пропс `theme`. Доступные значения: `"terrace"` (по умолчанию), `"dark"`, `"material"`, `"flat"`, `"contrast_black"`, `"contrast_white"`.
+
+```tsx
+import { useState } from "react";
+
+export default function ThemedScheduler({ events }: { events: any[] }) {
+  const [theme, setTheme] = useState<string>("terrace");
+
+  return (
+    <>
+      <button onClick={() => setTheme((t) => (t === "dark" ? "terrace" : "dark"))}>
+        Toggle theme
+      </button>
+      <ReactScheduler events={events} theme={theme} />
+    </>
   );
 }
 ```
@@ -361,7 +417,7 @@ export default function BasicInitDemo() {
 |---|---|---|
 | `origin` | `"lightbox" \| "dnd"` | Было ли действие инициировано из Lightbox или перетаскиванием |
 | `occurrence` | `any` | Конкретное вхождение, которое редактируется |
-| `series` | `any` | Родительская повторяющаяся задача |
+| `series` | `any` | Родительское повторяющееся событие |
 | `labels` | `object` | Локализованные подписи: `title`, `ok`, `cancel`, `occurrence`, `following`, `series` |
 | `options` | `string[]` | Доступные варианты, например `["occurrence", "following", "series"]` |
 

@@ -15,7 +15,7 @@ dhtmlxScheduler 包含若干扩展，为标准行为添加额外功能。
 如果你使用的是 dhtmlxScheduler 5.3 及更早版本，请查阅 [迁移文章](migration.md#53---60)。
 :::
 
-## Active Links
+## Active Links {#active-links}
 
 将 Month（月视图）和 Week（周视图）中的日期数字显示为可点击的链接，点击后在指定的视图中打开相关日期。
 
@@ -81,7 +81,7 @@ scheduler.plugins({
 
 示例: [Controlling the number of events in a time slot](https://docs.dhtmlx.com/scheduler/samples/03_extensions/15_collision.html)
 
-## Container Autoresize
+## Container Autoresize {#container-autoresize}
 
 为调度器容器启用自动调整大小（内容适配容器尺寸）。
 
@@ -202,7 +202,7 @@ scheduler.plugins({
 
 示例: [Export to PDF/PNG](https://docs.dhtmlx.com/scheduler/samples/04_export/06_online_export.html)
 
-## Grid View
+## Grid View {#grid-view}
 
 :::info
 此扩展仅在 PRO 版本可用
@@ -288,7 +288,7 @@ scheduler.plugins({
 示例: [Limiting dates for creating events](https://docs.dhtmlx.com/scheduler/samples/03_extensions/16_limitation.html)
 
 
-## Map View
+## Map View {#map-view}
 
 Map 视图的代码文件。
 
@@ -305,7 +305,7 @@ scheduler.plugins({
 示例: [Map view](https://docs.dhtmlx.com/scheduler/samples/03_extensions/19_map_view.html)
 
 
-## Mini Calendar (Date Picker)
+## Mini Calendar (Date Picker) {#mini-calendar-date-picker}
 
 一个用于迷你日历的插件。
 
@@ -317,7 +317,7 @@ scheduler.plugins({
 
 #### 相关资源
 
-文章: [Mini Calendar (Date Picker)](guides/minicalendar.md), [Time and Date](guides/time.md#mini-calendar-in-the-lightbox)
+文章: [Mini Calendar (Date Picker)](guides/minicalendar.md), [Time and Date](guides/time.md#minicalendarinthelightbox)
 
 示例: [Mini calendar in the scheduler header](https://docs.dhtmlx.com/scheduler/samples/05_calendar/01_select.html)
 
@@ -405,7 +405,7 @@ scheduler.plugins({
 - [Export to PDF (version 4.1+)](export/pdf.md)
 
 
-## Quick Info
+## Quick Info {#quick-info}
 
 提供一个包含事件详情的弹出框。
 
@@ -590,7 +590,7 @@ scheduler.plugins({
 示例: [Saving the scheduler state in URL](https://docs.dhtmlx.com/scheduler/samples/03_extensions/10_url_date_plugin.html)
 
 
-## Week Agenda
+## Week Agenda {#week-agenda}
 
 :::info
 此扩展仅在 PRO 版本可用

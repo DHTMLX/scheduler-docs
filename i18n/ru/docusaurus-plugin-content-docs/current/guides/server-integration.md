@@ -182,7 +182,7 @@ const dp = scheduler.createDataProcessor({
   </tr>
 </table>
 
-#### Режим REST-JSON
+#### Режим REST-JSON {#rest-json-mode}
 
 Чтобы использовать режим REST-JSON, установите свойство `mode` объекта конфигурации [createDataProcessor](api/method/createdataprocessor.md) в значение "REST-JSON":
 ~~~js
@@ -264,7 +264,7 @@ const dp = scheduler.createDataProcessor({
   </tr>
 </table>
 
-#### Режим JSON
+#### Режим JSON {#json-mode}
 
 Чтобы использовать режим JSON, установите свойство `mode` объекта конфигурации [createDataProcessor](api/method/createdataprocessor.md) в значение "JSON":
 
@@ -326,7 +326,7 @@ const dp = scheduler.createDataProcessor({
   </tr>
 </table>
 
-### Параметры запроса
+### Параметры запроса {#request-parameters}
 
 Запросы на создание/обновление/удаление содержат все публичные свойства клиентского объекта события:
 
@@ -353,7 +353,7 @@ const dp = scheduler.createDataProcessor({
 
 ## Повторяющиеся события {#recurringevents}
 
-Повторяющиеся события сохраняются в базе данных как записи, которые включают все [поля обычного события](guides/loading-data.md#dataproperties), а также ряд дополнительных полей: **rrule**, **duration**, **recurring_event_id**, **original_start** и **deleted**.
+Повторяющиеся события сохраняются в базе данных как записи, которые включают все [поля обычного события](guides/loading-data.md#data-properties), а также ряд дополнительных полей: **rrule**, **duration**, **recurring_event_id**, **original_start** и **deleted**.
 
 Подробнее об этом можно узнать в статье [Recurring Events](guides/recurring-events.md).
 
@@ -368,7 +368,7 @@ const dp = scheduler.createDataProcessor({
   - если **event.recurring_event_id** не пустое, событие должно быть обновлено с **event.deleted = true** вместо удаления
 
 :::note
-Подробный пример редактирования и удаления повторяющихся событий вы можете найти в [соответствующем разделе статьи Recurring Events](guides/recurring-events.md#editingdeletingacertainoccurrenceintheseries).
+Подробный пример редактирования и удаления повторяющихся событий вы можете найти в [соответствующем разделе статьи Recurring Events](guides/recurring-events.md#editingdeleting-a-certain-occurrence-in-the-series).
 :::
 
 

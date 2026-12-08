@@ -70,10 +70,10 @@ sidebar_label: "数据格式示例"
 ]
 ~~~
 
-## 带集合的 JSON 
+## 带集合的 JSON {#json-with-collections}
 
 当你需要包含额外的数据集合时，这种格式非常有用。
-例如，在从服务器加载时间线和单元部分时可以使用，如[从服务器加载 Timeline 和 Units 部分](guides/loading-data.md#loadingdatawithtimelineandunitssectionsfromtheserver)所述:
+例如，在从服务器加载时间线和单元部分时可以使用，如[从服务器加载 Timeline 和 Units 部分](guides/loading-data.md#collections)所述:
 
 ~~~js
 { 

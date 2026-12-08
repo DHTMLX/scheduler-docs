@@ -27,7 +27,7 @@ scheduler.init('scheduler_here', new Date(2027,05,11), "week");
 ### Details
 
 :::note
- 该属性仅在启用 [map_view](guides/extensions-list.md#mapview) 插件时生效。 
+ 该属性仅在启用 [map_view](guides/extensions-list.md#map-view) 插件时生效。 
 :::
 
 **initial_zoom** 也可以在 [map_settings](api/config/map_settings.md) 配置对象中设置。

@@ -17,7 +17,7 @@ description: "导出多个调度器视图到PDF文档（适用于打印）"
 - `from` - (required) *Date* - 导出事件的起始日期
 - `to` - (required) *Date* - 导出事件的结束日期
 - `view` - (required) *string* - 要导出的视图名称
-- `path` - (required) *string* - 生成PDF的PHP文件路径（[详情](export/pdf.md#usingexportservices)）
+- `path` - (required) *string* - 生成PDF的PHP文件路径（[详情](export/pdf.md#using-export-services)）
 - `color` - (required) *string* - 导出时应用的配色方案
 
 ### Example
@@ -39,7 +39,7 @@ scheduler.toPDFRange(new Date(2027,0,1), new Date(2027, 1,1),'week',
 - **'color'** - 全彩打印（默认）
 - **'gray'** - 灰度打印
 - **'bw'** - 仅使用黑白色
-- **'custom'** - 启用自定义色彩映射，需要PHP编程支持（[详情](export/pdf.md#usingexportservices)）
+- **'custom'** - 启用自定义色彩映射，需要PHP编程支持（[详情](export/pdf.md#using-export-services)）
 - **'fullcolor'** - 保留导出时实际使用的背景色和文本色
 
 ### Related API

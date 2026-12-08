@@ -50,7 +50,7 @@ npm start
 ## Шаг 1. Установка пакета
 
 PRO-версии библиотеки доступны через **npm/yarn** из нашего приватного репозитория. Следуйте 
-[этой инструкции](guides/installation.md#npmevaluationandproversions), чтобы получить доступ.
+[этой инструкции](guides/installation.md#npm---evaluation-and-pro-versions), чтобы получить доступ.
 
 После получения Evaluation-версии установите её с помощью:
 

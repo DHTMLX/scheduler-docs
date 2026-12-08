@@ -66,14 +66,14 @@ function show_minical(){
 
 ![custom_minicalendar](/img/custom_minicalendar.png)
 
-**相关示例** [3rd party Mini Calendar in the header](https://snippet.dhtmlx.com/5/0dca14de9)
+**相关示例** [3rd party Mini Calendar in the header](https://snippet.dhtmlx.com/7rozjr08)
 
 在我们的示例中，我们将基于 [jQuery](https://jquery.com) 和 [Bootstrap Datepicker](https://bootstrap-datepicker.readthedocs.io/en/latest/) 添加一个迷你日历。如果你使用其他库，需要修改代码，但总体思路应保持不变：
 
 1. *在单击日历头部时显示日期选择器*
 
 首先，需要在调度程序头部定义迷你日历（或其他控件）的 DIV 容器。
-如果使用 [markup initialization method]，可以像下面这样做：
+如果使用 [标记初始化方式](guides/initialization.md#initializing-scheduler-via-markup)，可以像下面这样做：
 
 ~~~js
 <div id="scheduler_here" class="dhx_cal_container" style="width:100%; height:100%;">
@@ -348,7 +348,7 @@ scheduler.attachEvent("onViewChange", function (newMode , newDate){
 请注意，我们在代码示例中没有使用此处理程序，因为我们依赖调度程序内置的日期头，该头会自动更新。只有在 [隐藏默认日期头](guides/scheduler-markup.md#hiding-the-header-of-scheduler)，或需要在多个位置显示活动日期时，才需要使用这种代码。
 
 
-## 在灯箱中
+## 在灯箱中 {#in-the-lightbox}
 
 迷你日历（日期选择器）可以在灯箱中用于选择“开始”和“结束”日期。
 
@@ -423,11 +423,11 @@ const calendar = scheduler.renderCalendar({
 ## 模板与样式
 
 ### 模板
-要自定义在迷你日历（日期选择器）中显示的日期格式，您可以使用本文中列出的多种模板，详见文章 [Mini Calendar Templates]。 
+要自定义在迷你日历（日期选择器）中显示的日期格式，您可以使用本文中列出的多种模板，详见文章 [Mini Calendar Templates](guides/mini-calendar-templates.md)。 
 
 ~~~js
 scheduler.templates.calendar_month = scheduler.date.date_to_str("%M, %Y");
-scheduler.init('scheduler_here',new Date(2019,2,1),"day");
+scheduler.init('scheduler_here',new Date(2027,2,1),"day");
 ...
 const calendar = scheduler.renderCalendar({..});
 ~~~
@@ -488,7 +488,7 @@ const calendar = scheduler.renderCalendar({..});
 <script>
     const calendar = scheduler.renderCalendar({...});
      ...
-    scheduler.markCalendar(calendar, new Date(2019,3,1), "my_style");
+    scheduler.markCalendar(calendar, new Date(2027,3,1), "my_style");
 </script>
 ~~~
 
@@ -532,7 +532,7 @@ const calendar = scheduler.renderCalendar({..});
 </table>
 
 
-## 事件处理
+## 事件处理 {#event-handling}
 
 迷你日历提供用于常见用户操作的回调，例如切换可见月份、悬停在日期上以及点击日期。这些回调可以在配置对象的 `events` 属性中指定：
 

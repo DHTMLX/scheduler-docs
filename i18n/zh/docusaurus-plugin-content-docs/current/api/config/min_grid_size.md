@@ -25,7 +25,7 @@ scheduler.config.min_grid_size = 30;
 ### Details
 
 :::note
- 该设置仅在启用 [container_autoresize](guides/extensions-list.md#containerautoresize) 插件时生效。 
+ 该设置仅在启用 [container_autoresize](guides/extensions-list.md#container-autoresize) 插件时生效。 
 :::
 
 ### Related API
@@ -33,7 +33,7 @@ scheduler.config.min_grid_size = 30;
 - [min_map_size](api/config/min_map_size.md)
 
 ### Related Guides
-- [전체 확장 기능 목록](guides/extensions-list.md#containerautoresize)
+- [전체 확장 기능 목록](guides/extensions-list.md#container-autoresize)
 - [Grid View](views/grid.md)
 
 ### Change log

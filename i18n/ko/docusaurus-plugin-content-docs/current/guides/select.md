@@ -50,7 +50,7 @@ scheduler.locale.labels.section_select = "Alert";
 [라이트박스에서의 기본 선택 편집기](https://docs.dhtmlx.com/scheduler/samples/01_initialization_loading/08_options.html)
 
 
-## 속성
+## 속성 {#properties}
 
 다음 속성들은 주로 'select' 컨트롤에 대해 중요하고 일반적으로 설정됩니다(전체 목록은 [여기](api/config/lightbox.md)를 참조):
 
@@ -84,7 +84,7 @@ scheduler.locale.labels.section_select = "Alert";
 </table>
 
 
-## 데이터로 컨트롤 채우기
+## 데이터로 컨트롤 채우기 {#populating-the-control-with-data}
 
 일반적으로 Select 컨트롤의 값을 설정하려면 [options](api/config/lightbox.md) 매개변수를 사용해야 합니다:
 

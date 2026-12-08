@@ -32,4 +32,4 @@ scheduler.attachEvent("onBeforeQuickInfo", function(id) {
 Это событие можно отменить. Возвращайте false, чтобы отменить обработку по умолчанию.
 
 ### Related Guides
-- [Mobile Responsive Scheduler](guides/touch-support.md#quick-info-extension)
+- [Mobile Responsive Scheduler](guides/touch-support.md#quickinfoextension)

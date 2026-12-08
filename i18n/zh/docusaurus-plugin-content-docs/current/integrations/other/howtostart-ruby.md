@@ -9,14 +9,15 @@ sidebar_label: "dhtmlxScheduler 与 Ruby on Rails 集成"
 
 如果你使用的是其他技术，可以在下方找到其他集成选项:
 
-- [dhtmlxScheduler와 ASP.NET Core](integrations/dotnet/howtostart-dotnet-core.md)
-- [dhtmlxScheduler와 ASP.NET MVC](integrations/dotnet/howtostart-dotnet.md)
-- [dhtmlxScheduler와 Node.js](integrations/node/howtostart-nodejs.md)
-- [dhtmlxScheduler와 PHP](integrations/php/howtostart-plain-php.md)
-- [dhtmlxScheduler와 PHP:Slim](integrations/php/howtostart-php-slim4.md)
-- [dhtmlxScheduler와 PHP:Laravel 연동하기](integrations/php/howtostart-php-laravel.md)
-- [dhtmlxScheduler와 SalesForce LWC 통합하기](integrations/salesforce/howtostart-salesforce.md)
-- [dhtmlxScheduler와 dhtmlxConnector 연동하기](integrations/other/howtostart-connector.md)
+- [dhtmlxScheduler 与 ASP.NET Core](integrations/dotnet/howtostart-dotnet-core.md)
+- [dhtmlxScheduler 与 ASP.NET MVC](integrations/dotnet/howtostart-dotnet.md)
+- [dhtmlxScheduler 与 Node.js](integrations/node/howtostart-nodejs.md)
+- [dhtmlxScheduler 与 FastAPI](integrations/python/howtostart-fastapi.md)
+- [dhtmlxScheduler 与 PHP](integrations/php/howtostart-plain-php.md)
+- [dhtmlxScheduler 与 PHP:Slim](integrations/php/howtostart-php-slim4.md)
+- [dhtmlxScheduler 与 PHP:Laravel](integrations/php/howtostart-php-laravel.md)
+- [dhtmlxScheduler 与 SalesForce LWC](integrations/salesforce/howtostart-salesforce.md)
+- [dhtmlxScheduler 与 dhtmlxConnector](integrations/other/howtostart-connector.md)
 
 如果你的机器上已安装 Ruby on Rails，可以直接开始集成流程。否则，请按照[安装指南](https://guides.rubyonrails.org/getting_started.html#installing-rails)中的说明完成框架安装。
 
@@ -146,15 +147,15 @@ Rails.application.config.assets.precompile += %w( dhtmlxscheduler.js )
 接下来，为之前在[步骤 2](integrations/other/howtostart-ruby.md#step-2-creating-a-controller)创建的 "home" 控制器指定视图。打开 *app/views/home/index.html.erb*，添加 scheduler 的容器及初始化代码:
 
 ~~~html
-<div id="scheduler_here" class="dhx_cal_container">
+<div id="scheduler_here" class="dhx_cal_container" style='width:100%; height:800px;'>
     <div class="dhx_cal_navline">
         <div class="dhx_cal_prev_button">&nbsp;</div>
         <div class="dhx_cal_next_button">&nbsp;</div>
         <div class="dhx_cal_today_button"></div>
         <div class="dhx_cal_date"></div>
-        <div class="dhx_cal_tab" name="day_tab"></div>
-        <div class="dhx_cal_tab" name="week_tab"></div>
-        <div class="dhx_cal_tab" name="month_tab"></div>
+        <div class="dhx_cal_tab" name="day_tab" style="right:204px;"></div>
+        <div class="dhx_cal_tab" name="week_tab" style="right:140px;"></div>
+        <div class="dhx_cal_tab" name="month_tab" style="right:76px;"></div>
       </div>
       <div class="dhx_cal_header">
       </div>
@@ -162,7 +163,7 @@ Rails.application.config.assets.precompile += %w( dhtmlxscheduler.js )
       </div>
 </div>
 
-<script>    
+<script>
     scheduler.init("scheduler_here", new Date(2016,4,27), "week");
 </script>
 ~~~
@@ -183,7 +184,7 @@ Scheduler 需要和事件实体进行交互，因此需要为事件创建模型�
 rails generate model Event start_date:datetime end_date:datetime text:string
 ~~~
 
-你可以在[相关文档](guides/loading-data.md#dataproperties)中查阅 Event 对象所需属性及其说明。
+你可以在[相关文档](guides/loading-data.md#data-properties)中查阅 Event 对象所需属性及其说明。
 
 生成模型后，运行以下命令创建数据库:
 
@@ -451,9 +452,9 @@ recurring events on rails
 
 ## 故障排查
 
-如果完成上述步骤后 Scheduler 未显示事件，请查阅 [백엔드 통합 문제 해결](guides/troubleshooting.md) 文章。该文档提供了常见问题的排查建议。
+如果完成上述步骤后 Scheduler 未显示事件，请查阅 [后端集成问题排查](guides/troubleshooting.md) 文章。该文档提供了常见问题的排查建议。
 
 ## 后续步骤
 
-你可以查阅 [Scheduler 各项功能指南](/guides/)，或在 [[dhtmlxScheduler 시작하기](/integrations/howtostart-guides/)] 中了解如何将 Scheduler 集成到其他后端框架的教程。
+你可以查阅 [Scheduler 各项功能指南](/guides/)，或在 [如何开始使用 dhtmlxScheduler](integrations/howtostart-guides.md) 中了解如何将 Scheduler 集成到其他后端框架的教程。
 

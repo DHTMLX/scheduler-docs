@@ -37,9 +37,9 @@ scheduler.templates.quick_info_date = function(start, end, ev){
 ### Details
 
 :::note
- Шаблон работает только при включенном плагине [quick_info](guides/extensions-list.md#quickinfo). 
+ Шаблон работает только при включенном плагине [quick_info](guides/extensions-list.md#quick-info). 
 :::
 
 ### Related Guides
 - [Общие шаблоны](guides/common-templates.md#touch-support)
-- [Полный список расширений](guides/extensions-list.md#quickinfo)
+- [Полный список расширений](guides/extensions-list.md#quick-info)

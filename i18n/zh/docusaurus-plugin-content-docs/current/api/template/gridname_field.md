@@ -35,7 +35,7 @@ scheduler.templates.grid_field = function(field_name, event){
 ### Details
 
 :::note
- 该模板仅在启用 [grid_view](guides/extensions-list.md#gridview) 插件时生效。 
+ 该模板仅在启用 [grid_view](guides/extensions-list.md#grid-view) 插件时生效。 
 :::
 
 请注意，此模板不适用于 id='date'、id='start_date' 或 id='end_date' 的列。这些列使用 

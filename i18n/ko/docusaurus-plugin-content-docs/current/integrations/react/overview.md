@@ -18,6 +18,8 @@ DHTMLX React Scheduler는 DHTMLX Scheduler의 공식 React 래퍼입니다. 고�
 **주요 기능:**  
 
 - 프롭스로 `events`, `view`, 및 `date` 전달  
+- `plugins` 프롭을 통해 확장 기능 활성화 (`recurring`, `collision`, `timeline`, `units`, `tooltip`, ...)
+- `theme` 프롭을 통해 스킨 전환 (`"terrace"`, `"dark"`, `"material"`, `"flat"`, `"contrast_black"`, `"contrast_white"`)
 - `config` 및 `templates`로 동작을 커스터마이즈  
 - 사용자의 변경을 `data.save` 또는 `data.batchSave`를 통해 처리  
 - Scheduler API 메서드에 직접 접근하려면 `ref` 사용  
@@ -42,6 +44,7 @@ import ReactScheduler, {
   type Event,
   type ReactSchedulerRef,
   type SchedulerConfig,
+  type SchedulerPlugins,
   type SchedulerTemplates,
 } from "@dhtmlx/trial-react-scheduler";
 import "@dhtmlx/trial-react-scheduler/dist/react-scheduler.css";
@@ -75,6 +78,14 @@ export default function BasicSchedulerDemo() {
     []
   );
 
+  const plugins: SchedulerPlugins = useMemo(
+    () => ({
+      tooltip: true,
+      quick_info: true,
+    }),
+    []
+  );
+
   return (
     <div style={{ height: "100vh" }}>
       <ReactScheduler
@@ -84,8 +95,53 @@ export default function BasicSchedulerDemo() {
         date={new Date("2025-12-08T00:00:00Z")}
         templates={templates}
         config={config}
+        plugins={plugins}
+        theme="terrace"
       />
     </div>
+  );
+}
+```
+
+### 플러그인 활성화
+
+반복 일정, 충돌 검사, 타임라인 및 단위(units) 뷰, 툴팁, 빠른 정보(quick info)와 같은 확장 기능은 `plugins` 프롭을 통해 활성화합니다:
+
+```tsx
+import ReactScheduler, { type SchedulerPlugins } from "@dhtmlx/trial-react-scheduler";
+
+const plugins: SchedulerPlugins = {
+  recurring: true,
+  collision: true,
+  tooltip: true,
+};
+
+<ReactScheduler events={events} plugins={plugins} />;
+```
+
+자주 사용하는 키는 기능(`recurring`, `collision`, `limit`, `readonly`, `tooltip`, `quick_info`, `multiselect`, `drag_between`, `all_timed`, `active_links`, `container_autoresize`, `key_nav`, `editors`)과 뷰(`agenda_view`, `daytimeline`, `grid_view`, `map_view`, `minical`, `timeline`, `treetimeline`, `units`, `week_agenda`, `year_view`)입니다.
+
+:::note
+리액트 래퍼에서는 플러그인을 `plugins` **프롭**으로 구성합니다. 코어 `scheduler.plugins({...})` 인스턴스 메서드는 ref를 통해 여전히 사용할 수 있으며 완전히 지원되지만, 프롭 형식이 더 간결하고 코드가 적게 필요합니다.
+:::
+
+### 스킨 전환
+
+`theme` 프롭으로 활성 스킨을 지정합니다. 사용 가능한 값: `"terrace"`(기본값), `"dark"`, `"material"`, `"flat"`, `"contrast_black"`, `"contrast_white"`.
+
+```tsx
+import { useState } from "react";
+
+export default function ThemedScheduler({ events }: { events: any[] }) {
+  const [theme, setTheme] = useState<string>("terrace");
+
+  return (
+    <>
+      <button onClick={() => setTheme((t) => (t === "dark" ? "terrace" : "dark"))}>
+        Toggle theme
+      </button>
+      <ReactScheduler events={events} theme={theme} />
+    </>
   );
 }
 ```

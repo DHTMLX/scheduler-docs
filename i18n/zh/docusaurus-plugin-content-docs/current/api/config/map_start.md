@@ -31,7 +31,7 @@ scheduler.init('scheduler_here', new Date(2026, 0, 10), "map");
 ### Details
 
 :::note
- 此属性需要启用 [map_view](guides/extensions-list.md#mapview) 插件。 
+ 此属性需要启用 [map_view](guides/extensions-list.md#map-view) 插件。 
 :::
 
 ### Related API

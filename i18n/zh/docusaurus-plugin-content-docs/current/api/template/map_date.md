@@ -37,7 +37,7 @@ scheduler.templates.map_date = function(start, end) {
 ### Details
 
 :::note
- 该template仅在启用[map_view](guides/extensions-list.md#mapview)插件时有效。 
+ 该template仅在启用[map_view](guides/extensions-list.md#map-view)插件时有效。 
 :::
 
 ### Related Guides

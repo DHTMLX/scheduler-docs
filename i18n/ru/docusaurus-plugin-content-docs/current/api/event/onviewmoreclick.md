@@ -39,4 +39,4 @@ scheduler.attachEvent("onViewMoreClick", function(date){
 - [month_events_link](api/template/month_events_link.md)
 
 ### Related Guides
-- [Месячное представление](views/month.md#limiting-the-number-of-events-in-a-cell)
+- [Месячное представление](views/month.md#limitingthenumberofeventsinacell)

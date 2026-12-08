@@ -33,7 +33,7 @@ scheduler.templates.week_agenda_date = function(start, end){
 ### Details
 
 :::note
- Этот template работает только при включенном плагине [week_agenda](guides/extensions-list.md#weekagenda). 
+ Этот template работает только при включенном плагине [week_agenda](guides/extensions-list.md#week-agenda). 
 :::
 
 ### Related Guides

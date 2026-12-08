@@ -128,10 +128,10 @@ Jedes Ereignisobjekt sollte folgende Eigenschaften besitzen:
 - **text** - (*string*) Beschreibung des Ereignisses.
 
 ~~~js
-var events = [
-{id:1, text:"Meeting",   start_date:"2019-11-14 14:00",end_date:"2019-11-14 17:00"},
-{id:2, text:"Conference",start_date:"2019-11-13 12:00",end_date:"2019-11-13 19:00"},
-{id:3, text:"Interview", start_date:"2019-11-14 09:00",end_date:"2019-11-14 10:00"}
+const events = [
+{id:1, text:"Meeting",   start_date:"2027-11-14 14:00",end_date:"2027-11-14 17:00"},
+{id:2, text:"Conference",start_date:"2027-11-13 12:00",end_date:"2027-11-13 19:00"},
+{id:3, text:"Interview", start_date:"2027-11-14 09:00",end_date:"2027-11-14 10:00"}
 ];
 
 scheduler.parse(events);//Datenquelle und Format angeben
@@ -237,7 +237,7 @@ Um das Speichern zu ermöglichen, verwenden Sie [dataProcessor](/guides/server-i
 Die Nutzung von dataProcessor ist einfach: Initialisieren Sie ihn und verbinden Sie ihn mit dem Scheduler.
 
 ~~~js
-var dp = scheduler.createDataProcessor("data/connector.php");
+const dp = scheduler.createDataProcessor("data/connector.php");
 dp.init(scheduler);
 ~~~
 

@@ -50,7 +50,7 @@ Um den DHTMLX Scheduler hinzuzufügen, stoppen Sie zunächst die laufende App mi
 ## Schritt 1. Paketinstallation
 
 PRO-Versionen der Bibliothek sind per **npm/yarn** aus unserem privaten Repository verfügbar. Folgen Sie 
-[dieser Anleitung](/guides/installation.md#npmevaluationandproversions), um Zugriff zu erhalten.
+[dieser Anleitung](/guides/installation.md#npm---evaluation-and-pro-versions), um Zugriff zu erhalten.
 
 Sobald Sie die Evaluierungsversion haben, installieren Sie sie mit:
 
@@ -67,7 +67,7 @@ yarn add @dhx/trial-scheduler
 ~~~
 
 Alternativ, da das Zip-Paket der Bibliothek als **npm**-Modul strukturiert ist, können Sie es auch 
-[aus einem lokalen Ordner installieren](/guides/installation.md#installfromlocalfolder).
+[aus einem lokalen Ordner installieren](/guides/installation.md#installing-the-package-from-a-local-folder).
 
 ## Schritt 2. Komponentenerstellung
 

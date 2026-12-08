@@ -145,7 +145,7 @@ scheduler.config.lightbox.sections = [
 
 **text**, **start_date**, и **end_date** удалённых экземпляров также игнорируются, и значения этих полей не будут влиять на поведение Scheduler.
 
-## Редактирование/удаление конкретного экземпляра в серии
+## Редактирование/удаление конкретного экземпляра в серии {#editingdeleting-a-certain-occurrence-in-the-series}
 
 Существует возможность удалить или отредактировать конкретный экземпляр в серии.
 
@@ -171,7 +171,7 @@ scheduler.config.lightbox.sections = [
 :::
 
 
-## Пользовательское управление блоком recurring lightbox
+## Пользовательское управление блоком recurring lightbox {#custom-control-for-the-lightboxs-recurring-block}
 
 Начиная с версии 4.2, Scheduler позволяет задать собственный HTML для блока 'recurring' в lightbox.
 
@@ -494,7 +494,7 @@ scheduler.ext.recurring.confirm = (context) => {
 
 Функция должна вернуть `occurrence`, `following`, `series`, или `null` для отмены. Можно вернуть значение напрямую или как Promise.
 
-Для реализации на React смотрите документацию [React Scheduler](integrations/react/overview.md#customizing-the-recurrence-confirmation-modal).
+Для реализации на React смотрите документацию [React Scheduler](integrations/react/overview.md#customizingtherecurrenceconfirmationmodal).
 
 
 ## Устаревший формат повторяющихся событий

@@ -326,7 +326,7 @@ Die Anfragen und Antworten für das dynamische Laden sind wie folgt:
   </tr>
 </table>
 
-### Anfrage-Parameter
+### Anfrage-Parameter {#request-parameters}
 
 Create/Update/Delete-Anfragen beinhalten alle öffentlichen Eigenschaften des clientseitigen Event-Objekts:
 
@@ -353,9 +353,9 @@ Wenn Sie aus irgendeinem Grund die REST API nicht verwenden möchten, ist eine g
 
 ## Wiederkehrende Ereignisse {#recurringevents}
 
-Wiederkehrende Ereignisse werden in der Datenbank als Datensätze gespeichert, die alle [Felder eines regulären Ereignisses](guides/loading-data.md#dataproperties) sowie mehrere zusätzliche Felder enthalten: **rrule**, **duration**, **recurring_event_id**, **original_start** und **deleted**.
+Wiederkehrende Ereignisse werden in der Datenbank als Datensätze gespeichert, die alle [Felder eines regulären Ereignisses](guides/loading-data.md#data-properties) sowie mehrere zusätzliche Felder enthalten: **rrule**, **duration**, **recurring_event_id**, **original_start** und **deleted**.
 
-Weitere Details finden Sie im Artikel [Wiederkehrende Ereignisse](guides/recurring-events.md#serversideintegration).
+Weitere Details finden Sie im Artikel [Wiederkehrende Ereignisse](guides/recurring-events.md#server-side-logic).
 
 Neben diesen zusätzlichen Feldern benötigt der serverseitige Controller eine spezielle Logik:
 

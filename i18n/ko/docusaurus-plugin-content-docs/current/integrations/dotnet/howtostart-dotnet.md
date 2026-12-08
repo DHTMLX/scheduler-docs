@@ -5,12 +5,14 @@ sidebar_label: "dhtmlxScheduler와 ASP.NET MVC"
 
 # dhtmlxScheduler와 ASP.NET MVC
 
-이 가이드는 [ASP.NET](https://dotnet.microsoft.com/apps/aspnet)과 서버 측 REST API를 사용하여 Scheduler를 구축하는 과정을 단계별로 안내합니다.
+이 가이드는 [ASP.NET](https://dotnet.microsoft.com/en-us/apps/aspnet)과 서버 측 REST API를 사용하여 Scheduler를 구축하는 과정을 단계별로 안내합니다.
 
 Scheduler의 다른 서버 사이드 설정에 관심이 있다면 아래 튜토리얼도 참고하실 수 있습니다:
 
 - ["dhtmlxScheduler와 ASP.NET Core"](integrations/dotnet/howtostart-dotnet-core.md)
+- ["dhtmlxScheduler와 Blazor"](integrations/dotnet/howtostart-blazor.md)
 - ["dhtmlxScheduler와 Node.js"](integrations/node/howtostart-nodejs.md)
+- ["dhtmlxScheduler와 FastAPI"](integrations/python/howtostart-fastapi.md)
 - ["dhtmlxScheduler와 PHP"](integrations/php/howtostart-plain-php.md)
 - ["dhtmlxScheduler와 PHP:Slim"](integrations/php/howtostart-php-slim4.md)
 - ["dhtmlxScheduler와 PHP:Laravel 연동하기"](integrations/php/howtostart-php-laravel.md)
@@ -30,7 +32,7 @@ Visual Studio 2022를 실행하고 *새 프로젝트 만들기*를 선택하세�
 
 ![New project](/img/how_to_start_net_create_project.png)
 
-"ASP.NET Web Application"을 선택하고 이름을 *DHX.Scheduler.Web*으로 지정합니다. 템플릿이 보이지 않는 경우 [문제 해결](#문제-해결) 섹션을 참고하세요.
+"ASP.NET Web Application"을 선택하고 이름을 *DHX.Scheduler.Web*으로 지정합니다. 템플릿이 보이지 않는 경우 [문제 해결](#troubleshooting) 섹션을 참고하세요.
 
 ![New project](/img/how_to_start_net_project_template.png)
 
@@ -77,7 +79,7 @@ namespace DHX.Scheduler.Web.Controllers
 
 새로 생성된 뷰를 열고 아래 코드를 삽입합니다:
 
-~~~js title="Views/Home/Index.cshtml"
+~~~html title="Views/Home/Index.cshtml"
 @{
     Layout = null;
 }
@@ -94,21 +96,20 @@ namespace DHX.Scheduler.Web.Controllers
     <script>
         document.addEventListener("DOMContentLoaded", function(event) {
             // initializing scheduler
-            scheduler.init("scheduler_here", new Date(2022,0,15));
+            scheduler.init("scheduler_here", new Date(2027,0,15));
 
-            // initiating data loading
+            // load data from backend
             scheduler.load("/api/scheduler");
-            // initializing dataProcessor
-            var dp = scheduler.createDataProcessor("/api/scheduler");
-            // and attaching it to scheduler
-            dp.init(scheduler);
-            // setting the REST mode for dataProcessor
-            dp.setTransactionMode("REST");
+            // connect backend to scheduler
+            const dp = scheduler.createDataProcessor({
+                url: "/api/scheduler",
+                mode: "REST"
+            });
         });
     </script>
 </head>
 <body>
-  <div id="scheduler_here" class="dhx_cal_container">
+  <div id="scheduler_here" class="dhx_cal_container" style='width:100%; height:100vh;'>
         <div class="dhx_cal_navline">
             <div class="dhx_cal_prev_button">&nbsp;</div>
             <div class="dhx_cal_next_button">&nbsp;</div>
@@ -134,13 +135,13 @@ namespace DHX.Scheduler.Web.Controllers
 또한, ["/api/scheduler/"](guides/server-integration.md#technique) 경로의 RESTful API 백엔드와 통신하도록 scheduler를 구성합니다:
 
 ~~~js title="Views/Home/Index.cshtml"
+// load data from backend
 scheduler.load("/api/scheduler");
-// initializing dataProcessor
-var dp = scheduler.createDataProcessor("/api/scheduler");
-// and attaching it to scheduler
-dp.init(scheduler);
-// setting the REST mode for dataProcessor
-dp.setTransactionMode("REST");
+// connect backend to scheduler
+const dp = scheduler.createDataProcessor({
+    url: "/api/scheduler",
+    mode: "REST"
+});
 ~~~
 
 서버 측 구현은 이후에 진행합니다. 지금은 앱을 실행하면 Scheduler가 정상적으로 표시되는 것을 확인할 수 있습니다.
@@ -243,22 +244,22 @@ namespace DHX.Scheduler.Web.App_Start
                 {
                     Id = 1,
                     Text = "Event 1",
-                    StartDate = new DateTime(2022, 1, 11, 2, 0, 0),
-                    EndDate = new DateTime(2022, 1, 11, 4, 0, 0)
+                    StartDate = new DateTime(2027, 1, 11, 2, 0, 0),
+                    EndDate = new DateTime(2027, 1, 11, 4, 0, 0)
                 },
                 new SchedulerEvent()
                 {
                     Id = 2,
                     Text = "Event 2",
-                    StartDate = new DateTime(2022, 1, 14, 3, 0, 0),
-                    EndDate = new DateTime(2022, 1, 14, 6, 0, 0)
+                    StartDate = new DateTime(2027, 1, 14, 3, 0, 0),
+                    EndDate = new DateTime(2027, 1, 14, 6, 0, 0)
                 },
                 new SchedulerEvent()
                 {
                     Id = 3,
                     Text = "Multiday event",
-                    StartDate = new DateTime(2022, 1, 11, 0, 0, 0),
-                    EndDate = new DateTime(2022, 1, 16, 0, 0, 0)
+                    StartDate = new DateTime(2027, 1, 11, 0, 0, 0),
+                    EndDate = new DateTime(2027, 1, 16, 0, 0, 0)
                 }
             };
 
@@ -519,6 +520,219 @@ namespace DHX.Scheduler.Web.Models
         public string Text { get; set; }
         public DateTime StartDate { get; set; }
         public DateTime EndDate { get; set; }
+        public int? Duration { get; set; } /*!*/
+        public string Rrule { get; set; } /*!*/
+        public string RecurringEventId { get; set; } /*!*/
+        public string OriginalStart { get; set; } /*!*/
+        public bool? Deleted { get; set; } /*!*/
+    }
+}
+~~~
+
+DTO도 이에 맞게 업데이트해야 합니다:
+
+~~~js title="Models/WebAPIEvent.cs"
+using System;
+
+namespace DHX.Scheduler.Web.Models
+{
+    public class WebAPIEvent
+    {
+        public int id { get; set; }
+        public string text { get; set; }
+        public string start_date { get; set; }
+        public string end_date { get; set; }
+        public int? duration { get; set; } /*!*/
+        public string rrule { get; set; } /*!*/
+        public string recurring_event_id { get; set; } /*!*/
+        public string original_start { get; set; } /*!*/
+        public bool? deleted { get; set; } /*!*/
+
+        public static explicit operator WebAPIEvent(SchedulerEvent schedulerEvent)
+        {
+            return new WebAPIEvent
+            {
+                id = schedulerEvent.Id,
+                text = schedulerEvent.Text,
+                start_date = schedulerEvent.StartDate.ToString("yyyy-MM-dd HH:mm"),
+                end_date = schedulerEvent.EndDate.ToString("yyyy-MM-dd HH:mm"),
+                duration = schedulerEvent.Duration, /*!*/
+                rrule = schedulerEvent.Rrule, /*!*/
+                recurring_event_id = schedulerEvent.RecurringEventId, /*!*/
+                original_start = schedulerEvent.OriginalStart, /*!*/
+                deleted = schedulerEvent.Deleted /*!*/
+            };
+        }
+
+        public static explicit operator SchedulerEvent(WebAPIEvent schedulerEvent)
+        {
+            return new SchedulerEvent
+            {
+                Id = schedulerEvent.id,
+                Text = schedulerEvent.text,
+                StartDate = DateTime.Parse(
+                    schedulerEvent.start_date,
+                    System.Globalization.CultureInfo.InvariantCulture),
+                EndDate = DateTime.Parse(
+                    schedulerEvent.end_date,
+                    System.Globalization.CultureInfo.InvariantCulture),
+                Duration = schedulerEvent.duration, /*!*/
+                Rrule = schedulerEvent.rrule, /*!*/
+                RecurringEventId = schedulerEvent.recurring_event_id, /*!*/
+                OriginalStart = schedulerEvent.original_start, /*!*/
+                Deleted = schedulerEvent.deleted /*!*/
+            };
+        }
+    }
+}
+~~~
+
+:::note
+데이터베이스에 스케줄러 이벤트의 변경 사항이 적용되지 않는다면, 다음번 프로젝트 실행 시 변경 사항이 적용되도록 데이터베이스를 삭제해야 합니다.
+:::
+
+### API 컨트롤러 업데이트
+
+마지막으로, PUT/POST/DELETE 액션을 반복 이벤트에 대한 [특수 규칙](guides/recurring-events.md#editingdeleting-a-certain-occurrence-in-the-series)을 올바르게 지원하도록 조정해야 합니다.
+
+POST 액션부터 살펴보면, 반복 이벤트의 단일 반복을 삭제하는 특별한 경우를 처리합니다. 반복 시리즈에서 단일 반복을 삭제할 때는 새로운 데이터베이스 레코드가 생성되어야 하며, 클라이언트가 insert 액션을 트리거합니다:
+
+~~~js title="Controllers/SchedulerController.cs"
+// POST: api/scheduler/5
+[HttpPost]
+public IHttpActionResult CreateSchedulerEvent(WebAPIEvent webAPIEvent)
+{
+    var newSchedulerEvent = (SchedulerEvent)webAPIEvent;
+    var action = "inserted";
+    if (webAPIEvent.deleted == true) /*!*/
+    {
+        // delete a single occurrence from a recurring series
+        action = "deleted"; /*!*/
+    }
+    db.SchedulerEvents.Add(newSchedulerEvent);
+    db.SaveChanges();
+
+    return Ok(new
+    {
+        tid = newSchedulerEvent.Id,
+        action
+    });
+}
+~~~
+
+PUT 액션에서는 모든 모델 속성이 업데이트되어야 하며, 반복 시리즈가 수정될 때 해당 시리즈의 수정된 모든 반복도 삭제되어야 합니다:
+
+~~~js title="Controllers/SchedulerController.cs"
+// PUT: api/scheduler/5
+[HttpPut]
+public IHttpActionResult EditSchedulerEvent(int id, WebAPIEvent webAPIEvent)
+{
+    var updatedSchedulerEvent = (SchedulerEvent)webAPIEvent;
+    var dbEvent = db.SchedulerEvents.Find(id);
+    if (dbEvent == null)
+    {
+        return NotFound();
+    }
+    dbEvent.Text = updatedSchedulerEvent.Text;
+    dbEvent.StartDate = updatedSchedulerEvent.StartDate;
+    dbEvent.EndDate = updatedSchedulerEvent.EndDate;
+    dbEvent.Duration = updatedSchedulerEvent.Duration; /*!*/
+    dbEvent.Rrule = updatedSchedulerEvent.Rrule; /*!*/
+    dbEvent.RecurringEventId = updatedSchedulerEvent.RecurringEventId; /*!*/
+    dbEvent.OriginalStart = updatedSchedulerEvent.OriginalStart; /*!*/
+    if (!string.IsNullOrEmpty(dbEvent.Rrule) && dbEvent.RecurringEventId == null) /*!*/
+    {
+        // all modified occurrences must be deleted when we update a recurring series
+        // https://docs.dhtmlx.com/scheduler/server_integration.html#savingrecurringevents
+        var eventsToDelete = db.SchedulerEvents
+            .Where(e => !string.IsNullOrEmpty(e.RecurringEventId)
+                && e.RecurringEventId == dbEvent.Id.ToString())
+            .ToList();
+        db.SchedulerEvents.RemoveRange(eventsToDelete);
+    }
+
+    db.SaveChanges();
+
+    return Ok(new
+    {
+        action = "updated"
+    });
+}
+~~~
+
+마지막으로, DELETE 액션은 두 가지 특별한 상황을 처리해야 합니다:
+
+- 삭제하려는 이벤트가 반복 시리즈의 수정된 인스턴스인 경우, 삭제하는 대신 `deleted`로 표시하도록 레코드를 업데이트해야 합니다.
+- 사용자가 반복 시리즈 전체를 삭제하는 경우, 해당 시리즈의 모든 수정된 인스턴스도 함께 삭제해야 합니다.
+
+~~~js title="Controllers/SchedulerController.cs"
+// DELETE: api/scheduler/5
+[HttpDelete]
+public IHttpActionResult DeleteSchedulerEvent(int id)
+{
+    var dbEvent = db.SchedulerEvents.Find(id);
+    if (dbEvent != null)
+    {
+        if (dbEvent.RecurringEventId != null) /*!*/
+        {
+            // deleting a modified occurrence from a recurring series.
+            // An event with a recurring_event_id value should be marked
+            // with .deleted = true instead of being deleted.
+            dbEvent.Deleted = true; /*!*/
+        }
+        else
+        {
+            if (dbEvent.Rrule != null) /*!*/
+            {
+                // if a recurring series was deleted, delete all modified occurrences of the series
+                var eventsToDelete = db.SchedulerEvents
+                    .Where(e => !string.IsNullOrEmpty(e.RecurringEventId)
+                        && e.RecurringEventId == dbEvent.Id.ToString())
+                    .ToList();
+                db.SchedulerEvents.RemoveRange(eventsToDelete);
+            }
+            db.SchedulerEvents.Remove(dbEvent);
+        }
+        db.SaveChanges();
+    }
+
+    return Ok(new
+    {
+        action = "deleted"
+    });
+}
+~~~
+
+
+### 반복 이벤트 (레거시, 7.1 이전)
+
+:::note
+아래 방식은 레거시 7.1 이전 형식(`event_pid`, `rec_type`, `event_length`)으로 저장된 이벤트에 적용됩니다. 이 필드를 사용하는 데이터를 계속 관리해야 하는 경우에만 사용하세요. 새 프로젝트에서는 위에서 설명한 rrule 기반 엔진을 사용해야 합니다. 자세한 내용은 [마이그레이션 가이드](migration.md#new-engine-for-recurring-events)와 [레거시 반복 이벤트 가이드](guides/recurring-events-legacy.md)를 참고하세요.
+:::
+
+레거시 엔진을 사용하려면 `recurring` 대신 `recurring_legacy` 플러그인을 활성화하세요:
+
+~~~js
+scheduler.plugins({
+    recurring_legacy: true
+});
+~~~
+
+#### 모델 업데이트
+
+레거시 엔진은 반복 정보를 `event_pid`, `rec_type`, `event_length` 세 개의 컬럼에 저장합니다:
+
+~~~js title="Models/SchedulerEvent.cs"
+using System;
+
+namespace DHX.Scheduler.Web.Models
+{
+    public class SchedulerEvent
+    {
+        public int Id { get; set; }
+        public string Text { get; set; }
+        public DateTime StartDate { get; set; }
+        public DateTime EndDate { get; set; }
 
         public int EventPID { get; set; }
         public string RecType { get; set; }
@@ -528,7 +742,7 @@ namespace DHX.Scheduler.Web.Models
 }
 ~~~
 
-DTO도 이에 맞게 업데이트해야 합니다:
+데이터 전송 객체도 다음과 같습니다:
 
 ~~~js title="Models/WebAPIEvent.cs"
 using System;
@@ -568,14 +782,14 @@ namespace DHX.Scheduler.Web.Models
                 Id = schedulerEvent.id,
                 Text = schedulerEvent.text,
                 StartDate = DateTime.Parse(
-                    schedulerEvent.start_date, 
+                    schedulerEvent.start_date,
                     System.Globalization.CultureInfo.InvariantCulture),
                 EndDate = DateTime.Parse(
-                    schedulerEvent.end_date, 
+                    schedulerEvent.end_date,
                     System.Globalization.CultureInfo.InvariantCulture),
-                EventPID = schedulerEvent.event_pid != null ? 
+                EventPID = schedulerEvent.event_pid != null ?
                     schedulerEvent.event_pid.Value : 0,
-                EventLength = schedulerEvent.event_length != null ? 
+                EventLength = schedulerEvent.event_length != null ?
                     schedulerEvent.event_length.Value : 0,
                 RecType = schedulerEvent.rec_type
             };
@@ -585,11 +799,9 @@ namespace DHX.Scheduler.Web.Models
 }
 ~~~
 
-### API 컨트롤러 업데이트
+#### API 컨트롤러 업데이트
 
-마지막으로, PUT/POST/DELETE 액션을 반복 이벤트에 대한 [특수 규칙](guides/recurring-events.md#editingdeleting-a-certain-occurrence-in-the-series)을 올바르게 지원하도록 조정해야 합니다.
-
-POST 액션부터 살펴보면, 반복 이벤트의 단일 반복을 삭제하는 특별한 경우를 처리합니다. 반복 시리즈에서 단일 반복을 삭제할 때는 새로운 데이터베이스 레코드가 생성되어야 하며, 클라이언트가 insert 액션을 트리거합니다:
+레거시 POST/PUT/DELETE 액션도 같은 원리를 따르지만 `rec_type`과 `event_pid`를 기준으로 처리합니다. 먼저 `POST` 액션입니다. 반복 시리즈의 삭제된 항목은 `rec_type == "none"`인 새 레코드로 생성됩니다:
 
 ~~~js title="Controllers/SchedulerController.cs"
 // POST: api/scheduler/5
@@ -600,7 +812,7 @@ public IHttpActionResult CreateSchedulerEvent(WebAPIEvent webAPIEvent)
   db.SchedulerEvents.Add(newSchedulerEvent);
   db.SaveChanges();
 
-  // 반복 시리즈에서 단일 반복 삭제
+  // delete a single occurrence from a recurring series
   var resultAction = "inserted";
   if(newSchedulerEvent.RecType == "none")
   {
@@ -615,7 +827,7 @@ public IHttpActionResult CreateSchedulerEvent(WebAPIEvent webAPIEvent)
 }
 ~~~
 
-PUT 액션에서는 모든 모델 속성이 업데이트되어야 하며, 반복 시리즈가 수정될 때 해당 시리즈의 수정된 모든 반복도 삭제되어야 합니다:
+`PUT` 액션에서는 모델의 모든 속성을 업데이트해야 합니다. 반복 시리즈가 수정되면 해당 시리즈의 모든 수정된 항목을 삭제해야 합니다:
 
 ~~~js title="Controllers/SchedulerController.cs"
 // PUT: api/scheduler/5
@@ -629,7 +841,7 @@ public IHttpActionResult EditSchedulerEvent(int id, WebAPIEvent webAPIEvent)
     if (!string.IsNullOrEmpty(updatedSchedulerEvent.RecType) && 
         updatedSchedulerEvent.RecType != "none")
     {
-      // 반복 시리즈를 업데이트할 때 모든 수정된 반복을 삭제해야 합니다.
+      //all modified occurrences must be deleted when we update a recurring series
       //https://docs.dhtmlx.com/scheduler/server_integration.html#recurringevents
       
       db.SchedulerEvents.RemoveRange(
@@ -646,10 +858,10 @@ public IHttpActionResult EditSchedulerEvent(int id, WebAPIEvent webAPIEvent)
 }
 ~~~
 
-마지막으로, DELETE 액션은 두 가지 특별한 상황을 처리해야 합니다:
+마지막으로 `DELETE` 액션입니다. 두 가지 특수한 경우가 있습니다:
 
-- 삭제할 이벤트에 `event_pid`가 비어 있지 않다면, 반복 시리즈의 수정된 인스턴스를 삭제하는 것입니다. 레코드를 삭제하는 대신 `rec_type`을 `'none'`으로 설정하여 스케줄러가 이 반복을 무시하도록 해야 합니다.
-- 반복 시리즈 전체를 삭제할 경우, 해당 시리즈의 모든 수정된 인스턴스도 함께 삭제해야 합니다.
+- `event_pid`가 비어있지 않은 이벤트를 삭제하는 경우, 사용자가 반복 시리즈의 수정된 인스턴스를 삭제하는 것입니다. 이 레코드를 데이터베이스에서 지우지 않고, 스케줄러가 해당 항목을 건너뛰도록 `rec_type='none'`으로 설정해야 합니다.
+- 사용자가 반복 시리즈 전체를 삭제하는 경우, 해당 시리즈의 모든 수정된 인스턴스도 삭제해야 합니다.
 
 ~~~js title="Controllers/SchedulerController.cs"
 // DELETE: api/scheduler/5
@@ -659,23 +871,25 @@ public IHttpActionResult DeleteSchedulerEvent(int id)
     var schedulerEvent = db.SchedulerEvents.Find(id);
     if (schedulerEvent != null)
     {
-     // 반복 이벤트 지원을 위한 일부 로직
+     //some logic specific to recurring events support
      //https://docs.dhtmlx.com/scheduler/server_integration.html#recurringevents
           
      if(schedulerEvent.EventPID != default(int))
      {
-       // 반복 시리즈에서 수정된 반복을 삭제
-       // event_pid 값이 있는 이벤트를 삭제하는 경우, 삭제하는 대신 rec_type==none으로 업데이트해야 합니다.
+       // deleting a modified occurrence from a recurring series
+       // If an event with the event_pid value was deleted, it should be updated 
+       // with rec_type==none instead of deleting.
 
        schedulerEvent.RecType = "none";
      }
      else
      {
-       // 반복 시리즈 전체를 삭제할 경우, 해당 시리즈의 모든 수정된 반복도 함께 삭제
+       // if a recurring series deleted, delete all modified occurrences of the series
+            
        if (!string.IsNullOrEmpty(schedulerEvent.RecType) && 
          schedulerEvent.RecType != "none")
        {
-       // 반복 시리즈를 업데이트할 때 모든 수정된 반복을 삭제해야 합니다.
+       //all modified occurrences must be deleted when we update recurring series
       //https://docs.dhtmlx.com/scheduler/server_integration.html#recurringevents
                 
          db.SchedulerEvents.RemoveRange(
@@ -695,7 +909,6 @@ public IHttpActionResult DeleteSchedulerEvent(int id)
 }
 ~~~
 
-
 ### 반복 시리즈 파싱하기
 
 반복 이벤트는 데이터베이스에서 하나의 레코드로 저장되며, Scheduler가 클라이언트 측에서 개별 발생 건으로 분할하여 처리합니다. 만약 서버 측에서 개별 이벤트의 날짜를 추출해야 한다면, dhtmlxScheduler 반복 이벤트를 ASP.NET에서 파싱할 수 있도록 도와주는 헬퍼 라이브러리가 제공됩니다. 
@@ -705,7 +918,7 @@ public IHttpActionResult DeleteSchedulerEvent(int id)
 
 ## 오류 처리
 
-[예외 필터](https://learn.microsoft.com/en-us/previous-versions/aspnet/gg416513(v="vs.98))를" 사용하면 CRUD 핸들러에서 예외를 포착하고, 클라이언트 측 스케줄러가 이해할 수 있는 응답을 반환할 수 있습니다. 자세한 내용은 [오류 처리](guides/server-integration.md#error-handling) 문서를 참고하세요.
+[예외 필터](https://learn.microsoft.com/en-us/previous-versions/aspnet)를 사용하면 CRUD 핸들러에서 예외를 포착하고, 클라이언트 측 스케줄러가 인식할 수 있는 응답을 반환할 수 있습니다. 자세한 내용은 [오류 처리](guides/server-integration.md#error-handling) 문서를 참고하세요.
 
 스케줄러에 대한 오류 처리를 설정하려면 아래 단계를 따르세요:
 
@@ -781,7 +994,7 @@ public static explicit operator WebAPIEvent(SchedulerEvent schedulerEvent)
 
 또는 [HtmlAgilityPack](https://html-agility-pack.net/)과 같은 전문 라이브러리를 사용하여 데이터를 저장하거나 불러올 때 HTML 내용을 완전히 제거할 수도 있습니다.
 
-## 문제 해결
+## 문제 해결 {#troubleshooting}
 
 ### ASP.NET Web Application 템플릿이 없는 경우
 

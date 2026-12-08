@@ -13,7 +13,7 @@ Für detaillierte Informationen zu jeder Vorlage lesen Sie bitte die verlinkten 
 Vorlagen ermöglichen es, den Text und die Farbe von Events anzupassen. Weitere Details finden Sie in:
 
 - [Individuelle Inhalte für Events](guides/custom-events-content.md)
-- [Farbe für benutzerdefinierte Events](guides/custom-events-color.md#attachingadditionalcssclassestoanevent)
+- [Farbe für benutzerdefinierte Events](guides/custom-events-color.md#attaching-additional-css-classes-to-an-event)
 
 ## Lightbox
 

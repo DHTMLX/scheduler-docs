@@ -45,7 +45,7 @@ scheduler.attachEvent("onEventSave", (id, ev) => {
 
 所有通过 [`event()`](api/method/event.md) 绑定的事件监听器将在调用 [`destructor()`](api/method/destructor.md) 时自动分离。
 
-## Settings 对象的属性
+## Settings 对象的属性 {#properties-of-settings-object}
 
 Settings 对象可以包含两个属性：
 

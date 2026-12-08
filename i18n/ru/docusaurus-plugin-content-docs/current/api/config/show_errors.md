@@ -21,7 +21,7 @@ scheduler.config.show_errors = false;
 **Значение по умолчанию:** true
 
 ### Related Guides
-- [ЧЗВ](faq.md#an-error-alert-appears-in-the-right-top-corner)
+- [ЧЗВ](faq.md#anerroralertappearsintherighttopcorner)
 
 ### Change log
 - добавлено в версии v6.0

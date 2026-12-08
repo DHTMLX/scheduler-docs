@@ -23,7 +23,7 @@ scheduler.hideQuickInfo();
 ### Details
 
 :::note
- 此方法需要启用 [quick_info](guides/extensions-list.md#quickinfo) 插件。 
+ 此方法需要启用 [quick_info](guides/extensions-list.md#quick-info) 插件。 
 :::
 
 ### Related API
@@ -34,4 +34,4 @@ scheduler.hideQuickInfo();
 
 ### Related Guides
 - [Mobile Responsive Scheduler](guides/touch-support.md)
-- [전체 확장 기능 목록](guides/extensions-list.md#quickinfo)
+- [전체 확장 기능 목록](guides/extensions-list.md#quick-info)

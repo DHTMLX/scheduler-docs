@@ -19,7 +19,7 @@ scheduler.formSection('description').setValue('abc');
 
 [라이트박스 컨트롤의 값 설정/가져오기](https://docs.dhtmlx.com/scheduler/samples/02_customization/22_opertions_with_lightbox.html)
 
-## 단일 클릭으로 라이트박스 열기
+## 단일 클릭으로 라이트박스 열기 {#opening-the-lightbox-on-a-single-click}
 
 기존 라이트박스를 단일 클릭으로 열 수 있습니다. 이를 위해 [onClick] 이벤트와 [showLightbox] 메서드를 사용합니다:
 
@@ -34,7 +34,7 @@ scheduler.attachEvent("onClick", function (id, e){
 
 사용자가 이벤트 박스를 왼쪽 마우스 버튼으로 클릭하면 라이트박스가 열립니다.
 
-## 라이트박스가 열렸는지 확인하기
+## 라이트박스가 열렸는지 확인하기 {#checking-whether-the-lightbox-is-opened}
 
 현재 라이트박스가 열려 있는지 닫혀 있는지 확인하려면 [getState](api/method/getstate.md) 메서드가 반환하는 상태 객체의 **lightbox_id** 속성을 사용합니다.  
 라이트박스가 열려 있다면 열려 있는 이벤트의 id를 반환하고, 그렇지 않으면 'null' 또는 'undefined'가 반환됩니다:
@@ -47,7 +47,7 @@ if (scheduler.getState().lightbox_id){
 }
 ~~~
 
-## 이벤트 객체의 속성을 라이트박스 섹션에 매핑하기
+## 이벤트 객체의 속성을 라이트박스 섹션에 매핑하기 {#mapping-properties-of-an-event-object-to-the-lightbox-sections}
 
 이벤트 객체의 속성을 라이트박스 섹션에 매핑하려면 다음을 수행합니다:
 
@@ -84,7 +84,7 @@ scheduler.config.lightbox.sections=[
 
 다음 예외는 항상 고정 속성에 매핑되는 컨트롤로, [time] 및 [recurring] 컨트롤입니다(각각은 고정 속성에 매핑됩니다: **event.start_date/event.end_date** 및 **event.rec_type/event.event_length/event.event_pid**).
 
-## Time 컨트롤의 자동 종료 날짜
+## Time 컨트롤의 자동 종료 날짜 {#automatic-end-date-in-the-time-control}
 
 초기 이벤트 지속 시간을 설정하고 종료 날짜가 자동으로 바뀌도록 하려면 [event_duration]과 [auto_end_date] 속성을 사용합니다:
 
@@ -183,7 +183,7 @@ scheduler.config.full_day  = true;
 
 [Full day events](https://docs.dhtmlx.com/scheduler/samples/02_customization/12_full_day_event.html)
 
-## 라이트박스의 유형
+## 라이트박스의 유형 {#types-of-lightbox}
 
 라이트박스는 두 가지 유형 중 하나로 제시될 수 있습니다:
 
@@ -292,7 +292,7 @@ scheduler.config.lightbox.sections= [
 
 <b>onchange</b> 이벤트는 사용자가 부모 섹션의 선택 옵션을 변경할 때 트리거됩니다. 자식 섹션의 옵션이 그에 따라 변경됩니다.
 
-## 라이트박스 섹션의 동적 변경
+## 라이트박스 섹션의 동적 변경 {#dynamic-changing-of-the-lightbox-sections}
 
 라이트박스 섹션을 동적으로 변경하는 기능이 있습니다. 즉, 구성에 따라 라이트박스의 섹션을 숨기거나 차단하거나 표시할 수 있습니다.
 

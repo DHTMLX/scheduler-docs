@@ -10,14 +10,14 @@ sidebar_label: "dhtmlxScheduler 与 dhtmlxConnector"
 
 本教程以 PHP 实现 Scheduler 的步骤为例。如果你更喜欢其他后端语言，可以参考以下相关指南:
 
-- [dhtmlxScheduler와 Node.js](integrations/node/howtostart-nodejs.md)
-- [dhtmlxScheduler와 ASP.NET Core](integrations/dotnet/howtostart-dotnet-core.md)
-- [dhtmlxScheduler와 ASP.NET MVC](integrations/dotnet/howtostart-dotnet.md)
-- [dhtmlxScheduler와 PHP](integrations/php/howtostart-plain-php.md)
-- [dhtmlxScheduler와 PHP:Slim](integrations/php/howtostart-php-slim4.md)
-- [dhtmlxScheduler와 PHP:Laravel 연동하기](integrations/php/howtostart-php-laravel.md)
-- [dhtmlxScheduler와 SalesForce LWC 통합하기](integrations/salesforce/howtostart-salesforce.md)
-- [dhtmlxScheduler와 Ruby on Rails 연동하기](integrations/other/howtostart-ruby.md)
+- [dhtmlxScheduler 与 Node.js](integrations/node/howtostart-nodejs.md)
+- [dhtmlxScheduler 与 ASP.NET Core](integrations/dotnet/howtostart-dotnet-core.md)
+- [dhtmlxScheduler 与 ASP.NET MVC](integrations/dotnet/howtostart-dotnet.md)
+- [dhtmlxScheduler 与 PHP](integrations/php/howtostart-plain-php.md)
+- [dhtmlxScheduler 与 PHP:Slim](integrations/php/howtostart-php-slim4.md)
+- [dhtmlxScheduler 与 PHP:Laravel](integrations/php/howtostart-php-laravel.md)
+- [dhtmlxScheduler 与 SalesForce LWC](integrations/salesforce/howtostart-salesforce.md)
+- [dhtmlxScheduler 与 Ruby on Rails](integrations/other/howtostart-ruby.md)
 
 请按照以下分步说明构建应用程序。
 
@@ -52,6 +52,7 @@ sidebar_label: "dhtmlxScheduler 与 dhtmlxConnector"
        //your code will be here
 </body>
 </html>
+
 ~~~
 
 让我们快速了解一下 dhtmlxScheduler 包的结构，看看这些文件位于哪里:
@@ -67,7 +68,7 @@ sidebar_label: "dhtmlxScheduler 与 dhtmlxConnector"
 调度器通常需要的 div 结构如下:
 
 ~~~js
-<div id="scheduler_here" class="dhx_cal_container">
+<div id="scheduler_here" class="dhx_cal_container" style='width:100%; height:100%;'>
     <div class="dhx_cal_navline">
         <div class="dhx_cal_prev_button">&nbsp;</div>
         <div class="dhx_cal_next_button">&nbsp;</div>
@@ -78,7 +79,7 @@ sidebar_label: "dhtmlxScheduler 与 dhtmlxConnector"
         <div class="dhx_cal_tab" name="month_tab"></div>
        </div>
     <div class="dhx_cal_header"></div>
-    <div class="dhx_cal_data"></div>       
+    <div class="dhx_cal_data"></div>
 </div>
 ~~~
 
@@ -93,15 +94,18 @@ sidebar_label: "dhtmlxScheduler 与 dhtmlxConnector"
         padding:0px;
         height:100%;
         overflow:hidden;
-    }   
+    }
 </style>
+
 ~~~
 
 如果你不使用全屏模式，则无需此样式。你可以直接在主 **div** 上指定所需的 CSS:
 
 ~~~js
-<div id="scheduler_here" class="dhx_cal_container">
+<div id="scheduler_here" class="dhx_cal_container"
+style='width:200px; height:300px; padding:10px;'>
 ...
+
 ~~~
 
 ## 步骤 4. 初始化
@@ -128,10 +132,10 @@ scheduler.init('scheduler_here', new Date(),"month");
 - **text** - (*string*) 事件描述。
 
 ~~~js
-var events = [
-{id:1, text:"Meeting",   start_date:"2019-11-14 14:00",end_date:"2019-11-14 17:00"},
-{id:2, text:"Conference",start_date:"2019-11-13 12:00",end_date:"2019-11-13 19:00"},
-{id:3, text:"Interview", start_date:"2019-11-14 09:00",end_date:"2019-11-14 10:00"}
+const events = [
+{id:1, text:"Meeting",   start_date:"2027-11-14 14:00",end_date:"2027-11-14 17:00"},
+{id:2, text:"Conference",start_date:"2027-11-13 12:00",end_date:"2027-11-13 19:00"},
+{id:3, text:"Interview", start_date:"2027-11-14 09:00",end_date:"2027-11-14 10:00"}
 ];
 
 scheduler.parse(events);//指定数据源及格式
@@ -219,7 +223,7 @@ $connector->render_table("events","id","event_start,event_end,event_text");
 - *event_text* → *text*
 
 :::note
-你可以在 [Recurring Events](guides/recurring-events.md#server-side-integration) 指南中了解关于重复事件的内容。
+你可以在 [Recurring Events](guides/recurring-events.md#server-side-logic) 指南中了解关于重复事件的内容。
 :::
 
 :::note
@@ -237,7 +241,7 @@ $connector->render_table("events","id","event_start,event_end,event_text");
 dataProcessor 的用法非常简单:只需初始化并绑定到调度器即可。
 
 ~~~js
-var dp = scheduler.createDataProcessor("data/connector.php");
+const dp = scheduler.createDataProcessor("data/connector.php");
 dp.init(scheduler);
 ~~~
 

@@ -21,19 +21,19 @@ import { FrameworkIcon } from '@site/src/components/FrameworkIcon';
     </div>
   </a>
 
-  <a className="framework-card" href="../../integrations/angular/js-scheduler-angular/">
+  <a className="framework-card" href="../../integrations/angular/quick-start/">
     <FrameworkIcon name="angular" className="framework-icon" />
     <div className="framework-title">Angular</div>
     <div className="framework-desc">
-      Интегрируйте Scheduler в проекты на Angular с помощью тонкого обертчика.
+      Интегрируйте Scheduler в проекты на Angular с помощью готовой обёртки.
     </div>
   </a>
 
-  <a className="framework-card" href="../../integrations/vue/js-scheduler-vue/">
+  <a className="framework-card" href="../../integrations/vue/quick-start/">
     <FrameworkIcon name="vue" className="framework-icon" />
     <div className="framework-title">Vue</div>
     <div className="framework-desc">
-      Используйте Scheduler во Vue-приложениях с небольшой обёрткой и реактивной конфигурацией.
+      Используйте Scheduler во Vue-приложениях с компонентом <code>VueGantt</code> и реактивной конфигурацией.
     </div>
   </a>
 
@@ -61,11 +61,11 @@ import { FrameworkIcon } from '@site/src/components/FrameworkIcon';
 - [через разметку Scheduler](#initializing-scheduler-via-markup)
 - [через свойство конфигурации заголовка](#initializing-scheduler-via-header-config)
 
-## Инициализация Scheduler через разметку
+## Инициализация Scheduler через разметку {#initializing-scheduler-via-markup}
 
 Чтобы отобразить базовый Scheduler на странице через разметку, выполните 3 шага:
 
-1. Подключите файлы кода dhtmlxScheduler на страницу.
+1. Подключите [файлы кода dhtmlxScheduler](#required-code-files) на страницу.
 2. Создайте DIV‑контейнер на странице и определите соответствующие DIV‑контейнеры для его элементов.
 3. Инициализируйте dhtmlxScheduler в созданном контейнере с помощью метода [init](api/method/init.md). В качестве параметра метод принимает HTML‑контейнер (или его ID), в который будет отображаться Scheduler.
 
@@ -79,7 +79,7 @@ import { FrameworkIcon } from '@site/src/components/FrameworkIcon';
 </head>
 <body>
     <!--Контейнер для планировщика и стандартный набор 'div'-->
-   <div id="scheduler_here" class="dhx_cal_container">
+   <div id="scheduler_here" class="dhx_cal_container" style='width:100%; height:100vh;'>
         <div class="dhx_cal_navline">
             <div class="dhx_cal_prev_button">&nbsp;</div>
             <div class="dhx_cal_next_button">&nbsp;</div>
@@ -92,7 +92,7 @@ import { FrameworkIcon } from '@site/src/components/FrameworkIcon';
         <div class="dhx_cal_header"></div>
         <div class="dhx_cal_data"></div>       
    </div>
-   <script type="text/javascript">
+   <script>
      scheduler.init("scheduler_here"); /*!*/
    </script>
 </body>
@@ -103,13 +103,13 @@ import { FrameworkIcon } from '@site/src/components/FrameworkIcon';
 
 [Базовая инициализация](https://docs.dhtmlx.com/scheduler/samples/01_initialization_loading/01_basic_init.html)
 
-## Инициализация Scheduler через конфигурацию заголовка
+## Инициализация Scheduler через конфигурацию заголовка {#initializing-scheduler-via-header-config}
 
-Вы должны инициализировать Scheduler таким способом, чтобы сделать его [адаптивным](guides/initialization.md#making-scheduler-responsive).
+Вы должны инициализировать Scheduler таким способом, чтобы сделать его [адаптивным](guides/initialization.md#makingschedulerresponsive).
 
 Чтобы отобразить базовый Scheduler на странице, выполните следующие шаги:
 
-1. Подключите файлы кода dhtmlxScheduler на страницу.
+1. Подключите [файлы кода dhtmlxScheduler](#required-code-files) на страницу.
 2. Создайте DIV‑контейнер на странице.
 3. Укажите структуру Scheduler в конфигурационном объекте [header](api/config/header.md). 
 4. Инициализируйте dhtmlxScheduler в созданном ранее контейнере с помощью метода [init](api/method/init.md). В качестве параметра метод принимает HTML‑контейнер (или его ID), в который будет отображаться Scheduler.
@@ -124,7 +124,7 @@ import { FrameworkIcon } from '@site/src/components/FrameworkIcon';
 </head>
 <body>
    <!--Контейнер для планировщика-->
-   <div id="scheduler_here">
+   <div id="scheduler_here" style='width:100%; height:100%;'>
    </div>
 </body>   
 <script>
@@ -146,12 +146,12 @@ import { FrameworkIcon } from '@site/src/components/FrameworkIcon';
 
 [Адаптивный Scheduler](https://docs.dhtmlx.com/scheduler/samples/01_initialization_loading/13_touch_ui.html)
 
-## Необходимые файлы кода
+## Необходимые файлы кода {#required-code-files}
 
 Необходимые файлы кода:
 
-- dhtmlxscheduler.js
-- dhtmlxscheduler.css (также можно [изучить доступные скины](guides/skins.md))
+- *dhtmlxscheduler.js*
+- *dhtmlxscheduler.css* (также можно [изучить доступные скины](guides/skins.md))
 
 ~~~html
 <script src="../scheduler/dhtmlxscheduler.js"></script>
@@ -293,7 +293,7 @@ scheduler.attachEvent("onViewChange", function(){
 
 Проверьте полный демонстрационный пример в сниппете ниже:
 
-**Связанный пример** [Container autoresize and sticky header]
+**Связанный пример** [Container autoresize and sticky header](https://snippet.dhtmlx.com/syo8wm9s)
 
 ## Адаптивность Scheduler {#makingschedulerresponsive}
 

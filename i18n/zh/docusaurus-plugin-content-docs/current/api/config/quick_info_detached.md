@@ -29,7 +29,7 @@ scheduler.init('scheduler_here',new Date(2027,5,30),"day");
 ### Details
 
 :::note
- 此属性需要启用 [quick_info](guides/extensions-list.md#quickinfo) 插件。 
+ 此属性需要启用 [quick_info](guides/extensions-list.md#quick-info) 插件。 
 :::
 
 ### Related API
@@ -40,4 +40,4 @@ scheduler.init('scheduler_here',new Date(2027,5,30),"day");
 
 ### Related Guides
 - [Mobile Responsive Scheduler](guides/touch-support.md)
-- [전체 확장 기능 목록](guides/extensions-list.md#quickinfo)
+- [전체 확장 기능 목록](guides/extensions-list.md#quick-info)

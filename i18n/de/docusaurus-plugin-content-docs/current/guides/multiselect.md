@@ -60,7 +60,7 @@ scheduler.locale.labels.section_userselect = "Participants";
 [Multiselect-Steuerung in der Lightbox](https://docs.dhtmlx.com/scheduler/samples/03_extensions/21_multiselect_options.html)
 
 
-## Eigenschaften
+## Eigenschaften {#properties}
 
 Die folgenden Eigenschaften sind überwiegend wichtig und werden üblicherweise für das 'multiselect'-Steuerelement festgelegt (siehe vollständige Liste hier [hier](api/config/lightbox.md)):
 

@@ -40,7 +40,7 @@ scheduler.templates.grid_full_date = function(start,end,event){
 ### Details
 
 :::note
- 此模板依赖于启用 [grid_view](guides/extensions-list.md#gridview) 插件。 
+ 此模板依赖于启用 [grid_view](guides/extensions-list.md#grid-view) 插件。 
 :::
 
 ### Related API

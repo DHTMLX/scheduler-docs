@@ -34,7 +34,7 @@ scheduler.templates.map_text = function(start,end,ev){
 ### Details
 
 :::note
- 该模板需要启用[map_view](/guides/extensions-list/#mapview)插件。 
+ 该模板需要启用[map_view](guides/extensions-list.md#map-view)插件。 
 :::
 
 请注意，如果未定义[map_text](api/template/map_text.md)模板，Google Maps弹出标记中显示的日期部分（'d-m-y'）将遵循[day_date](api/template/day_date.md)模板中的格式。

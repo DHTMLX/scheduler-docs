@@ -324,7 +324,7 @@ const dp = scheduler.createDataProcessor({
   </tr>
 </table>
 
-### 请求参数
+### 请求参数 {#request-parameters}
 
 创建/更新/删除请求包含客户端事件对象的所有公共属性:
 
@@ -351,9 +351,9 @@ const dp = scheduler.createDataProcessor({
 
 ## 循环事件 {#recurringevents}
 
-循环事件在数据库中以记录的形式保存，这些记录包含了[常规事件的所有字段](guides/loading-data.md#dataproperties)，并额外包含以下字段:**rrule**、**duration**、**recurring_event_id**、**original_start** 和 **deleted**。
+循环事件在数据库中以记录的形式保存，这些记录包含了[常规事件的所有字段](guides/loading-data.md#data-properties)，并额外包含以下字段:**rrule**、**duration**、**recurring_event_id**、**original_start** 和 **deleted**。
 
-您可以在 [循环事件](guides/recurring-events.md#server-side-integration) 文章中找到更多详细信息。
+您可以在 [循环事件](guides/recurring-events.md#server-side-logic) 文章中找到更多详细信息。
 
 除了这些额外字段外，服务器端控制器还需实现如下特定逻辑:
 
@@ -366,7 +366,7 @@ const dp = scheduler.createDataProcessor({
   - 如果 **event.recurring_event_id** 不为空，则应将该事件的 **event.deleted = true**，而不是直接删除
 
 :::note
-您可以在 [循环事件相关章节](guides/recurring-events.md#editingdeletingacertainoccurrenceintheseries) 查看编辑和删除循环事件的详细示例。
+您可以在 [循环事件相关章节](guides/recurring-events.md#editingdeleting-a-certain-occurrence-in-the-series) 查看编辑和删除循环事件的详细示例。
 :::
 
 

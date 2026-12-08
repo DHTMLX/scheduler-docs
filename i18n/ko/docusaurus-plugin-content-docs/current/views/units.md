@@ -28,7 +28,7 @@ scheduler.plugins({
 <div id="scheduler_here" class="dhx_cal_container" ...>
     <div class="dhx_cal_navline">
        ...
-       <div class="dhx_cal_tab" name="unit_tab"></div>
+       <div class="dhx_cal_tab" name="unit_tab" style="right:280px;"></div>
     </div>
     ...    
 </div>
@@ -123,7 +123,7 @@ scheduler.templates.units_second_scale_date = function(date) {
 
 참고사항
 
-1. 첫 번째 스케일은 scale_text_template로 정의합니다. 높이는 [scale_height](api/other/xy.md)로 조정할 수 있습니다.
+1. 첫 번째 스케일은 일반적인 방식대로 [unitsname_scale_text](api/template/unitsname_scale_text.md) 템플릿으로 정의합니다. 높이는 [scale_height](api/other/xy.md)로 조정할 수 있습니다.
 2. 두 번째 수평 스케일에서 불필요한 시간 단위를 숨기려면 ["뷰의 X축에서 시간 단위 숨기기"](guides/custom-scales.md)의 방법을 참고하세요.
 3. [size](api/method/createunitsview.md) 및 [step](api/method/createunitsview.md) 파라미터는 멀티데이 유닛에 적용되지 않습니다.
 4. PDF 내보내기는 [신규 서비스](export/pdf.md)에서만 지원되며, [구버전 내보내기 도구](export/pdf-legacy.md)에서는 지원되지 않습니다.
@@ -139,7 +139,7 @@ scheduler.date.units_start = function (date) {
 
 버전 4.1부터 이벤트를 여러 유닛에 동시에 할당할 수 있습니다.
 
-![multiple_sections](/img/multiple_sections.png)
+![multiple_sections](/img/multiple_sections_units.png)
 
 
 이 기능을 활성화하려면:
@@ -231,7 +231,7 @@ scheduler.createUnitsView({
 
 - 서버 측
 
-[load](api/method/load.md) 메서드의 응답에 server list 이름의 컬렉션이 포함되어야 하며, JSON 형식은 다음과 같습니다:
+[load](api/method/load.md) 메서드의 응답에 server list 이름의 컬렉션이 포함되어야 하며, JSON 형식은 [다음과 같습니다](guides/data-formats.md#json-with-collections):
 
 ~~~js
 { 

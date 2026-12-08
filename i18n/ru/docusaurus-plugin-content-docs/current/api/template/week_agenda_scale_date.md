@@ -35,7 +35,7 @@ scheduler.templates.week_agenda_scale_date = function(date) {
 ### Details
 
 :::note
- Этот шаблон требует включения плагина [week_agenda](guides/extensions-list.md#weekagenda). 
+ Этот шаблон требует включения плагина [week_agenda](guides/extensions-list.md#week-agenda). 
 :::
 
 ### Related Guides

@@ -17,6 +17,7 @@ sidebar_label: "dhtmlxScheduler와 PHP:Slim"
 - ["dhtmlxScheduler와 ASP.NET Core"](integrations/dotnet/howtostart-dotnet-core.md)
 - ["dhtmlxScheduler와 ASP.NET MVC"](integrations/dotnet/howtostart-dotnet.md)
 - ["dhtmlxScheduler와 Node.js"](integrations/node/howtostart-nodejs.md)
+- ["dhtmlxScheduler와 FastAPI"](integrations/python/howtostart-fastapi.md)
 - ["dhtmlxScheduler와 PHP"](integrations/php/howtostart-plain-php.md)
 - ["dhtmlxScheduler와 PHP:Laravel 연동하기"](integrations/php/howtostart-php-laravel.md)
 - ["dhtmlxScheduler와 SalesForce LWC 통합하기"](integrations/salesforce/howtostart-salesforce.md)
@@ -73,7 +74,8 @@ $ cd scheduler-slim-howto/
         </style> 
   </head> 
   <body> 
-        <div id="scheduler_here" class="dhx_cal_container"> 
+        <div id="scheduler_here" class="dhx_cal_container" 
+            style='width:100%; height:100%;'> 
             <div class="dhx_cal_navline"> 
                 <div class="dhx_cal_prev_button">&nbsp;</div> 
                 <div class="dhx_cal_next_button">&nbsp;</div> 
@@ -212,7 +214,7 @@ $app->group('/events', function ($group) {
 
 동적 로딩을 사용하면, 스케줄러가 현재 표시 중인 날짜 범위를 요청 파라미터로 전송하여, 서버는 관련 레코드만 반환합니다. 사용자가 보이는 날짜 범위를 바꿀 때마다 스케줄러는 새로운 데이터 하위 집합을 받아옵니다.
 
-클라이언트 측에서 동적 로딩을 활성화하려면, *setLoadMode* 메서드에 "day", "week" 또는 "month" 중 하나의 값을 사용하세요. 예시:
+클라이언트 측에서 동적 로딩을 활성화하려면, *setLoadMode* 옵션을 "day", "week" 또는 "month" 중 하나의 값으로 설정할 수 있습니다. 먼저 [setLoadMode](api/method/setloadmode.md) 메서드를 사용하여 클라이언트에서 동적 로딩을 활성화하세요:
 
 ~~~js
 scheduler.config.xml_date="%Y-%m-%d %H:%i";
@@ -517,7 +519,7 @@ $group->put('/{id}', function (Request $request, Response $response, array $args
 
 마지막으로, `DELETE` 핸들러는 두 가지 특수 케이스를 고려해야 합니다:
 
-- 삭제할 이벤트에 `event_pid`가 비어있지 않다면, 이는 반복 시리즈의 수정된 인스턴스를 의미합니다. 이 레코드를 삭제하는 대신, 해당 `rec_type`을 `'none'`으로 업데이트하여 스케줄러가 해당 발생을 건너뛰도록 해야 합니다.
+- 삭제할 이벤트에 `event_pid`가 비어있지 않다면, 이는 반복 시리즈의 수정된 인스턴스를 의미합니다. 이 레코드를 삭제하는 대신, 해당 `rec_type='none'`을 지정하여 스케줄러가 해당 발생을 건너뛰도록 해야 합니다.
 - 전체 반복 시리즈를 삭제할 때는, 해당 시리즈의 모든 수정된 인스턴스도 함께 삭제해야 합니다.
 
 ~~~js title="app/routes.php"

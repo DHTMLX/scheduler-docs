@@ -41,7 +41,7 @@ scheduler.plugins({
 
 如果调度程序检测到尝试创建/修改一个日期不被允许的事件，将生成 [onLimitViolation](api/event/onlimitviolation.md) 事件。
 
-## 如何阻塞某些日期？
+## 如何阻塞某些日期？ {#how-to-block-certain-dates}
 
 有几种方法可以在调度程序中指定一个限制：
 
@@ -53,7 +53,7 @@ scheduler.plugins({
 [Blocking dates](https://docs.dhtmlx.com/scheduler/samples/03_extensions/25_advanced_limitation.html)
 
 
-## 如何标记某些日期？
+## 如何标记某些日期？ {#how-to-mark-certain-dates}
 
 有两种方法可用于标记指定日期（们）：
 
@@ -77,7 +77,7 @@ scheduler.plugins({
 [Handling the pointer highlighting](https://docs.dhtmlx.com/scheduler/samples/09_api/06_hightlight_and_single_click_create.html)
 
 
-## 阻塞优先级
+## 阻塞优先级 {#blocking-priority}
 
 当你多次调用“blocking”方法并阻塞不同的范围时，阻塞将按以下优先级（从高到低）执行：
 

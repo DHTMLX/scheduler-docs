@@ -24,5 +24,5 @@ scheduler.config.section_delimiter = ";";
 - [multisection](api/config/multisection.md)
 
 ### Related Guides
-- [Units View](views/units.md#assigning-events-to-several-units)
-- [Timeline View](views/timeline.md#assignment-of-events-to-several-sections)
+- [Units View](views/units.md#assigningeventstoseveralunits)
+- [Timeline View](views/timeline.md#assignmentofeventstoseveralsections)

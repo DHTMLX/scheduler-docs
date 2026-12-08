@@ -1,22 +1,24 @@
-﻿---
+---
 title: "dhtmlxScheduler 与 ASP.NET MVC"
 sidebar_label: "dhtmlxScheduler 与 ASP.NET MVC"
 ---
 
 # dhtmlxScheduler 与 ASP.NET MVC
 
-本指南将带您一步步使用 [ASP.NET](https://dotnet.microsoft.com/apps/aspnet) 和服务器端的 REST API 构建一个 Scheduler。
+本指南将带您一步步使用 [ASP.NET](https://dotnet.microsoft.com/en-us/apps/aspnet) 和服务器端的 REST API 构建一个 Scheduler。
 
 如果您对 Scheduler 的其他服务器端集成方式感兴趣，可以参考以下教程:
 
-- [dhtmlxScheduler와 ASP.NET Core](integrations/dotnet/howtostart-dotnet-core.md)
-- [dhtmlxScheduler와 Node.js](integrations/node/howtostart-nodejs.md)
-- [dhtmlxScheduler와 PHP](integrations/php/howtostart-plain-php.md)
-- [dhtmlxScheduler와 PHP:Slim](integrations/php/howtostart-php-slim4.md)
-- [dhtmlxScheduler와 PHP:Laravel 연동하기](integrations/php/howtostart-php-laravel.md)
-- [dhtmlxScheduler와 SalesForce LWC 통합하기](integrations/salesforce/howtostart-salesforce.md)
-- [dhtmlxScheduler와 Ruby on Rails 연동하기](integrations/other/howtostart-ruby.md)
-- [dhtmlxScheduler와 dhtmlxConnector 연동하기](integrations/other/howtostart-connector.md)
+- [dhtmlxScheduler 与 ASP.NET Core](integrations/dotnet/howtostart-dotnet-core.md)
+- [dhtmlxScheduler 与 Blazor](integrations/dotnet/howtostart-blazor.md)
+- [dhtmlxScheduler 与 Node.js](integrations/node/howtostart-nodejs.md)
+- [dhtmlxScheduler 与 FastAPI](integrations/python/howtostart-fastapi.md)
+- [dhtmlxScheduler 与 PHP](integrations/php/howtostart-plain-php.md)
+- [dhtmlxScheduler 与 PHP:Slim](integrations/php/howtostart-php-slim4.md)
+- [dhtmlxScheduler 与 PHP:Laravel 集成](integrations/php/howtostart-php-laravel.md)
+- [dhtmlxScheduler 与 SalesForce LWC 集成](integrations/salesforce/howtostart-salesforce.md)
+- [dhtmlxScheduler 与 Ruby on Rails 集成](integrations/other/howtostart-ruby.md)
+- [dhtmlxScheduler 与 dhtmlxConnector 集成](integrations/other/howtostart-connector.md)
 
 本文将使用 ASP.NET MVC 5 及 Web API 控制器来搭建 Scheduler 应用。数据库交互将依赖 [Entity Framework](https://learn.microsoft.com/en-us/aspnet/entity-framework)。开发环境选用 Visual Studio IDE。
 
@@ -93,21 +95,20 @@ namespace DHX.Scheduler.Web.Controllers
     <script>
         document.addEventListener("DOMContentLoaded", function(event) {
             // initializing scheduler
-            scheduler.init("scheduler_here", new Date(2022,0,15));
+            scheduler.init("scheduler_here", new Date(2027,0,15));
 
-            // initiating data loading
+            // load data from backend
             scheduler.load("/api/scheduler");
-            // initializing dataProcessor
-            var dp = scheduler.createDataProcessor("/api/scheduler");
-            // and attaching it to scheduler
-            dp.init(scheduler);
-            // setting the REST mode for dataProcessor
-            dp.setTransactionMode("REST");
+            // connect backend to scheduler
+            const dp = scheduler.createDataProcessor({
+                url: "/api/scheduler",
+                mode: "REST"
+            });
         });
     </script>
 </head>
 <body>
-  <div id="scheduler_here" class="dhx_cal_container">
+  <div id="scheduler_here" class="dhx_cal_container" style='width:100%; height:100vh;'>
         <div class="dhx_cal_navline">
             <div class="dhx_cal_prev_button">&nbsp;</div>
             <div class="dhx_cal_next_button">&nbsp;</div>
@@ -133,13 +134,13 @@ namespace DHX.Scheduler.Web.Controllers
 同时，将 scheduler 配置为与 RESTful API 后端 ["/api/scheduler/"](guides/server-integration.md#technique) 协作，在加载数据时以及作为默认路由使用:
 
 ~~~js title="Views/Home/Index.cshtml"
+// load data from backend
 scheduler.load("/api/scheduler");
-// initializing dataProcessor
-var dp = scheduler.createDataProcessor("/api/scheduler");
-// and attaching it to scheduler
-dp.init(scheduler);
-// setting the REST mode for dataProcessor
-dp.setTransactionMode("REST");
+// connect backend to scheduler
+const dp = scheduler.createDataProcessor({
+    url: "/api/scheduler",
+    mode: "REST"
+});
 ~~~
 
 服务器端实现将在后续完成。现在，您可以运行应用并看到调度组件已显示。
@@ -239,22 +240,22 @@ namespace DHX.Scheduler.Web.App_Start
                 {
                     Id = 1,
                     Text = "Event 1",
-                    StartDate = new DateTime(2022, 1, 11, 2, 0, 0),
-                    EndDate = new DateTime(2022, 1, 11, 4, 0, 0)
+                    StartDate = new DateTime(2027, 1, 11, 2, 0, 0),
+                    EndDate = new DateTime(2027, 1, 11, 4, 0, 0)
                 },
                 new SchedulerEvent()
                 {
                     Id = 2,
                     Text = "Event 2",
-                    StartDate = new DateTime(2022, 1, 14, 3, 0, 0),
-                    EndDate = new DateTime(2022, 1, 14, 6, 0, 0)
+                    StartDate = new DateTime(2027, 1, 14, 3, 0, 0),
+                    EndDate = new DateTime(2027, 1, 14, 6, 0, 0)
                 },
                 new SchedulerEvent()
                 {
                     Id = 3,
                     Text = "Multiday event",
-                    StartDate = new DateTime(2022, 1, 11, 0, 0, 0),
-                    EndDate = new DateTime(2022, 1, 16, 0, 0, 0)
+                    StartDate = new DateTime(2027, 1, 11, 0, 0, 0),
+                    EndDate = new DateTime(2027, 1, 16, 0, 0, 0)
                 }
             };
 
@@ -456,7 +457,7 @@ namespace DHX.Scheduler.Web.Controllers
 [你可以在 github 上找到一个现成的演示](https://github.com/DHTMLX/scheduler-howto-dotnet)。
 
 :::note
-如果 Scheduler 未能在页面上渲染事件，请查阅 [백엔드 통합 문제 해결](guides/troubleshooting.md) 文章。
+如果 Scheduler 未能在页面上渲染事件，请查阅 [后端集成问题排查](guides/troubleshooting.md) 文章。
 :::
 
 ## 动态加载
@@ -487,7 +488,7 @@ public IEnumerable<WebAPIEvent> Get(DateTime from, DateTime to)
 ~~~
 
 :::note
-如果 Scheduler 未能在页面上渲染事件，请查阅 [백엔드 통합 문제 해결](guides/troubleshooting.md) 文章。
+如果 Scheduler 未能在页面上渲染事件，请查阅 [后端集成问题排查](guides/troubleshooting.md) 文章。
 :::
 
 ## 循环（周期性）事件
@@ -503,6 +504,218 @@ scheduler.plugins({
 ### 更新模型
 
 模型也需要更新以存储循环信息:
+
+~~~js title="Models/SchedulerEvent.cs"
+using System;
+
+namespace DHX.Scheduler.Web.Models
+{
+    public class SchedulerEvent
+    {
+        public int Id { get; set; }
+        public string Text { get; set; }
+        public DateTime StartDate { get; set; }
+        public DateTime EndDate { get; set; }
+        public int? Duration { get; set; } /*!*/
+        public string Rrule { get; set; } /*!*/
+        public string RecurringEventId { get; set; } /*!*/
+        public string OriginalStart { get; set; } /*!*/
+        public bool? Deleted { get; set; } /*!*/
+    }
+}
+~~~
+
+DTO 也应相应更新:
+
+~~~js title="Models/WebAPIEvent.cs"
+using System;
+
+namespace DHX.Scheduler.Web.Models
+{
+    public class WebAPIEvent
+    {
+        public int id { get; set; }
+        public string text { get; set; }
+        public string start_date { get; set; }
+        public string end_date { get; set; }
+        public int? duration { get; set; } /*!*/
+        public string rrule { get; set; } /*!*/
+        public string recurring_event_id { get; set; } /*!*/
+        public string original_start { get; set; } /*!*/
+        public bool? deleted { get; set; } /*!*/
+
+        public static explicit operator WebAPIEvent(SchedulerEvent schedulerEvent)
+        {
+            return new WebAPIEvent
+            {
+                id = schedulerEvent.Id,
+                text = schedulerEvent.Text,
+                start_date = schedulerEvent.StartDate.ToString("yyyy-MM-dd HH:mm"),
+                end_date = schedulerEvent.EndDate.ToString("yyyy-MM-dd HH:mm"),
+                duration = schedulerEvent.Duration, /*!*/
+                rrule = schedulerEvent.Rrule, /*!*/
+                recurring_event_id = schedulerEvent.RecurringEventId, /*!*/
+                original_start = schedulerEvent.OriginalStart, /*!*/
+                deleted = schedulerEvent.Deleted /*!*/
+            };
+        }
+
+        public static explicit operator SchedulerEvent(WebAPIEvent schedulerEvent)
+        {
+            return new SchedulerEvent
+            {
+                Id = schedulerEvent.id,
+                Text = schedulerEvent.text,
+                StartDate = DateTime.Parse(
+                    schedulerEvent.start_date,
+                    System.Globalization.CultureInfo.InvariantCulture),
+                EndDate = DateTime.Parse(
+                    schedulerEvent.end_date,
+                    System.Globalization.CultureInfo.InvariantCulture),
+                Duration = schedulerEvent.duration, /*!*/
+                Rrule = schedulerEvent.rrule, /*!*/
+                RecurringEventId = schedulerEvent.recurring_event_id, /*!*/
+                OriginalStart = schedulerEvent.original_start, /*!*/
+                Deleted = schedulerEvent.deleted /*!*/
+            };
+        }
+    }
+}
+~~~
+
+:::note
+如果数据库未应用对 Scheduler 事件所做的更改，需要删除数据库，以便下次运行项目时这些更改能够生效。
+:::
+
+### 更新 API 控制器
+
+最后，PUT/POST/DELETE 操作需要调整，以正确支持 [周期性事件的特殊规则](guides/recurring-events.md#editingdeleting-a-certain-occurrence-in-the-series)。
+
+先来看 POST 操作，它处理周期性事件的一个特殊情况:当删除周期性系列中的单个实例时，需要创建一个新的数据库记录，客户端会触发插入操作:
+
+~~~js title="Controllers/SchedulerController.cs"
+// POST: api/scheduler/5
+[HttpPost]
+public IHttpActionResult CreateSchedulerEvent(WebAPIEvent webAPIEvent)
+{
+    var newSchedulerEvent = (SchedulerEvent)webAPIEvent;
+    var action = "inserted";
+    if (webAPIEvent.deleted == true) /*!*/
+    {
+        // delete a single occurrence from a recurring series
+        action = "deleted"; /*!*/
+    }
+    db.SchedulerEvents.Add(newSchedulerEvent);
+    db.SaveChanges();
+
+    return Ok(new
+    {
+        tid = newSchedulerEvent.Id,
+        action
+    });
+}
+~~~
+
+在 PUT 操作中，需要更新模型的所有属性。此外，还需处理另一种特殊情况：修改周期性系列时，必须删除该系列的所有已修改实例:
+
+~~~js title="Controllers/SchedulerController.cs"
+// PUT: api/scheduler/5
+[HttpPut]
+public IHttpActionResult EditSchedulerEvent(int id, WebAPIEvent webAPIEvent)
+{
+    var updatedSchedulerEvent = (SchedulerEvent)webAPIEvent;
+    var dbEvent = db.SchedulerEvents.Find(id);
+    if (dbEvent == null)
+    {
+        return NotFound();
+    }
+    dbEvent.Text = updatedSchedulerEvent.Text;
+    dbEvent.StartDate = updatedSchedulerEvent.StartDate;
+    dbEvent.EndDate = updatedSchedulerEvent.EndDate;
+    dbEvent.Duration = updatedSchedulerEvent.Duration; /*!*/
+    dbEvent.Rrule = updatedSchedulerEvent.Rrule; /*!*/
+    dbEvent.RecurringEventId = updatedSchedulerEvent.RecurringEventId; /*!*/
+    dbEvent.OriginalStart = updatedSchedulerEvent.OriginalStart; /*!*/
+    if (!string.IsNullOrEmpty(dbEvent.Rrule) && dbEvent.RecurringEventId == null) /*!*/
+    {
+        // all modified occurrences must be deleted when we update a recurring series
+        // https://docs.dhtmlx.com/scheduler/server_integration.html#savingrecurringevents
+        var eventsToDelete = db.SchedulerEvents
+            .Where(e => !string.IsNullOrEmpty(e.RecurringEventId)
+                && e.RecurringEventId == dbEvent.Id.ToString())
+            .ToList();
+        db.SchedulerEvents.RemoveRange(eventsToDelete);
+    }
+
+    db.SaveChanges();
+
+    return Ok(new
+    {
+        action = "updated"
+    });
+}
+~~~
+
+最后，DELETE 操作需要检查两种特殊情况:
+
+- 如果要删除的事件是周期性系列的已修改实例，不应直接删除，而应将其标记为 `deleted`。
+- 如果删除整个周期性系列，还需删除该系列的所有已修改实例。
+
+~~~js title="Controllers/SchedulerController.cs"
+// DELETE: api/scheduler/5
+[HttpDelete]
+public IHttpActionResult DeleteSchedulerEvent(int id)
+{
+    var dbEvent = db.SchedulerEvents.Find(id);
+    if (dbEvent != null)
+    {
+        if (dbEvent.RecurringEventId != null) /*!*/
+        {
+            // deleting a modified occurrence from a recurring series.
+            // An event with a recurring_event_id value should be marked
+            // with .deleted = true instead of being deleted.
+            dbEvent.Deleted = true; /*!*/
+        }
+        else
+        {
+            if (dbEvent.Rrule != null) /*!*/
+            {
+                // if a recurring series was deleted, delete all modified occurrences of the series
+                var eventsToDelete = db.SchedulerEvents
+                    .Where(e => !string.IsNullOrEmpty(e.RecurringEventId)
+                        && e.RecurringEventId == dbEvent.Id.ToString())
+                    .ToList();
+                db.SchedulerEvents.RemoveRange(eventsToDelete);
+            }
+            db.SchedulerEvents.Remove(dbEvent);
+        }
+        db.SaveChanges();
+    }
+
+    return Ok(new
+    {
+        action = "deleted"
+    });
+}
+~~~
+
+### 循环事件（旧版，7.1 之前）
+
+:::note
+以下方法适用于以旧版 7.1 之前格式（`event_pid`、`rec_type`、`event_length`）存储的事件。仅当您仍在维护使用这些字段的数据时才需要使用；新项目应使用上文介绍的基于 rrule 的引擎。背景信息请参阅[迁移指南](migration.md#new-engine-for-recurring-events)和[旧版循环事件指南](guides/recurring-events-legacy.md)。
+:::
+
+要继续使用旧版引擎，请启用 `recurring_legacy` 插件，而不是 `recurring`:
+
+~~~js
+scheduler.plugins({
+    recurring_legacy: true
+});
+~~~
+
+#### 更新模型
+
+旧版引擎将重复信息存储在三列中 - `event_pid`、`rec_type`、`event_length`:
 
 ~~~js title="Models/SchedulerEvent.cs"
 using System;
@@ -581,11 +794,11 @@ namespace DHX.Scheduler.Web.Models
 }
 ~~~
 
-### 更新 API 控制器
+#### 更新 API 控制器
 
-最后，PUT/POST/DELETE 操作需要调整，以正确支持 [周期性事件的特殊规则](guides/recurring-events.md#editingdeletingacertainoccurrenceintheseries)。
+旧版的 POST/PUT/DELETE 操作思路相同，但依据 `rec_type` 和 `event_pid` 判断。
 
-先来看 POST 操作，它处理周期性事件的一个特殊情况:当删除周期性系列中的单个实例时，需要创建一个新的数据库记录，客户端会触发插入操作:
+首先是 `POST` 操作：被删除的周期性系列实例会以 `rec_type == "none"` 的新记录形式创建:
 
 ~~~js title="Controllers/SchedulerController.cs"
 // POST: api/scheduler/5
@@ -702,7 +915,7 @@ public IHttpActionResult DeleteSchedulerEvent(int id)
 
 ## 错误处理
 
-[异常过滤器](https://learn.microsoft.com/en-us/previous-versions/aspnet/gg416513(v="vs.98))" 提供了一种在 CRUD 处理程序中捕获异常并返回客户端调度器可以理解的响应的方法，具体说明见 [错误处理](guides/server-integration.md#errorhandling)。
+[异常过滤器](https://learn.microsoft.com/en-us/previous-versions/aspnet) 提供了一种在 CRUD 处理程序中捕获异常并返回客户端调度器可以理解的响应的方法，具体说明见 [错误处理](guides/server-integration.md#errorhandling)。
 
 要为 scheduler 设置错误处理，请按照以下步骤操作:
 
@@ -799,11 +1012,11 @@ public static explicit operator WebAPIEvent(SchedulerEvent schedulerEvent)
 
 ### 渲染任务和链接的问题
 
-如果在按照 ASP.NET MVC 集成步骤后 Scheduler 页面没有显示事件，请参考 [백엔드 통합 문제 해결](guides/troubleshooting.md) 文章，里面有诊断此类问题根本原因的指导。
+如果在按照 ASP.NET MVC 集成步骤后 Scheduler 页面没有显示事件，请参考 [后端集成问题排查](guides/troubleshooting.md) 文章，里面有诊断此类问题根本原因的指导。
 
 ## 后续操作
 
 至此，Scheduler 已经可以正常运行。你可以在 [GitHub](https://github.com/DHTMLX/scheduler-howto-dotnet) 上查看完整源码，克隆或下载用于你的项目。
 
-此外，还可以参阅 [涵盖 Scheduler 各项功能的指南](/guides/) 或 [与其他后端框架集成的教程](/integrations/howtostart-guides/)。
+此外，还可以参阅 [涵盖 Scheduler 各项功能的指南](/guides/) 或 [与其他后端框架集成的教程](integrations/howtostart-guides.md)。
 

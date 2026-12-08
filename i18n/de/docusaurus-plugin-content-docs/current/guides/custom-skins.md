@@ -79,7 +79,9 @@ Key CSS Variables:
 
 ~~~
 
-Alle Variablen finden Sie in der Datei **codebase/sources/less/src/themes/variables.less** des Pakets.
+Alle Variablen finden Sie in der Datei **codebase/sources/less/src/themes/variables.less** des Pakets. Sie können dies auch im GitHub-Repository der Standard-Edition des Schedulers unter [https://github.com/DHTMLX/scheduler/blob/master/codebase/sources/less/src/themes/variables.less](https://github.com/DHTMLX/scheduler/blob/master/codebase/sources/less/src/themes/variables.less) einsehen.
+
+Eine kompakte Übersicht der wichtigsten Theme-Variablen und ihrer Standardvererbung finden Sie unter [Theme-CSS-Variablen](guides/theme-css-variables.md).
 
 ## Wie man Skins anpasst
 

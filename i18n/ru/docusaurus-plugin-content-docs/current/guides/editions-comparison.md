@@ -60,7 +60,7 @@ PRO-версия включает в себя все функции Standard-в�
   <td style="text-align:center;">✔️</td>
   </tr>
   <tr>
-  <td>[Dynamic loading](guides/loading-data#dynamic-loading.md)</td>
+  <td>[Dynamic loading](guides/loading-data.md#dynamic-loading)</td>
   <td style="text-align:center;">✔️</td>
   <td style="text-align:center;">✔️</td>
   </tr>

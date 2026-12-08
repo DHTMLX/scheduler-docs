@@ -68,7 +68,7 @@ In diesem Abschnitt zeigen wir Ihnen, wie Sie einen Datumswähler von Drittanbie
 
 ![custom_minicalendar](/img/custom_minicalendar.png)
 
-**Verwandtes Beispiel** [3rd party Mini Calendar in the header](https://snippet.dhtmlx.com/5/0dca14de9)
+**Verwandtes Beispiel** [3rd party Mini Calendar in the header](https://snippet.dhtmlx.com/7rozjr08)
 
 In unserem Beispiel fügen wir einen Mini-Kalender basierend auf [jQuery](https://jquery.com) und [Bootstrap Datepicker](https://bootstrap-datepicker.readthedocs.io/en/latest/) hinzu. Wenn Sie andere Bibliotheken verwenden, müssen Sie den Code möglicherweise anpassen, aber der grundlegende Ansatz sollte derselbe bleiben:
 
@@ -349,7 +349,7 @@ scheduler.attachEvent("onViewChange", function (newMode , newDate){
 Beachten Sie, dass wir diesen Handler in unserem Codebeispiel nicht verwenden, da wir uns auf die integrierte Datumsüberschrift des Schedulers verlassen, die automatisch aktualisiert wird. Sie müssen einen solchen Code nur verwenden, wenn Sie [die Standard-Datumsüberschrift ausblenden](guides/scheduler-markup.md#hiding-the-header-of-scheduler), oder wenn Sie das aktive Datum an mehreren Stellen anzeigen müssen.
 
 
-## Im Lightbox-Fenster
+## Im Lightbox-Fenster {#in-the-lightbox}
 
 Der Mini-Kalender (Datumswähler) kann im Lightbox-Fenster für die Auswahl von Start- und Enddatum verwendet werden.
 
@@ -428,7 +428,7 @@ Um das Format der im Mini-Kalender (Datumswähler) dargestellten Daten anzupasse
 
 ~~~js
 scheduler.templates.calendar_month = scheduler.date.date_to_str("%M, %Y");
-scheduler.init('scheduler_here',new Date(2019,2,1),"day");
+scheduler.init('scheduler_here',new Date(2027,2,1),"day");
 ...
 const calendar = scheduler.renderCalendar({..});
 ~~~
@@ -489,7 +489,7 @@ Um einer bestimmten Zelle eine benutzerdefinierte CSS-Klasse zuzuweisen, können
 <script>
     const calendar = scheduler.renderCalendar({...});
      ...
-    scheduler.markCalendar(calendar, new Date(2019,3,1), "my_style");
+    scheduler.markCalendar(calendar, new Date(2027,3,1), "my_style");
 </script>
 ~~~
 
@@ -532,7 +532,7 @@ Um einer bestimmten Zelle eine benutzerdefinierte CSS-Klasse zuzuweisen, können
 </table>
 
 
-## Ereignisbehandlung
+## Ereignisbehandlung {#event-handling}
 
 Der Mini-Kalender bietet Callback-Funktionen für gängige Benutzeraktionen, wie das Ändern des sichtbaren Monats, das Überfahren eines Datums mit der Maus und das Klicken auf Daten. Diese Callback-Funktionen können im `events`-Eigenschaft des Konfigurationsobjekts angegeben werden:
 

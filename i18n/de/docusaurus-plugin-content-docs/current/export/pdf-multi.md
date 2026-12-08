@@ -23,12 +23,12 @@ scheduler.toPDFRange(from, to, view, path, scheme);
 4. '_custom_' - Erlaubt eine benutzerdefinierte Farbzuordnung (erfordert PHP-Anpassungen, siehe Kapitel ['Export to PDF. Configuring service'](export/pdf.md#using-export-services) für Details)
 5. '_fullcolor_' - Exportiert mit den exakten Hintergrund- und Textfarben wie in der Ansicht dargestellt
 
-Beispiel: Um die Seiten der 'week'-Ansicht vom 1. Januar 2012 bis zum 1. Februar 2012 zu exportieren, kann die Methode wie folgt aufgerufen werden:
+Beispiel: Um die Seiten der 'week'-Ansicht vom 1. Januar 2027 bis zum 1. Februar 2027 zu exportieren, kann die Methode wie folgt aufgerufen werden:
 
 ~~~js
 scheduler.toPDFRange(
-    new Date(2012,0,1), 
-    new Date(2012, 1,1),
+    new Date(2027,0,1), 
+    new Date(2027, 1,1),
     'week', 
     'generate.php', 
     'fullcolor'

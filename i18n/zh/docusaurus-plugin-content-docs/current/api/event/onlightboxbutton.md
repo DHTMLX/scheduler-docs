@@ -45,4 +45,4 @@ if (scheduler.getState().lightbox_id){
 ~~~
 
 ### Related Guides
-- [Lightbox 조작하기](guides/lightbox-editors-manipulations.md#checkingwhetherthelightboxisopened)
+- [Lightbox 조작하기](guides/lightbox-editors-manipulations.md#checking-whether-the-lightbox-is-opened)

@@ -12,6 +12,7 @@ sidebar_label: "dhtmlxScheduler와 Ruby on Rails 연동하기"
 - ["dhtmlxScheduler와 ASP.NET Core"](integrations/dotnet/howtostart-dotnet-core.md)
 - ["dhtmlxScheduler와 ASP.NET MVC"](integrations/dotnet/howtostart-dotnet.md)
 - ["dhtmlxScheduler와 Node.js"](integrations/node/howtostart-nodejs.md)
+- ["dhtmlxScheduler와 FastAPI"](integrations/python/howtostart-fastapi.md)
 - ["dhtmlxScheduler와 PHP"](integrations/php/howtostart-plain-php.md)
 - ["dhtmlxScheduler와 PHP:Slim"](integrations/php/howtostart-php-slim4.md)
 - ["dhtmlxScheduler와 PHP:Laravel 연동하기"](integrations/php/howtostart-php-laravel.md)
@@ -144,15 +145,15 @@ Rails.application.config.assets.precompile += %w( dhtmlxscheduler.js )
 다음으로, [2단계](integrations/other/howtostart-ruby.md#2단계-컨트롤러-생성)에서 생성한 "home" 컨트롤러의 뷰를 지정합니다. *app/views/home/index.html.erb* 파일을 열고, 스케줄러 컨테이너와 초기화 코드를 추가하세요:
 
 ~~~html
-<div id="scheduler_here" class="dhx_cal_container">
+<div id="scheduler_here" class="dhx_cal_container" style='width:100%; height:800px;'>
     <div class="dhx_cal_navline">
         <div class="dhx_cal_prev_button">&nbsp;</div>
         <div class="dhx_cal_next_button">&nbsp;</div>
         <div class="dhx_cal_today_button"></div>
         <div class="dhx_cal_date"></div>
-        <div class="dhx_cal_tab" name="day_tab"></div>
-        <div class="dhx_cal_tab" name="week_tab"></div>
-        <div class="dhx_cal_tab" name="month_tab"></div>
+        <div class="dhx_cal_tab" name="day_tab" style="right:204px;"></div>
+        <div class="dhx_cal_tab" name="week_tab" style="right:140px;"></div>
+        <div class="dhx_cal_tab" name="month_tab" style="right:76px;"></div>
       </div>
       <div class="dhx_cal_header">
       </div>
@@ -171,7 +172,7 @@ Rails.application.config.assets.precompile += %w( dhtmlxscheduler.js )
 
 이 단계에서는 스케줄러에서 이벤트를 추가 및 수정할 수 있지만, 아직 저장 기능은 동작하지 않습니다. 저장 기능을 위해서는 모델을 생성해야 합니다.
 
-## 6단계. 모델 생성
+## 6단계. 모델 생성 {#step-6-creating-models}
 
 Scheduler는 이벤트 엔티티와 함께 동작하므로, 이벤트 모델을 생성해야 합니다.
 
@@ -309,7 +310,7 @@ dp.setTransactionMode("REST");
 
 ![ruby_ready_scheduler](/img/ruby_ready_scheduler.png)
 
-여기서는 scheduler에 이벤트가 표시되어 있습니다. 이 이벤트는 [Step 6](integrations/other/howtostart-ruby.md#6단계-모델-생성)에서 미리 추가한 것입니다. 이제 이벤트를 추가하거나 수정할 수 있으며, 모든 변경 사항은 데이터베이스에 저장됩니다.
+여기서는 scheduler에 이벤트가 표시되어 있습니다. 이 이벤트는 [Step 6](integrations/other/howtostart-ruby.md#step-6-creating-models)에서 미리 추가한 것입니다. 이제 이벤트를 추가하거나 수정할 수 있으며, 모든 변경 사항은 데이터베이스에 저장됩니다.
 
 ## 반복 이벤트(Recurring events)
 

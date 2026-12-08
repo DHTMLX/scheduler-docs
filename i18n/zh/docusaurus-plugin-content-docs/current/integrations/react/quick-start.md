@@ -16,7 +16,7 @@ The **React Scheduler** 组件是 **DHTMLX Scheduler** 的官方包装器。
 本指南将带你创建一个小型 React 应用并使用试用包渲染一个基本的 Scheduler。
 
 如果你是 React 新手，请从官方 [React 文档](https://react.dev/learn) 开始学习。也可以查看在 GitHub 上遵循本教程的完整工作项目：
-[a complete working project that follows this tutorial on GitHub](https://github.com/dhtmlx/react-scheduler-quick-start)。
+[GitHub 上遵循本教程的完整可运行项目](https://github.com/DHTMLX/react-scheduler-quick-start)。
 
 ## 版本要求
 
@@ -195,7 +195,7 @@ npm run dev
 - 通过 React ref 附加 Scheduler 实例
 - 通过 `data.save` 回调接收事件
 
-这是在 [GitHub 演示项目](https://github.com/dhtmlx/react-scheduler-quick-start) 中使用的相同最小示例。
+这是在 [GitHub 演示项目](https://github.com/DHTMLX/react-scheduler-quick-start) 中使用的相同最小示例。
 
 从这里开始，你可以通过添加更高级的功能来继续：
 
@@ -303,7 +303,7 @@ const templates: SchedulerTemplates = useMemo(
 
 ## GitHub 演示仓库
 
-一个遵循本教程的完整工作项目已在 GitHub 提供：[GitHub 演示仓库](https://github.com/dhtmlx/react-scheduler-quick-start)。
+一个遵循本教程的完整工作项目已在 GitHub 提供：[GitHub 演示仓库](https://github.com/DHTMLX/react-scheduler-quick-start)。
 
 ## 下一步
 

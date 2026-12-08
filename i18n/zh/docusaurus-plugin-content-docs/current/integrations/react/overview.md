@@ -18,6 +18,8 @@ DHTMLX React Scheduler 是 DHTMLX Scheduler 的官方 React 封装。它为 Sche
 **主要特性：**
 
 - 将 `events`、`view` 和 `date` 作为 props 传递
+- 通过 `plugins` prop 启用扩展（`recurring`、`collision`、`timeline`、`units`、`tooltip` 等）
+- 通过 `theme` prop 切换皮肤（`"terrace"`、`"dark"`、`"material"`、`"flat"`、`"contrast_black"`、`"contrast_white"`）
 - 使用 `config` 与 `templates` 自定义行为
 - 通过 `data.save` 或 `data.batchSave` 处理用户变更
 - 使用 `ref` 直接访问 Scheduler API 方法
@@ -42,6 +44,7 @@ import ReactScheduler, {
   type Event,
   type ReactSchedulerRef,
   type SchedulerConfig,
+  type SchedulerPlugins,
   type SchedulerTemplates,
 } from "@dhtmlx/trial-react-scheduler";
 import "@dhtmlx/trial-react-scheduler/dist/react-scheduler.css";
@@ -75,6 +78,14 @@ export default function BasicSchedulerDemo() {
     []
   );
 
+  const plugins: SchedulerPlugins = useMemo(
+    () => ({
+      tooltip: true,
+      quick_info: true,
+    }),
+    []
+  );
+
   return (
     <div style={{ height: "100vh" }}>
       <ReactScheduler
@@ -84,8 +95,53 @@ export default function BasicSchedulerDemo() {
         date={new Date("2025-12-08T00:00:00Z")}
         templates={templates}
         config={config}
+        plugins={plugins}
+        theme="terrace"
       />
     </div>
+  );
+}
+```
+
+### 启用插件
+
+通过 `plugins` 属性启用重复事件、冲突检测、时间线和单元视图、工具提示以及快速信息等扩展:
+
+```tsx
+import ReactScheduler, { type SchedulerPlugins } from "@dhtmlx/trial-react-scheduler";
+
+const plugins: SchedulerPlugins = {
+  recurring: true,
+  collision: true,
+  tooltip: true,
+};
+
+<ReactScheduler events={events} plugins={plugins} />;
+```
+
+常用的键包括功能项（`recurring`、`collision`、`limit`、`readonly`、`tooltip`、`quick_info`、`multiselect`、`drag_between`、`all_timed`、`active_links`、`container_autoresize`、`key_nav`、`editors`）以及视图（`agenda_view`、`daytimeline`、`grid_view`、`map_view`、`minical`、`timeline`、`treetimeline`、`units`、`week_agenda`、`year_view`）。
+
+:::note
+在 React 封装中，请通过 `plugins` **属性** 配置插件。核心的 `scheduler.plugins({...})` 实例方法仍可通过 ref 使用，并且完全受支持，但属性形式更简洁，代码量也更少。
+:::
+
+### 切换皮肤
+
+通过 `theme` 属性传入当前皮肤。可用值：`"terrace"`（默认）、`"dark"`、`"material"`、`"flat"`、`"contrast_black"`、`"contrast_white"`。
+
+```tsx
+import { useState } from "react";
+
+export default function ThemedScheduler({ events }: { events: any[] }) {
+  const [theme, setTheme] = useState<string>("terrace");
+
+  return (
+    <>
+      <button onClick={() => setTheme((t) => (t === "dark" ? "terrace" : "dark"))}>
+        Toggle theme
+      </button>
+      <ReactScheduler events={events} theme={theme} />
+    </>
   );
 }
 ```
@@ -356,12 +412,13 @@ export default function BasicInitDemo() {
 
 回调接收一个上下文对象，必须返回一个决定（或返回一个 Promise 解析为一个决定）：
 
-字段 | 类型 | 描述
-- origin | `"lightbox" \| "dnd"` | 行为是从 Lightbox 触发还是从拖放触发
-- occurrence | `any` | 正在编辑的具体发生
-- series | `any` | 父级重复事件
-- labels | `object` | 本地化标签：`title`、`ok`、`cancel`、`occurrence`、`following`、`series`
-- options | `string[]` | 可用选项，例如 `["occurrence", "following", "series"]`
+| 字段 | 类型 | 描述 |
+|---|---|---|
+| `origin` | `"lightbox" \| "dnd"` | 行为是从 Lightbox 触发还是从拖放触发 |
+| `occurrence` | `any` | 正在编辑的具体发生 |
+| `series` | `any` | 父级重复事件 |
+| `labels` | `object` | 本地化标签：`title`、`ok`、`cancel`、`occurrence`、`following`、`series` |
+| `options` | `string[]` | 可用选项，例如 `["occurrence", "following", "series"]` |
 
 返回值（RecurrenceDecision）：`"occurrence"`、`"following"`、`"series"`，或 `null` 代表取消。
 

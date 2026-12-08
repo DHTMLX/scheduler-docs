@@ -7,14 +7,15 @@ sidebar_label: "dhtmlxScheduler 与 Node.js 集成"
 
 本教程将指导你如何使用 Node.js 在服务端通过 REST API 构建一个 Scheduler。如果你正在使用其他技术栈，可以参考以下集成选项:
 
-- [dhtmlxScheduler와 ASP.NET Core](integrations/dotnet/howtostart-dotnet-core.md)
-- [dhtmlxScheduler와 ASP.NET MVC](integrations/dotnet/howtostart-dotnet.md)
-- [dhtmlxScheduler와 PHP](integrations/php/howtostart-plain-php.md)
-- [dhtmlxScheduler와 PHP:Slim](integrations/php/howtostart-php-slim4.md)
-- [dhtmlxScheduler와 PHP:Laravel 연동하기](integrations/php/howtostart-php-laravel.md)
-- [dhtmlxScheduler와 SalesForce LWC 통합하기](integrations/salesforce/howtostart-salesforce.md)
-- [dhtmlxScheduler와 Ruby on Rails 연동하기](integrations/other/howtostart-ruby.md)
-- [dhtmlxScheduler와 dhtmlxConnector 연동하기](integrations/other/howtostart-connector.md)
+- [dhtmlxScheduler 与 FastAPI](integrations/python/howtostart-fastapi.md)
+- [dhtmlxScheduler 与 ASP.NET Core](integrations/dotnet/howtostart-dotnet-core.md)
+- [dhtmlxScheduler 与 ASP.NET MVC](integrations/dotnet/howtostart-dotnet.md)
+- [dhtmlxScheduler 与 PHP](integrations/php/howtostart-plain-php.md)
+- [dhtmlxScheduler 与 PHP:Slim](integrations/php/howtostart-php-slim4.md)
+- [dhtmlxScheduler 与 PHP:Laravel](integrations/php/howtostart-php-laravel.md)
+- [dhtmlxScheduler 与 SalesForce LWC](integrations/salesforce/howtostart-salesforce.md)
+- [dhtmlxScheduler 与 Ruby on Rails](integrations/other/howtostart-ruby.md)
+- [dhtmlxScheduler 与 dhtmlxConnector](integrations/other/howtostart-connector.md)
 
 我们的 Node.js Scheduler 配置将依赖于 REST API 进行服务器通信。幸运的是，Node.js 提供了多种现成的解决方案，无需从零开始开发。
 
@@ -172,7 +173,8 @@ $ mkdir ./public
         </style>
     </head>
     <body>
-        <div id="scheduler_here" class="dhx_cal_container">
+        <div id="scheduler_here" class="dhx_cal_container"
+            style='width:100%; height:100%;'>
             <div class="dhx_cal_navline">
                 <div class="dhx_cal_prev_button">&nbsp;</div>
                 <div class="dhx_cal_next_button">&nbsp;</div>
@@ -187,12 +189,12 @@ $ mkdir ./public
         </div>
         <script>
             scheduler.config.load_date="%Y-%m-%d %H:%i";
-            scheduler.init("scheduler_here", new Date(2022, 0, 20), "week");
+            scheduler.init("scheduler_here", new Date(2027, 0, 20), "week");
             scheduler.setLoadMode("day");
- 
+
             // load data from backend
             scheduler.load("/events");
- 
+
             // connect backend to scheduler
             const dp = scheduler.createDataProcessor({
                 url: "/events",
@@ -436,7 +438,7 @@ router.setRoutes(app, "/events", storage);
 
 ~~~js title="public/index.html"
 scheduler.config.load_date="%Y-%m-%d %H:%i";
-scheduler.init("scheduler_here", new Date(2022, 0, 20), "week");
+scheduler.init("scheduler_here", new Date(2027, 0, 20), "week");
 scheduler.setLoadMode("day"); /*!*/
  
 // 从后端加载数据
@@ -478,7 +480,7 @@ async getAll(params) {
 在调度器页面激活重复事件扩展:
 
 ~~~js title="public/index.html"
-<!-- scheduler recurring tasks extension -->
+// scheduler recurring tasks extension
 scheduler.plugins({
     recurring: true
 });
@@ -517,7 +519,7 @@ CREATE TABLE `events` (
 
 ### 更新后端
 
-最后，更新 [storage methods](guides/recurring-events.md#editingdeletingacertainoccurrenceintheseries) 以支持重复事件。
+最后，更新 [storage methods](guides/recurring-events.md#editingdeleting-a-certain-occurrence-in-the-series) 以支持重复事件。
 
 首先，更新 `insert` 方法，在 SQL 查询中包含新列。
 
@@ -672,7 +674,7 @@ dp.attachEvent("onAfterUpdate", function(id, action, tid, response){
 
 ## 故障排查
 
-如果你已按步骤将 Scheduler 集成到 Node.js，但页面上未显示事件，请参考 [백엔드 통합 문제 해결](guides/troubleshooting.md) 文章，其中提供了识别和解决常见问题的方法。
+如果你已按步骤将 Scheduler 集成到 Node.js，但页面上未显示事件，请参考 [后端集成问题排查](guides/troubleshooting.md) 文章，其中提供了识别和解决常见问题的方法。
 
 ## 后续步骤
 

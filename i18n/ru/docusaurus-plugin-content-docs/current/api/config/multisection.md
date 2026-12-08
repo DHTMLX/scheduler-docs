@@ -33,5 +33,5 @@ scheduler.init('scheduler_here', new Date(2012, 5, 30), "timeline");
 - [multisection_shift_all](api/config/multisection_shift_all.md)
 
 ### Related Guides
-- [Units View](views/units.md#displaying-units-for-multiple-days)
-- [Timeline View](views/timeline.md#assignment-of-events-to-several-sections)
+- [Units View](views/units.md#displayingunitsformultipledays)
+- [Timeline View](views/timeline.md#assignmentofeventstoseveralsections)

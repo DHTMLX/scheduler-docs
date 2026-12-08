@@ -14,6 +14,7 @@ sidebar_label: "dhtmlxScheduler с PHP"
 - [dhtmlxScheduler с ASP.NET Core](integrations/dotnet/howtostart-dotnet-core.md)
 - [dhtmlxScheduler с ASP.NET MVC](integrations/dotnet/howtostart-dotnet.md)
 - [dhtmlxScheduler с Node.js](integrations/node/howtostart-nodejs.md)
+- [dhtmlxScheduler с FastAPI](integrations/python/howtostart-fastapi.md)
 - [dhtmlxScheduler с PHP: Slim](integrations/php/howtostart-php-slim4.md)
 - [dhtmlxScheduler с PHP:Laravel](integrations/php/howtostart-php-laravel.md)
 - [dhtmlxScheduler с SalesForce LWC](integrations/salesforce/howtostart-salesforce.md)
@@ -58,7 +59,7 @@ sidebar_label: "dhtmlxScheduler с PHP"
         </style> 
     </head> 
     <body> 
-    <div id="scheduler_here" class="dhx_cal_container"> 
+    <div id="scheduler_here" class="dhx_cal_container" style='width:100%; height:100%;'> 
         <div class="dhx_cal_navline"> 
             <div class="dhx_cal_prev_button">&nbsp;</div> 
             <div class="dhx_cal_next_button">&nbsp;</div> 
@@ -72,7 +73,7 @@ sidebar_label: "dhtmlxScheduler с PHP"
     <div class="dhx_cal_data"></div> 
     </div> 
     <script>
-        scheduler.init('scheduler_here', new Date(2019,0,20), "week");
+        scheduler.init('scheduler_here', new Date(2026,0,20), "week");
         scheduler.load("data/api.php");
     </script> 
     </body> 
@@ -91,7 +92,7 @@ sidebar_label: "dhtmlxScheduler с PHP"
 
 Вы можете создать базу данных через любой удобный клиент MySQL (например, phpMyAdmin) или через командную строку. Используйте следующий SQL-код для создания новой базы данных и таблицы для событий календаря:
 
-~~~
+~~~js
 CREATE DATABASE  IF NOT EXISTS `scheduler_howto_php`;
 USE `scheduler_howto_php`;
  
@@ -183,10 +184,10 @@ echo json_encode($result);
 
 Этого можно избежать, включив динамическую загрузку. В этом режиме планировщик отправляет параметры с отображаемым диапазоном дат, а сервер возвращает только те события, которые попадают в этот диапазон. Каждый раз при переходе пользователя к другому диапазону дат планировщик загружает только соответствующие данные.
 
-Чтобы включить динамическую загрузку на клиенте, используйте опцию *setLoadMode* и укажите "day", "week" или "month". Например, добавьте в клиентский код:
+Чтобы включить динамическую загрузку на клиенте, используйте опцию *setLoadMode* и укажите "day", "week" или "month". Сначала включите динамическую загрузку на клиенте с помощью метода [setLoadMode](api/method/setloadmode.md):
 
 ~~~js title="index.html"
-scheduler.init("scheduler_here", new Date(2019, 0, 20), "week");
+scheduler.init("scheduler_here", new Date(2026, 0, 20), "week");
 scheduler.setLoadMode("day"); /*!*/
 
 // загрузка данных с сервера
@@ -218,7 +219,7 @@ function read($db, $requestParams){
 
 На данный момент планировщик может только читать данные с сервера. Следующий шаг - реализовать сохранение изменений обратно в базу данных.
 
-Клиент работает в режиме JSON, отправляя POST-запросы для выполнения действий над событиями. Подробнее о формате запросов и маршрутах читайте в [Интеграция с серверной стороной](guides/server-integration.md).
+Клиент работает в режиме JSON, отправляя POST-запросы для выполнения действий над событиями. Подробнее о формате запросов и маршрутах читайте в [Интеграция с серверной стороной](guides/server-integration.md#request-parameters).
 
 Добавьте функции для создания, обновления и удаления событий в базе данных.
 
@@ -307,17 +308,15 @@ echo json_encode($result);
 Далее будет настроена клиентская часть для работы с созданным нами API:
 
 ~~~js title="index.html"
-~~~js
-scheduler.init("scheduler_here", new Date(2019, 0, 20), "week");
-scheduler.setLoadMode("day");
- 
+scheduler.init('scheduler_here', new Date(2026, 0, 20), "week");
+
 // загрузка данных с backend
 scheduler.load("data/api.php"); /*!*/
- 
+
 // отправка изменений на backend
-var dp = scheduler.createDataProcessor({ /*!*/
-  url: "data/api.php", /*!*/
-  mode: "JSON" /*!*/
+const dp = scheduler.createDataProcessor({ /*!*/
+    url: "data/api.php", /*!*/
+    mode: "JSON" /*!*/
 }); /*!*/
 ~~~
 
@@ -329,47 +328,51 @@ var dp = scheduler.createDataProcessor({ /*!*/
 
 ## Повторяющиеся события
 
+:::note
+Приведённая ниже реализация применима к Scheduler v7.1 и новее, которые используют формат повторяющихся событий на основе `rrule`. Если вы всё ещё используете устаревший формат повторяющихся событий (`rec_type`, `event_pid`, `event_length`), появившийся до v7.1, прежний подход с этими столбцами продолжит работать для этих данных.
+:::
+
 Чтобы включить повторяющиеся события (например, "повторять событие ежедневно"), необходимо добавить соответствующее расширение на страницу планировщика:
 
 ~~~html
 ...
 <body>
   ...
-  <script>
-  scheduler.plugins({
-  recurring: true /*!*/
-  });
-  scheduler.init('scheduler_here', new Date(2019,0,20), "week");
-  ...
-  </script> 
+    <script>
+        scheduler.plugins({
+            recurring: true /*!*/
+        });
+        scheduler.init('scheduler_here', new Date(2026,0,20), "week");
+        ...
+    </script> 
 </body>
 ~~~
 
 Таблице "events" требуются дополнительные столбцы для хранения информации о повторяющихся событиях. Вот SQL-запрос для создания таблицы с поддержкой повторяющихся событий:
 
-~~~
-CREATE DATABASE  IF NOT EXISTS `scheduler_howto_php`;
-USE `scheduler_howto_php`;
- 
-DROP TABLE IF EXISTS `events`;
+~~~js
 CREATE TABLE `events` (
-  `id` int(11) AUTO_INCREMENT,
+  `id` bigint(20) unsigned AUTO_INCREMENT,
+  `text` varchar(255) DEFAULT NULL,
   `start_date` datetime NOT NULL,
   `end_date` datetime NOT NULL,
-  `text` varchar(255) DEFAULT NULL,
-  `event_pid` int(11) DEFAULT 0,  
-  `event_length` bigint(20) unsigned DEFAULT 0,
-  `rec_type` varchar(25) DEFAULT '',
+  `duration` bigint(20) unsigned DEFAULT NULL,
+  `rrule` varchar(255) DEFAULT NULL,
+  `recurring_event_id` varchar(255) DEFAULT NULL,
+  `original_start` varchar(255) DEFAULT NULL,
+  `deleted` BOOLEAN DEFAULT NULL,
   PRIMARY KEY (`id`)
-) DEFAULT CHARSET="utf8;"
+) DEFAULT CHARSET=utf8;
 ~~~
 
 Либо вы можете обновить существующую таблицу событий из предыдущего шага следующими запросами:
 
-~~~
-ALTER TABLE `events` ADD COLUMN `event_pid` int(11) DEFAULT '0';
-ALTER TABLE `events` ADD COLUMN `event_length` bigint(20) unsigned DEFAULT '0';
-ALTER TABLE `events` ADD COLUMN `rec_type` varchar(25) DEFAULT '';
+~~~js
+ALTER TABLE `events` ADD COLUMN `duration` bigint(20) unsigned DEFAULT NULL;
+ALTER TABLE `events` ADD COLUMN `rrule` varchar(255) DEFAULT NULL;
+ALTER TABLE `events` ADD COLUMN `recurring_event_id` varchar(255) DEFAULT NULL;
+ALTER TABLE `events` ADD COLUMN `original_start` varchar(255) DEFAULT NULL;
+ALTER TABLE `events` ADD COLUMN `deleted` tinyint(1) DEFAULT NULL;
 ~~~
 
 ### Обновление backend
@@ -381,26 +384,31 @@ ALTER TABLE `events` ADD COLUMN `rec_type` varchar(25) DEFAULT '';
 Далее, обработайте особый случай для повторяющихся событий: удаление одного вхождения из серии требует создания новой записи, поэтому клиент вызовет для этого действие *insert*:
 
 ~~~js title="data/api.php"
+// создать новое событие
 function create($db, $event){
     $queryText = "INSERT INTO `events` SET
         `start_date`=?,
         `end_date`=?,
         `text`=?,
-        `event_pid`=?,  /*!*/
-        `event_length`=?,  /*!*/
-        `rec_type`=?";  /*!*/
-  $queryParams = [
-  $event["start_date"],
-  $event["end_date"],
-  $event["text"],
-  // столбцы для повторяющихся событий
-  $event["event_pid"] ? $event["event_pid"] : 0, /*!*/
-  $event["event_length"] ? $event["event_length"] : 0, /*!*/
-  $event["rec_type"] /*!*/
-  ];
-  $query = $db->prepare($queryText);
-  $query->execute($queryParams);
-  return $db->lastInsertId();
+        `duration`=?, /*!*/
+        `rrule`=?, /*!*/
+        `recurring_event_id`=?, /*!*/
+        `original_start`=?, /*!*/
+        `deleted`=?"; /*!*/
+    $queryParams = [
+        $event["start_date"],
+        $event["end_date"],
+        $event["text"],
+        // столбцы для повторяющихся событий
+        $event["duration"] ? $event["duration"] : null, /*!*/
+        $event["rrule"] ? $event["rrule"] : null, /*!*/
+        $event["recurring_event_id"] ? $event["recurring_event_id"] : null, /*!*/
+        $event["original_start"] ? $event["original_start"] : null, /*!*/
+        $event["deleted"] = array_key_exists("deleted", $event) ? $event["deleted"] : null, /*!*/
+    ];
+    $query = $db->prepare($queryText);
+    $query->execute($queryParams);
+    return $db->lastInsertId();
 }
 ~~~
 
@@ -408,105 +416,110 @@ function create($db, $event){
 
 ~~~js title="data/api.php"
 switch ($_SERVER["REQUEST_METHOD"]) {
-  case "GET":
-  $result = read($db, $_GET);
-  break;
-  case "POST":
-  $requestPayload = json_decode(file_get_contents("php://input"));
-  $id = $requestPayload->id;
-  $action = $requestPayload->action;
-  $body = (array) $requestPayload->data;
-  $result = [
-  "action" => $action
-  ];
-  if ($action == "inserted") {
-  $databaseId = create($db, $body);
-  $result["tid"] = $databaseId;
-  // удаление одного вхождения из серии повторяющихся событий
-  if ($body["rec_type"] === "none") {
-  $result["action"] = "deleted";/*!*/
-  }
-  } elseif($action == "updated") {
-  update($db, $body, $id);
-  } elseif($action == "deleted") {
-  delete($db, $id);
-  }
-  break;
-  default: 
-  throw new Exception("Unexpected Method"); 
-  break;
+    case "GET":
+        $result = read($db, $_GET);
+        break;
+    case "POST":
+        $requestPayload = json_decode(file_get_contents("php://input"));
+        $id = $requestPayload->id;
+        $action = $requestPayload->action;
+        $body = (array) $requestPayload->data;
+        $result = [
+            "action" => $action
+        ];
+        if ($action == "inserted") {
+            $databaseId = create($db, $body);
+            $result["tid"] = $databaseId;
+            // удаление одного вхождения из серии повторяющихся событий
+            if ($body["deleted"]) { /*!*/
+                $result["action"] = "deleted"; /*!*/
+            }
+        } elseif($action == "updated") {
+            update($db, $body, $id);
+        } elseif($action == "deleted") {
+            delete($db, $id);
+        }
+    break;
+    default:
+        throw new Exception("Unexpected Method");
+    break;
 }
 ~~~
 
 Обработчик обновления требует аналогичных изменений в SQL-запросе. Кроме того, при изменении серии повторяющихся событий необходимо удалить все изменённые вхождения этой серии:
 
 ~~~js title="data/api.php"
+// обновить событие
 function update($db, $event, $id){
     $queryText = "UPDATE `events` SET
         `start_date`=?,
         `end_date`=?,
         `text`=?,
-        `event_pid`=?, /*!*/
-        `event_length`=?, /*!*/
-        `rec_type`=? /*!*/
+        `duration`=?, /*!*/
+        `rrule`=?, /*!*/
+        `recurring_event_id`=?, /*!*/
+        `original_start`=?, /*!*/
+        `deleted`=? /*!*/
         WHERE `id`=?";
-  $queryParams = [
-  $event["start_date"],
-  $event["end_date"],
-  $event["text"],
-  $event["event_pid"] ? $event["event_pid"] : 0, /*!*/
-  $event["event_length"] ? $event["event_length"] : 0, /*!*/
-  $event["rec_type"], /*!*/
-  $id
-  ];
-  if ($event["rec_type"] && $event["rec_type"] != "none") { /*!*/
-  // все изменённые вхождения должны быть удалены при обновлении серии /*!*/
-  // https://docs.dhtmlx.com/scheduler/server_integration.html#recurringevents /*!*/
-        $subQueryText = "DELETE FROM `events` WHERE `event_pid`=? ;"; /*!*/
-  $subQuery = $db->prepare($subQueryText); /*!*/
-  $subQuery->execute([$id]); /*!*/
-  } /*!*/
-  $query = $db->prepare($queryText);
-  $query->execute($queryParams);
+    $queryParams = [
+        $event["start_date"],
+        $event["end_date"],
+        $event["text"],
+        $event["duration"] ? $event["duration"] : null, /*!*/
+        $event["rrule"] ? $event["rrule"] : null, /*!*/
+        $event["recurring_event_id"] ? $event["recurring_event_id"] : null, /*!*/
+        $event["original_start"] ? $event["original_start"] : null, /*!*/
+        $event["deleted"] ? $event["deleted"] : null, /*!*/
+        $id
+    ];
+    if ($event["rrule"] && $event["recurring_event_id"] == null) { /*!*/
+        // все изменённые вхождения должны быть удалены при обновлении серии повторяющихся событий
+        //https://docs.dhtmlx.com/scheduler/server_integration.html#recurringevents
+        $subQueryText = "DELETE FROM `events` WHERE `recurring_event_id`=? ;"; /*!*/
+        $subQuery = $db->prepare($subQueryText);
+        $subQuery->execute([$id]);
+    }
+    $query = $db->prepare($queryText);
+    $query->execute($queryParams);
 }
 ~~~
 
 Наконец, действие `DELETE` должно обрабатывать два особых случая:
     
-- Если у события непустое `event_pid`, значит удаляется изменённое вхождение серии. Вместо удаления записи установите `rec_type='none'`, чтобы планировщик пропустил это вхождение.
+- Если удаляемое событие является изменённым вхождением серии, вместо удаления обновите запись, пометив её как `deleted`.
      
 - При удалении всей серии повторяющихся событий необходимо также удалить все изменённые вхождения этой серии.
 
 ~~~js title="data/api.php"
+// удалить событие
 function delete($db, $id){
-  // логика, специфичная для поддержки повторяющихся событий
-  // https://docs.dhtmlx.com/scheduler/server_integration.html#recurringevents
-    $subQueryText = "SELECT * FROM `events` WHERE id="?" LIMIT 1;";
-  $subQuery = $db->prepare($subQueryText);
-  $subQuery->execute([$id]);
-  $event = $subQuery->fetch();
-  if ($event["event_pid"]) {
-  // удаление изменённого вхождения из серии повторяющихся событий
-  // Если событие с event_pid было удалено - его нужно обновить,
-  // установив rec_type==none вместо удаления.
-        $subQueryText="UPDATE `events` SET `rec_type`='none' WHERE `id`=?;";
-  $subQuery = $db->prepare($subQueryText);
-  $subQuery->execute([$id]);
-  }else{
-  if ($event["rec_type"] && $event["rec_type"] != "none") { /*!*/
-  // при удалении серии повторяющихся событий удалите все изменённые вхождения 
-  // этой серии
-            $subQueryText = "DELETE FROM `events` WHERE `event_pid`=? ;";
-  $subQuery = $db->prepare($subQueryText);
-  $subQuery->execute([$id]);
-  }
-  /*
-  завершение обработки данных повторяющихся событий
+    // логика, специфичная для поддержки повторяющихся событий
+    // https://docs.dhtmlx.com/scheduler/server_integration.html#recurringevents
+    $subQueryText = "SELECT * FROM `events` WHERE id=? LIMIT 1;";
+    $subQuery = $db->prepare($subQueryText);
+    $subQuery->execute([$id]);
+    $event = $subQuery->fetch();
+    if ($event["recurring_event_id"]) { /*!*/
+        // удаление изменённого вхождения из серии повторяющихся событий
+        // Вместо удаления обновите запись, пометив её как deleted (мягкое удаление)
+        $subQueryText="UPDATE `events` SET `deleted`= 1 WHERE `id`=?;"; /*!*/
+        $subQuery = $db->prepare($subQueryText);
+        $subQuery->execute([$id]);
+    }else{
+        if ($event["rrule"]) { /*!*/
+            // при удалении серии повторяющихся событий удалите все изменённые вхождения
+            // этой серии
+            $subQueryText = "DELETE FROM `events` WHERE `recurring_event_id`=? ;"; /*!*/
+            $subQuery = $db->prepare($subQueryText);
+            $subQuery->execute([$id]);
+        }
+        /*
+        завершение обработки данных повторяющихся событий
         */
         $queryText = "DELETE FROM `events` WHERE `id`=? ;";
-  $query = $db->prepare($queryText);
-  $query->execute([$id]);
-  }
+        $query = $db->prepare($queryText);
+        $query->execute([$id]);
+    }
 }
 ~~~
 
@@ -524,67 +537,67 @@ dhtmlxScheduler работает на стороне клиента и не со
 
 ~~~js title="data/api.php"
 function read($db, $requestParams){
-  $queryParams = [];
+    $queryParams = [];
     $queryText = "SELECT * FROM `events`";
-  if (isset($requestParams["from"]) && isset($requestParams["to"])) {
+    if (isset($requestParams["from"]) && isset($requestParams["to"])) {
         $queryText .= " WHERE `end_date`>=? AND `start_date` < ?;";
-  $queryParams = [$requestParams["from"], $requestParams["to"]];
-  }
-  $query = $db->prepare($queryText);
-  $query->execute($queryParams);
-  $events = $query->fetchAll(PDO::FETCH_ASSOC);
+        $queryParams = [$requestParams["from"], $requestParams["to"]];
+    }
+    $query = $db->prepare($queryText);
+    $query->execute($queryParams);
+    $events = $query->fetchAll(PDO::FETCH_ASSOC);
  
-  // экранирование небезопасного текста
-  foreach($events as $index=>$event){
-  $events[$index]["text"] = htmlentities($event["text"]);
-  }
-  return $events;
+    // экранирование небезопасного текста
+    foreach($events as $index=>$event){
+        $events[$index]["text"] = htmlentities($event["text"]);
+    }
+    return $events;
 }
 ~~~
 
 ## Обработка ошибок
 
-Если backend не может выполнить действие, клиент ожидает получить в ответ статус "error".
+Если backend не может выполнить действие, [клиент ожидает получить в ответ статус "error"](guides/server-integration.md#errorhandling).
 
 Для этого оберните вызовы методов в блок try-catch. В файле `data/app.php` замените блок `switch-case` на следующий:
 
 ~~~js title="data/api.php"
 try {
-  switch ($_SERVER["REQUEST_METHOD"]) {
-  case "GET":
-  $result = read($db, $_GET);
-  break;
-  case "POST":
-  $requestPayload = json_decode(file_get_contents("php://input"));
-  $id = $requestPayload->id;
-  $action = $requestPayload->action;
-  $body = (array) $requestPayload->data;
-  $result = [
-  "action" => $action
-  ];
-  if ($action == "inserted") {
-  $databaseId = create($db, $body);
-  $result["tid"] = $databaseId;
-  // удаление одного вхождения из серии повторяющихся событий
-  if ($body["rec_type"] === "none") {
-  $result["action"] = "deleted";/*!*/
-  }
-  } elseif($action == "updated") {
-  update($db, $body, $id);
-  } elseif($action == "deleted") {
-  delete($db, $id);
-  }
-  break;
-  default: 
-  throw new Exception("Unexpected Method"); 
-  break;
-  }
+    switch ($_SERVER["REQUEST_METHOD"]) {
+        case "GET":
+            $result = read($db, $_GET);
+        break;
+        case "POST":
+            $requestPayload = json_decode(file_get_contents("php://input"));
+            $id = $requestPayload->id;
+            $action = $requestPayload->action;
+            $body = (array) $requestPayload->data;
+            $result = [
+                "action" => $action
+            ];
+            if ($action == "inserted") {
+                $databaseId = create($db, $body);
+                $result["tid"] = $databaseId;
+                // удаление одного вхождения из серии повторяющихся событий
+                if ($body["deleted"]) {
+                    $result["action"] = "deleted";/*!*/
+                }
+            } elseif($action == "updated") {
+                update($db, $body, $id);
+            } elseif($action == "deleted") {
+                delete($db, $id);
+            }
+        break;
+        default: 
+            throw new Exception("Unexpected Method"); 
+        break;
+    }
 } catch (Exception $e) {
-  http_response_code(500);
-  $result = [
-  "action" => "error",
-  "message" => $e->getMessage()
-  ];
+    http_response_code(500);
+    $result = [
+        "action" => "error",
+        "message" => $e->getMessage()
+    ];
 }
 ~~~
 
@@ -593,9 +606,9 @@ try {
 ~~~js title="index.html"
 dp.init(scheduler);
 dp.attachEvent("onAfterUpdate", function(id, action, tid, response){
-  if(action == "error"){
-  // обработка ошибки
-  }
+    if(action == "error"){
+        // обработка ошибки
+    }
 });
 ~~~
 

@@ -139,7 +139,7 @@ scheduler.date.units_start = function (date) {
 
 Начиная с версии 4.1, появилась возможность назначать события нескольким юнитам одновременно.
 
-![multiple_sections](/img/multiple_sections.png)
+![multiple_sections](/img/multiple_sections_units.png)
 
 
 Для включения этой функции:

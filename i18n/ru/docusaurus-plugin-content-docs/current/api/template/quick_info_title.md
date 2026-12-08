@@ -32,9 +32,9 @@ scheduler.templates.quick_info_title = function(start, end, ev){
 ### Details
 
 :::note
- Этот шаблон работает только если включён плагин [quick_info](guides/extensions-list.md#quickinfo). 
+ Этот шаблон работает только если включён плагин [quick_info](guides/extensions-list.md#quick-info). 
 :::
 
 ### Related Guides
 - [Общие шаблоны](guides/common-templates.md#touch-support)
-- [Полный список расширений](guides/extensions-list.md#quickinfo)
+- [Полный список расширений](guides/extensions-list.md#quick-info)

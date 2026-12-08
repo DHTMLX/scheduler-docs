@@ -15,13 +15,21 @@ description: "Полная справка об обертках пропсов, 
 | `events` | `Event[]` | События Scheduler, которые нужно отобразить. |
 | `view` | `"day" \| "week" \| "month" \| "year" \| ...` | Активный вид Scheduler. |
 | `date` | `Date` | Активная дата, используемая для отображения выбранного вида. |
+| `markers` | `Marker[]` | Маркеры времени (например, блоки нерабочего времени). |
+| `plugins` | `SchedulerPlugins` | Включает плагины Scheduler, такие как `recurring`, `collision`, `timeline`, `units`, `tooltip`, `quick_info` и т. д. Передаётся в виде `{ recurring: true, collision: true }`. |
+| `data` | `{ load?: string \| (() => Promise<any>); save?: string \| SaveHandler; batchSave?: BatchSaveHandler }` | Загрузка данных и обработка изменений: колбэки/URL-адреса. |
+| `locale` | `string \| Locale` | Активная локаль (например, `"en"`, `"es"`). По умолчанию `"en"`. |
+| `theme` | `string` | Активный скин: `"terrace"` (по умолчанию), `"dark"`, `"material"`, `"flat"`, `"contrast_black"`, `"contrast_white"`. |
 | `templates` | `SchedulerTemplates` | Соответствует шаблонам Scheduler (например, рендеринг стиля/текста события). |
 | `config` | `SchedulerConfig` | Соответствует параметрам конфигурации Scheduler. |
 | `xy` | `Record<string, number>` | Настройки размера пользовательского интерфейса (например, скрытие встроенной навигации через `nav_height: 0`). |
-| `data` | `{ load?: string \| (() => Promise<any>); save?: string \| SaveHandler; batchSave?: BatchSaveHandler }` | Загрузка данных и обработка изменений: колбэки/URL-адреса. |
-| `customLightbox` | `ReactElement \| null` | Заменяет встроенный Lightbox вашим React-компонентом. |
-| `modals` | `SchedulerModals` | Переопределяет встроенные диалоги подтверждения (например, подтверждение удаления события). |
 | `filter` | `(event: Event) => boolean` | Фильтрует события, отображаемые в Scheduler. |
+| `modals` | `SchedulerModals` | Переопределяет встроенные диалоги подтверждения (например, подтверждение удаления события и повторения). |
+| `eventBoxRenderer` | `EventBoxRenderer \| null` | Пользовательский рендерер элемента блока события. |
+| `views` | `any[]` | Регистрирует конфигурации доступных видов. Используйте структуры `TimelineViewConfig`, `UnitsViewConfig` или `GridViewConfig`. |
+| `customViews` | `any[]` | Регистрирует пользовательские определения видов. |
+| `customLightbox` | `ReactElement \| null` | Заменяет встроенный Lightbox вашим React-компонентом. |
+| `templateWrapper` | `(element: ReactElement) => ReactElement` | Оборачивает React-элементы шаблонов провайдерами уровня приложения (например, ThemeProvider), чтобы избежать мерцания при серверном рендеринге. |
 | `on<EventName>` props | `(...args) => any` | Обработчики событий, сопоставленные с событиями Scheduler (`onViewChange`, `onBeforeLightbox` и т. д.). |
 
 ## Базовый пример

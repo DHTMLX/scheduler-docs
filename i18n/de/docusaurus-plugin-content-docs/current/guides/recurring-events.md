@@ -146,7 +146,7 @@ Beachten Sie, dass das **rrule** der geänderten oder gelöschten Vorkommen igno
 
 **text**, **start_date** und **end_date** gelöschter Instanzen werden ebenfalls ignoriert und die Werte dieser Felder beeinflussen das Verhalten des Scheduler nicht.
 
-## Bearbeiten/Löschen eines bestimmten Vorkommens in der Serie
+## Bearbeiten/Löschen eines bestimmten Vorkommens in der Serie {#editingdeleting-a-certain-occurrence-in-the-series}
 
 Es gibt die Möglichkeit, ein bestimmtes Vorkommen in einer Serie zu löschen oder zu bearbeiten.
 
@@ -157,7 +157,7 @@ Es gibt die Möglichkeit, ein bestimmtes Vorkommen in einer Serie zu löschen od
 - Sobald Sie ein Vorkommen in der Serie bearbeitet haben, wird das Feld **original_start** für dieses Update das Datum speichern, an dem das Vorkommen hätte stattfinden sollen, falls es nicht bearbeitet worden wäre, statt der tatsächlichen Länge des Ereignisses.
 - Wenn das Vorkommen am 27. Juli 2027 um 15:00 Uhr stattgefunden hat und auf den 30. Juli 2027 um 15:00 Uhr verschoben wurde, würde der Zeitstempel auf das erste Datum verweisen.
 
-### Serverseitige Logik
+### Serverseitige Logik {#server-side-logic}
 
 Zusätzlich zu zusätzlichen Feldern muss auf dem Server-Controller eine spezielle Logik implementiert werden:
 
@@ -173,7 +173,7 @@ Sie finden die vollständigen Codebeispiele [hier](integrations/howtostart-guide
 :::
 
 
-## Benutzerdefinierte Steuerung für den Lightbox's Recurring-Block
+## Benutzerdefinierte Steuerung für den Lightbox's Recurring-Block {#custom-control-for-the-lightboxs-recurring-block}
 
 Ab Version 4.2 ermöglicht Scheduler das Festlegen eines benutzerdefinierten HTML für den 'recurring'-Block der Lightbox.
 
@@ -494,7 +494,7 @@ Das Kontext-Objekt hat die folgenden Eigenschaften:
 
 Die Funktion muss `"occurrence"`, `"following"`, `"series"`, oder `null` zurückgeben, um abzubrechen. Sie kann den Wert direkt oder als Promise zurückgeben.
 
-Für eine React-Implementierung siehe die [React Scheduler-Dokumentation](integrations/react/overview.md#customizing-the-recurrence-confirmation-modal).
+Für eine React-Implementierung siehe die [React Scheduler-Dokumentation](integrations/react/overview.md#customizingtherecurrenceconfirmationmodal).
 
 
 ## Legacy-Format der wiederkehrenden Ereignisse

@@ -7,7 +7,7 @@ sidebar_label: "灯箱控件"
 
 灯箱是一个用于修改事件详细信息的编辑表单。默认的灯箱如下图所示。
 
-![lightbox](/img/lightbox.png)
+![lightbox](/img/standard_form.png)
 
 ## 灯箱结构
 
@@ -16,7 +16,7 @@ sidebar_label: "灯箱控件"
 
 ~~~js
 // 默认灯箱定义
-scheduler.config.lightbox.sections="["
+scheduler.config.lightbox.sections = [
     {name:"description", height:200, map_to:"text", type:"textarea" , focus:true},
     {name:"time", height:72, type:"time", map_to:"auto"}
 ];
@@ -29,7 +29,7 @@ scheduler.config.lightbox.sections="["
 灯箱中的每个 section 都是围绕某个特定控件构建的。灯箱中可以使用以下控件类型:
 
 - [Textarea](guides/textarea.md) - 多行文本输入框
-- [시간 및 날짜](guides/time.md) - 一对用于指定时间范围的日期选择器
+- [时间和日期](guides/time.md) - 一对用于指定时间范围的日期选择器
 - [Select](guides/select.md) - 单选下拉列表
 - [Template](guides/template.md) - 包含一些 HTML 内容的容器
 - <span id="multiselect"></span>[Multiselect](guides/multiselect.md) - 一组复选框

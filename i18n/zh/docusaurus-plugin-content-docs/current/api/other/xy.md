@@ -129,7 +129,7 @@ scheduler.init('scheduler_here', new Date(), "month");
  
 :::
 
-## 示意图
+## 示意图 {#illustration-images}
 
 ### 月视图 {#month}
 

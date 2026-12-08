@@ -32,7 +32,7 @@ scheduler.templates.grid_single_date = function(date){
 ### Details
 
 :::note
- Этот шаблон работает при включенном плагине [grid_view](guides/extensions-list.md#gridview). 
+ Этот шаблон работает при включенном плагине [grid_view](guides/extensions-list.md#grid-view). 
 :::
 
 ### Related API

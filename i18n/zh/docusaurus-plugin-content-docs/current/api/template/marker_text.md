@@ -36,7 +36,7 @@ scheduler.templates.marker_text = function(start,end,ev){
 ### Details
 
 :::note
- 该模板仅在启用 [map_view](guides/extensions-list.md#mapview) 插件时有效。 
+ 该模板仅在启用 [map_view](guides/extensions-list.md#map-view) 插件时有效。 
 :::
 
 ### Related Guides

@@ -104,7 +104,7 @@ scheduler.createTimelineView({
     - `speed_x` - (*number*) скорость горизонтальной автопроскрутки
     - `speed_y` - (*number*) скорость вертикальной автопроскрутки
 - `cell_template` - (*boolean*) включает рендеринг шаблона, заданного для Timeline
-- `smart_rendering` - (*boolean*) включает умное рендеринг-функциональность в Timeline (позволяет рендерить только строки, столбцы и события, видимые на экране, остальные элементы рендерятся во время прокрутки Timeline). Обратите внимание, что в [scrollable timeline](views/timeline.md#horizontal-scroll) этот параметр включён по умолчанию.
+- `smart_rendering` - (*boolean*) включает умное рендеринг-функциональность в Timeline (позволяет рендерить только строки, столбцы и события, видимые на экране, остальные элементы рендерятся во время прокрутки Timeline). Обратите внимание, что в [scrollable timeline](views/timeline.md#horizontalscroll) этот параметр включён по умолчанию.
 - `columns` - (*array*) список столбцов для левой панели. Если не указаны, для содержания панели будет использоваться шаблон [`timeline_scale_label`](api/template/timelinename_scale_label.md).
 
 ## Динамическое изменение свойств

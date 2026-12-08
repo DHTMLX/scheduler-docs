@@ -37,7 +37,7 @@ Folgen Sie dem Link einer Ansicht, um die von ihr unterstützten Vorlagen zu seh
 
 Sie können Vorlagen auf zwei Arten festlegen: entweder aus dem Code oder aus HTML-Markup.
 
-### Vorlagen mit Code definieren
+### Vorlagen mit Code definieren {#specifying-templates-with-code}
 
 Standardmäßig können Vorlagen als JS-Funktionen definiert werden, die das Event-Objekt oder Datumsargumente entgegennehmen und eine HTML-Zeichenkette zurückgeben müssen, die in das Layout eingefügt wird:
 

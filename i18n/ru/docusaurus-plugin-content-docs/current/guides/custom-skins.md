@@ -78,7 +78,9 @@ sidebar_label: "Настройка скинов"
 }
 ~~~
 
-Все переменные можно найти в файле **codebase/sources/less/src/themes/variables.less** внутри пакета.
+Все переменные можно найти в файле **codebase/sources/less/src/themes/variables.less** внутри пакета. Также их можно посмотреть в репозитории Scheduler (Standard edition) на Github: [https://github.com/DHTMLX/scheduler/blob/master/codebase/sources/less/src/themes/variables.less](https://github.com/DHTMLX/scheduler/blob/master/codebase/sources/less/src/themes/variables.less).
+
+Краткий справочник по основным переменным темы и их наследованию по умолчанию приведён в разделе [CSS-переменные темы](guides/theme-css-variables.md).
 
 ## Как настраивать скины
 

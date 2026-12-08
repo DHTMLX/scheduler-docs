@@ -49,7 +49,7 @@ scheduler.templates.tooltip_text = function(start,end,event) {
 ~~~
 
 
-## API тултипа
+## API тултипа {#tooltip-api}
 
 ### Объект тултипа
 
@@ -68,7 +68,7 @@ scheduler.templates.tooltip_text = function(start,end,event) {
 - **setContent()**- помещает HTML-содержимое в тултип. В качестве параметра принимает:
     - **html** - (*string*) строка с HTML-содержимым для тултипа
 
-### Методы
+### Методы {#methods}
 
 Существуют несколько методов, которые позволяют контролировать поведение тултипа при наведении на элементы DOM.
 
@@ -154,7 +154,7 @@ scheduler.ext.tooltips.tooltipFor({
 Подсказка, добавленная таким образом, будет следовать за указателем мыши и использовать настройки *[tooltip_offset_x](api/config/tooltip_offset_x.md)*, *[tooltip_offset_y](api/config/tooltip_offset_y.md)*, *[tooltip_timeout](api/config/tooltip_timeout.md)*, и
 [tooltip_hide_timeout](api/config/tooltip_hide_timeout.md) настроек.
 
-- метод [**scheduler.ext.tooltips.attach()**](#attach) 
+- метод [**scheduler.ext.tooltips.attach()**](#methods) 
 
 Этот метод позволяет добавлять тултипы с расширенной конфигурацией, чтобы адаптировать поведение тултипа к перемещению указателя мыши.
 
@@ -169,7 +169,7 @@ scheduler.ext.tooltips.tooltipFor({
 scheduler.ext.tooltips.detach(`[${scheduler.config.event_attribute}]`);
 ~~~
 
-- Добавьте свое собственное поведение тултипа через [**scheduler.ext.tooltips.attach()**](#attach). Пример ниже показывает тултип только над таблицей:
+- Добавьте свое собственное поведение тултипа через [**scheduler.ext.tooltips.attach()**](#methods). Пример ниже показывает тултип только над таблицей:
 
 ~~~js
 scheduler.ext.tooltips.tooltipFor({

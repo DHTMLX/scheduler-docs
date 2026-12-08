@@ -1,4 +1,4 @@
-﻿---
+---
 title: "更新日志"
 sidebar_label: "更新日志"
 ---
@@ -6,6 +6,42 @@ sidebar_label: "更新日志"
 # 更新日志
 
 如果您正在从旧版本更新 Scheduler，请查看 [从旧版本迁移](migration.md) 以了解详细信息。
+
+
+7.2.16
+-------------
+<span class='release_date'>2026年11月26日。错误修复版本</span>
+
+### 修复
+
+- 修复跨越夏令时切换的事件，其结束日期被多加一小时的问题
+- 修复在 [Month view](views/month.md) 中拖动跨越夏令时切换的事件时，事件时长多出一天的问题
+- 修复在 [Week](views/week.md) 和 [Timeline](views/timeline.md) 视图中，跨越夏令时切换拖动事件不正确的问题
+- 修复在夏令时切换日、当天为 23 小时的时区中，全天事件显示不正确的问题
+- 修复在夏令时切换日，使用 [Lightbox 中的迷你日历](guides/minicalendar.md#in-the-lightbox) 创建事件时，事件时间偏移一小时的问题
+
+
+7.2.15
+-------------
+<span class='release_date'>2026年8月17日。错误修复版本</span>
+
+### 修复
+
+- 修复 macOS 的 Option 键未被识别为 Alt，导致用于切换视图的 [键盘导航](guides/keyboard-navigation.md) 快捷键无法工作的问题
+- 修复将 [重复事件](guides/recurring-events.md) 转换为普通事件时，事件结束日期被替换为整个系列结束日期的问题
+- 修复 [多分区事件](views/timeline.md#assignmentofeventstoseveralsections) 示例中事件背景色和边框色不正确的问题
+- 修复重绘单个事件时会扫描所有已渲染事件节点的性能问题，导致每帧重绘大量事件的视图变慢
+
+
+7.2.14
+-------------
+<span class='release_date'>2026年5月29日。错误修复版本</span>
+
+### 修复
+
+- 修复 [React Scheduler](integrations/react/overview.md) 发布包中列出的 `@dhx/scheduler` 依赖不正确的问题
+- 修复在 "All events" 模式下编辑 [重复事件](guides/recurring-events.md) 的第一个发生项时，并非所有更改都被应用的问题
+- 更新 [url](guides/extensions-list.md#url) 插件，以避免静态分析的误报
 
 
 7.2.13
@@ -24,12 +60,12 @@ sidebar_label: "更新日志"
 
 ### 修复
 
-- 修复在使用非默认主题且启用 [cookie] 插件时，在重新加载页面时 [React Scheduler] 崩溃的问题
+- 修复在使用非默认主题且启用 [cookie](guides/extensions-list.md#cookie) 插件时，在重新加载页面时 [React Scheduler](integrations/react/overview.md) 崩溃的问题
 - 修复在 [React Scheduler](integrations/react/overview.md) 中，`data` 属性中的 `save` URL 未正确应用的回归问题
-- 修复在“此及以下事件”模式中编辑一个非首个出现的 [重复事件] 时未应用所有 [Lightbox] 字段更改的问题
-- 修复基于事件条件动态更改 [Quick Info] 按钮时未正确更新弹出框的问题
-- 修复在“此事件及以下事件”模式中修改单个 [重复事件] 发生的文本在编辑后被后续发生覆盖的问题
-- 修复 [Quick Info] 弹出框的溢出样式，以正确处理较长的事件描述
+- 修复在“此及以下事件”模式中编辑一个非首个出现的 [重复事件](guides/recurring-events.md) 时未应用所有 [Lightbox](guides/configuring-the-lightbox.md) 字段更改的问题
+- 修复基于事件条件动态更改 [Quick Info](guides/quick-info.md) 按钮时未正确更新弹出框的问题
+- 修复在“此事件及以下事件”模式中修改单个 [重复事件](guides/recurring-events.md) 发生的文本在编辑后被后续发生覆盖的问题
+- 修复 [Quick Info](guides/quick-info.md) 弹出框的溢出样式，以正确处理较长的事件描述
 - 修复在 [React Scheduler](integrations/react/overview.md) 添加事件到现有数据集时，通过 `useState` 函数触发的脚本错误
 
 
@@ -49,10 +85,10 @@ sidebar_label: "更新日志"
 - 修复在 [Timeline view](views/timeline.md) 模板未在 [React Scheduler](integrations/react/overview.md) 中应用的问题
 - 修复在 [Timeline view](views/timeline.md) 使用过滤时，事件绑定到分区的不正确问题，在 [React Scheduler](integrations/react/overview.md) 中
 - 修复在 [Agenda view](views/agenda.md) 中，当 [header configuration](guides/initialization.md#initializing-scheduler-via-header-config) 未包含 `date` 部分时的脚本错误
-- 修复在使用 [Material skin](guides/skins.md#material-skin) 时，[Year] 和 [Agenda] 视图的头部元素显示不正确的问题
+- 修复在使用 [Material skin](guides/skins.md#material-skin) 时，[Year](views/year.md) 和 [Agenda](views/agenda.md) 视图的头部元素显示不正确的问题
 - 修复从基于插件的初始视图切换到标准视图时，在 [React Scheduler](integrations/react/overview.md) 中的布局问题
-- 修复当一个全天 [重复事件] 的持续时间恰好为 24 小时时，出现虚假事件块的问题
-- 修复在同一天通过拖拽创建多个事件时，在 [Month view] 中启用 `year_view` 插件后 [Lightbox] 无法打开的问题
+- 修复当一个全天 [重复事件](guides/recurring-events.md) 的持续时间恰好为 24 小时时，出现虚假事件块的问题
+- 修复在同一天通过拖拽创建多个事件时，在 [Month view](views/month.md) 中启用 `year_view` 插件后 [Lightbox](guides/configuring-the-lightbox.md) 无法打开的问题
 
 
 7.2.10
@@ -61,10 +97,10 @@ sidebar_label: "更新日志"
 
 ### 修复
 
-- 修复在从最后一列拖动时，事件向左跳动的问题，这在 [multiday Units view] 中发生
-- 修复在特定月份中 [Month view] 某些日期单元格缺失的问题
-- 修复在移动设备上使用 [container_autoresize] 插件时的拖拽创建问题
-- 修复水平滚动后在 [Units view] 中通过双击创建事件时的失败问题
+- 修复在从最后一列拖动时，事件向左跳动的问题，这在 [multiday Units view](views/units.md#displayingunitsformultipledays) 中发生
+- 修复在特定月份中 [Month view](views/month.md) 某些日期单元格缺失的问题
+- 修复在移动设备上使用 [container_autoresize](guides/extensions-list.md#container-autoresize) 插件时的拖拽创建问题
+- 修复水平滚动后在 [Units view](views/units.md) 中通过双击创建事件时的失败问题
 
 
 7.2.9
@@ -73,11 +109,11 @@ sidebar_label: "更新日志"
 
 ### 修复
 
-- 修复在 [Timeline view] 中出现的内存泄漏
-- 修复 [container_autoresize] 插件与 [Week Agenda] 视图之间的兼容性问题
-- 修复 [onScaleDblClick] 未按预期触发的问题
-- 修复在处理 [重复事件] 时 [onEventSave] 与 [DataProcessor] 的行为不一致的问题
-- 修复 [React Scheduler] 中因组件的多个实例导致模板重复的问题
+- 修复在 [Timeline view](views/timeline.md) 中出现的内存泄漏
+- 修复 [container_autoresize](guides/extensions-list.md#container-autoresize) 插件与 [Week Agenda](views/weekagenda.md) 视图之间的兼容性问题
+- 修复 [onScaleDblClick](api/event/onscaledblclick.md) 未按预期触发的问题
+- 修复在处理 [重复事件](guides/recurring-events.md) 时 [onEventSave](api/event/oneventsave.md) 与 [DataProcessor](api/method/createdataprocessor.md) 的行为不一致的问题
+- 修复 [React Scheduler](integrations/react/overview.md) 中因组件的多个实例导致模板重复的问题
 - 修复在 [React Scheduler](integrations/react/overview.md) 中对 `events` prop 的变化处理不正确的问题
 
 
@@ -91,13 +127,13 @@ sidebar_label: "更新日志"
 
 ### 修复
 
-- 修复在删除其后续出现项后拖动一个 [重复事件] 时行为不正确的问题
-- 确保对修改过的 [series instances]，Lightbox 的 “Repeat Event” 控件被禁用
-- 修复对 [recurring events] 的遗留标签显示不正确的问题
-- 修复 [max_month_events] 设置与 [multi-day events] 之间的冲突，这导致在 [Month view] 中事件消失或重叠
+- 修复在删除其后续出现项后拖动一个 [重复事件](guides/recurring-events.md) 时行为不正确的问题
+- 确保对修改过的 [series instances](guides/recurring-events.md#editingdeleting-a-certain-occurrence-in-the-series)，[Lightbox](guides/lightbox-editors.md) 的 “Repeat Event” 控件被禁用
+- 修复对 [recurring events](guides/recurring-events.md) 的遗留标签显示不正确的问题
+- 修复 [max_month_events](api/config/max_month_events.md) 设置与 [multi-day events](views/month.md) 之间的冲突，这导致在 [Month view](views/month.md) 中事件消失或重叠
 - 确保通过 HTTPS 设置的 Scheduler cookies 现在包含 **Secure** 属性
-- 修复 [event_duration] 设置导致解析的事件数据损坏的问题
-- 修复 [time_step] 设置导致解析的事件数据损坏的问题
+- 修复 [event_duration](api/config/event_duration.md) 设置导致解析的事件数据损坏的问题
+- 修复 [time_step](api/config/time_step.md) 设置导致解析的事件数据损坏的问题
 
 
 ## 7.2.6
@@ -107,9 +143,9 @@ sidebar_label: "更新日志"
 ### 修复
 
 - 修复事件时间的秒级精度问题
-- 修复在短月份期间 [Timeline view] 的拖拽行为不正确的问题
-- 修复 [Timeline view] 中事件的舍入不正确的问题
-- 防止 [DataProcessor] 向 [custom router] 参数添加 !nativeeditor_status 属性
+- 修复在短月份期间 [Timeline view](views/timeline.md) 的拖拽行为不正确的问题
+- 修复 [Timeline view](views/timeline.md) 中事件的舍入不正确的问题
+- 防止 [DataProcessor](guides/server-integration.md) 向 [custom router](guides/server-integration.md#customrouting) 参数添加 !nativeeditor_status 属性
 
 
 ## 7.2.5
@@ -131,7 +167,7 @@ sidebar_label: "更新日志"
 - 修复了在 [Timeline 视图](views/timeline.md) 中事件移动或调整大小时，[ignore_timeline](views/timeline.md#timeintervalforviewcells) 设置表现异常的问题。
 - 修正了在启用 [ignore_timeline](views/timeline.md#timeintervalforviewcells) 时新建事件的 `end_date` 计算。
 - 修复了 [lightbox](guides/lightbox-editors.md) 按钮配置在保存到存储后混乱的问题。
-- 解决了 [container_autoresize](/guides/extensions-list/#containerautoresize) 插件在空的 [议程视图](views/agenda.md) 下意外增大容器尺寸的问题。
+- 解决了 [container_autoresize](guides/extensions-list.md#container-autoresize) 插件在空的 [议程视图](views/agenda.md) 下意外增大容器尺寸的问题。
 - 修复了在启用 [mark_now](api/config/mark_now.md) 选项时，[Units 视图](views/units.md) 某些 `size` 设置值导致的脚本错误。
 - 修正了当 `smart_rendering` 设置为 `false` 时，[Timeline 视图](views/timeline.md) 的横向滚动行为。
 
@@ -190,7 +226,7 @@ sidebar_label: "更新日志"
 ### 更新
 
 - 改进了[跨夜事件](api/config/all_timed.md)的显示方式。
-- 更新了 [Mini Calendar](guides/minicalendar.md#eventhandling) 的事件处理器。
+- 更新了 [Mini Calendar](guides/minicalendar.md#event-handling) 的事件处理器。
 - 使[日期函数](api/other/date.md)变为非变异式。
 
 ### 修复
@@ -210,7 +246,7 @@ sidebar_label: "更新日志"
 - 修复了在 [Timeline](views/timeline.md) 和 [Units](views/units.md) 视图中，[拖放时高亮事件初始位置](api/config/drag_highlight.md) 无法显示的问题。
 - 修正了 [Timeline 视图](views/timeline.md) 中受 `last_hour` 设置影响的拖放行为。
 - 防止 [重复事件实例](guides/recurring-events.md) 在某些时区夏令时切换时消失。
-- 修复了在 [Mini Calendar](guides/minicalendar.md#inthelightbox) lightbox 控件切换 [全天](api/config/full_day.md) 时，结束日期重复递增的问题。
+- 修复了在 [Mini Calendar](guides/minicalendar.md#in-the-lightbox) lightbox 控件切换 [全天](api/config/full_day.md) 时，结束日期重复递增的问题。
 - 恢复了 [ignore_year](guides/custom-scales.md) 和 [ignore_agenda](guides/custom-scales.md) 方法的功能。
 
 ## 7.1.2
@@ -231,7 +267,7 @@ sidebar_label: "更新日志"
 - 修复了 [DataProcessor](api/method/createdataprocessor.md) 不允许发送 false 值的问题。
 - 修正了移动设备上 [Tooltip](guides/tooltips.md) 点击后消失的问题。
 - 纠正了页面滚动时 [Tooltip](guides/tooltips.md) 的定位。
-- 修复了 [container_autoresize](/guides/extensions-list/#containerautoresize) 插件隐藏多日区的问题。
+- 修复了 [container_autoresize](guides/extensions-list.md#container-autoresize) 插件隐藏多日区的问题。
 - 修正了 [Quick Info](guides/touch-support.md#quickinfoextension) 弹窗显示在容器外的问题。
 - 防止在 [Timeline 视图](views/timeline.md) 启用智能渲染时，未确认的事件在滚动过程中消失。
 - 修复了在 [Timeline 视图](views/timeline.md) 启用智能渲染后调用 [scheduler.updateCollection()](api/method/updatecollection.md) 导致 section 高度不正确的问题。
@@ -356,7 +392,7 @@ sidebar_label: "更新日志"
 - 针对高分辨率和小屏设备进行了多项缩放与响应式改进
 - [Day](views/day.md)/[Week](views/week.md)/[Units](views/units.md) 视图下的列现在可 [预留空白区域](api/config/day_column_padding.md)
 - 更新了类型定义
-- Export API 现在作为 [scheduler.plugins](/guides/extensions-list/#export-service) 的一部分，无需额外引入 JS 文件。详情参见 [Migration](migration.md) 指南
+- Export API 现在作为 [scheduler.plugins](guides/extensions-list.md#export-service) 的一部分，无需额外引入 JS 文件。详情参见 [Migration](migration.md) 指南
 
 ### 修复
 
@@ -374,7 +410,7 @@ sidebar_label: "更新日志"
 ### 修复
 
 - 修复了 [lightbox](guides/lightbox-editors.md) 在 SalesForce LWC 中无法使用的问题
-- 修复了 [container_autoresize](/guides/extensions-list/#containerautoresize) 与 [ignore_week](guides/custom-scales.md) 配合使用且周从隐藏日开始时出现的问题
+- 修复了 [container_autoresize](guides/extensions-list.md#container-autoresize) 与 [ignore_week](guides/custom-scales.md) 配合使用且周从隐藏日开始时出现的问题
 
 ### 增强
 
@@ -388,7 +424,7 @@ sidebar_label: "更新日志"
 
 - 修复了 [dataProcessor](guides/server-integration.md) 编辑 [Recurring series](guides/recurring-events.md) 实例时的异常行为
  - 解决了 [Recurring series](guides/recurring-events.md) 丢失自定义属性的问题
- - 修复了启用 [container_autoresize](/guides/extensions-list/#containerautoresize) 时调用 [scheduler.destructor()](api/method/destructor.md) 后的脚本错误
+ - 修复了启用 [container_autoresize](guides/extensions-list.md#container-autoresize) 时调用 [scheduler.destructor()](api/method/destructor.md) 后的脚本错误
  - 修复了 [Timeline view](views/timeline.md) 拖拽事件时自动滚动被阻止的回归问题
  - 现在附加的 [onContextMenu](api/event/oncontextmenu.md) 事件处理器会自动阻止默认的右键菜单
 
@@ -422,7 +458,7 @@ sidebar_label: "更新日志"
 ### 修复
 
 - 提升了对 Salesforce LWC 的兼容性
-- 修复了 tooltip 显示被裁剪的问题
+- 修复了 [tooltip](guides/tooltips.md) 显示被裁剪的问题
 - 更正了 [Tree Timeline](views/timeline.md) 视图中 [columns](views/timeline.md#specifying-columns-of-the-left-hand-panel) 的显示
 - 禁用 [show_quick_info](api/config/show_quick_info.md) 后，[Quick Info](guides/touch-support.md#quickinfoextension) 弹窗将不会因鼠标点击弹出，但仍可通过 [showQuickInfo](api/method/showquickinfo.md) 方法打开
 - 修复了 [repeat_date](api/config/repeat_date.md) 设置在某些情况下的错误行为
@@ -439,7 +475,7 @@ sidebar_label: "更新日志"
 
 ### 新功能
 
-- 增加了 [Scheduler 和 DataProcessor 实例的析构函数](guides/multiple-per-page.md#destructorofscheduleranddataprocessorinstances)
+- 增加了 [Scheduler 和 DataProcessor 实例的析构函数](guides/multiple-per-page.md#destructor-of-scheduler-and-dataprocessor-instances)
 - 支持设置 [Timeline section 的高度](views/timeline.md#changingheightsofsections)
 - 支持在 Timeline 左侧面板中指定 [多列](views/timeline.md#specifying-columns-of-the-left-hand-panel)
 - 在 [Timeline object](views/timeline.md#getting-coordinates-of-a-specific-position) 中引入了新的 **resolvePosition**、**dateFromPos**、**getEventTop** 方法
@@ -462,7 +498,7 @@ sidebar_label: "更新日志"
 
 - 所有扩展现在需通过 [plugins()](api/method/plugins.md) 方法激活
 - 移除了本地化文件；Scheduler 本地化引入了新的 [API](api/other/i18n.md)
-- `Scheduler.getSchedulerInstance` 现在支持在创建新实例时传递配置对象
+- `Scheduler.getSchedulerInstance` 现在支持在创建新实例时[传递配置对象](guides/multiple-per-page.md#scheduler-instance-configuration)
 - 移除了 CSP 扩展；[csp mode 现已默认启用](api/config/csp.md)
 - [attachEvent()](api/method/attachevent.md) 方法现在新增第三个参数 `settings` 对象
 - 增加了 [DataProcessor 的路由选项](guides/server-integration.md#customrouting)
@@ -488,7 +524,7 @@ sidebar_label: "更新日志"
 
 - 修复了在使用 [scheduler.hideLightbox](api/method/hidelightbox.md) 关闭 [Lightbox](guides/configuring-the-lightbox.md) 后，已编辑的[重复系列](guides/recurring-events.md)消失的问题。
 - 修正了 [auto_end_date](api/config/auto_end_date.md) 配置的动态禁用问题。
-- 改进了在系列事件的 `start_date` 包含毫秒时，对[已修改实例](guides/recurring-events.md#editingdeletingacertainoccurrenceintheseries)的处理。
+- 改进了在系列事件的 `start_date` 包含毫秒时，对[已修改实例](guides/recurring-events.md#editingdeleting-a-certain-occurrence-in-the-series)的处理。
 - 修复了在某些情况下，使用 [Keyboard Navigation](guides/keyboard-navigation.md) 模块调整事件大小时导致滚动位置偏移的问题。
 - 优化了启用 [Keyboard Navigation](guides/keyboard-navigation.md) 时的焦点行为，确保模态框焦点遵循 [Lightbox](guides/configuring-the-lightbox.md) 和 `dhtmlx.modalbox` 的 tabindex。
 - 调整了"Today"按钮的行为，使其聚焦于 [Week View](views/week.md) 中"Today"列的第一个单元格，而不是第一列的第一个单元格。
@@ -503,7 +539,7 @@ sidebar_label: "更新日志"
 - 修复了 [Tree Timeline](views/timeline.md#dataforyaxissectionsinthetreemode) 视图中，由于 sections 列表中键重复导致的死循环问题。
 - 修正了在使用 `After N occurrences` 限制时，每月[重复事件](guides/recurring-events.md)的行为。
 - 修复了 `lastDay` 模式下 [recurring_overflow_instances](api/config/recurring_overflow_instances.md) 配置，确保事件实例保留分钟和秒数。
-- 解决了当 [onBeforeEventDragOut](api/event/onbeforeeventdragout.md) 返回 `false` 时，拖拽事件无法移出调度器的问题。
+- 解决了当 [onBeforeEventDragOut](api/event/onbeforeeventdragout.md) 返回 `false` 时，[拖拽事件无法移出调度器](guides/drag-between.md)的问题。
 - 更新了 [Tree Timeline](views/timeline.md#dataforyaxissectionsinthetreemode) section [labels](api/template/timelinename_scale_label.md) 的默认 CSS，避免长标签出现不必要的换行。
 
 ## 5.3.11
@@ -512,7 +548,7 @@ sidebar_label: "更新日志"
 
 ### 修复
 
-- 修复了启用 [Cookie extension](/guides/extensions-list/#cookie) 时更改日期引发的脚本错误。
+- 修复了启用 [Cookie extension](guides/extensions-list.md#cookie) 时更改日期引发的脚本错误。
 - 修正了 dataProcessor 的 [transaction mode](https://docs.dhtmlx.com/api__dataprocessor_settransactionmode.html) 设置为 "JSON" 时 Content-Type 头的值。
 - 改进了 [Terrace](guides/skins.md#terrace-skin) 皮肤下 [移动设备](guides/touch-support.md) 上 Lightbox 的 CSS。
 - 修复了某些[重复事件](guides/recurring-events.md)在目标月份没有对应日期且设置为"每月"重复时，会跳转到下一个月的问题。
@@ -564,7 +600,7 @@ sidebar_label: "更新日志"
 
 <span class='release_date'>2020年4月30日。Bug 修复版本</span>
 
-- 修复了在 Timeline 视图 [타임라인뷰](views/timeline.md#horizontalscroll）启用水平滚动条时，[Container Autoresize](/guides/extensions-list/#containerautoresize) 扩展的相关问题。
+- 修复了在 Timeline 视图 [时间线视图](views/timeline.md#horizontalscroll)启用水平滚动条时，[Container Autoresize](guides/extensions-list.md#container-autoresize) 扩展的相关问题。
 - 修正了 [Timeline view](views/timeline.md) 中 [show_unassigned](api/method/createtimelineview.md) 配置项的问题。
 
 ## 5.3.6
@@ -583,7 +619,7 @@ sidebar_label: "更新日志"
 ### 修复
 
 - 修复了在使用 [header config](guides/initialization.md#initializing-scheduler-via-header-config) 时，[Terrace skin](guides/skins.md#terrace-skin) 导航栏右侧"下一步"按钮的样式。
-- 解决了 [URL extension](/guides/extensions-list/#url) 在某些情况下无法通过 URL 高亮事件的问题。
+- 解决了 [URL extension](guides/extensions-list.md#url) 在某些情况下无法通过 URL 高亮事件的问题。
 - 修复了通过 `@import` 加载调度器样式时 [Material skin](guides/skins.md#material-skin) 的相关问题。
 
 ### 更新
@@ -639,14 +675,14 @@ sidebar_label: "更新日志"
 ### 新功能
 
 1. 新增 [RTL 支持](guides/rtl-mode.md)。
-2. 提升了移动端响应能力（[[Mobile Responsive Scheduler](guides/touch-support.md)]）。
-3. 集成 DHTMLX Suite 6 Layout [dhtmlxLayout와의 통합](guides/dhxlayout-integration.md#dhtmlxsuitev6）。
+2. 提升了移动端响应能力（[Mobile Responsive Scheduler](guides/touch-support.md)）。
+3. 集成 DHTMLX Suite 6 Layout [与 dhtmlxLayout 集成](integrations/other/dhxlayout-integration.md#dhtmlxsuite-v6)。
 
 ### 更新
 
 1. 在日期/时间 Lightbox 控件中新增 [year range](guides/time.md#properties) 设置。
-2. 默认禁用通过水平滑动切换调度器日期 [Mobile Responsive Scheduler](guides/touch-support.md#touch-gestures-in-the-scheduler）。
-3. 支持通过配置而非标记设置调度器头部（[dhtmlxScheduler를 순수 JS/HTML에서 사용하기](guides/initialization.md#initializing-scheduler-via-header-config）。
+2. 默认禁用通过水平滑动切换调度器日期 [Mobile Responsive Scheduler](guides/touch-support.md#touch-gestures-in-the-scheduler)。
+3. 支持通过配置而非标记设置调度器头部（[在纯 JS/HTML 中使用 dhtmlxScheduler](guides/initialization.md#initializing-scheduler-via-header-config)）。
 4. 引入 [render](api/method/render.md) 方法，作为 setCurrentView() 和 updateView() 的更清晰别名。
 5. 新增 [hideLightbox](api/method/hidelightbox.md) 方法到公共 API。
 
@@ -660,7 +696,7 @@ sidebar_label: "更新日志"
 
 ### 修复
 
-- 修复了在 [v5.2.4](#524) 中引入的 [툴팁 (Tooltips)](guides/tooltips.md) 扩展回归问题。
+- 修复了在 [v5.2.4](#524) 中引入的 [工具提示 (Tooltips)](guides/tooltips.md) 扩展回归问题。
 
 ## 5.2.4
 
@@ -668,7 +704,7 @@ sidebar_label: "更新日志"
 
 ### 修复
 
-- 解决了 [readonly form](guides/readonly.md#readonlymodefortheentirelightbox) 无法在 Scheduler [初始化](api/method/init.md) 后更改 [lightbox 配置](guides/lightbox-editors.md) 的问题。
+- 解决了 [readonly form](guides/readonly.md#read-only-mode-for-the-entire-lightbox) 无法在 Scheduler [初始化](api/method/init.md) 后更改 [lightbox 配置](guides/lightbox-editors.md) 的问题。
 - 解决了与 Angular 8 的兼容性问题。
 
 ## 5.2.3
@@ -678,7 +714,7 @@ sidebar_label: "更新日志"
 ### 修复
 
 - 修正了 [scrollable Timeline](views/timeline.md#horizontalscroll) 拖拽事件时事件条动画的问题。
-- 修复了 [Day View](views/day.md) / [주간 보기](views/week.md) 中将事件移至一天末尾时跳转到 [multiday section](api/config/multi_day.md) 的问题。
+- 修复了 [Day View](views/day.md) / [周视图](views/week.md) 中将事件移至一天末尾时跳转到 [multiday section](api/config/multi_day.md) 的问题。
 - 恢复了 [scrollable Timeline](views/timeline.md#horizontalscroll) 中 `scroll_position` 设置的正常功能。
 - 修正了 [multi-section events](views/timeline.md#assignmentofeventstoseveralsections) 拖拽后事件块定位错误的问题。
 - 修复了在使用 [ignore_timeline](guides/custom-scales.md) 时，[Timeline view](views/timeline.md#viewmodes) `cell` 模式下 tooltip 引发的脚本错误。
@@ -690,9 +726,9 @@ sidebar_label: "更新日志"
 ### 修复
 
 - 增加了更清晰的常见配置错误提示。
-- 修复了在 [readonly form](guides/readonly.md#readonlymodefortheentirelightbox) 中双击任意标签引发的脚本错误。
+- 修复了在 [readonly form](guides/readonly.md#read-only-mode-for-the-entire-lightbox) 中双击任意标签引发的脚本错误。
 - 修复了在 `smart_rendering:true` 与 `section_autoheight:false` 配合使用时，[Timeline view](views/timeline.md) 的显示问题。
-- 修正了在通过 [scheduler.ignore_year](guides/custom-scales.md) 方法隐藏有事件的天数后，[Year view](guides/custom-scales.md) 中出现的脚本错误。
+- 修正了在通过 [scheduler.ignore_year](guides/custom-scales.md) 方法隐藏有事件的天数后，[Year view](views/year.md) 中出现的脚本错误。
 
 ## 5.2.1
 
@@ -924,10 +960,10 @@ Timeline 视图的 HTML 结构有重大更新，迁移时可能需要调整部�
 
 1. 为时间轴视图（Timeline view，PRO 版）新增"天"模式 ([details](views/timeline.md#daysmodedetails))
 2. 支持在资源视图（Units view，PRO 版）中跨多天显示单元 ([details](views/units.md#displayingunitsformultipledays))
-3. 为 @expand 扩展引入新事件 ([details](/guides/extensions-list/#expand))
-4. 为 Limit 扩展增加新选项 ([details](api/config/now_date.md), [details](/guides/extensions-list/#limit))
-5. 为 Tooltip 扩展增加新选项 ([details](api/config/touch_tooltip.md), [details](/guides/extensions-list/#tooltip))
-6. 通过 @url 扩展实现事件间的链接 ([details](/guides/extensions-list/#url))
+3. 为 @expand 扩展引入新事件 ([details](guides/extensions-list.md#expand))
+4. 为 Limit 扩展增加新选项 ([details](api/config/now_date.md), [details](guides/extensions-list.md#limit))
+5. 为 Tooltip 扩展增加新选项 ([details](api/config/touch_tooltip.md), [details](guides/extensions-list.md#tooltip))
+6. 通过 @url 扩展实现事件间的链接 ([details](guides/extensions-list.md#url))
 7. 修复了与夏令时相关的问题
 8. 解决了在时间轴视图中触摸设备创建新事件的问题
 9. 新增周议程（Week Agenda）、表格视图（Grid View）、时间轴视图、资源视图、多分区事件（PRO 版） ([details](views/weekagenda.md), [details](views/grid.md), [details](views/timeline.md), [details](views/units.md), [details](api/config/multisection.md))
@@ -936,7 +972,7 @@ Timeline 视图的 HTML 结构有重大更新，迁移时可能需要调整部�
 
 <span class='release_date'>2014年11月12日. 小版本更新</span>
 
-1. 支持自定义周期性事件表单布局 ([details](guides/recurring-events.md#customcontrolforthelightboxsrecurringblock))
+1. 支持自定义周期性事件表单布局 ([details](guides/recurring-events.md#custom-control-for-the-lightboxs-recurring-block))
 2. DataProcessor 新增 REST 模式及 JSON 响应支持 ([details](guides/server-integration.md#rest-json-mode))
 3. 改进多分区事件（PRO 版）的拖放操作 ([details](api/config/multisection_shift_all.md))
 4. 新增 API 事件以处理 Ajax 和服务器错误 ([details](api/event/onloaderror.md))
@@ -1016,7 +1052,7 @@ Timeline 视图的 HTML 结构有重大更新，迁移时可能需要调整部�
 <span class='release_date'>2011年7月27日. 重大更新</span>
 
 1. 新增周议程视图（PRO 版） ([details](views/weekagenda.md))
-2. 推出适合上网本的 lightbox 表单 ([details](guides/lightbox-editors-manipulations.md#typesoflightbox))
+2. 推出适合上网本的 lightbox 表单 ([details](guides/lightbox-editors-manipulations.md#types-of-lightbox))
 3. 增加级联事件显示 ([details](api/config/cascade_event_display.md))
 4. 简化事件颜色分配 ([details](guides/custom-events-color.md))
 5. 支持拖动详情表单

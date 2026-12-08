@@ -26,7 +26,7 @@ const cfg = scheduler.config;
 const strToDate = scheduler.date.str_to_date(cfg.date_format, cfg.server_utc);
 
 scheduler.templates.parse_date = function(date){
-    return strToDate(date);
+    return strToDate (date);
 };
 ~~~
 
