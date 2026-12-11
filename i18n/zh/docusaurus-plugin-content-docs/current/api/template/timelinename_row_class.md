@@ -54,7 +54,7 @@ scheduler.templates.TIMELINE_row_class = function(section, timeline){
 - [`TIMELINE_cell_value`](api/template/timelinename_cell_value.md)
 
 ### Related Guides
-- [타임라인 뷰 템플릿](views/timeline-view-templates.md)
+- [时间线视图模板](views/timeline-view-templates.md)
 
 ### Change log
 - 版本 v5.3.9 中新增

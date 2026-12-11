@@ -38,7 +38,7 @@ scheduler.config.wai_aria_application_role = false;
 
 这种方式允许用户通过键盘按键和组合键来访问所有应用功能，而无需依赖鼠标指针。
 
-详细信息请参见 [키보드 내비게이션](guides/keyboard-navigation.md) 文章。
+详细信息请参见 [键盘导航](guides/keyboard-navigation.md) 文章。
 
 ## 高对比度主题 {#high-contrast-themes}
 

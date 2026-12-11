@@ -40,4 +40,4 @@ scheduler.init('scheduler_here',new Date(2027,5,30),"day");
 
 ### Related Guides
 - [Mobile Responsive Scheduler](guides/touch-support.md)
-- [전체 확장 기능 목록](guides/extensions-list.md#quick-info)
+- [全部扩展列表](guides/extensions-list.md#quick-info)

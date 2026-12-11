@@ -30,10 +30,10 @@ scheduler.templates.format_date = function(date){
 
 ### Details
 
-详情请参见 [날짜 형식 지정](guides/settings-format.md)。
+详情请参见 [日期格式规范](guides/settings-format.md)。
 
 ### Related Guides
-- [데이터 불러오기](guides/loading-data.md)
-- [날짜 작업](guides/date-formats.md)
+- [加载数据](guides/loading-data.md)
+- [日期操作](guides/date-formats.md)
 - [Server-Side Integration](guides/server-integration.md)
-- [날짜 형식 지정](guides/settings-format.md)
+- [日期格式规范](guides/settings-format.md)

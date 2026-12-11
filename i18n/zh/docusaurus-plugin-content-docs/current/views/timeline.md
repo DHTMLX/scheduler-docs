@@ -570,7 +570,7 @@ scheduler.ignore_timeline = function(date){   // "timeline" 为视图名称
 };
 ~~~
 
-关于 **ignore_(viewName)** 方法的更多信息详见 [뷰의 X축에서 시간 단위 숨기기](guides/custom-scales.md) 部分。
+关于 **ignore_(viewName)** 方法的更多信息详见 [](guides/custom-scales.md) 部分。
 
 
 [Hiding hours in the scale of Timeline view](https://docs.dhtmlx.com/scheduler/samples/11_scales/04_timeline_ignore.html)
@@ -700,7 +700,7 @@ scheduler.createTimelineView({
 
 - 服务器端 
 
-[load](api/method/load.md) 方法的响应应包含带有服务器列表名称的集合，格式为 [데이터 포맷 예시](guides/data-formats.md#json-with-collections) 中描述的 JSON 格式。
+[load](api/method/load.md) 方法的响应应包含带有服务器列表名称的集合，格式为 [以下数据格式](guides/data-formats.md#json-with-collections) 中描述的 JSON 格式。
 
 或者，也可以使用 [OptionsConnector](https://docs.dhtmlx.com/connector__php__optionsconnector.html) 连接器:
 
@@ -1035,9 +1035,9 @@ scheduler.createTimelineView({
 
 ## 相关指南
 
-- [일반 설정 안내](guides/configuration.md)
-- [타임라인 뷰 템플릿](views/timeline-view-templates.md)
-- [데이터 불러오기](guides/loading-data.md)
+- [通用配置说明](guides/configuration.md)
+- [时间线视图模板](views/timeline-view-templates.md)
+- [加载数据](guides/loading-data.md)
 - [Blocking and Marking Dates](guides/limits.md)
-- [스킨(Skins)](guides/skins.md)
+- [皮肤（Skins）](guides/skins.md)
 - [Localization](guides/localization.md)

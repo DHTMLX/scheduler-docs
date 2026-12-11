@@ -31,4 +31,4 @@ scheduler.templates.hour_scale = function(date){
 
 ### Related Guides
 - [Day View Templates](views/day-view-templates.md)
-- [주간 뷰 템플릿](views/week-view-templates.md)
+- [周视图模板](views/week-view-templates.md)

@@ -42,7 +42,7 @@ myScheduler.destructor();
 - [onDestroy](api/event/ondestroy.md)
 
 ### Related Guides
-- [페이지에서 여러 개의 Scheduler 생성하기](guides/multiple-per-page.md#destructor-of-scheduler-and-dataprocessor-instances)
+- [在页面上创建多个 Scheduler](guides/multiple-per-page.md#destructor-of-scheduler-and-dataprocessor-instances)
 
 ### Change log
 - 版本 6.0 中新增

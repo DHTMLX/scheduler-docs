@@ -96,4 +96,4 @@ scheduler.createTimelineView({
 ![long_text_1](/img/long_text_1.png)
 
 ### Related Guides
-- [타임라인 뷰 템플릿](views/timeline-view-templates.md)
+- [时间线视图模板](views/timeline-view-templates.md)

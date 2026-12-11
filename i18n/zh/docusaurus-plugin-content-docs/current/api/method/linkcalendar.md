@@ -44,4 +44,4 @@ scheduler.linkCalendar(calendar, function(date){
 :::
 
 ### Related Guides
-- [미니 캘린더(날짜 선택기)](guides/minicalendar.md)
+- [迷你日历（日期选择器）](guides/minicalendar.md)

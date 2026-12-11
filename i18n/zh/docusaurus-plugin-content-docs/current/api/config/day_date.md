@@ -45,5 +45,5 @@ scheduler.templates.day_date = function(date) {
 ~~~
 
 ### Related Guides
-- [날짜 형식 지정](guides/settings-format.md)
-- [레이블, 날짜, 스타일 포매팅](guides/templates.md)
+- [日期格式规范](guides/settings-format.md)
+- [格式化标签、日期、样式](guides/templates.md)

@@ -38,4 +38,4 @@ scheduler.templates.timeline_second_scalex_class = function(date){
 :::
 
 ### Related Guides
-- [타임라인 뷰 템플릿](views/timeline-view-templates.md)
+- [时间线视图模板](views/timeline-view-templates.md)

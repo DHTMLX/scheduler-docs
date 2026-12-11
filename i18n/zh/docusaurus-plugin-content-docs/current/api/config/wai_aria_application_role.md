@@ -29,4 +29,4 @@ scheduler.init("scheduler_here");
 控制屏幕阅读器如何处理调度器界面。
 
 ### Related Guides
-- [접근성](guides/accessibility.md)
+- [无障碍访问](guides/accessibility.md)

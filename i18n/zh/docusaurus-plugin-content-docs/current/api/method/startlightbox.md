@@ -44,4 +44,4 @@ scheduler.showLightbox = function(id) {
 - [showLightbox](api/method/showlightbox.md)
 
 ### Related Guides
-- [완전히 커스텀된 라이트박스](guides/custom-details-form.md)
+- [完全自定义灯箱](guides/custom-details-form.md)

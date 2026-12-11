@@ -35,4 +35,4 @@ scheduler.init('scheduler_here',new Date(2027,05,11),"month");
 - [readonly](api/config/readonly.md)
 
 ### Related Guides
-- [읽기 전용 모드](guides/readonly.md)
+- [只读模式](guides/readonly.md)

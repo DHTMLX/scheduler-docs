@@ -77,4 +77,4 @@ scheduler.addEventNow({
 - [addEvent](api/method/addevent.md)
 
 ### Related Guides
-- [이벤트 추가/삭제](guides/adding-events.md)
+- [添加/删除事件](guides/adding-events.md)

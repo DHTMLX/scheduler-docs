@@ -26,7 +26,7 @@ scheduler.plugins({
 ~~~
 
 ### Related Guides
-- [전체 확장 기능 목록](guides/extensions-list.md)
+- [全部扩展列表](guides/extensions-list.md)
 
 ### Change log
 - 版本 6.0 中添加

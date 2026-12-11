@@ -28,4 +28,4 @@ scheduler.parse(events);
 - [onLoadEnd](api/event/onloadend.md)
 
 ### Related Guides
-- [데이터 불러오기](guides/loading-data.md)
+- [加载数据](guides/loading-data.md)

@@ -37,7 +37,7 @@ scheduler.attachEvent("onQuickInfo",function(eventId){
 - [onAfterQuickInfo](api/event/onafterquickinfo.md)
 
 ### Related Guides
-- [전체 확장 기능 목록](guides/extensions-list.md#quick-info)
+- [全部扩展列表](guides/extensions-list.md#quick-info)
 - [Mobile Responsive Scheduler](guides/touch-support.md)
 
 ### Change log

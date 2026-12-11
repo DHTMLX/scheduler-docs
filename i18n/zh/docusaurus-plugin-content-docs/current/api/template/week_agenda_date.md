@@ -37,7 +37,7 @@ scheduler.templates.week_agenda_date = function(start, end){
 :::
 
 ### Related Guides
-- [WeekAgenda 뷰 템플릿](views/weekagenda-view-templates.md)
+- [周日程视图模板](views/weekagenda-view-templates.md)
 
 ### Change log
 - 在 v6.0 中添加

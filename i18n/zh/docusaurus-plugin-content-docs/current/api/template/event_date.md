@@ -29,4 +29,4 @@ scheduler.templates.event_date = function(date){
 ~~~
 
 ### Related Guides
-- [공통 템플릿](guides/common-templates.md#lightbox)
+- [通用模板](guides/common-templates.md#lightbox)

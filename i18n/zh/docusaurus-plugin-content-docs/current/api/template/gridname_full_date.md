@@ -47,4 +47,4 @@ scheduler.templates.grid_full_date = function(start,end,event){
 - [GRID_single_date](api/template/gridname_single_date.md)
 
 ### Related Guides
-- [그리드 뷰 템플릿](views/grid-view-templates.md)
+- [Grid 视图模板](views/grid-view-templates.md)

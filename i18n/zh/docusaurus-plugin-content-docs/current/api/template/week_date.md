@@ -32,5 +32,5 @@ scheduler.templates.week_date = function(start, end){
 **Applicable views:** [Week view](views/week.md), [Week Agenda view](views/weekagenda.md)
 
 ### Related Guides
-- [주간 뷰 템플릿](views/week-view-templates.md)
-- [WeekAgenda 뷰 템플릿](views/weekagenda-view-templates.md)
+- [周视图模板](views/week-view-templates.md)
+- [周日程视图模板](views/weekagenda-view-templates.md)

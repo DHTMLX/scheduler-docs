@@ -178,7 +178,7 @@ CSS 皮肤（主题）已经完全重构为使用 CSS 变量。虽然 HTML 结�
 </style>
 ~~~
 
-可在 [스킨 커스터마이제이션](guides/custom-skins.md) 页面查阅可用变量列表。
+可在 [皮肤自定义](guides/custom-skins.md) 页面查阅可用变量列表。
 
 :::note
 迁移后需更新样式，以保持期望的外观效果。
@@ -259,7 +259,7 @@ scheduler.init("scheduler_here");
 
 ### Tooltips 新 API
 
-Tooltips 现有全新 API，简化了为自定义元素添加提示的流程。详见 [툴팁 (Tooltips)](guides/tooltips.md) 文章。
+Tooltips 现有全新 API，简化了为自定义元素添加提示的流程。详见 [工具提示](guides/tooltips.md) 文章。
 
 ### 日/周视图列增加内边距
 
@@ -580,7 +580,7 @@ POST /api
 
 ### 默认值更改
 
-- 默认皮肤切换为 "terrace"；ext/dhtmlxscheduler_dhx_terrace.js 被移除。如需恢复经典皮肤，请引入其 CSS 文件（codebase/dhtmlxscheduler_classic.css）。详见 [스킨(Skins)](guides/skins.md)。
+- 默认皮肤切换为 "terrace"；ext/dhtmlxscheduler_dhx_terrace.js 被移除。如需恢复经典皮肤，请引入其 CSS 文件（codebase/dhtmlxscheduler_classic.css）。详见 [皮肤（Skins）](guides/skins.md)。
 
 - [multi_day](api/config/multi_day.md) 现在默认启用。如需禁用，请添加:
 

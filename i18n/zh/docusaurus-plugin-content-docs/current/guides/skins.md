@@ -38,7 +38,7 @@ scheduler.setSkin("dark");
 );
 ~~~
 
-如有需要，你可以直接从 **codebase/sources/less/skins/material** 文件夹下的 **.less** 文件中移除字体导入，然后按照 [스킨 커스터마이제이션](guides/custom-skins.md) 文档说明重新构建皮肤。
+如有需要，你可以直接从 **codebase/sources/less/skins/material** 文件夹下的 **.less** 文件中移除字体导入，然后按照 [皮肤自定义](guides/custom-skins.md) 文档说明重新构建皮肤。
 
 ## Terrace 皮肤 {#terrace-skin}
 

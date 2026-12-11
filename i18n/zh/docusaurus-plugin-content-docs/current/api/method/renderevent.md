@@ -41,4 +41,4 @@ scheduler.renderEvent = function(container, ev) {
 请注意，此方法仅适用于具有垂直刻度的视图，如Day视图或Week视图。
 
 ### Related Guides
-- [커스텀 이벤트 박스](guides/custom-events-display.md)
+- [自定义事件框](guides/custom-events-display.md)

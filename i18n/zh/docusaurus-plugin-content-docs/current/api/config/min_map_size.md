@@ -31,7 +31,7 @@ scheduler.config.min_map_size = 450;
 - [min_grid_size](api/config/min_grid_size.md)
 
 ### Related Guides
-- [전체 확장 기능 목록](guides/extensions-list.md#container-autoresize)
+- [全部扩展列表](guides/extensions-list.md#container-autoresize)
 - [Map View](views/map.md#maprelatedconfigurationoptions)
 
 ### Change log

@@ -131,9 +131,9 @@ scheduler.init('scheduler_here', new Date(2027,0,10), "month");
 
 ## 相关指南
 
-- [일반 설정 안내](guides/configuration.md)
+- [通用配置说明](guides/configuration.md)
 - [Month View Templates](views/month-view-templates.md)
-- [데이터 불러오기](guides/loading-data.md)
-- [이벤트 객체 작업](guides/event-object-operations.md)
+- [加载数据](guides/loading-data.md)
+- [事件对象操作](guides/event-object-operations.md)
 - [Blocking and Marking Dates](guides/limits.md)
-- [스킨(Skins)](guides/skins.md)
+- [皮肤（Skins）](guides/skins.md)

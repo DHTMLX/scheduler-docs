@@ -43,4 +43,4 @@ const shortcut_handler = scheduler.getShortcutHandler("ctrl+a", "event");
 - [focus](api/method/focus.md)
 
 ### Related Guides
-- [키보드 내비게이션](guides/keyboard-navigation.md)
+- [键盘导航](guides/keyboard-navigation.md)

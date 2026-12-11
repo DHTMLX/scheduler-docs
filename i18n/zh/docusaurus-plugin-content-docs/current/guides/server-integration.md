@@ -11,14 +11,14 @@ sidebar_label: "服务器端集成"
 
 你可以通过 REST API 将 dhtmlxScheduler 与各种框架和编程语言的服务器端集成。以下是 Scheduler 后端集成可用的服务器端实现列表:
 
-- [dhtmlxScheduler와 PHP:Slim](integrations/php/howtostart-php-slim4.md)
-- [dhtmlxScheduler와 ASP.NET Core](integrations/dotnet/howtostart-dotnet-core.md)
-- [dhtmlxScheduler와 ASP.NET MVC](integrations/dotnet/howtostart-dotnet.md)
-- [dhtmlxScheduler와 Node.js](integrations/node/howtostart-nodejs.md)
-- [dhtmlxScheduler와 PHP](integrations/php/howtostart-plain-php.md)
-- [dhtmlxScheduler와 PHP:Laravel 연동하기](integrations/php/howtostart-php-laravel.md)
-- [dhtmlxScheduler와 Ruby on Rails 연동하기](integrations/other/howtostart-ruby.md)
-- [dhtmlxScheduler와 PHP:Slim 3](integrations/other/howtostart-php.md)
+- [dhtmlxScheduler 与 PHP:Slim](integrations/php/howtostart-php-slim4.md)
+- [dhtmlxScheduler 与 ASP.NET Core](integrations/dotnet/howtostart-dotnet-core.md)
+- [dhtmlxScheduler 与 ASP.NET MVC](integrations/dotnet/howtostart-dotnet.md)
+- [dhtmlxScheduler 与 Node.js 集成](integrations/node/howtostart-nodejs.md)
+- [dhtmlxScheduler 与 PHP 集成教程](integrations/php/howtostart-plain-php.md)
+- [dhtmlxScheduler 与 PHP:Laravel 集成指南](integrations/php/howtostart-php-laravel.md)
+- [dhtmlxScheduler 与 Ruby on Rails 集成](integrations/other/howtostart-ruby.md)
+- [dhtmlxScheduler 与 PHP:Slim 3](integrations/other/howtostart-php.md)
 
 ## 技术说明 {#technique}
 
@@ -627,4 +627,4 @@ scheduler.deleteEvent(id, true);
 
 确保应用安全是后端开发者的责任。
 
-有关潜在漏洞及如何提升应用安全性的更多信息，请参阅 [애플리케이션 보안](guides/app-security.md) 文章。
+有关潜在漏洞及如何提升应用安全性的更多信息，请参阅 [应用安全](guides/app-security.md) 文章。

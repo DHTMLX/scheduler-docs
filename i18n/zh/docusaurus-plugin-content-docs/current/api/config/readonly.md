@@ -26,4 +26,4 @@ scheduler.init('scheduler_here',new Date(2027,05,11),"week");
 - [readonly_form](api/config/readonly_form.md)
 
 ### Related Guides
-- [읽기 전용 모드](guides/readonly.md)
+- [只读模式](guides/readonly.md)

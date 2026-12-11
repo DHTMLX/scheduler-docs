@@ -43,4 +43,4 @@ scheduler.templates.calendar_month = function (date) {
 
 ### Related Guides
 - [Mini Calendar Templates](guides/mini-calendar-templates.md)
-- [미니 캘린더(날짜 선택기)](guides/minicalendar.md)
+- [迷你日历（日期选择器）](guides/minicalendar.md)

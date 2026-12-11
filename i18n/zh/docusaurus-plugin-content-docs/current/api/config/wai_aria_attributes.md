@@ -27,4 +27,4 @@ scheduler.init("scheduler_here");
 在版本 4.4 中引入
 
 ### Related Guides
-- [접근성](guides/accessibility.md#wai-aria-attributes)
+- [无障碍访问](guides/accessibility.md#wai-aria-attributes)

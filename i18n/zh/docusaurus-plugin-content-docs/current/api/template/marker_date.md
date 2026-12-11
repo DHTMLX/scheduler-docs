@@ -38,4 +38,4 @@ scheduler.templates.marker_date = function(date){
 :::
 
 ### Related Guides
-- [Map View 템플릿](views/map-view-templates.md)
+- [地图视图模板](views/map-view-templates.md)

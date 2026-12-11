@@ -23,4 +23,4 @@ scheduler.init('scheduler_here',new Date(2027,0,10),"week");
 **Default value:** false
 
 ### Related Guides
-- [데이터 불러오기](guides/loading-data.md#dynamic-loading)
+- [加载数据](guides/loading-data.md#dynamic-loading)

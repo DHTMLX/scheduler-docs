@@ -33,4 +33,4 @@ scheduler.config.repeat_precise = true;
 当 **repeat_precise** 选项设置为 *true* 时，重复事件的开始日期将是实际首次发生的日期，换言之，在我们的例子中，它将是下一周的周一。
 
 ### Related Guides
-- [반복 이벤트](guides/recurring-events.md)
+- [重复事件](guides/recurring-events.md)

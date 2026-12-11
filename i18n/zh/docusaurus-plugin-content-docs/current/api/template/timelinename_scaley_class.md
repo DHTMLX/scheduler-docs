@@ -40,4 +40,4 @@ scheduler.templates.timeline_scaley_class = function(key, label,  section){
 :::
 
 ### Related Guides
-- [타임라인 뷰 템플릿](views/timeline-view-templates.md)
+- [时间线视图模板](views/timeline-view-templates.md)

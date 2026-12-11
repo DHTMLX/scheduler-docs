@@ -5,6 +5,6 @@ sidebar_label: "加载和存储数据"
 
 # 加载和存储数据
 
-- [데이터 불러오기](guides/loading-data.md)
-- [Server-Side Integration](guides/server-integration.md)
-- [백엔드 통합 문제 해결](guides/troubleshooting.md)
+- [加载数据](guides/loading-data.md)
+- [服务器端集成](guides/server-integration.md)
+- [后端集成问题排查指南](guides/troubleshooting.md)

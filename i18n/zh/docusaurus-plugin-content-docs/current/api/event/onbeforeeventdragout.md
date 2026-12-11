@@ -37,4 +37,4 @@ scheduler.attachEvent("onBeforeEventDragOut", function (id, ev, e){
 :::
 
 ### Related Guides
-- [드래그 앤 드롭(Drag-and-Drop) 작업](guides/drag-between.md)
+- [拖放操作](guides/drag-between.md)

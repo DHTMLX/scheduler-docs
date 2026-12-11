@@ -31,7 +31,7 @@ scheduler.config.timeline_swap_resize = false;
 当设置为 *false* 时，调整事件大小时，不能通过拖放将结束日期拖到开始日期之前（或将开始日期拖到结束日期之前）。
 
 ### Related Guides
-- [전체 확장 기능 목록](guides/extensions-list.md#timeline)
+- [全部扩展列表](guides/extensions-list.md#timeline)
 
 ### Change log
 - 4.4 版本新增

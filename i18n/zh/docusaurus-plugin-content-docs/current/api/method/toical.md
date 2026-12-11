@@ -43,4 +43,4 @@ const str = scheduler.toICal("My calendar");
 :::
 
 ### Related Guides
-- [데이터 직렬화: XML, JSON, iCal](export/serialization.md)
+- [数据序列化为 XML、JSON、iCal](export/serialization.md)

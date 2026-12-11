@@ -37,4 +37,4 @@ scheduler.init('scheduler_here',new Date(2027,05,11),"week");
 - [day_scale_date](api/template/day_scale_date.md)
 
 ### Related Guides
-- [날짜 형식 지정](guides/settings-format.md)
+- [日期格式规范](guides/settings-format.md)

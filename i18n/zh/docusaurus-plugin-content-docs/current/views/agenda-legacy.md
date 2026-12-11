@@ -125,8 +125,8 @@ scheduler.date.add_agenda = function(date, inc){
 
 ## 相关指南
 
-- [일반 설정 안내](guides/configuration.md)
+- [通用配置说明](guides/configuration.md)
 - [Agenda View Templates](views/agenda-view-templates-legacy.md)
-- [데이터 불러오기](guides/loading-data.md)
-- [스킨(Skins)](guides/skins.md)
+- [加载数据](guides/loading-data.md)
+- [皮肤（Skins）](guides/skins.md)
 - [Localization](guides/localization.md)

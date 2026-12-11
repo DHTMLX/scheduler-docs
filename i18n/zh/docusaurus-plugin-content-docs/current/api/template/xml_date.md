@@ -48,7 +48,7 @@ scheduler.templates.parse_date = function(date){
 ~~~
 
 ### Related Guides
-- [데이터 불러오기](guides/loading-data.md)
+- [加载数据](guides/loading-data.md)
 
 ### Change log
 - 自 v5.2 起标记为已弃用

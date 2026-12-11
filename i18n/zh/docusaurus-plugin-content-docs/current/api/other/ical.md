@@ -49,4 +49,4 @@ const icalString = scheduler.ical.parse(
 - [parse](api/method/parse.md)
 
 ### Related Guides
-- [데이터 포맷 예시](guides/data-formats.md)
+- [数据格式示例](guides/data-formats.md)

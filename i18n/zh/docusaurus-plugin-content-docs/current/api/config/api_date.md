@@ -29,4 +29,4 @@ scheduler.init("scheduler_here",new Date(2027,10,1),"week");
 - [api_date](api/template/api_date.md)
 
 ### Related Guides
-- [날짜 형식 지정](guides/settings-format.md)
+- [日期格式规范](guides/settings-format.md)

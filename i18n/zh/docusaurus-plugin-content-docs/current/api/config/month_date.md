@@ -29,4 +29,4 @@ scheduler.init('scheduler_here',new Date(2027,05,11),"week");
 ![monthView_properties](/img/monthView_properties.png)
 
 ### Related Guides
-- [날짜 형식 지정](guides/settings-format.md)
+- [日期格式规范](guides/settings-format.md)

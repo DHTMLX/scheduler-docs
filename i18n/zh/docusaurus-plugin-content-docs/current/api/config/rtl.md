@@ -30,4 +30,4 @@ scheduler.init('scheduler_here', new Date(2027,0,1), "week");
 ![rtl](/img/rtl.png)
 
 ### Related Guides
-- [RTL (오른쪽-왼쪽) 모드](guides/rtl-mode.md)
+- [RTL（从右到左）模式](guides/rtl-mode.md)

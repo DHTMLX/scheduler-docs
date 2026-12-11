@@ -42,4 +42,4 @@ scheduler.templates.week_agenda_event_text = function(start,end,event,cellDate,p
 :::
 
 ### Related Guides
-- [WeekAgenda 뷰 템플릿](views/weekagenda-view-templates.md)
+- [周日程视图模板](views/weekagenda-view-templates.md)

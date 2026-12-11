@@ -36,4 +36,4 @@ scheduler.skin = "flat";
 ~~~
 
 ### Related Guides
-- [스킨(Skins)](guides/skins.md)
+- [皮肤（Skins）](guides/skins.md)

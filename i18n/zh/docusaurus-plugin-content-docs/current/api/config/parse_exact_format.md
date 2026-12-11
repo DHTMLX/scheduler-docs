@@ -51,4 +51,4 @@ parseDate("2027-01-15T12:00");
 如果您希望严格按照用户提供的格式进行解析，可以通过将 **parse_exact_format** 选项设置为 *true* 来启用此功能。
 
 ### Related Guides
-- [날짜 작업](guides/date-formats.md)
+- [日期操作](guides/date-formats.md)

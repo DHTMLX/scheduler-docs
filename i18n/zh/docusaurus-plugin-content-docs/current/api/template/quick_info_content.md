@@ -36,5 +36,5 @@ scheduler.templates.quick_info_content = function(start, end, ev){
 :::
 
 ### Related Guides
-- [공통 템플릿](guides/common-templates.md#touch-support)
-- [전체 확장 기능 목록](guides/extensions-list.md#quick-info)
+- [通用模板](guides/common-templates.md#touch-support)
+- [全部扩展列表](guides/extensions-list.md#quick-info)

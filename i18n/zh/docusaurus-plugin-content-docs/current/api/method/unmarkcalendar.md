@@ -56,4 +56,4 @@ scheduler.unmarkCalendar(calendar, new Date(2027,3,1), "my_style");
 - [markCalendar](api/method/markcalendar.md)
 
 ### Related Guides
-- [미니 캘린더(날짜 선택기)](guides/minicalendar.md)
+- [迷你日历（日期选择器）](guides/minicalendar.md)

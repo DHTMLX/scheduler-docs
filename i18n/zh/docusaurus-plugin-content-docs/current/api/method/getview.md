@@ -35,5 +35,5 @@ scheduler.setCurrentView();
 此方法仅返回具有自己对象表示的视图。目前，这包括[timeline](views/timeline.md#timelineobjectapi)和[units](views/units.md)视图，因此对于任何其他视图，该方法将返回*null*。
 
 ### Related Guides
-- [타임라인 뷰](views/timeline.md)
+- [Timeline 视图](views/timeline.md)
 - [Units View](views/units.md)

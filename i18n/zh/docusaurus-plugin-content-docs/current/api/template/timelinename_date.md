@@ -43,4 +43,4 @@ scheduler.templates.timeline_date = function(date1, date2){
 如果未定义[timeline_date](api/template/timelinename_date.md)模板，头部日期将默认为[week_date](api/template/week_date.md)模板所使用的格式。
 
 ### Related Guides
-- [타임라인 뷰 템플릿](views/timeline-view-templates.md)
+- [时间线视图模板](views/timeline-view-templates.md)

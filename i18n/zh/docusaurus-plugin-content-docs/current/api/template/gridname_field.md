@@ -43,4 +43,4 @@ scheduler.templates.grid_field = function(field_name, event){
 模板。
 
 ### Related Guides
-- [그리드 뷰 템플릿](views/grid-view-templates.md)
+- [Grid 视图模板](views/grid-view-templates.md)

@@ -52,4 +52,4 @@ scheduler.init('scheduler_here', new Date(2027, 7, 5), "week");
 - [repeat_date](api/config/repeat_date.md)
 
 ### Related Guides
-- [반복 이벤트](guides/recurring-events.md)
+- [重复事件](guides/recurring-events.md)
