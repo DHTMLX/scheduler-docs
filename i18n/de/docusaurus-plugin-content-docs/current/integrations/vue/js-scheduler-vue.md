@@ -1,52 +1,51 @@
 ---
 title: "dhtmlxScheduler mit Vue.js"
-sidebar_label: "dhtmlxScheduler mit Vue.js"
+sidebar_label: "Low-Level-Integration"
+description: "Schritt-für-Schritt-Anleitung zur Verwendung des JS DHTMLX Scheduler in einer Vue-App ohne den offiziellen Vue-Wrapper."
 ---
 
 # dhtmlxScheduler mit Vue.js
 
-Diese Anleitung setzt grundlegende Kenntnisse von [Vue](https://vuejs.org/) Konzepten und Arbeitsweisen voraus. Falls Sie eine Auffrischung benötigen, bietet die [Vue 3 Dokumentation](https://vuejs.org/guide/introduction.html#getting-started) ein hilfreiches Einstiegs-Tutorial.
+:::note
+Diese Anleitung zeigt, wie Sie das JS-Paket DHTMLX Scheduler direkt in einer Vue-App ohne den offiziellen Wrapper verwenden.
 
-DHTMLX Scheduler funktioniert reibungslos mit Vue. Ein passendes Beispiel finden Sie auf GitHub: [DHTMLX Scheduler mit Vue Demo](https://github.com/DHTMLX/vue-scheduler-demo).
+Wenn Sie Vue-Props/Events, vom Wrapper verwaltete Synchronisation und Wrapper-Composables möchten, verwenden Sie stattdessen [Vue Scheduler](integrations/vue.md).
+:::
 
-## Projekt erstellen
+Diese Seite behandelt die Low-Level-Integration. Sie initialisieren und verwalten die Scheduler-Instanz selbst.
 
-Bevor Sie ein neues Projekt starten, stellen Sie sicher, dass [Node.js](https://nodejs.org/en/) installiert ist.
+## Voraussetzungen
 
-Um ein Vue-Projekt zu erstellen, führen Sie diesen Befehl aus:
+- Node.js installiert
+- Grundkenntnisse in Vue 3 (Komponenten, Refs, Lifecycle-Hooks)
+- Ein Vue-3-Projekt (diese Anleitung zeigt, wie Sie es mit Vite erstellen)
 
-~~~
-npm create vue@latest
-~~~ 
+## Vue-Projekt erstellen
 
-Damit wird **create-vue**, das offizielle Vue-Projekt-Scaffolding-Tool, installiert und ausgeführt. Weitere Details finden Sie im 
-[Vue.js Quick Start](https://vuejs.org/guide/quick-start.html#creating-a-vue-application).
+Erstellen Sie eine Vue-3-App mit Vite:
 
-### Installation der Abhängigkeiten
-
-Navigieren Sie anschließend in das App-Verzeichnis. Für diese Anleitung nennen wir das Projekt **scheduler-vue** und führen aus:
-
-~~~
-cd scheduler-vue
+~~~bash
+npm create vue@latest scheduler-vue-app
+cd scheduler-vue-app
 ~~~
 
-Installieren Sie dann die Abhängigkeiten und starten Sie den Entwicklungsserver mit einem Paketmanager:
+Installieren Sie die Abhängigkeiten und starten Sie den Entwicklungsserver einmal, um zu prüfen, dass das Projekt funktioniert:
 
-- Für **yarn**, führen Sie aus:
+- npm:
 
-~~~
-yarn install
-yarn dev
-~~~
-
-- Für **npm**, führen Sie aus:
-
-~~~
+~~~bash
 npm install
 npm run dev
 ~~~
 
-Ihr Vue-Projekt sollte nun unter [http://localhost:5173](http://localhost:5173) erreichbar sein.
+- yarn:
+
+~~~bash
+yarn install
+yarn dev
+~~~
+
+Ihr Vue-Projekt sollte nun unter **http://localhost:5173** laufen.
 
 ![Scheduler Vue.js App läuft](/img/scheduler_vue_app_run.png)
 
@@ -110,7 +109,7 @@ Dieses Tutorial verwendet die **trial**-Version des Schedulers.
 
 Um den Scheduler auf der Seite anzuzeigen, setzen Sie das Container-Element. Hier ist der relevante Code:
 
-~~~js title="Scheduler.vue"
+~~~html  title="Scheduler.vue"
 <script>
 import { Scheduler } from "@dhx/trial-scheduler";
 import "@dhx/trial-scheduler/codebase/dhtmlxscheduler.css";
@@ -118,7 +117,7 @@ import "@dhx/trial-scheduler/codebase/dhtmlxscheduler.css";
 export default {
   mounted() {
     let scheduler = Scheduler.getSchedulerInstance();
-    let date = scheduler.init(this.$refs.cont, new Date(2023, 9, 6), "week");
+    let date = scheduler.init(this.$refs.cont, new Date(2026, 9, 6), "week");
     this.scheduler = scheduler;
   },
   unmounted() {
@@ -129,13 +128,13 @@ export default {
 </script>
 
 <template>
-  <div ref="cont"></div>
+  <div ref="cont" style="width: 100%; height: 100vh"></div>
 </template>
 ~~~
 
 Damit der Scheduler-Container den gesamten Body ausfüllt, entfernen Sie die Standard-Styles aus ***main.css*** im Verzeichnis ***src/assets*** und ersetzen Sie sie durch:
 
-~~~js title="src/assets/main.css"
+~~~css  title="src/assets/main.css"
 #app {
   margin: 0;
   padding: 0;
@@ -148,7 +147,7 @@ Damit der Scheduler-Container den gesamten Body ausfüllt, entfernen Sie die Sta
 
 Fügen Sie als Nächstes die Scheduler-Komponente zur App hinzu. Öffnen Sie ***src/App.vue*** und ersetzen Sie den Standardinhalt durch:
 
-~~~js title="src/App.vue"
+~~~html  title="src/App.vue"
 <script>
 import Scheduler from "./components/Scheduler.vue";
 
@@ -174,14 +173,14 @@ Um Ereignisse im Scheduler anzuzeigen, müssen Sie Daten bereitstellen. Erstelle
 export function getData() {
     const data = [
         {
-            start_date: "2024-06-10 6:00",
-            end_date: "2024-06-10 8:00",
+            start_date: "2026-06-10 6:00",
+            end_date: "2026-06-10 8:00",
             text: "Event 1",
             id: 1,
         },
         {
-            start_date: "2024-06-13 10:00",
-            end_date: "2024-06-13 18:00",
+            start_date: "2026-06-13 10:00",
+            end_date: "2026-06-13 18:00",
             text: "Event 2",
             id: 2,
         },
@@ -190,9 +189,9 @@ export function getData() {
 }
 ~~~
 
-Übergeben Sie diese Daten als Props an die Scheduler-Komponente in ***App.vue***:
+Übergeben Sie [diese Daten als Props](https://vuejs.org/guide/components/props.html) an die Scheduler-Komponente in ***App.vue***:
 
-~~~js title="App.vue"
+~~~html title="App.vue"
 <script>
 import Scheduler from "./components/Scheduler.vue";
 import { getData } from "./data";
@@ -214,7 +213,7 @@ export default {
 
 Verwenden Sie dann die Props in der Methode **scheduler.parse()** innerhalb der Scheduler-Komponente:
 
-~~~js title="Scheduler.vue"
+~~~html title="Scheduler.vue"
 <script>
 import { Scheduler } from "@dhx/trial-scheduler";
 import "@dhx/trial-scheduler/codebase/dhtmlxscheduler.css";
@@ -223,7 +222,7 @@ export default {
   props: ["events"],
   mounted() {
     let scheduler = Scheduler.getSchedulerInstance();
-    let date = scheduler.init(this.$refs.cont, new Date(2023, 5, 10), "week");
+    let date = scheduler.init(this.$refs.cont, new Date(2026, 5, 10), "week");
     scheduler.parse(this.events);
 
     this.scheduler = scheduler;
@@ -236,7 +235,7 @@ export default {
 </script>
 
 <template>
-  <div ref="cont"></div>
+  <div ref="cont" style="width: 100%; height: 100vh"></div>
 </template>
 ~~~
 
