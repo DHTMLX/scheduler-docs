@@ -57,7 +57,7 @@ Wenn Sie jedoch größere Änderungen an der Konfiguration vornehmen möchten, i
 
 Beispielsweise, wenn Sie die Werte für x_step, x_size und x_start der oben gezeigten Timeline aktualisieren möchten:
 
-~~~
+~~~js
 //eine Möglichkeit ist diese:
 configObj.x_step = 50;
 configObj.x_size = 28;

@@ -16,9 +16,9 @@ sidebar_label: "Добавление/Удаление событий"
 Рекомендуемый способ - использовать метод [addEvent](api/method/addevent.md):
 
 ~~~js
-var eventId = scheduler.addEvent({
-    start_date: "16-06-2019 09:00",
-    end_date:   "16-06-2019 12:00",
+const eventId = scheduler.addEvent({
+    start_date: new Date(2026, 5, 16, 9, 0),
+    end_date:   new Date(2026, 5, 16, 12, 0),
     text:   "Meeting",
     holder: "John",  // пользовательские данные
     room:   "5"      // пользовательские данные
@@ -40,13 +40,13 @@ var eventId = scheduler.addEvent({
 2. Если необходимо применить изменения и сохранить их на сервере, лучше использовать метод [addEvent](guides/adding-events.md#addingevents)
 
 ~~~js
-var eventId = scheduler.addEvent({
-    start_date: "16-06-2019 09:00",
-    end_date:   "16-06-2019 12:00",
+const eventId = scheduler.addEvent({
+    start_date: new Date(2026, 5, 16, 9, 0),
+    end_date:   new Date(2026, 5, 16, 12, 0),
     text:   "Meeting"
 });
  
-var event = scheduler.getEvent(eventId);
+const event = scheduler.getEvent(eventId);
 event.text = "Conference"; // обновление данных события
 
 scheduler.updateEvent(event.id); // перерисовать без отправки на сервер
@@ -59,10 +59,12 @@ scheduler.addEvent(event.id); // перерисовать и отправить 
 Чтобы удалить событие из планировщика, используйте метод [deleteEvent](api/method/deleteevent.md):
 
 ~~~js
-scheduler.parse([
-   {id:1, start_date:"06/30/2009 09:00", end_date:"06/30/2009 12:00", text:"Task1"},
-   {id:2, start_date:"06/30/2009 12:00", end_date:"06/30/2009 20:00", text:"Task2"}
-],"json");
+const data = [
+    { id: 1, start_date: "2026-04-01 09:00", end_date: "2026-04-01 12:00", text: "Task1" },
+    { id: 2, start_date: "2026-04-02 12:00", end_date: "2026-04-02 20:00", text: "Task2" }
+];
+
+scheduler.parse(data);
 ...
 scheduler.deleteEvent(2);
 ~~~

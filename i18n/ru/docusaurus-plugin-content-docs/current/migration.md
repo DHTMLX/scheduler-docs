@@ -1,9 +1,9 @@
 ---
-title: "Migration From Older Versions"
-sidebar_label: "Migration From Older Versions"
+title: "Миграция с предыдущих версий"
+sidebar_label: "Миграция с предыдущих версий"
 ---
 
-# Migration From Older Versions 
+# Миграция с предыдущих версий 
 
 ## 7.1 -> 7.2
 
@@ -206,7 +206,7 @@ scheduler.setSkin("material");
 
 Если вы переключаетесь с любого скина, кроме **terrace**, выполните следующие шаги:
 
-1) Замените старый CSS-файл скина на новый объединённый файл:
+1) Замените CSS-файл скина на файл `dhtmlxscheduler.css`:
 
 ~~~html
 <!-- СТАРЫЙ -->
@@ -263,7 +263,7 @@ scheduler.init("scheduler_here");
 
 ### Отступы в колонках Day/Week view
 
-В представлениях День, Неделя и Units теперь добавлен небольшой отступ по краям колонок. Это обеспечивает пустое пространство, в котором пользователь может создать новое событие двойным щелчком.
+В представлениях Day view, Week view и Units view теперь добавлен небольшой отступ по краям колонок. Это обеспечивает пустое пространство, в котором пользователь может создать новое событие двойным щелчком.
 
 Чтобы убрать этот отступ, установите [day_column_padding](api/config/day_column_padding.md) в ноль:
 
@@ -354,7 +354,7 @@ dp.setTransactionMode("REST", false);
 
 Замените на:
 
-~~~js
+~~~
 // обновлённый способ
 var dp = new scheduler.DataProcessor("/scheduler/backend/events");
 dp.init(scheduler);
@@ -363,7 +363,7 @@ dp.setTransactionMode("REST", false);
 
 Рекомендуется использовать **scheduler.createDataProcessor**:
 
-~~~js
+~~~
 // предпочтительный способ
 var dp = scheduler.createDataProcessor({
     url: "/scheduler/backend/events",
@@ -427,11 +427,11 @@ scheduler.config.touch_swipe_dates = true;
 
 ### Разметка и стили
 
-Режим [box-sizing](https://developer.mozilla.org/en-US/docs/Web/CSS/box-sizing) для элементов событий в [Месячный вид](views/month.md) был изменён с **content-box** на **border-box** во всех скинах.
+Режим [box-sizing](https://developer.mozilla.org/en-US/docs/Web/CSS/box-sizing) для элементов событий в [Month view](views/month.md) был изменён с **content-box** на **border-box** во всех скинах.
 
 Это касается элементов **.dhx_cal_event_clear** и **.dhx_cal_event_line**.
 
-Это изменение не должно привести к видимым отличиям, но если вы настраивали отображение событий в представлении Месяц или используете собственный скин, возможно, потребуется скорректировать ваши стили.
+Это изменение не должно привести к видимым отличиям, но если вы настраивали отображение событий в Month view или используете собственный скин, возможно, потребуется скорректировать ваши стили.
 
 ## 5.1 -> 5.2
 
@@ -489,7 +489,7 @@ scheduler.config.date_format = "%m/%d/%Y %H:%i";
 
 В версии v5.2 Scheduler пытается автоматически определять формат даты при разборе, что может повлиять на поведение **scheduler.date.str_to_date**, **scheduler.templates.format_date** и **scheduler.templates.parse_date**.
 
-Чтобы вернуть прежнее поведение, когда даты разбираются строго по заданному формату, включите:
+Чтобы вернуть прежнее поведение, когда даты разбираются строго по заданному формату, используйте параметр конфигурации [parse_exact_format](api/config/parse_exact_format.md):
 
 ~~~js
 scheduler.config.parse_exact_format = true;
@@ -568,7 +568,7 @@ POST /api
 
 ## 4.x -> 4.3
 
-Начиная с v4.3, расширения [Week Agenda View](views/weekagenda.md), [Grid View](views/grid.md), [Timeline View](views/timeline.md), [Units View](views/units.md) и [Multisection Events](api/config/multisection.md) больше не входят в Standard Edition, распространяемую по GNU GPL v2.
+Начиная с v4.3, расширения [Неделя-Агенда (Week Agenda View)](views/weekagenda.md), [Grid View](views/grid.md), [Timeline View](views/timeline.md), [Units View](views/units.md) и [Multisection Events](api/config/multisection.md) больше не входят в Standard Edition, распространяемую по GNU GPL v2.
 
 Чтобы продолжить их использование, либо оставайтесь на версии 4.2 или ниже, либо приобретите Commercial или Enterprise лицензию.
 

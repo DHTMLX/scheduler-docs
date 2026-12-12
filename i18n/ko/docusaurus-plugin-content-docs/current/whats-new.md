@@ -342,7 +342,7 @@ sidebar_label: "새로운 기능"
 - [Timeline view](views/timeline.md)에서 [mark_now](api/config/mark_now.md) 마커에 영향을 주던 회귀 문제 수정
 - 일부 경우에 잘못된 Scheduler 레이아웃을 유발하던 [theme initialization](guides/skins.md) 문제 해결
 - [Grid view](views/grid.md)에서 정렬 후 선택된 이벤트의 선택 스타일이 사라지는 문제 수정
-- [Timeline's smart rendering mode](views/timeline.md#horizontalscroll)에서 드래그 앤 드롭 시 이벤트가 중복 생성되던 현상 수정
+- [Timeline's smart rendering mode](views/timeline.md#horizontal-scroll)에서 드래그 앤 드롭 시 이벤트가 중복 생성되던 현상 수정
 - [Greek locale](guides/localization.md) 관련 오류 수정
 - [destructor](api/method/destructor.md) 호출 시 Scheduler 인스턴스가 완전히 해제되지 않던 메모리 누수 문제 해결
 
@@ -353,7 +353,7 @@ sidebar_label: "새로운 기능"
 ### 수정 사항
 
 - [Units](views/units.md) 뷰에서 현재 날짜에 스케줄러 표시 시 레이아웃 문제 수정
-- [scrollable timeline](views/timeline.md#horizontalscroll)에서 [Quick Info](guides/touch-support.md#quick-info-extension) 팝업 위치 조정
+- [scrollable timeline](views/timeline.md#horizontal-scroll)에서 [Quick Info](guides/touch-support.md#quick-info-extension) 팝업 위치 조정
 - [RTL](guides/rtl-mode.md) 모드 활성화 시 [Keyboard Navigation](guides/keyboard-navigation.md)으로 선택된 타임슬롯 위치 오류 수정
 - [Day](views/day.md)/[Week](views/week.md) 뷰에서 드래그-리사이즈 후 [Month](views/month.md) 뷰에서 다중일 이벤트 생성이 안되던 문제 해결
 
@@ -524,7 +524,7 @@ sidebar_label: "새로운 기능"
 - 일부 경우 [Keyboard Navigation](guides/keyboard-navigation.md) 모듈로 인해 이벤트 크기 조정 시 스크롤 위치가 이동하는 문제를 수정했습니다.
 - [Keyboard Navigation](guides/keyboard-navigation.md)이 활성화된 경우, [Lightbox](guides/configuring-the-lightbox.md) 및 `dhtmlx.modalbox`에서 modal focus가 tabindex를 올바르게 따르도록 포커스 동작을 개선했습니다.
 - [Week View](views/week.md)에서 [Keyboard Navigation](guides/keyboard-navigation.md)이 "Today" 버튼이 오늘 열의 첫 번째 셀에 포커스되도록 동작을 수정했습니다(기존에는 첫 번째 열의 첫 셀에 포커스됨).
-- [Smart Rendering](api/method/createtimelineview.md)이 활성화된 [Timeline view](views/timeline.md#horizontalscroll)에서 [scheduler.showEvent](api/method/showevent.md) 동작 문제를 해결했습니다.
+- [Smart Rendering](api/method/createtimelineview.md)이 활성화된 [Timeline view](views/timeline.md#horizontal-scroll)에서 [scheduler.showEvent](api/method/showevent.md) 동작 문제를 해결했습니다.
 
 ## 5.3.12
 
@@ -561,7 +561,7 @@ sidebar_label: "새로운 기능"
 
 ### 수정 사항
 
-- 일부 단위가 [숨겨진](guides/custom-scales.md) 경우 [column_width](views/timeline.md#horizontalscroll) 동작을 수정했습니다.
+- 일부 단위가 [숨겨진](guides/custom-scales.md) 경우 [column_width](views/timeline.md#horizontal-scroll) 동작을 수정했습니다.
 - iPad의 Safari에서 터치 지원 문제를 수정했습니다.
 - [Grid view](views/grid.md)에서 [onDblClick](api/event/ondblclick.md) 및 [onClick](api/event/onclick.md) 이벤트에서 *false*를 반환할 때 올바르게 동작하지 않던 문제를 해결했습니다.
 - [Timeline view](views/timeline.md)에서 이벤트 바 하단 근처를 클릭할 때 이벤트가 다음 섹션으로 이동하던 드래그 앤 드롭 동작을 수정했습니다.
@@ -572,8 +572,8 @@ sidebar_label: "새로운 기능"
 
 ### 수정 사항
 
-- [scrollable timeline](views/timeline.md#horizontalscroll)에서 아래로 스크롤한 후 마지막 행을 드래그하면 발생하는 표시 문제를 수정했습니다.
-- 두 개의 [scrollable timelines](views/timeline.md#horizontalscroll) 간 전환 시 나타나는 표시 오류를 해결했습니다.
+- [scrollable timeline](views/timeline.md#horizontal-scroll)에서 아래로 스크롤한 후 마지막 행을 드래그하면 발생하는 표시 문제를 수정했습니다.
+- 두 개의 [scrollable timelines](views/timeline.md#horizontal-scroll) 간 전환 시 나타나는 표시 오류를 해결했습니다.
 - 터치 기기에서 [timeline](views/timeline.md)을 스크롤할 때 발생하는 스크립트 오류를 수정했습니다.
 - [custom headers](guides/server-integration.md#custom-request-headers-and-parameters)를 사용할 때 `dataProcessor`가 보내는 POST/PUT/DELETE 요청의 Content-Type 헤더를 올바르게 수정했습니다.
 - 타임라인 행에 CSS 클래스를 적용할 수 있도록 [timeline_row_class](api/template/timelinename_row_class.md) 템플릿을 추가했습니다.
@@ -596,7 +596,7 @@ sidebar_label: "새로운 기능"
 
 <span class='release_date'>2020년 4월 30일. 버그 수정 릴리스</span>
 
-- [Timeline view](views/timeline.md#horizontalscroll)에서 수평 스크롤바가 활성화된 경우 [Container Autoresize](guides/extensions-list.md#container-autoresize) 확장 기능의 문제를 수정했습니다.
+- [Timeline view](views/timeline.md#horizontal-scroll)에서 수평 스크롤바가 활성화된 경우 [Container Autoresize](guides/extensions-list.md#container-autoresize) 확장 기능의 문제를 수정했습니다.
 - [Timeline view](views/timeline.md)의 [show_unassigned](api/method/createtimelineview.md) 설정 옵션을 올바르게 수정했습니다.
 
 ## 5.3.6
@@ -628,7 +628,7 @@ sidebar_label: "새로운 기능"
 
 ### 수정 사항
 
-- 마우스가 섹션 열 위에 있을 때 [scrollable timeline](views/timeline.md#horizontalscroll)에서 수직 스크롤 문제가 발생하는 현상을 수정했습니다.
+- 마우스가 섹션 열 위에 있을 때 [scrollable timeline](views/timeline.md#horizontal-scroll)에서 수직 스크롤 문제가 발생하는 현상을 수정했습니다.
 - [dataProcessor](guides/server-integration.md)가 중첩 객체를 직렬화할 때 발생하는 문제를 해결했습니다.
 - [custom lightbox](guides/custom-details-form.md)로 새 이벤트를 생성할 때 발생하는 스크립트 오류를 수정했습니다.
 
@@ -709,9 +709,9 @@ sidebar_label: "새로운 기능"
 
 ### 수정 사항
 
-- [scrollable Timeline](views/timeline.md#horizontalscroll)에서 드래그 앤 드롭 시 이벤트 바 애니메이션 문제를 수정했습니다.
+- [scrollable Timeline](views/timeline.md#horizontal-scroll)에서 드래그 앤 드롭 시 이벤트 바 애니메이션 문제를 수정했습니다.
 - ["Day View"](views/day.md) / ["주간 보기"](views/week.md)에서 이벤트를 하루의 끝으로 이동할 때 [multiday section](api/config/multi_day.md)으로 이동하던 문제를 해결했습니다.
-- [scrollable Timeline](views/timeline.md#horizontalscroll)의 `scroll_position` 설정이 제대로 동작하지 않던 문제를 복구했습니다.
+- [scrollable Timeline](views/timeline.md#horizontal-scroll)의 `scroll_position` 설정이 제대로 동작하지 않던 문제를 복구했습니다.
 - 마우스 클릭 후 [multi-section events](views/timeline.md#assignmentofeventstoseveralsections)의 위치 오류를 수정했습니다.
 - [Timeline view](views/timeline.md#viewmodes)의 `cell` 모드에서 [ignore_timeline](guides/custom-scales.md) 사용 시 툴팁에 의해 발생하는 스크립트 오류를 해결했습니다.
 
@@ -734,9 +734,9 @@ sidebar_label: "새로운 기능"
 ### 수정 사항
 
 - [load](api/method/load.md)에 설명된 IE11에서의 데이터 타입 감지 문제를 해결했습니다.
-- [timeline.scrollTo](views/timeline.md#timelineobjectapi) 메서드가 [수평 스크롤바](views/timeline.md#horizontalscroll)가 없는 타임라인에서도 정상적으로 동작하도록 수정했습니다.
+- [timeline.scrollTo](views/timeline.md#timelineobjectapi) 메서드가 [수평 스크롤바](views/timeline.md#horizontal-scroll)가 없는 타임라인에서도 정상적으로 동작하도록 수정했습니다.
 - [Timeline view](views/timeline.md)에서 [showEvent](api/method/showevent.md) 메서드의 기능을 복원했습니다.
-- [scrollable timeline](views/timeline.md#horizontalscroll)에서 `smart_rendering:false` 설정 시 수직 스크롤 동작을 수정했습니다.
+- [scrollable timeline](views/timeline.md#horizontal-scroll)에서 `smart_rendering:false` 설정 시 수직 스크롤 동작을 수정했습니다.
 - [multiday units view](views/units.md#displayingunitsformultipledays)에서 [multisection](views/units.md#assigningeventstoseveralunits) 확장과 [step](views/units.md#scrollingunits) 옵션이 설정된 경우 이벤트 위치 지정 문제를 해결했습니다.
 - [Daily Timeline](views/timeline.md#daysmodedetails)에서 이벤트 크기 조정 문제를 수정했습니다.
 
@@ -768,8 +768,8 @@ sidebar_label: "새로운 기능"
 ### 수정 사항
 
 - 새로운 이벤트 생성 시 [clearAll](api/method/clearall.md)가 `scheduler.endLightbox(false)` 이전에 호출되면 발생하는 잘못된 동작을 수정했습니다.
-- iPad에서 [timeline horizontal scroll](views/timeline.md#horizontalscroll) 사용 시 발생하는 깜빡임 현상을 해결했습니다.
-- [scrollable timeline](views/timeline.md#horizontalscroll)에서의 다양한 표시 문제를 수정했습니다.
+- iPad에서 [timeline horizontal scroll](views/timeline.md#horizontal-scroll) 사용 시 발생하는 깜빡임 현상을 해결했습니다.
+- [scrollable timeline](views/timeline.md#horizontal-scroll)에서의 다양한 표시 문제를 수정했습니다.
 - Units view의 [](api/template/unitsname_scale_text.md) 가 인자에 section date를 포함하도록 수정했습니다.
 - [Units view](views/units.md)에서 섹션이 로드되지 않은 상태에서 이벤트를 생성할 때 발생하는 스크립트 오류를 수정했습니다.
 - ["Multiselect"](guides/multiselect.md) 컨트롤의 `vertical` 속성이 이제 boolean 값만 허용하며, `"vertical:'false'"`와 같은 문자열 값은 boolean `true`로 해석됩니다.
@@ -820,7 +820,7 @@ Timeline view의 HTML 구조가 크게 변경되었습니다. 마이그레이션
 
 ### 주요 변경점
 
-1. [Timeline view에서 수평 스크롤](views/timeline.md#horizontalscroll) 도입 (PRO 버전).
+1. [Timeline view에서 수평 스크롤](views/timeline.md#horizontal-scroll) 도입 (PRO 버전).
 2. Timeline view의 스마트 렌더링 및 성능 개선 (PRO 버전).
 3. 다양한 서버사이드 플랫폼과의 통합 추가. [관련 튜토리얼 보기](integrations/howtostart-guides.md).
 

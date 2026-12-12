@@ -18,7 +18,7 @@ description: "позволяет автоматически изменять д�
 scheduler.config.event_duration = 60; 
 scheduler.config.auto_end_date = true;
 ...
-scheduler.init('scheduler_here',new Date(2013,05,11),"week");
+scheduler.init('scheduler_here',new Date(2027,05,11),"week");
 ~~~
 
 **Значение по умолчанию:** false
@@ -31,7 +31,7 @@ scheduler.init('scheduler_here',new Date(2013,05,11),"week");
 
 - Параметр доступен начиная с версии 2.3.
 - Параметр используется только в паре с опцией [event_duration](api/config/event_duration.md).
-- Если параметр установлен в *true*, то при изменении времени или даты начала события во всплывающем окне время и дата окончания будут изменяться автоматически, чтобы продолжительность события соответствовала значению опции [event_duration](api/config/event_duration.md).
+- Если параметр установлен в *true*, то при изменении времени или даты начала события в lightbox время и дата окончания будут изменяться автоматически, чтобы продолжительность события соответствовала значению опции [event_duration](api/config/event_duration.md).
 
 ### Related API
 - [event_duration](api/config/event_duration.md)

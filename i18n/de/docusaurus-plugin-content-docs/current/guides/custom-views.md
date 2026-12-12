@@ -1,9 +1,9 @@
 ---
-title: "Custom View"
-sidebar_label: "Custom View"
+title: "Benutzerdefinierte Ansicht"
+sidebar_label: "Benutzerdefinierte Ansicht"
 ---
 
-# Custom View 
+# Benutzerdefinierte Ansicht 
 
 Wenn die Standardansichten nicht ganz Ihren Anforderungen entsprechen, können Sie eine benutzerdefinierte Ansicht erstellen.
 
@@ -16,8 +16,8 @@ Das Erstellen einer benutzerdefinierten Ansicht beginnt mit dem Hinzufügen eine
 
 Beachten Sie dabei:
 
-- Der Name des Tabs sollte diesem Muster folgen: (viewName)_tab
-- Der Tab muss mindestens eine Klasse mit dem Namen "dhx_cal_tab" enthalten, und diese sollte als erste Klasse aufgeführt sein.
+- Der Name des Tabs muss diesem Muster folgen: (viewName)_tab
+- Der Tab muss mindestens eine Klasse mit dem Namen "dhx_cal_tab" enthalten, und diese muss als erste Klasse aufgeführt sein.
 
 Um das Label für die Ansicht festzulegen, verwenden Sie:
 
@@ -29,11 +29,11 @@ scheduler.locale.labels.{viewName}_tab = "someName"
 Es gibt drei wesentliche Methoden, die das Verhalten der Ansicht bestimmen - sie legen das Ansichtsintervall (z. B. eine Woche für die Wochenansicht, einen Monat für die Monatsansicht usw.) und das aktive Datum fest, wenn der Benutzer auf die Schaltflächen 'Next' oder 'Prev' im Header klickt.
 
 1. **scheduler.date.(viewName)_start (active_date)** - nimmt das aktive Datum des Schedulers und gibt das Startdatum des Ansichtsintervalls zurück (zum Beispiel den ersten Tag der aktiven Woche in der Wochenansicht oder den ersten Tag des aktiven Monats in der Monatsansicht). 
-2. **scheduler.date.get_(viewName)_end (start_date)** - nimmt das Startdatum (aus der vorherigen Methode) und gibt das Enddatum des Ansichtsintervalls zurück (z. B. den letzten Tag der aktiven Woche oder des Monats). 
+2. **scheduler.date.get_(viewName)_end (start_date)** - nimmt das Startdatum (aus der vorherigen Methode) und gibt das Enddatum des Ansichtsintervalls zurück (z. B. den letzten Tag der aktiven Woche in der Wochenansicht oder den letzten Tag des aktiven Monats in der Monatsansicht). 
 3. **scheduler.date.add_(viewName)(date, inc)** - definiert, wie weit das aktive Datum vor- oder zurückgesetzt wird, wenn der Benutzer im Header auf 'Next' oder 'Prev' klickt.
 
 ## Konfiguration der Ansichtsvorlagen
-Abschließend sollten Sie Vorlagen für das Datums-Header und die X-Achsen-Skala festlegen:
+Abschließend sollten Sie Vorlagen für den Datums-Header und die X-Achsen-Skala festlegen:
 
 - **Ansichts-Header** - scheduler.templates.(viewName)_date = function(start_date, end_date)(...)
 - **X-Achse** - scheduler.templates.(viewName)_scale_date = function(date)(...)
@@ -57,7 +57,7 @@ Die Schritte sind:
 <div id="scheduler_here" class="dhx_cal_container" ...>
    <div class="dhx_cal_navline">
        ...
-       <div class="dhx_cal_tab" name="workweek_tab"></div>
+       <div class="dhx_cal_tab" name="workweek_tab" style="right:280px;"></div>
    </div>
 </div>
 ~~~
@@ -78,14 +78,14 @@ scheduler.date.get_workweek_end="function(start_date){"
     return scheduler.date.add(start_date,5,"day"); 
 }
 ~~~
-Die Methode add() passt das Datum an, indem das angegebene Zeitintervall hinzugefügt oder abgezogen wird. Weitere Details hier.
+Die Methode add() passt das Datum an, indem das angegebene Zeitintervall hinzugefügt oder abgezogen wird. Weitere Details [hier](api/other/date.md).
 5. Definieren Sie die Methode, die bestimmt, wie sich das aktive Datum ändert, wenn auf die Schaltflächen 'Next' oder 'Prev' geklickt wird:
 ~~~js
 scheduler.date.add_workweek="function(date,inc){" 
     return scheduler.date.add(date,inc*7,"day");
 }
 ~~~
-Die Methode add() übernimmt das Hinzufügen oder Abziehen des Zeitintervalls. Mehr dazu hier.
+Die Methode add() übernimmt das Hinzufügen oder Abziehen des Zeitintervalls. Mehr dazu [hier](api/other/date.md).
 6. Definieren Sie die Vorlage für das Datum im Ansichts-Header:
 ~~~js
 scheduler.templates.workweek_date = scheduler.templates.week_date;
@@ -95,7 +95,7 @@ Diese Vorlage entspricht der Wochenansicht, daher wird einfach die Standardvorla
 ~~~js
 scheduler.templates.workweek_scale_date = scheduler.templates.week_scale_date;
 ~~~
-Auch diese Vorlage stammt aus der Wochenansicht, um die Konsistenz zu wahren - [week_scale_date](api/template/week_scale_date.md)
+Diese Vorlage entspricht der Wochenansicht, daher wird einfach die Standardvorlage der Wochenansicht wiederverwendet - [week_scale_date](api/template/week_scale_date.md)
 
 
 [Custom view](https://docs.dhtmlx.com/scheduler/samples/02_customization/07_custom_view.html)

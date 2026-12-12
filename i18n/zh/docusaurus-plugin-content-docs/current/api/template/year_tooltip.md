@@ -12,12 +12,6 @@ description: "定义显示在有计划事件的日期单元格上的tooltip"
 
 @signature: year_tooltip: (start: Date, end: Date, event: any) =\> string
 
-### Parameters
-
-- `start` - (required) *Date* - 事件开始的日期
-- `end` - (required) *Date* - 事件结束的日期
-- `event` - (required) *object* - 事件对象
-
 ### Returns
 - ` text` - (string) - 在scheduler tooltip中显示的HTML内容
 
@@ -29,7 +23,7 @@ scheduler.templates.year_tooltip = function(start,end,ev){
 };
 ~~~
 
-**Applicable views:** [Year view](views/year.md)
+**适用视图：** [年视图](views/year.md)
 
 ### Details
 
@@ -38,4 +32,4 @@ scheduler.templates.year_tooltip = function(start,end,ev){
 :::
 
 ### Related Guides
-- [Year View Templates](views/year-view-templates.md)
+- [年视图模板](views/year-view-templates.md)

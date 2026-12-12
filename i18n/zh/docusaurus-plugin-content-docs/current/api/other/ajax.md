@@ -45,11 +45,11 @@ xhr.post({
 
 ### Details
 
-### API 参考
+## API 参考
 
-所有方法都接受以下两种格式之一的参数:
+所有方法都接受以下两种格式之一的参数：
 
-1) 一个 RequestConfig 对象，包含请求设置，格式如下:
+1) 一个 RequestConfig 对象，包含请求设置，格式如下：
 
 ~~~js
 {
@@ -62,7 +62,7 @@ xhr.post({
 }
 ~~~
 
-各属性含义如下:
+各属性含义如下：
 
 - url - 服务器 URL
 - method - 可选，HTTP 请求方法，默认为 "GET"
@@ -71,21 +71,21 @@ xhr.post({
 - callback - 可选，请求响应后调用的函数
 - headers - 可选，包含请求头的对象，格式为 "key":"value" 键值对
 
-或者:
+或者：
 
-2) 三个独立参数（**query()** 方法除外，query 只接受 *RequestConfig* 对象）:
+2) 三个独立参数（**query()** 方法除外，query 只接受 *RequestConfig* 对象）：
 
 - url - 服务器 URL
 - data - 可选，随请求发送的数据
 - callback - 可选，响应后调用的函数
 
-下面是 ajax 模块 API 中可用方法的列表:
+下面是 ajax 模块 API 中可用方法的列表：
 
-#### 回调选项
+#### 回调选项 {#callback-options}
 
-所有方法都支持回调函数和 [promises](#promises) 两种响应处理方式。
+所有方法都支持回调函数和 [promises](#callback-options) 两种响应处理方式。
 
-ajax promise 解析后返回一个完成的 XmlHttpRequest 对象:
+ajax promise 解析后返回一个完成的 XmlHttpRequest 对象：
 
 ~~~js
 scheduler.ajax.post({ 
@@ -98,7 +98,7 @@ scheduler.ajax.post({
 });
 ~~~
 
-为了兼容旧版本，回调函数接收的响应格式略有不同:
+为了兼容旧版本，回调函数接收的响应格式略有不同：
 
 ~~~js
 scheduler.ajax.post({ 
@@ -198,12 +198,12 @@ scheduler.ajax.post({
 });
 ~~~
 
-### 使用 POST/PUT 方法发送数据
+## 使用 POST/PUT 方法发送数据
 
 使用 **post** 或 **put** 时，可以传入对象而非字符串作为 data。ajax 模块会自动序列化该对象。 
 简单对象会被序列化为表单数据（例如 &param=value），而嵌套结构会使用 JSON.stringify() 序列化。
 
-例如，下面的对象:
+例如，下面的对象：
 
 ~~~js
 {
@@ -215,10 +215,10 @@ scheduler.ajax.post({
 
 会被转换成字符串 `id=1&text=My%20Task&users=%5B1%2C2%2C3%5D`。
 
-### Promises {#promises}
+<h3 id="promises">Promise</h3>
 
 dhtmlxScheduler 支持 promises（包括 IE8+）。它内部使用 [Bluebird](https://github.com/petkaantonov/bluebird) 库来处理 promise。 
-创建 promise 的方式如下:
+创建 promise 的方式如下：
 
 ~~~js
 const promise = new scheduler.Promise(function(resolve, reject) {...});
@@ -240,7 +240,7 @@ scheduler.ajax.post(url, params).then(function(){…});
 
 回调和 promise 可以同时使用。
 
-下面是同时发送多个请求，所有完成后重新加载数据的示例:
+下面是同时发送多个请求，所有完成后重新加载数据的示例：
 
 ~~~js 
 scheduler.Promise.all([
@@ -254,4 +254,4 @@ scheduler.Promise.all([
 ~~~
 
 ### Change log
-- added in version 6.0
+- 自 6.0 版本起添加

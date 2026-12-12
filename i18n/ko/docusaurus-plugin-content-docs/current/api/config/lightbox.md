@@ -16,7 +16,8 @@ description: "lightbox 객체를 지정합니다"
 
 ~~~jsx
 scheduler.config.lightbox.sections = [
-    { name: "description", height: 200, map_to: "text", type: "textarea", focus: true },
+    { name: "description", height: 50, type: "textarea", map_to: "text", focus: true },
+    { name: "location", height: 43, type: "textarea", map_to: "event_location" },
     { name: "time", height: 72, type: "time", map_to: "auto" }
 ];
 ...
@@ -67,7 +68,7 @@ scheduler.config.lightbox.sections = [
   </tr>
   <tr>
   <td class="webixdoc_links0"><b>focus</b></td>
-  <td>(<i>boolean</i>) <i>true</i>로 설정되면 라이트박스 열 때 해당 섹션이 포커스를 받습니다</td>
+  <td>(<i>boolean</i>) <i>true</i>로 설정되면 라이트박스를 열 때 해당 섹션이 포커스를 받습니다</td>
   </tr>
   <tr>
   <td class="webixdoc_links0"><b>default_value</b></td>
@@ -79,19 +80,19 @@ scheduler.config.lightbox.sections = [
   </tr>
   <tr>
   <td class="webixdoc_links0"><b>options</b></td>
-  <td>(<i>array of objects</i>) 컨트롤의 선택 옵션을 정의합니다 (<b>for 'select', 'multiselect', 'radio', 'combo' 컨트롤</b>).<br> 배열의 각 객체는 단일 옵션을 지정하며 다음 속성을 가집니다:<ul><li><b>key</b> - (<i>string</i>) 옵션의 id. 이 속성은 이벤트의 데이터 속성과 비교하여 옵션을 이벤트에 할당합니다</li><li><b>label</b> - (<i>string</i>) 옵션의 라벨</li></ul></td>
+  <td>(<i>array of objects</i>) 컨트롤의 선택 옵션을 정의합니다 (<b>'select', 'multiselect', 'radio', 'combo' 컨트롤 전용</b>).<br> 배열의 각 객체는 단일 옵션을 지정하며 다음 속성을 가집니다:<ul><li><b>key</b> - (<i>string</i>) 옵션의 id. 이 속성은 이벤트의 데이터 속성과 비교하여 옵션을 이벤트에 할당합니다</li><li><b>label</b> - (<i>string</i>) 옵션의 라벨</li></ul></td>
   </tr>
   <tr>
   <td class="webixdoc_links0"><b>vertical</b></td>
-  <td>(<i>boolean</i>) 라디오 버튼을 수직으로 배치할지 여부(<i>true</i> 또는 <i>false</i>) (<b>for the 'select' control only</b>)</td>
+  <td>(<i>boolean</i>) 라디오 버튼을 수직(<i>true</i>) 또는 수평(<i>false</i>)으로 배치할지 지정합니다 (<b>'select' 컨트롤 전용</b>)</td>
   </tr>
   <tr>
   <td class="webixdoc_links0"><b>checked_value</b></td>
-  <td>(<i>boolean</i>) 체크박스가 체크된 상태의 값. Optional. 기본값은 <i>true</i> (<b>for the 'checkbox' control only</b>)</td>
+  <td>(<i>boolean</i>) 체크박스가 체크된 상태의 값. 선택 사항. 기본값은 <i>true</i> (<b>'checkbox' 컨트롤 전용</b>)</td>
   </tr>
   <tr>
   <td class="webixdoc_links0"><b>unchecked_value</b></td>
-  <td>(<i>boolean</i>) 체크박스가 체크 해제된 상태의 값. Optional. 기본값은 <i>false</i> (<b>for the 'checkbox' control only</b>)</td>
+  <td>(<i>boolean</i>) 체크박스가 체크 해제된 상태의 값. 선택 사항. 기본값은 <i>false</i> (<b>'checkbox' 컨트롤 전용</b>)</td>
   </tr>
   </tbody>
 </table>
@@ -100,8 +101,8 @@ scheduler.config.lightbox.sections = [
 
 `map_to` 속성은 `"auto"` 값을 가질 수 있습니다. `"auto"` 값은 다음과 관련이 있습니다:
 
-- 컨트롤은 값을 반환하지 않으며, [Custom Lightbox Control](guides/custom-lightbox-editor.md) 메서드에 따라 관련 이벤트의 속성 값을 직접 변경합니다.
+- 컨트롤은 값을 반환하지 않으며, `set_value()` 메서드에 따라 관련 이벤트의 속성 값을 직접 변경합니다 ([사용자 정의 라이트박스 컨트롤](guides/custom-lightbox-editor.md)).
 - 일반적으로, `"auto"` 값은 이벤트의 여러 속성으로 작동하는 복합 컨트롤에 사용됩니다.
 
 ### Related Guides
-- [Fully Custom Lightbox](guides/custom-details-form.md)
+- [완전히 커스텀 라이트박스](guides/custom-details-form.md)

@@ -15,7 +15,7 @@ description: "удаляет CSS-класс с указанной даты"
 ### Parameters
 
 - `calendar` - (required) *object* - объект мини-календаря
-- `date` - (required) *Date* - дата, которую нужно снять пометку
+- `date` - (required) *Date* - дата, с которой нужно снять пометку
 - `css` - (required) *string* - имя CSS-класса, который нужно удалить
 
 ### Example
@@ -33,9 +33,9 @@ const calendar = scheduler.renderCalendar({
 });
 
 // или выбор контейнера с мини-календарём
-var calendar = document.querySelector(".dhx_mini_calendar");
+const calendar = document.querySelector(".dhx_mini_calendar");
 
-scheduler.markCalendar(calendar, new Date(2025,3,1), "my_style");
+scheduler.markCalendar(calendar, new Date(2027,3,1), "my_style");
 ...
 scheduler.unmarkCalendar(calendar, new Date(2027,3,1), "my_style");
 ~~~
@@ -43,7 +43,7 @@ scheduler.unmarkCalendar(calendar, new Date(2027,3,1), "my_style");
 ### Details
 
 :::note
- Метoд требует активированного плагина minical (mini-calendar-date-picker) для активации. 
+ Для работы метода необходимо активировать плагин [minical](guides/extensions-list.md#mini-calendar-date-picker). 
 ::: 
 
 :::note

@@ -18,11 +18,11 @@ description: "实现一个 Node.js + Express 集成，将 DHTMLX Scheduler 事�
 你将构建：
 
 - 一个包含 Google OAuth 2.0 的 Node.js + Express 后端（[Passport](https://www.npmjs.com/package/passport)）以及一个用于 Scheduler 的小型 REST API
-- 一个事件映射层（Google ↔ Scheduler），包括基本的计划内事件/例外处理
+- 一个事件映射层（Google ↔ Scheduler），包括基本的重复事件/例外处理
 - 一个通过 `scheduler.createDataProcessor()` 连接到后端的 Scheduler 客户端
 
 :::note
-完整的源代码可在 GitHub 上获取：[https://github.com/DHTMLX/scheduler-google-calendar-demo](https://github.com/DHTMLX/scheduler-google-calendar-demo)。
+完整的源代码可在 [GitHub 上获取](https://github.com/DHTMLX/scheduler-google-calendar-demo)。
 :::
 
 ## 前提条件
@@ -49,7 +49,7 @@ description: "实现一个 Node.js + Express 集成，将 DHTMLX Scheduler 事�
 
 - 克隆仓库：
 ~~~bash title="Terminal"
-git clone https://github.com/dhtmlx/scheduler-google-calendar-demo.git
+git clone https://github.com/DHTMLX/scheduler-google-calendar-demo.git
 cd scheduler-google-calendar-demo
 ~~~
 
@@ -125,8 +125,8 @@ http://localhost:3000/auth/google/callback
 把 `.env.example` 复制为 `.env`，然后填写值：
 
 ~~~ini title=".env"
-GOOGLE_CLIENT_ID=<上一步中的 Client ID>
-GOOGLE_CLIENT_SECRET=<上一步中的 Client Secret>
+GOOGLE_CLIENT_ID=<Client ID from the previous steps>
+GOOGLE_CLIENT_SECRET=<Client Secret from the previous steps>
 GOOGLE_REDIRECT_URI=http://localhost:3000/auth/google/callback
 SESSION_SECRET=some-long-random-string
 PORT=3000
@@ -385,7 +385,7 @@ export async function deleteEvent(
 更新 `server/routes/events.route.ts`，返回：
 
 - `data`：包含 Scheduler 风格的事件
-- `collections.calendars`：包含日历列表，客户端将可用该列表（详见 [加载数据](guides/loading-data.md#collections)）
+- `collections.calendars`：包含将[在客户端可用](guides/loading-data.md#collections)的日历列表
 
 以下为一个工作示例处理程序：
 
@@ -508,7 +508,7 @@ router.delete("/:eventId", async (req, res, next) => {
 });
 ~~~
 
-至此，Scheduler 可以加载 `/events`，客户端也可以完成基本的 CRUD 逻辑并与 Google Calendar 对接。
+至此，Scheduler 可以加载 `/events`，客户端也可以完成基本的 CRUD 逻辑。
 
 ## 步骤 4 - 将 Google 事件映射为 Scheduler 事件（以及相反）
 
@@ -532,7 +532,7 @@ router.delete("/:eventId", async (req, res, next) => {
 - Scheduler 期望重复事件有一个 `end_date`
 - Google 的 RRULE 可能包含 `UNTIL=`，也可能没有 UNTIL（无限重复）
 
-相关文档： [Recurring events](guides/recurring-events.md)。
+相关文档： [重复事件](guides/recurring-events.md)。
 
 ### Google → Scheduler
 
@@ -594,7 +594,7 @@ export function toDhxEvent(gEvent: calendar_v3.Schema$Event, calendar: MappedCal
 
 ### `calculateEndDate()` 助手函数
 
-从 Google 的重复规则中提取 UNTIL 日期，若不存在 UNTIL，则为无限系列返回一个很远的未来日期。Scheduler 期望在重复事件上有 `end_date`，因此此助手提供一个值：
+从 Google 的重复规则中提取 `UNTIL` 日期，若不存在 UNTIL，则为无限系列返回一个很远的未来日期。Scheduler 期望在重复事件上有 `end_date`，因此此助手提供一个值：
 
 ~~~ts title="server/mappers/eventMapper.ts"
 // 将 UNTIL=20260129T205959Z 转换为 '2026-01-29T20:59:59Z'（如果存在）
@@ -768,11 +768,11 @@ async function fetchEvent(action, data, id) {
 - 解决：确保授权的重定向 URI 与下面完全一致：
   - `http://localhost:3000/auth/google/callback`
 
-### "Access blocked: app has not completed the Google verification process"
+### "访问被阻止：应用尚未完成 Google 验证流程"
 - 原因：同意屏幕未处于 Testing 模式，或你不在测试用户列表中。
 - 解决：将 Publishing status 设置为 **Testing**，并在 **Test users** 中添加你的账户。
 
-### "No refresh token returned"
+### "未返回 refresh token"
 - 原因：Google 可能只有在用户对给定客户端 ID 第一次同意时才返回刷新令牌。
 - 解决：确保你的授权请求包含 `accessType: "offline"` 和 `prompt: "consent"`。如果你之前已经授权，请在 Google 账户权限中撤销授权并重新授权。
 

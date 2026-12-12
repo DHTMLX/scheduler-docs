@@ -15,7 +15,7 @@ description: "Подключение DHTMLX React Scheduler к NoSQL-бэкен�
 - `/api/event` (POST) и `/api/event/[id]` (PUT, DELETE) - пути записи, используемые Scheduler `dataBridge`
 
 :::note
-Полный исходный код доступен на GitHub (ссылка в оригинальном источнике).
+Полный исходный код [доступен на GitHub](https://github.com/DHTMLX/react-scheduler-starhive-demo).
 :::
 
 ## Требования
@@ -39,7 +39,7 @@ npm install @dhtmlx/trial-react-scheduler
 
 Если вы уже используете пакет Professional, замените `@dhtmlx/trial-react-scheduler` на `@dhx/react-scheduler` в командах и импортируемых элементах.
 
-Также потребуется `axios` — это зависимость-партнёр сгенерированного клиентского Starhive TypeScript. 
+Также потребуется `axios` — это peer-зависимость сгенерированного клиента Starhive на TypeScript. 
 
 ```bash
 npm install axios
@@ -94,7 +94,7 @@ text,start_date,end_date,resource_id
 "Security Scan","2026-04-01T13:00:00","2026-04-01T15:30:00","Security Team"
 ```
 
-В интерфейсе Starhive откройте тип и нажмите CSV импорт для каждого файла.
+В интерфейсе Starhive откройте тип и нажмите **CSV import** для каждого файла.
 
 ## Шаг 4. Сгенерируйте и скопируйте схему
 
@@ -103,10 +103,10 @@ text,start_date,end_date,resource_id
 Распакуйте архив, найдите папку `starhive` в `project/src/io/` и скопируйте её в `lib/starhive/` в вашем проекте Next.js. Сгенерированные файлы содержат рабочие UUID, поэтому повторяйте этот шаг каждый раз, когда схема меняется или вы переключаетесь между рабочими пространствами.
 
 :::note
-На момент написания генератор TypeScript Starhive выводит код, который не проходит строгий TypeScript: отсутствует ссылка на `Sla.ts`, реализация `visitSlaAttribute` в литерале `AttributeVisitor`, и вызов `client.request<T>` против поля типа `any` (TS2347). Со стороны демонстрационного репозитория есть три минимальных патча, которые решают эти проблемы; смотрите [`lib/starhive/PATCHES.md`](https://github.com/DHTMLX/react-scheduler-starhive-demo/blob/main/lib/starhive/) для диффов. Повторно применяйте те же патчи при повторной генерации схемы, пока Starhive не выпустит исправление.
+На момент написания генератор TypeScript Starhive выводит код, который не проходит строгий TypeScript: отсутствует ссылка на `Sla.ts`, отсутствует реализация `visitSlaAttribute` в литерале `AttributeVisitor`, а также вызов `client.request<T>` выполняется для поля типа `any` (TS2347). Сопутствующий демонстрационный репозиторий содержит три минимальных патча, которые решают эти проблемы; диффы смотрите в [`lib/starhive/PATCHES.md`](https://github.com/DHTMLX/react-scheduler-starhive-demo/blob/main/lib/starhive/) для диффов. Повторно применяйте те же патчи при повторной генерации схемы, пока Starhive не выпустит исправление.
 :::
 
-## Шаг 5. Настройте клиента Starhive
+## Шаг 5. Настройте клиент Starhive
 
 Создайте `lib/starhiveClient.ts`:
 
@@ -136,8 +136,8 @@ export function getStarhiveClient() {
 Добавьте `.env.local` (или `.env`) в корень проекта:
 
 ```env title=".env.local"
-STARHIVE_API_TOKEN=ваш-api-токен
-STARHIVE_WORKSPACE_ID=ваш-id-рабочего-пространства
+STARHIVE_API_TOKEN=your-api-token
+STARHIVE_WORKSPACE_ID=your-workspace-id
 ```
 
 Сгенерируйте токен API в разделе **Settings → Personal access tokens**. ID рабочего пространства — это фрагмент пути в `https://app.starhive.com/workspace/<workspace-id>/home`.
@@ -178,7 +178,7 @@ export async function GET() {
       })),
     });
   } catch (error) {
-    return NextResponse.json({ error: 'Не удалось загрузить данные' }, { status: 500 });
+    return NextResponse.json({ error: 'Failed to load data' }, { status: 500 });
   }
 }
 ```
@@ -216,7 +216,7 @@ export default function Scheduler() {
         setEvents(data.events);
       })
       .catch((error) => {
-        console.error('Не удалось загрузить данные ресурсов:', error);
+        console.error('Failed to load resources data:', error);
       })
       .finally(() => {
         setLoading(false);
@@ -262,11 +262,11 @@ export default function Scheduler() {
 }
 ```
 
-Флаг `loading` предпочтительнее проверки `events.length` или `resources.length`: рабочее пространство может действительно не содержать событий и тем не менее нужно отрисовать пустой Scheduler, а не показывать загрузчик.
+Флаг `loading` предпочтительнее проверки `events.length` или `resources.length`: рабочее пространство, в котором действительно нет событий, всё равно должно отображать пустой Scheduler, а не застревать на загрузчике.
 
 Запустите `npm run dev` — временная шкала появится вместе с импортированными событиями, сгруппированными по ресурсам.
 
-## Шаг 8. Реализуйте Endpoints CRUD
+## Шаг 8. Реализуйте эндпоинты CRUD
 
 Scheduler `dataBridge` вызывает три endpoint’а — POST для создания, PUT для обновления, DELETE для удаления — и ожидает определённые формы ответов:
 
@@ -370,7 +370,7 @@ export async function DELETE(
 
 ## Шаг 9. Подключите dataBridge
 
-Создайте небольшой клиентский помощник на стороне клиента в `services/scheduler.ts`:
+Создайте небольшой клиентский вспомогательный модуль в `services/scheduler.ts`:
 
 ```ts title="services/scheduler.ts"
 import type { Event } from '@dhtmlx/trial-react-scheduler';
@@ -448,15 +448,15 @@ npm run dev
 
 ## Заметки по интеграции Starhive
 
-- **Серверные креденшлы только на сервере.** `STARHIVE_API_TOKEN` и `STARHIVE_WORKSPACE_ID` читаются внутри обработчиков маршрутов (`getStarhiveClient`); они не попадают в браузерный бандл. Не переносите клиент Starhive в Клиентский компонент и не публикуйте токен через переменные `NEXT_PUBLIC_*`.
+- **Учётные данные только на стороне сервера.** `STARHIVE_API_TOKEN` и `STARHIVE_WORKSPACE_ID` читаются внутри обработчиков маршрутов (`getStarhiveClient`); они не попадают в браузерный бандл. Не переносите клиент Starhive в клиентский компонент и не публикуйте токен через переменные `NEXT_PUBLIC_*`.
 - **Регенерация схемы.** Всякий раз, когда вы добавляете или переименовываете атрибуты в Starhive, регенерируйте TypeScript-схему и заменяйте `lib/starhive/`. Повторно применяйте патчи в [`lib/starhive/PATCHES.md`](https://github.com/DHTMLX/react-scheduler-starhive-demo/blob/main/lib/starhive/), если сборка `next build` жалуется на аналогичные upstream-проблемы.
-- **Нет привязки к реальному времени.** В отличие от интеграции с Firebase, Starhive не отправляет изменения подключённым клиентам. Несколько пользователей, редактирующих один Scheduler, могут перезаписывать изменения друг друга. Для много-пользовательских сценариев добавляйте опрос на стороне клиента — или подключайте вебхуки Starhive для отправки уведомлений об инвалидации через SSE / WebSockets и обновляйте состояние `events` при удалённых изменениях.
+- **Нет синхронизации в реальном времени.** В отличие от интеграции с Firebase, Starhive не отправляет изменения подключённым клиентам. Несколько пользователей, редактирующих один Scheduler, могут перезаписывать изменения друг друга. Для многопользовательских сценариев добавляйте опрос на стороне клиента — или подключайте вебхуки Starhive для отправки уведомлений об инвалидации через SSE / WebSockets и обновляйте состояние `events` при удалённых изменениях.
 - **Динамическая загрузка больших наборов данных.** Маршрут `/api/load` загружает каждое событие в рабочем пространстве. В продакшне можно принимать параметры запроса `from` / `to` в обработчике GET, фильтровать по `start_date` / `end_date` и вызывать `scheduler.setLoadMode("day")` на клиенте, чтобы подгружался только видимый диапазон.
-- **Справочные атрибуты возвращают массивы.** `Events.getResourceId()` возвращает `string[] | undefined`, потому что ссылочные атрибуты Starhive могут быть мультивалентными. Демка разворачивает через `?.[0] || null`. Если вы разрешаете событиям принадлежать нескольким ресурсам, измените разрешение `y_property` у представления timeline и соответствующим образом обновите вызовы `normalize` / `builder`.
+- **Справочные атрибуты возвращают массивы.** `Events.getResourceId()` возвращает `string[] | undefined`, потому что ссылочные атрибуты Starhive могут содержать несколько значений. Демо разворачивает через `?.[0] || null`. Если вы разрешаете событиям принадлежать нескольким ресурсам, измените разрешение `y_property` у представления timeline и соответствующим образом обновите вызовы normalize / builder.
 
 ## Связанные страницы
 
-- [Основы связывания данных и управления состоянием](integrations/react/state/state-management-basics.md)  
+- [Привязка данных и управление состоянием. Базовый обзор в React Scheduler](integrations/react/state/state-management-basics.md)  
 - [Обзор React Scheduler](integrations/react/overview.md#bindingdata)  
 - [Серверная интеграция](guides/server-integration.md)  
 - [React Scheduler и интеграция с Firebase](integrations/react/firebase-integration.md) — соседняя схема с синхронизацией в реальном времени

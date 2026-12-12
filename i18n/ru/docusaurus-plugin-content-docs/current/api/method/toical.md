@@ -21,9 +21,9 @@ description: "преобразует данные планировщика в ф
 ### Example
 
 ~~~jsx
-var str = scheduler.toICal();
+const str = scheduler.toICal();
 //или
-var str = scheduler.toICal("My calendar");
+const str = scheduler.toICal("My calendar");
 ~~~
 
 ### Related samples

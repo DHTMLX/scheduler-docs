@@ -5,6 +5,9 @@ description: "뷰 헤더에 표시되는 날짜를 설정합니다"
 ---
 
 # UNITS_date
+:::info
+ 이 기능은 PRO 버전에서만 사용할 수 있습니다. 
+:::
 
 ### Description
 

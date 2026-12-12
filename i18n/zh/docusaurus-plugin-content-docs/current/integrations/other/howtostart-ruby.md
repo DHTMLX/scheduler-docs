@@ -227,7 +227,7 @@ Event.all
 
 有一种[标准方法](guides/server-integration.md#technique)可用于从服务器端向 Scheduler 加载数据。
 
-客户端要求及[请求与响应详情](guides/server-integration.md#request-and-response-details)可参见 [Server-Side Integration](guides/server-integration.md) 文章。
+客户端要求及[请求与响应详情](guides/server-integration.md#request-parameters)可参见 [Server-Side Integration](guides/server-integration.md) 文章。
 
 下方将说明如何通过 Ruby on Rails 后端向 Scheduler 加载数据。
 

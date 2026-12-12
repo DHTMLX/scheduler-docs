@@ -1,7 +1,7 @@
 ---
 title: "Zweiseitige Synchronisierung mit Google Calendar (Node.js)"
-sidebar_label: "Google Kalender"
-description: "Implementieren Sie eine Node.js + Express-Integration, die DHTMLX Scheduler-Ereignisse mit dem Google Calendar unter Verwendung von OAuth 2.0 und Google Calendar API v3 synchronisiert."
+sidebar_label: "Google Calendar"
+description: "Implementieren Sie eine Node.js + Express-Integration, die DHTMLX Scheduler-Ereignisse mit Google Calendar unter Verwendung von OAuth 2.0 und Google Calendar API v3 synchronisiert."
 ---
 
 # DHTMLX Scheduler: Zweiseitige Synchronisierung mit Google Calendar (Node.js)
@@ -12,7 +12,7 @@ In diesem Leitfaden implementieren Sie eine **zweiseitige Synchronisierung** zwi
 - Scheduler-Erstellungs-/Update-/Lösch-Operationen zurück an Google Calendar senden
 
 :::note
-Dieser Ansatz implementiert eine **Zweiseitige Synchronisierung über API-Aufrufe** (Scheduler → Backend → Google Calendar). Er implementiert **keine Echtzeit-Updates von Google → Scheduler per Push (Webhooks)**. Wenn Sie Ereignisse direkt in Google Calendar ändern, laden Sie die App neu (oder laden Sie einen Datumsbereich neu), um die aktualisierten Daten in Scheduler zu sehen.
+Dieser Ansatz implementiert eine **zweiseitige Synchronisierung über API-Aufrufe** (Scheduler → Backend → Google Calendar). Er implementiert **keine Echtzeit-Updates von Google → Scheduler per Push (Webhooks)**. Wenn Sie Ereignisse direkt in Google Calendar ändern, laden Sie die App neu (oder laden Sie einen Datumsbereich neu), um die aktualisierten Daten in Scheduler zu sehen.
 :::
 
 Sie werden Folgendes erstellen:
@@ -22,13 +22,13 @@ Sie werden Folgendes erstellen:
 - einen Scheduler-Client, der über `scheduler.createDataProcessor()` mit dem Backend verbunden ist
 
 :::note
-Der vollständige Quellcode ist auf GitHub verfügbar: [https://github.com/DHTMLX/scheduler-google-calendar-demo](https://github.com/DHTMLX/scheduler-google-calendar-demo)
+Der vollständige Quellcode ist [auf GitHub verfügbar](https://github.com/DHTMLX/scheduler-google-calendar-demo).
 :::
 
 ## Voraussetzungen
 
 - Node.js 18+
-- Ein Google-Konto mit Zugriff zur Google Cloud Console
+- Ein Google-Konto mit Zugriff auf die Google Cloud Console
 - Grundkenntnisse in TypeScript und Express
 - Zugriff auf DHTMLX Scheduler-Pakete (das Beispiel verwendet `@dhx/trial-scheduler`)
 
@@ -47,10 +47,10 @@ In diesem Abschnitt bereiten Sie Google OAuth-Zugangsdaten vor, konfigurieren da
 
 Führen Sie eine der folgenden Optionen aus:
 
-- Das Repository klonen:
+- Klonen Sie das Repository:
 
 ~~~bash title="Terminal"
-git clone https://github.com/dhtmlx/scheduler-google-calendar-demo.git
+git clone https://github.com/DHTMLX/scheduler-google-calendar-demo.git
 cd scheduler-google-calendar-demo
 ~~~
 
@@ -77,17 +77,17 @@ In diesem Schritt erstellen Sie OAuth-Anmeldeinformationen, die das Backend verw
 2. Suchen Sie nach **Google Calendar API**.
 3. Klicken Sie auf **Enable**.
 
-#### 2.3 OAuth-Einwilligungskscreen konfigurieren
+#### 2.3 OAuth-Einwilligungsbildschirm konfigurieren
 
 1. Gehen Sie zu **APIs & Services → OAuth consent screen**.
 2. Wählen Sie **External** (typisch für Verbraucher-Google-Konten) und klicken Sie auf **Create**.
 3. Füllen Sie die erforderlichen Felder aus:
    - **App name**
-   - **User support email**
-   - **Developer contact email**
+   - **E-Mail-Adresse für den Benutzersupport**
+   - **Kontakt-E-Mail-Adresse des Entwicklers**
 4. Setzen Sie **Publishing status** auf **Testing**.
 5. Fügen Sie **Test users** hinzu:
-   - Fügen Sie die Google-Konten hinzu, die Sie zum Sign-in während der Entwicklung/Tests verwenden werden.
+   - Fügen Sie die Google-Konten hinzu, die Sie zur Anmeldung während der Entwicklung/Tests verwenden werden.
 
 :::note
 Wenn Sie Testnutzer im **Testing**-Modus überspringen, blockiert Google die Autorisierung für Konten, die nicht explizit hinzugefügt wurden.
@@ -116,7 +116,7 @@ http://localhost:3000/auth/google/callback
 
 #### 2.5 Von dieser Integration verwendeter Bereich (Scope)
 
-Der Backend verlangt Zugriff auf Google Calendar über:
+Das Backend verlangt Zugriff auf Google Calendar über:
 
 - `https://www.googleapis.com/auth/calendar`
 
@@ -129,10 +129,10 @@ In diesem Schritt geben Sie OAuth-Anmeldeinformationen und Session-Einstellungen
 Kopieren Sie `.env.example` nach `.env` und füllen Sie die Werte aus:
 
 ~~~ini title=".env"
-GOOGLE_CLIENT_ID=<Client ID aus den vorherigen Schritten>
-GOOGLE_CLIENT_SECRET=<Client Secret aus den vorherigen Schritten>
+GOOGLE_CLIENT_ID=<Client ID from the previous steps>
+GOOGLE_CLIENT_SECRET=<Client Secret from the previous steps>
 GOOGLE_REDIRECT_URI=http://localhost:3000/auth/google/callback
-SESSION_SECRET=ein-lang-wertvoller-zufälliger-string
+SESSION_SECRET=some-long-random-string
 PORT=3000
 ~~~
 
@@ -149,7 +149,7 @@ npm run start
 http://localhost:3000
 ~~~
 
-Zu diesem Zeitpunkt sollten Sie in der Lage sein, **Add Google Calendars** zu klicken, sich anzumelden und Scheduler mit Ereignissen gefüllt zu sehen.
+Zu diesem Zeitpunkt sollten Sie in der Lage sein, auf **Add Google Calendars** zu klicken, sich anzumelden und Scheduler mit Ereignissen gefüllt zu sehen.
 
 ---
 
@@ -194,9 +194,9 @@ In diesem Schritt machen Sie das Backend in der Lage, einen Benutzer zu authenti
 
 ### 2.1 Server bootstrapen (Sessions + Passport)
 
-Aktualisieren Sie `server/index.ts`, um Sessions und Passport zu aktivieren, und montieren Sie dann Ihre Routen.
+Aktualisieren Sie `server/index.ts`, um Sessions und Passport zu aktivieren, und binden Sie dann Ihre Routen ein.
 
-Unten der zentrale Wiring-Ausschnitt (nur relevante Teile gezeigt):
+Nachfolgend die zentrale Verdrahtung (nur die relevanten Teile sind gezeigt):
 
 ~~~ts title="server/index.ts"
 app.use(
@@ -226,7 +226,7 @@ app.get("/", (req, res) => {
 });
 ~~~
 
-Das Inline-Middleware auf `/events` stellt sicher, dass nicht-authentifizierte Anfragen eine `401`-Antwort erhalten statt den Server abstürzen zu lassen, wenn Route-Handler `req` in `AuthenticatedRequest` casten.
+Die Inline-Middleware auf `/events` stellt sicher, dass nicht-authentifizierte Anfragen eine `401`-Antwort erhalten statt den Server abstürzen zu lassen, wenn Route-Handler `req` in `AuthenticatedRequest` casten.
 
 ### 2.2 Google-Strategie konfigurieren
 
@@ -263,7 +263,7 @@ passport.use(
 ~~~
 
 :::note
-Produktionsanwendungen speichern Tokens typischerweise pro Benutzer in einer Datenbank und implementieren Token-Rotation/Revocation. Dieses Beispiel hält Tokens in der Session, um den Ablauf leicht nachvollziehbar zu halten.
+Produktionsanwendungen speichern Tokens typischerweise pro Benutzer in einer Datenbank und implementieren Token-Rotation/-Widerruf. Dieses Beispiel hält Tokens in der Session, um den Ablauf leicht nachvollziehbar zu halten.
 :::
 
 ### 2.3 OAuth-Routen hinzufügen
@@ -377,7 +377,7 @@ export async function deleteEvent(
 }
 ~~~
 
-## Schritt 3 - REST-API für Scheduler CRUD freischalten
+## Schritt 3 - REST-API für CRUD-Operationen von Scheduler bereitstellen
 
 In diesem Schritt implementieren Sie den API-Vertrag, den Scheduler verwendet:
 
@@ -391,7 +391,7 @@ In diesem Schritt implementieren Sie den API-Vertrag, den Scheduler verwendet:
 Aktualisieren Sie `server/routes/events.route.ts`, um Folgendes zurückzugeben:
 
 - `data` mit Scheduler-ähnlichen Ereignissen
-- `collections.calendars` mit der Liste der Kalender, die dem Client zur Verfügung stehen werden (siehe [Loading data](guides/loading-data.md#collections))
+- `collections.calendars` mit der Liste der Kalender, die dem Client zur Verfügung stehen werden (siehe [Daten laden](guides/loading-data.md#collections))
 
 Unten ein funktionsfähiges Handler-Beispiel:
 
@@ -441,11 +441,11 @@ router.get("/", async (req, res, next) => {
 });
 ~~~
 
-Verwandte Dokumente: [Loading data](guides/loading-data.md#collections).
+Verwandte Dokumente: [Daten laden](guides/loading-data.md#collections).
 
-### 3.2 Forward CRUD-Operationen an Google Calendar
+### 3.2 CRUD-Operationen an Google Calendar weiterleiten
 
-Aktualisieren Sie dieselbe Route-Modul, um Create/Update/Delete abzuwickeln.
+Aktualisieren Sie dasselbe Routenmodul, um Erstellen, Aktualisieren und Löschen zu verarbeiten.
 
 Erstellen:
 
@@ -520,13 +520,13 @@ An diesem Punkt kann Scheduler `/events` laden, und grundlegende CRUD-Operatione
 
 In diesem Schritt implementieren Sie einen Mapper, der zwischen Folgendem konvertiert:
 
-- Google-Ereignisfelder (`start.dateTime` / `start.date`, `recurrence`, etc.)
-- Scheduler-Ereignisfelder (`start_date`, `end_date`, `rrule`, etc.)
+- Google-Ereignisfelder (`start.dateTime` / `start.date`, `recurrence` usw.)
+- Scheduler-Ereignisfelder (`start_date`, `end_date`, `rrule` usw.)
 
 ### Zentrale Unterschiede, die Sie berücksichtigen müssen
 
-1) **All-Day- vs. zeitgebundene Ereignisse**
-- Google: All-Day verwendet `start.date` / `end.date`
+1) **Ganztägige vs. zeitgebundene Ereignisse**
+- Google: Ganztägig verwendet `start.date` / `end.date`
 - Google: Zeitgebunden verwendet `start.dateTime` / `end.dateTime` und kann `timeZone` enthalten
 - Scheduler: verwendet `start_date` / `end_date` (Date-Objekte)
 
@@ -538,11 +538,11 @@ In diesem Schritt implementieren Sie einen Mapper, der zwischen Folgendem konver
 - Scheduler erwartet ein `end_date` für wiederkehrende Serien.
 - Google kann `UNTIL=` in der RRULE verwenden oder keine UNTIL (unendliche Serie).
 
-Verwandte Dokumente: [Recurring events](guides/recurring-events.md).
+Verwandte Dokumente: [Wiederkehrende Ereignisse](guides/recurring-events.md).
 
 ### Google → Scheduler
 
-Aktualisieren Sie `server/mappers/eventMapper.ts`, um die Google-Ereignisstruktur in die Scheduler-Ereignisstruktur zu mappen (auszugweise unten; behalten Sie Hilfsfunktionen wie `calculateEndDate()` im selben Modul):
+Aktualisieren Sie `server/mappers/eventMapper.ts`, um die Google-Ereignisstruktur in die Scheduler-Ereignisstruktur zu mappen (Auszug unten; behalten Sie Hilfsfunktionen wie `calculateEndDate()` im selben Modul):
 
 ~~~ts title="server/mappers/eventMapper.ts"
 import moment from "moment-timezone";
@@ -600,7 +600,7 @@ export function toDhxEvent(gEvent: calendar_v3.Schema$Event, calendar: MappedCal
 
 ### `calculateEndDate()` Hilfsfunktion
 
-Extrahiert das UNTIL-Datum aus einer Google-Wiederholungsregel oder gibt ein weit in der Zukunft liegendes Datum zurück, falls die Serie unendlich ist. Scheduler erwartet ein `end_date` für wiederkehrende Ereignisse, daher liefert diese Hilfsfunktion eines:
+Extrahiert das `UNTIL`-Datum aus einer Google-Wiederholungsregel oder gibt ein weit in der Zukunft liegendes Datum zurück, falls die Serie unendlich ist. Scheduler erwartet ein `end_date` für wiederkehrende Ereignisse, daher liefert diese Hilfsfunktion eines:
 
 ~~~ts title="server/mappers/eventMapper.ts"
 // convert UNTIL=20260129T205959Z -> '2026-01-29T20:59:59Z' if it exists
@@ -618,7 +618,7 @@ function calculateEndDate(gEvent: calendar_v3.Schema$Event): Date {
 
 ### Scheduler → Google
 
-Aktualisieren Sie den Mapper, um Scheduler-Ereignisse wieder in Googles Schema zu konvertieren:
+Aktualisieren Sie den Mapper, um Scheduler-Ereignisfelder wieder in Googles Schema zu konvertieren:
 
 ~~~ts title="server/mappers/eventMapper.ts"
 export function toGoogleEventPayload(dhx: DhxEvent): calendar_v3.Schema$Event {
@@ -695,7 +695,7 @@ In diesem Schritt initialisieren Sie Scheduler, laden Daten von `GET /events` un
 
 ### 5.1 Unterschiedliche UI für „autorisiert vs. nicht autorisiert“ rendern
 
-Aktualisieren Sie `client/index.ejs`, um dem Client eine Autorisierungs-Flagge zu übergeben:
+Aktualisieren Sie `client/index.ejs`, um dem Client eine Autorisierungs-Flag zu übergeben:
 
 ~~~html title="client/index.ejs"
 <script>
@@ -723,9 +723,9 @@ if (GOOGLE_AUTHORIZED) {
 }
 ~~~
 
-### 5.3 Zwei-Wege-Synchronisierung aktivieren mit DataProcessor
+### 5.3 Zweiseitige Synchronisierung mit DataProcessor aktivieren
 
-Aktualisieren Sie `client/main.ts`, um Scheduler CRUD-Aktionen an den Server weiterzuleiten.
+Aktualisieren Sie `client/main.ts`, um CRUD-Aktionen von Scheduler an den Server weiterzuleiten.
 
 ~~~ts title="client/main.ts"
 scheduler.createDataProcessor(async (entity, action, data, id) => {
@@ -765,7 +765,7 @@ Verwandte Dokumente: [DataProcessor](guides/server-integration.md#technique).
 Zu diesem Zeitpunkt:
 
 - Ereignisse aus Google Calendar sollten nach der Autorisierung in Scheduler erscheinen
-- Erstellen/Ändern/Llöschen in Scheduler sollten Google Calendar aktualisieren
+- Erstellen/Ändern/Löschen in Scheduler sollten Google Calendar aktualisieren
 
 ---
 
@@ -777,8 +777,8 @@ Zu diesem Zeitpunkt:
   - `http://localhost:3000/auth/google/callback`
 
 ### "Access blocked: app has not completed the Google verification process"
-- Ursache: Die Zustimmungsseite befindet sich nicht im Testing-Modus oder Sie sind nicht als Testbenutzer aufgeführt.
-- Lösung: Setzen Sie den Veröffentlichungsstatus auf **Testing** und fügen Sie Ihr Konto unter **Test Users** hinzu.
+- Ursache: Der Einwilligungsbildschirm befindet sich nicht im Testing-Modus oder Sie sind nicht als Testnutzer aufgeführt.
+- Lösung: Setzen Sie den Publishing status auf **Testing** und fügen Sie Ihr Konto unter **Test users** hinzu.
 
 ### "No refresh token returned"
 - Ursache: Google gibt möglicherweise nur beim ersten Zustimmungsvorgang eines Clients ein Refresh-Token zurück.
@@ -786,12 +786,12 @@ Zu diesem Zeitpunkt:
 
 ## Zusammenfassung
 
-Sie haben eine zweib Diagramm-Synchronisierung zwischen Scheduler und Google Kalender implementiert:
+Sie haben eine zweiseitige Synchronisierung zwischen Scheduler und Google Calendar implementiert:
 
 - Das Backend authentifiziert Benutzer über Google OAuth 2.0 und speichert Tokens in der Session
 - Scheduler lädt Kalender und Ereignisse über `GET /events`
-- Scheduler CRUD-Operationen werden über `POST/PUT/DELETE /events` an Google Calendar weitergeleitet
-- Ein Mapper konvertiert zeitgesteuerte/all-day und wiederkehrende Ereignisse zwischen Google Calendar und Scheduler
+- CRUD-Operationen von Scheduler werden über `POST/PUT/DELETE /events` an Google Calendar weitergeleitet
+- Ein Mapper konvertiert zeitgebundene/ganztägige und wiederkehrende Ereignisse zwischen Google Calendar und Scheduler
 
 ## Demo-Repository-Link
 

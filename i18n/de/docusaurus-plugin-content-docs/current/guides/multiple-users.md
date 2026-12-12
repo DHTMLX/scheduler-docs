@@ -5,44 +5,60 @@ sidebar_label: "Mehrere Benutzer"
 
 # Mehrere Benutzer
 
-Obwohl der Scheduler keine integrierte Unterstützung für separate Kalender bietet, können Sie dies simulieren, indem Sie mehrere Datenquellen in dieselbe Scheduler-Instanz laden.
+Dieser Leitfaden zeigt eine moderne Methode, um Ereignisse zu verwalten, die unterschiedlichen Benutzern oder Ressourcen gehören. Die Grundidee besteht darin, in jedem Ereignis ein owner-Feld zu speichern, Berechtigungen auf dem Server durchzusetzen und die Zugehörigkeit auf dem Client darzustellen.
+
+## Datenmodell {#data-model}
+
+Fügen Sie den Ereignisdaten ein owner-Feld hinzu, zum Beispiel `ownerId`. Es kann einen Benutzer, ein Team oder eine andere Ressource darstellen, die Sie für die Zugriffskontrolle verwenden.
+
+## Clientseitige Einrichtung {#client-side-setup}
+
+Verwenden Sie einen einzigen Datenendpunkt und DataProcessor und weisen Sie die Zugehörigkeit zu, sobald ein Ereignis erstellt wird. So bleibt die Zugehörigkeit für neue Datensätze konsistent.
 
 ~~~js
-// zwei Datenquellen laden
-scheduler.load("events_shared.php?user="1"");
-scheduler.load("events_shared.php?user="2"");
-scheduler.config.readonly = true;
-~~~
+const CURRENT_USER_ID = 1;
 
-Auf der Serverseite könnten Sie es folgendermaßen handhaben:
+scheduler.init("scheduler_here", new Date(), "month");
+scheduler.load("/api/events");
 
-~~~php
-$scheduler->render_sql("select * from events_shared where event_type="1" AND 
-userId = ".$user_id,"event_id","start_date,end_date,text,event_type,userId");
-~~~
+const dp = scheduler.createDataProcessor({
+    url: "/api/events",
+    mode: "REST"
+});
 
-Mit dieser Methode können Daten aus mehreren Quellen gleichzeitig angezeigt werden. Die **userId** im Beispiel ist nur ein Platzhalter - in der Praxis können Sie beliebige Regeln anwenden, die Ihren Anforderungen entsprechen.
-
-Dieser Ansatz lässt sich auf komplexere Szenarien erweitern, zum Beispiel wenn Benutzer alle Termine sehen, aber nur ihre eigenen bearbeiten dürfen:
-
-~~~js
-//Speichern für den ersten Datenfeed aktivieren
-var dp =  scheduler.createDataProcessor("events.php?user");
-dp.init(scheduler);
-        
-//Bearbeitungsoperationen nur für eigene Termine erlauben
-function allow_own(id){
-    var ev = this.getEvent(id);
-    return ev.userId == 1;
-}
-scheduler.attachEvent("onClick",allow_own);
-scheduler.attachEvent("onDblClick",allow_own);
-
-//Standard-Eigenschaften für ein neues Ereignis
-scheduler.attachEvent("onEventCreated",function(id){
-    const ev = this.getEvent(id);
-    // userId wird vom DataProcessor an das Backend gesendet,
-    // stellen Sie sicher, dass Sie dies überprüfen
-    ev.userId = CURRENT_USER_ID; 
+scheduler.attachEvent("onEventCreated", function(id){
+    const ev = scheduler.getEvent(id);
+    ev.ownerId = CURRENT_USER_ID;
 });
 ~~~
+
+Eine ausführliche DataProcessor-Einrichtung finden Sie unter [Serverseitige Integration](guides/server-integration.md) und [createDataProcessor](api/method/createdataprocessor.md).
+
+## Gestaltung nach Zugehörigkeit {#styling-by-owner}
+
+Um die Zugehörigkeit visuell zu unterscheiden, verwenden Sie die Vorlage [event_class](api/template/event_class.md) und definieren Sie CSS-Klassen, wie unter [Farbe eines benutzerdefinierten Ereignisses](guides/custom-events-color.md) beschrieben.
+
+~~~js
+scheduler.templates.event_class = function(start, end, ev){
+    if (ev.ownerId === CURRENT_USER_ID) return "event_owner_current";
+    return "event_owner_other";
+};
+~~~
+
+~~~css
+.event_owner_current {
+    --dhx-scheduler-event-background: #3f7cff;
+    --dhx-scheduler-event-color: #ffffff;
+}
+
+.event_owner_other {
+    --dhx-scheduler-event-background: #e6e9f2;
+    --dhx-scheduler-event-color: #1b1f2a;
+}
+~~~
+
+## Durchsetzung des Schreibschutzes {#read-only-enforcement}
+
+Der Server muss Berechtigungen durchsetzen, indem er die Daten auf den aktuellen Benutzer filtert und Aktualisierungen von Ereignissen ablehnt, die diesem Benutzer nicht gehören. Auf dem Client können Sie Änderungen an Ereignissen, die dem Benutzer nicht gehören, ebenfalls blockieren, zum Beispiel indem Sie `event.readonly = true` setzen und die Erweiterung [readonly](guides/readonly.md) aktivieren, oder indem Sie Event-Handler verwenden, die `false` zurückgeben, wenn der Benutzer versucht, ein Ereignis zu bearbeiten, das ihm nicht gehört.
+
+Informationen zur Zuweisung der Zugehörigkeit beim Erstellen finden Sie unter [onEventCreated](api/event/oneventcreated.md).

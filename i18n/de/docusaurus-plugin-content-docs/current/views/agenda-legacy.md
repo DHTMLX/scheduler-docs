@@ -37,7 +37,7 @@ scheduler.plugins({
 <div id="scheduler_here" class="dhx_cal_container" ...>
     <div class="dhx_cal_navline">
        ...
-       <div class="dhx_cal_tab" name="agenda_tab"></div>
+       <div class="dhx_cal_tab" name="agenda_tab" style="right:280px;"></div>
     </div>
     ...    
 </div>
@@ -47,7 +47,7 @@ scheduler.plugins({
 
 ~~~js
 //'agenda_tab' ist der Name des div. Standardmäßig ist die Beschriftung 'Agenda' 
-scheduler.locale.labels.agenda_tab = "Meine Agenda"; 
+scheduler.locale.labels.agenda_tab="My Agenda"; 
 ~~~
 
 

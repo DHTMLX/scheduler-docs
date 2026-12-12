@@ -27,7 +27,7 @@ sidebar_label: "Экспорт в Excel и iCal"
 <input value="Export to Excel" type="button" onclick="scheduler.exportToExcel()">/*!*/
 
 <script>
-    scheduler.init("scheduler_here",new Date(2019,5,30),"month");
+    scheduler.init("scheduler_here",new Date(2027,5,30),"month");
     scheduler.load("data/events");
 </script>
 ~~~
@@ -35,7 +35,7 @@ sidebar_label: "Экспорт в Excel и iCal"
 
 #### Параметры метода экспорта
 
-Метод **exportToExcel()** принимает необязательный объект с несколькими свойствами:
+Метод **exportToExcel()** принимает в качестве параметра объект с несколькими свойствами (все свойства необязательны):
 
 <table class="webixdoc_links">
   <tbody>
@@ -63,7 +63,9 @@ sidebar_label: "Экспорт в Excel и iCal"
 </table>
 
 
-~~~js title="Вызов метода экспорта с дополнительными параметрами"
+Вызов метода экспорта с необязательными свойствами:
+
+~~~js
 scheduler.exportToExcel({
     name:"My document.xls", 
     columns:[
@@ -114,7 +116,7 @@ scheduler.templates.xml_format = scheduler.date.date_to_str("%Y-%m-%d %H:%i");
 
 #### Параметры метода экспорта
 
-Метод **exportToICal()** принимает необязательный объект со следующим свойством:
+Метод **exportToICal()** принимает в качестве параметра объект со следующим (необязательным) свойством:
 
 <table class="webixdoc_links">
   <tbody>
@@ -126,7 +128,9 @@ scheduler.templates.xml_format = scheduler.date.date_to_str("%Y-%m-%d %H:%i");
 </table>
 
 
-~~~js title="Вызов метода экспорта с server параметром"
+Вызов метода экспорта со свойством server:
+
+~~~js
 scheduler.exportToICal({
     server:"https://myapp.com/myexport/scheduler"
 });

@@ -22,7 +22,7 @@ description: "Next.js API 경로를 통해 DHTMLX React Scheduler를 Starhive No
 
 - Next.js + React + TypeScript 기초 지식
 - Node.js 18+
-- Starhive 계정(30일 체험으로 충분)
+- [Starhive](https://starhive.com/) 계정(30일 체험으로 충분)
 
 ## 1단계. 프로젝트 생성
 
@@ -39,7 +39,7 @@ npm install @dhtmlx/trial-react-scheduler
 
 이미 Professional 패키지를 사용 중이라면 명령 및 가져오기에 있는 `@dhtmlx/trial-react-scheduler`를 `@dhx/react-scheduler`로 바꿉니다.
 
-생성된 Starhive TypeScript 클라이언트의 피어 의존성이 필요한 경우도 있으므로 `axios`도 필요합니다.
+`axios`도 필요합니다. 생성된 Starhive TypeScript 클라이언트의 피어 의존성입니다.
 
 ```bash
 npm install axios
@@ -100,10 +100,10 @@ Starhive UI에서 각 파일의 타입을 열고 **CSV import**를 클릭합니�
 
 **Settings → API Connectors**로 이동합니다. `Scheduler` 공간을 선택하고 언어를 TypeScript로 설정한 다음 **Generate**, 그리고 **Download**를 클릭합니다.
 
-압축을 풀고 `project/src/io/` 아래의 `starhive` 폴더를 찾은 뒤, Next.js 프로젝트의 `lib/starhive/`로 복사합니다. 생성된 파일은 작업공간별 UUID를 포함하고 있어 스키마가 변경되거나 워크스페이스를 전환할 때마다 이 단계를 반복해야 합니다.
+압축을 풀고 `project/src/io/` 아래의 `starhive` 폴더를 찾은 뒤, Next.js 프로젝트의 `lib/starhive/`로 복사합니다. 생성된 파일은 워크스페이스별 UUID를 포함하고 있어 스키마가 변경되거나 워크스페이스를 전환할 때마다 이 단계를 반복해야 합니다.
 
 :::note
-작성 시점의 Starhive TypeScript 생성기는 엄격한 TypeScript를 통과하지 않는 출력(`Sla.ts` 참조 누락, 인라인 `AttributeVisitor` 리터럴의 구현 누락, `client.request<T>` 호출이 `any`로 타입된 필드에 대해 발생하는 TS2347 등)을 만들 수 있습니다. 보조 데모 저장소에는 이러한 문제를 해결하기 위한 세 가지 최소 패치가 포함되어 있습니다; [`lib/starhive/PATCHES.md`](https://github.com/DHTMLX/react-scheduler-starhive-demo/blob/main/lib/starhive/)에서 차이점을 확인하고 스키마를 재생성할 때마다 동일한 패치를 다시 적용하십시오. Starhive가 수정 사항을 공개할 때까지 계속 적용합니다.
+작성 시점의 Starhive TypeScript 생성기는 엄격한 TypeScript를 통과하지 않는 출력(`Sla.ts` 참조 누락, 인라인 `AttributeVisitor` 리터럴에서 `visitSlaAttribute` 구현 누락, `client.request<T>` 호출이 `any`로 타입된 필드에 대해 발생하는 TS2347 등)을 만들 수 있습니다. 보조 데모 저장소에는 이러한 문제를 해결하기 위한 세 가지 최소 패치가 포함되어 있습니다; [`lib/starhive/PATCHES.md`](https://github.com/DHTMLX/react-scheduler-starhive-demo/blob/main/lib/starhive/)에서 차이점을 확인하고 스키마를 재생성할 때마다 동일한 패치를 다시 적용하십시오. Starhive가 수정 사항을 공개할 때까지 계속 적용합니다.
 :::
 
 ## 5단계. Starhive 클라이언트 구성
@@ -262,9 +262,9 @@ export default function Scheduler() {
 }
 ```
 
-로딩 플래그는 이벤트 수를 확인하는 것보다 Scheduler가 비어 있어도 로딩 화면에 머물지 않도록 하는 것이 좋습니다.
+`loading` 플래그는 `events.length`나 `resources.length`를 확인하는 것보다 좋습니다. 이벤트가 0개인 워크스페이스도 로딩 화면에 머무르지 않고 빈 Scheduler를 렌더링해야 하기 때문입니다.
 
-`npm run dev`를 실행하면 imported 이벤트가 리소스별로 그룹화된 타임라인이 표시됩니다.
+`npm run dev`를 실행하면 가져온 이벤트가 리소스별로 그룹화된 타임라인이 표시됩니다.
 
 ## 8단계. CRUD 엔드포인트 구현
 
@@ -404,7 +404,7 @@ export function deleteEvent(id: string | number) {
 }
 ```
 
-그다음 페이지에 dataBridge를 연결합니다. imports를 추가하고 `<ReactScheduler>`에 `data` 속성을 추가합니다:
+그다음 `app/page.tsx` 페이지에 `dataBridge`를 연결합니다. import 문을 추가하고 `<ReactScheduler>`에 `data` 속성을 추가합니다:
 
 ```tsx title="app/page.tsx"
 import { createEvent, deleteEvent, updateEvent } from '@/services/scheduler';
@@ -438,25 +438,25 @@ const dataBridge = useMemo(() => ({
 />
 ```
 
-테스트 방법
+## 테스트 방법
 
 ```bash
 npm run dev
 ```
 
-브라우저에서 http://localhost:3000 를 열고 이벤트를 드래그로 새 시간으로 옮기고, 텍스트를 편집하고 하나를 삭제해 보십시오. 각 변경 사항은 Starhive UI의 `Events` 타입 아래 즉시 반영됩니다.
+브라우저에서 `http://localhost:3000`를 열고 이벤트를 드래그로 새 시간으로 옮기고, 텍스트를 편집하고 하나를 삭제해 보십시오. 각 변경 사항은 Starhive UI의 `Events` 타입 아래 즉시 반영됩니다.
 
 ## Starhive 통합에 대한 참고사항
 
-- 서버 측 자격 증명만 사용합니다. `STARHIVE_API_TOKEN`과 `STARHIVE_WORKSPACE_ID`는 Route Handler 내부에서 읽히며 브라우저 번들에 노출되지 않습니다. 토큰을 Client Component로 올리거나 `NEXT_PUBLIC_*` 변수로 노출하지 마십시오.
-- 스키마 재생성. Starhive의 속성을 추가하거나 이름을 바꿀 때는 TypeScript 스키마를 재생성하고 `lib/starhive/`를 교체합니다. 문제가 발생하면 [`lib/starhive/PATCHES.md`](https://github.com/DHTMLX/react-scheduler-starhive-demo/blob/main/lib/starhive/) 경로의 패치를 재적용하십시오.
+- 서버 측 자격 증명만 사용합니다. `STARHIVE_API_TOKEN`과 `STARHIVE_WORKSPACE_ID`는 Route Handler(`getStarhiveClient`) 내부에서 읽히며 브라우저 번들에 노출되지 않습니다. 토큰을 Client Component로 올리거나 `NEXT_PUBLIC_*` 변수로 노출하지 마십시오.
+- 스키마 재생성. Starhive의 속성을 추가하거나 이름을 바꿀 때는 TypeScript 스키마를 재생성하고 `lib/starhive/`를 교체합니다. `next build`에서 같은 상위 문제가 발생하면 [`lib/starhive/PATCHES.md`](https://github.com/DHTMLX/react-scheduler-starhive-demo/blob/main/lib/starhive/) 경로의 패치를 재적용하십시오.
 - 실시간 동기화 없음. Firebase 통합과 달리 Starhive는 연결된 클라이언트에 변경 내용을 푸시하지 않습니다. 여러 사용자가 동일한 Scheduler를 편집하면 서로의 변경 사항이 덮어씌워질 수 있습니다. 다중 사용자 시나리오의 경우 클라이언트 측 폴링을 추가하거나 Starhive 웹훅을 사용해 SSE/웹소켓으로 무효화 이벤트를 보내고 원격 변경 시 `events` 상태를 새로고침하십시오.
 - 대용량 데이터 세트의 동적 로딩. `/api/load` 경로는 워크스페이스의 모든 이벤트를 로드합니다. 프로덕션에서는 GET 핸들러에서 `from` / `to` 쿼리 매개변수를 받아 `start_date` / `end_date`를 필터링하고 클라이언트에서 `scheduler.setLoadMode("day")`를 호출하여 보이는 범위의 데이터만 가져오도록 하십시오.
-- 참조 속성은 배열을 담습니다. `Events.getResourceId()`는 `string[] | undefined`를 반환합니다. Starhive의 참조 속성은 다-valued이기 때문입니다. 데모는 `?.[0] || null`로 평탄화합니다. 이벤트가 여러 리소스에 속하도록 허용하는 경우 타임라인 뷰의 `y_property` 해상도와 평탄화/빌더 호출을 이에 맞게 조정하십시오.
+- 참조 속성은 배열을 담습니다. `Events.getResourceId()`는 `string[] | undefined`를 반환합니다. Starhive의 참조 속성은 여러 값을 가질 수 있기 때문입니다. 데모는 `?.[0] || null`로 평탄화합니다. 이벤트가 여러 리소스에 속하도록 허용하는 경우 타임라인 뷰의 `y_property` 확인 방식과 평탄화/빌더 호출을 이에 맞게 조정하십시오.
 
 ## 관련 페이지
 
 - [데이터 바인딩 및 상태 관리 기초](integrations/react/state/state-management-basics.md)
 - [React Scheduler 개요](integrations/react/overview.md#bindingdata)
 - [서버 통합](guides/server-integration.md)
-- [React Scheduler와 Firebase 통합](integrations/react/firebase-integration.md) - 실시간 동기화의 형제 패턴
+- [React Scheduler와 Firebase 통합](integrations/react/firebase-integration.md) - 실시간 동기화를 지원하는 유사한 패턴

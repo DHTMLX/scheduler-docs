@@ -5,6 +5,9 @@ description: "определяет, как отображаются даты в 
 ---
 
 # GRID_full_date
+:::info
+ Эта функциональность доступна только в редакции PRO. 
+:::
 
 ### Description
 
@@ -16,7 +19,7 @@ description: "определяет, как отображаются даты в 
 
 - `start` - (required) *Date* - начальная дата события  
 - `end` - (required) *Date* - конечная дата события
-- `ev` - (required) *object* - подробности события
+- `ev` - (required) *object* - объект события
 
 ### Returns
 - ` text` - (string) - html-контент для отображения в scheduler
@@ -33,12 +36,12 @@ scheduler.templates.grid_full_date = function(start,end,event){
 };
 ~~~
 
-**Доступные представления:** [Grid view](views/grid.md)
+**Доступные представления:** [Грид View](views/grid.md)
 
 ### Details
 
 :::note
- Этот template зависит от включенного плагина [grid_view](guides/extensions-list.md#grid-view). 
+ Этот шаблон зависит от включенного плагина [grid_view](guides/extensions-list.md#grid-view). 
 :::
 
 ### Related API

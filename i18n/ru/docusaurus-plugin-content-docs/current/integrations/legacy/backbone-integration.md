@@ -3,7 +3,7 @@ title: "Интеграция с Backbone (устаревшая)"
 sidebar_label: "Интеграция с Backbone (устаревшая)"
 ---
 
-## Интеграция с Backbone (устаревшая)
+# Интеграция с Backbone (устаревшая)
 
 :::warning
 Эта статья описывает устаревшую интеграцию. Если вы начинаете с нуля, смотрите решения по интеграции фреймворков или настройку на чистом JS.
@@ -28,7 +28,7 @@ scheduler.plugins({
 ~~~js
 scheduler.full_day = true;
 
-scheduler.init("scheduler_here",new Date(2027,0,6),"month");
+scheduler.init("scheduler_here",new Date(2019,0,6),"month");
 ~~~
 4. Теперь вы можете создать коллекцию данных в Backbone и привязать планировщик к ней:
 ~~~js

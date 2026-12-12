@@ -10,7 +10,7 @@ Um eine vollständig benutzerdefinierte Lightbox für den Scheduler zu spezifizi
 ~~~js
 scheduler.showLightbox = (id) => {
     // id - ID des Ereignisses
-    ... Code, um ein beliebiges individuelles Formular anzuzeigen ...
+    ... code to show any custom form ...
 };
 ~~~
 
@@ -27,14 +27,14 @@ const customForm = document.getElementById("custom_form");
 scheduler.showLightbox = (id) => {
     const event = scheduler.getEvent(id);
     scheduler.startLightbox(id, customForm);
-    ...'hier müssen Sie Werte im Formular setzen'...
+    ...'here you need to set values in the form'...
     // document.getElementById("some_input").value = event.text;
 };
 
 // Sollte mit dem 'Speichern'-Button verknüpft sein
 const saveForm = () => {
     const event = scheduler.getEvent(scheduler.getState().lightbox_id);
-    ...'hier müssen Sie Werte aus dem Formular übernehmen'...
+    ...'here you need to retrieve values from the form'...
     // event.text = document.getElementById("some_input").value;
     scheduler.endLightbox(true, customForm);
 };

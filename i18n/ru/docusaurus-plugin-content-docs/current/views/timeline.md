@@ -36,7 +36,7 @@ scheduler.plugins({
 <div id="scheduler_here" class="dhx_cal_container" ...>
     <div class="dhx_cal_navline">
        ...
-       <div class="dhx_cal_tab" name="timeline_tab"></div>
+       <div class="dhx_cal_tab" name="timeline_tab" style="right:280px;"></div>
     </div>
     ...    
 </div>
@@ -218,7 +218,7 @@ scheduler.createTimelineView({
 ### Прокрутка к определённой позиции/дате/секции
 
 :::note
-Эта функциональность работает только при включённой горизонтальной прокрутке Timeline.
+Эта функциональность работает только при включённой [горизонтальной прокрутке Timeline](#horizontalscroll).
 :::
 
 Для прокрутки к определённой точке используйте метод **scrollTo()**. Поддерживаются различные типы параметров:
@@ -530,7 +530,7 @@ scheduler.createTimelineView({
 });
 ~~~
 2. Этот режим не поддерживает [функционал блокировки и выделения](guides/limits.md)
-3. Формат подписей Y-оси управляется шаблоном scale_label:
+3. Формат подписей Y-оси управляется шаблоном [scale_label](api/template/timelinename_scale_label.md):
 ~~~js
 scheduler.templates.timeline_scale_label = function(key, label, section){
     // используются те же подписи, что и в представлении Day
@@ -834,7 +834,7 @@ scheduler.createTimelineView({
 - **-1** - если второе событие должно идти перед первым
 - **0** - если они равны
 
-~~~js title="Сортировка по длине текста"
+~~~js
 scheduler.createTimelineView({
     name:   "timeline",
     render:"bar",

@@ -5,6 +5,9 @@ description: "X축에 표시되는 항목을 정의합니다"
 ---
 
 # UNITS_scale_text
+:::info
+ 이 기능은 PRO 버전에서만 사용할 수 있습니다. 
+:::
 
 ### Description
 
@@ -17,7 +20,7 @@ description: "X축에 표시되는 항목을 정의합니다"
 - `key` - (required) *string* - 단위의 식별자
 - `label` - (required) *string* - 단위의 레이블
 - `unit` - (required) *object* - 'key'와 'label'을 포함하는 단위 객체
-- `date` - (required) *Date* - 열에 해당하는 날짜 (다중 일 단위 뷰에 유용함)
+- `date` - (required) *Date* - 열에 해당하는 날짜 (다중 일 Units 뷰용)
 
 ### Returns
 - ` text` - (string) - scheduler에 표시될 HTML 콘텐츠

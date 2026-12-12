@@ -14,7 +14,7 @@ description: "기본 스타일이나 사용자 정의 스타일을 적용하여 
 
 ### Parameters
 
-- `config` - (required) *object* - 마크하거나 차단할 timespan에 대한 구성 세부정보
+- `config` - (required) *object* - 마크하거나 차단할 timespan의 구성 객체
 
 ### Returns
 - ` divs` - (array) - HTML 요소 배열을 반환합니다
@@ -55,7 +55,7 @@ scheduler.markTimespan({
 
 ## 구성 객체 속성
 
-구성 객체는 다음 속성을 지원합니다:
+구성 객체에는 다음 속성을 사용할 수 있습니다:
 
 <table class="list" cellspacing="0" cellpadding="5" border="0">
   <thead>
@@ -108,7 +108,7 @@ days:new Date(2027,6,1) // 2027년 7월 1일 차단
   </tr>
   <tr>
   <td rowspan="2"><b id="zones">zones</b></td>
-  <td> 제한할 시간대(분 단위)</td>
+  <td> 제한할 시간 구간(분 단위)</td>
   </tr>
   <tr>
   <td colspan="2" >
@@ -136,7 +136,7 @@ css:"gray" // 'gray' CSS 클래스가 적용된 DIV 생성
   <tr>
   <td colspan="2" >
 ~~~js
-html:"<b>Blocked</b>" // 마크된 범위의 DIV 안에 이 텍스트 추가  
+html:"<b>Blocked</b>"//마크된 범위 위에 이 텍스트가 포함된 DIV 렌더링  
 ~~~
   </td>
   </tr>
@@ -207,13 +207,13 @@ sections: { unit: 5, timeline: [2,3]}
   <tr>
   <td>
   <ul>
-  <li>days</li>
-  <li>zones</li>
-  <li>invert_zones</li>
-  <li>css</li>
-  <li>html</li>
-  <li>type</li>
-  <li>sections</li>
+  <li>`days`</li>
+  <li>`zones`</li>
+  <li>`invert_zones`</li>
+  <li>`css`</li>
+  <li>`html`</li>
+  <li>`type`</li>
+  <li>`sections`</li>
   </ul>
   </td>
   <td>
@@ -233,12 +233,12 @@ const config ={
   <tr>
   <td> 
   <ul>
-  <li>start_date</li>
-  <li>end_date </li>
-  <li>css</li>
-  <li>html</li>
-  <li>type</li>
-  <li>sections</li>
+  <li>`start_date`</li>
+  <li>`end_date` </li>
+  <li>`css`</li>
+  <li>`html`</li>
+  <li>`type`</li>
+  <li>`sections`</li>
   </ul>
   </td>
   <td>
@@ -284,4 +284,4 @@ DIV 또는 DIV 배열을 반환
 </table>
 
 ### Related Guides
-- ["Blocking and Marking Dates"](guides/limits.md)
+- ["날짜 차단 및 표시"](guides/limits.md)

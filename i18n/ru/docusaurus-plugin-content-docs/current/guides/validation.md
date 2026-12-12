@@ -19,7 +19,7 @@ sidebar_label: "Валидация"
 
 Простой способ выполнить валидацию - использовать событие [onEventSave](api/event/oneventsave.md). Это событие происходит при нажатии кнопки 'Save' в форме. Возврат *true* позволяет сохранить изменения, а возврат *false* отменяет сохранение и оставляет lightbox открытым.
 
-Например, чтобы не допустить сохранения события без описания или с слишком коротким текстом, можно использовать следующий код:
+Например, чтобы не допустить сохранения события без описания или со слишком коротким текстом, можно использовать следующий код:
 
 ~~~js
 scheduler.attachEvent("onEventSave", function(id,ev){
@@ -36,7 +36,7 @@ scheduler.attachEvent("onEventSave", function(id,ev){
 ~~~
 
 
-[Validating lightbox fields](https://docs.dhtmlx.com/scheduler/samples/02_customization/08_validation.html)
+[Проверка полей lightbox](https://docs.dhtmlx.com/scheduler/samples/02_customization/08_validation.html)
 
 
 ## Валидация на сервере
@@ -47,10 +47,12 @@ scheduler.attachEvent("onEventSave", function(id,ev){
 
 ~~~js
 scheduler.init("scheduler_here");
-scheduler.load("data.php");
- 
-var dp = new gantt.dataProcessor("data.php");
-dp.init(scheduler);
+scheduler.load("/api/events");
+
+const dp = scheduler.createDataProcessor({
+    url: "/api/events",
+    mode: "REST"
+});
 
 dp.attachEvent("onBeforeUpdate", function (id, status, data) {
     if (!data.text) {

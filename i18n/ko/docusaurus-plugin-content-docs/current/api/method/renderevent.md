@@ -25,7 +25,7 @@ description: "커스텀 이벤트 박스의 HTML 콘텐츠를 생성합니다"
 ~~~jsx
 scheduler.renderEvent = function(container, ev) {
     const container_width = container.style.width;
-    let html = "<div class='dhx_event_move my_event_move' style='width:" +
+    const html = "<div class='dhx_event_move my_event_move' style='width:" +
     + container_width + "'></div>";
     ...
     container.innerHTML = html;
@@ -41,4 +41,4 @@ scheduler.renderEvent = function(container, ev) {
 이 메서드는 Day 뷰나 Week 뷰처럼 수직 스케일이 있는 뷰에서만 적용된다는 점을 유의하세요.
 
 ### Related Guides
-- ["커스텀 이벤트 박스"](guides/custom-events-display.md)
+- ["사용자 정의 이벤트 박스"](guides/custom-events-display.md)

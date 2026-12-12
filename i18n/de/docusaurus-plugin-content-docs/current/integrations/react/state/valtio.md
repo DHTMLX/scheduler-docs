@@ -1,18 +1,18 @@
 ---
 sidebar_label: Valtio
-title: React Scheduler mit Valtio
+title: React Scheduler mit Valtio verwenden
 description: Verwalten Sie den Zustand des React Scheduler mit einem Valtio-Proxy-Speicher, wenden Sie Benutzerbearbeitungen über data.save an und fügen Sie eine snapshotbasierte Undo/Redo-Funktion hinzu.
 ---
 
-# React Scheduler - Valtio Tutorial
+# React Scheduler – Valtio-Tutorial
 
-Dieses Tutorial zeigt, wie man **React Scheduler** in einer Vite + React + TypeScript-Anwendung rendert und seinen Zustand mit **Valtio** verwaltet. Sie speichern Ereignisse, das aktuelle Datum und die aktive Ansicht in einem Valtio-Proxy-Speicher und leiten dann Benutzerbearbeitungen über den Callback `data.save` des Schedulers weiter.
+Dieses Tutorial zeigt, wie Sie **React Scheduler** in einer Vite + React + TypeScript-Anwendung rendert und seinen Zustand mit **Valtio** verwaltet. Sie speichern Ereignisse, das aktuelle Datum und die aktive Ansicht in einem Valtio-Proxy-Speicher und leiten dann Benutzerbearbeitungen über den Callback `data.save` des Schedulers weiter.
 
 Am Ende verfügen Sie über einen Scheduler mit:
 
 - einer wiederverwendbaren Symbolleiste (Ansicht-Wechsler, Datumsnavigation, Rückgängig/Wiederherstellen, Read-only-Umschalter)
 - speichergetriebenem CRUD für Ereignisse (Erstellen/Aktualisieren/Löschen)
-- snapshotbasierte Undo/Redo (Ereignisse + Konfiguration)
+- snapshotbasiertem Undo/Redo (Ereignisse + Konfiguration)
 
 :::note
 Der vollständige Quellcode ist [auf GitHub verfügbar](https://github.com/DHTMLX/react-scheduler-valtio-starter).
@@ -21,9 +21,9 @@ Der vollständige Quellcode ist [auf GitHub verfügbar](https://github.com/DHTML
 ## Voraussetzungen
 
 - Grundlagen zu React + TypeScript
-- Grundkenntnisse von Vite
-- Grundkenntnisse von Valtio
-- Empfohlen: Informationen zur React Scheduler-Datenbindung und `data.save` in [React Scheduler-Dokumentation: Datenbindung](integrations/react/state/state-management-basics.md)
+- Grundkenntnisse in Vite
+- Grundkenntnisse in Valtio
+- Empfohlen: Informationen zur React Scheduler-Datenbindung und `data.save` in [Datenbindung & Zustandsverwaltung im React Scheduler](integrations/react/state/state-management-basics.md)
 
 ## Ein Projekt erstellen
 
@@ -53,9 +53,9 @@ Wenn Sie Yarn verwenden:
 yarn add valtio @mui/material @mui/icons-material @emotion/react @emotion/styled
 ~~~
 
-## Installing React Scheduler
+## Installation des React Scheduler
 
-Installieren Sie React Scheduler wie in der [Installationsanleitung für React Scheduler](integrations/react/installation.md).
+Installieren Sie React Scheduler wie in der [React Scheduler installieren](integrations/react/installation.md) beschrieben.
 
 In diesem Tutorial verwenden wir das Evaluationspaket:
 
@@ -128,14 +128,14 @@ Die Begleit-Demo enthält zusätzliche Ereignisse für eine reichhaltigere Visua
 
 ## Einen Valtio-Speicher erstellen
 
-Erstellen Sie `src/store.ts`. Dieser Speicher besitzt:
+Erstellen Sie `src/store.ts`. Dieser Speicher verwaltet:
 
 - `events` (das Ereignis-Array, das dem Scheduler übergeben wird)
-- `currentDate` und `view` (ebenfalls als Props)
+- `currentDate` und `view` (werden ebenfalls als Props übergeben)
 - `config` (Scheduler-Konfigurationsobjekt, einschließlich `readonly`)
 - `_past` / `_future`-Stacks für Undo/Redo-Verlauf
 
-Der zentrale Aspekt ist der **snapshot-basierte Verlauf**: Wir speichern tief geklonte Schnappschüsse, damit Undo/Redo keine Referenzen auf mutable Arrays behält. Navigation (`setCurrentDate`/`setView`) ist absichtlich **nicht rückgängig machbar** — nur datenändernde Aktionen (CRUD, Konfigurationsänderungen) drücken in den Verlaufstack.
+Der zentrale Aspekt ist der **snapshot-basierte Verlauf**: Wir speichern tief geklonte Snapshots, damit Undo/Redo keine Referenzen auf veränderliche Arrays behält. Navigation (`setCurrentDate`/`setView`) ist absichtlich **nicht rückgängig zu machen** — nur datenändernde Aktionen (CRUD, Konfigurationsänderungen) werden in den Verlaufsstack geschrieben.
 
 ~~~ts title="src/store.ts"
 import { proxy, snapshot } from "valtio";
@@ -289,7 +289,7 @@ Erstellen Sie `src/components/Toolbar.tsx`. Dies ist eine kleine MUI-Toolbar, di
 
 - Ansicht wechseln (day/week/month)
 - vorherige/heute/nächste Navigation
-- undo/redo
+- Rückgängig/Wiederherstellen
 - Read-only-Modus umschalten
 
 ~~~tsx title="src/components/Toolbar.tsx"
@@ -361,7 +361,7 @@ export default React.memo(function Toolbar({
           &nbsp;&lt;&nbsp;
         </Button>
         <Button onClick={() => onNavigate?.("today")}>
-          Heute
+          Today
         </Button>
         <Button onClick={() => onNavigate?.("next")}>
           &nbsp;&gt;&nbsp;
@@ -379,7 +379,7 @@ Erstellen Sie `src/components/Scheduler.tsx`. Diese Komponente:
 - abonniert den Valtio-Proxy über `useSnapshot`
 - übergibt `events`, `date`, `view` und `config` als Props an React Scheduler
 - implementiert `data.save` mit einer Bridge via `switch/case`, die Änderungen in Store-Aktionen weiterleitet
-- verbindet Undo/Redo und den `read-only`-Konfigurations-Toggle
+- verbindet `undo/redo` und den `read-only`-Konfigurations-Toggle
 - versteckt die integrierte Navbar und verwendet stattdessen die benutzerdefinierte Toolbar
 
 ~~~tsx title="src/components/Scheduler.tsx"
@@ -569,19 +569,19 @@ In diesem Tutorial haben Sie:
 - ein Vite + React-Projekt erstellt
 - React Scheduler mit einem deterministischen Container in voller Höhe gerendert
 - `events`, `view`, `currentDate` und `config` in einem einzigen Valtio-Proxy-Speicher modelliert
-- snapshotbasierte Undo/Redo mit `_past`/`_future`-Stacks (Ereignisse + Konfiguration) implementiert
+- snapshotbasiertes Undo/Redo mit `_past`/`_future`-Stacks (Ereignisse + Konfiguration) implementiert
 - alle Scheduler-Änderungen über `data.save` in Store-Aktionen weitergeleitet
 - einen Read-only-Toggle hinzugefügt, der den Scheduler vor Bearbeitungen sperrt
 
-Dies hält die Scheduler-Komponente deklarativ (State -> Props), während der Store die gesamte Mutationslogik und die Historie besitzt.
+Dies hält die Scheduler-Komponente deklarativ (State -> Props), während der Store die gesamte Mutationslogik und den Verlauf übernimmt.
 
-## Was als Nächstes
+## Nächste Schritte
 
-- Erkunden Sie die beiden unterstützten Datenbindungsmodelle in [React Scheduler-Dokumentation: Datenbindung](integrations/react/state/state-management-basics.md)
-- Fügen Sie benutzerdefinierte Vorlagen und UI über die `templates`-Eigenschaft hinzu
+- Erkunden Sie die beiden unterstützten Datenbindungsmodelle in [Datenbindung & Zustandsverwaltung im React Scheduler](integrations/react/state/state-management-basics.md)
+- Fügen Sie benutzerdefinierte Vorlagen und UI über die `templates`-Prop hinzu
 - Erforschen Sie dasselbe Muster mit anderen State-Managern:
-  - [React Scheduler mit Redux Toolkit](integrations/react/state/redux-toolkit.md)
-  - [React Scheduler mit MobX](integrations/react/state/mobx.md)
-  - [React Scheduler mit XState](integrations/react/state/xstate.md)
-  - [React Scheduler mit Zustand](integrations/react/state/zustand.md)
-  - [React Scheduler mit Jotai](integrations/react/state/jotai.md)
+  - [React Scheduler – Redux Toolkit Tutorial](integrations/react/state/redux-toolkit.md)
+  - [React Scheduler mit MobX verwenden](integrations/react/state/mobx.md)
+  - [React Scheduler – XState Tutorial](integrations/react/state/xstate.md)
+  - [React Scheduler – Zustand Tutorial](integrations/react/state/zustand.md)
+  - [React Scheduler – Jotai Tutorial](integrations/react/state/jotai.md)

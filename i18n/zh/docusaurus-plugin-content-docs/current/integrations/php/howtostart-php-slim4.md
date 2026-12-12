@@ -254,7 +254,7 @@ $app->group('/events', function ($group) {
 此时，调度器已经可以从后端获取数据。下一步是使其能够将更改保存回数据库。
 
 客户端以 REST 模式运行，这意味着它会发送 POST、PUT 和 DELETE 请求来管理事件。 
-[参考请求格式及调度器使用的所有路由](guides/server-integration.md#request-and-response-details)。
+[参考请求格式及调度器使用的所有路由](guides/server-integration.md#request-parameters)。
 
 为此，您需要定义一个控制器来处理数据模型上的操作，设置相应的路由，并在客户端启用数据保存功能。
 

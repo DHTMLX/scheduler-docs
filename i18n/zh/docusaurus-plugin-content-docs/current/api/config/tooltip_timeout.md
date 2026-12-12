@@ -1,14 +1,14 @@
 ---
 sidebar_label: "tooltip_timeout"
 title: "tooltip_timeout config"
-description: "定义任务的tooltip出现前的延迟时间，单位为毫秒"
+description: "定义任务的工具提示出现前的延迟时间，单位为毫秒"
 ---
 
 # tooltip_timeout
 
 ### Description
 
-@short: 定义任务的tooltip出现前的延迟时间，单位为毫秒
+@short: 定义任务的工具提示出现前的延迟时间，单位为毫秒
 
 @signature: tooltip_timeout: number
 
@@ -19,8 +19,8 @@ scheduler.plugins({
     tooltip: true
 });
 
-scheduler.config.tooltip_hide_timeout = 5000;
-scheduler.init('scheduler_here',new Date(2027,10,20),"week");
+scheduler.config.tooltip_timeout = 1000;
+scheduler.init("scheduler_here", new Date(2027, 10, 20), "week");
 ~~~
 
 **Default value:** 30

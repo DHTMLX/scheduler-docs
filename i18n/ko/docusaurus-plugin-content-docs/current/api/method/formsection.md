@@ -42,16 +42,16 @@ time.setValue(null,{start_date:new Date(2026,03,10),end_date:new Date(2027,03,10
 
 섹션 객체는 다음 멤버를 포함합니다:
 
-### Properties
+## 속성
 
 - **section** - (*object*) 섹션의 구성 객체
   - **id** -  (*string*) 섹션의 id
   - **name** - (*string*) 섹션의 이름. scheduler는 이 이름을 사용해 **locale.labels** 컬렉션에서 라벨을 조회합니다. 예를 들어 'time' 섹션의 경우,
   라벨은 **scheduler.locale.labels.section_time**에서 가져옵니다.
   - **height** - (*number*) 섹션의 높이
-  - **map_to** - (*string*) 에디터에 매핑된 프로퍼티 이름
+  - **map_to** - (*string*) 에디터에 매핑된 속성 이름
 - **control** - (*HTML collection*) 섹션 내에서 사용되는 컨트롤들의 컬렉션  
-### Methods
+## 메서드
 
 - **getValue()** - 섹션의 데이터를 포함하는 객체를 반환합니다
-- **setValue()** - 섹션에 값들을 할당합니다. 섹션에 여러 컨트롤이 있을 경우 값(또는 여러 값이 포함된 객체)을 설정할 수 있습니다
+- **setValue()** - 섹션의 값을 설정합니다. 매개변수로 설정할 값(섹션에 컨트롤이 여러 개인 경우 값들을 담은 객체)을 받습니다

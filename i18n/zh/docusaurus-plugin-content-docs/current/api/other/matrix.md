@@ -36,7 +36,7 @@ const configObj = scheduler.matrix;
 
 ### Details
 
-变量 **configObj** 保存以下结构:
+变量 **configObj** 保存以下结构：
 
 ~~~js
 {
@@ -55,9 +55,9 @@ const configObj = scheduler.matrix;
  
 :::
 
-例如，如果您想更新上述示例中时间线的 x_step、x_size 和 x_start 值:
+例如，如果您想更新上述示例中时间线的 x_step、x_size 和 x_start 值：
 
-~~~
+~~~js
 //一种方法是：
 configObj.x_step = 50;
 configObj.x_size = 28;

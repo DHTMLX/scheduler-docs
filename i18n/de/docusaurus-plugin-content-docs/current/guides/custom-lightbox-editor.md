@@ -95,7 +95,7 @@ scheduler.form_blocks["my_editor"]={
 };
 
 scheduler.locale.labels.section_description = "Details";
-scheduler.config.lightbox.sections="["    
+scheduler.config.lightbox.sections = [    
     { name:"description", map_to:"text", type:"my_editor" , focus:true},
     { name:"time", height:72, type:"time", map_to:"auto"}    
 ];

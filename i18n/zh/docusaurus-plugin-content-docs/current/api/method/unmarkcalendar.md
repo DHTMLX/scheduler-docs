@@ -33,7 +33,7 @@ const calendar = scheduler.renderCalendar({
 });
 
 // 或者通过选择包含迷你日历的容器
-var calendar = document.querySelector(".dhx_mini_calendar");
+const calendar = document.querySelector(".dhx_mini_calendar");
 
 scheduler.markCalendar(calendar, new Date(2027,3,1), "my_style");
 ...

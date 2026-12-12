@@ -38,8 +38,6 @@ scheduler.locale.labels.{viewName}_tab = "someName"
 - **뷰 헤더** - scheduler.templates.(viewName)_date = function(start_date, end_date)(...)
 - **X축** - scheduler.templates.(viewName)_scale_date = function(date)(...)
 
-예시:
-
 ~~~js
 scheduler.templates.workweek_date = scheduler.templates.week_date;
 scheduler.templates.workweek_scale_date = scheduler.templates.week_scale_date;
@@ -57,7 +55,7 @@ scheduler.templates.workweek_scale_date = scheduler.templates.week_scale_date;
 <div id="scheduler_here" class="dhx_cal_container" ...>
    <div class="dhx_cal_navline">
        ...
-       <div class="dhx_cal_tab" name="workweek_tab"></div>
+       <div class="dhx_cal_tab" name="workweek_tab" style="right:280px;"></div>
    </div>
 </div>
 ~~~
@@ -90,12 +88,12 @@ add() 메서드는 시간 구간을 더하거나 빼는 역할을 합니다. 자
 ~~~js
 scheduler.templates.workweek_date = scheduler.templates.week_date;
 ~~~
-이 템플릿은 Week 뷰와 동일하므로 기본 Week 뷰 템플릿을 재사용합니다 - [week_date](api/template/week_date.md)
+이 템플릿은 Week 뷰에서 사용하는 것과 유사하므로 기본 Week 뷰 템플릿을 재사용합니다 - [week_date](api/template/week_date.md)
 7. 뷰의 X축 템플릿 정의:
 ~~~js
 scheduler.templates.workweek_scale_date = scheduler.templates.week_scale_date;
 ~~~
-이 템플릿 역시 Week 뷰에서 가져와 일관성을 유지합니다 - [week_scale_date](api/template/week_scale_date.md)
+이 템플릿은 Week 뷰에서 사용하는 것과 유사하므로 기본 Week 뷰 템플릿을 재사용합니다 - [week_scale_date](api/template/week_scale_date.md)
 
 
 [Custom view](https://docs.dhtmlx.com/scheduler/samples/02_customization/07_custom_view.html)

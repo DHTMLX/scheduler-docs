@@ -5,6 +5,9 @@ description: "определяет, как отображаются даты в 
 ---
 
 # GRID_single_date
+:::info
+ Эта функциональность доступна только в редакции PRO. 
+:::
 
 ### Description
 
@@ -27,7 +30,7 @@ scheduler.templates.grid_single_date = function(date){
 };
 ~~~
 
-**Доступные представления:** [Grid view](views/grid.md)
+**Доступные представления:** [Грид View](views/grid.md)
 
 ### Details
 

@@ -227,7 +227,7 @@ Event.all
 
 Существует [стандартный подход](guides/server-integration.md#technique) для загрузки данных в Scheduler с серверной стороны.
 
-Требования на стороне клиента, а также [детали запросов и ответов](guides/server-integration.md#requestresponsedetails) описаны в статье [Интеграция с серверной стороной](guides/server-integration.md).
+Требования на стороне клиента, а также [детали запросов и ответов](guides/server-integration.md#request-parameters) описаны в статье [Интеграция с серверной стороной](guides/server-integration.md).
 
 Ниже приведены инструкции по загрузке данных в Scheduler с использованием backend на Ruby on Rails.
 

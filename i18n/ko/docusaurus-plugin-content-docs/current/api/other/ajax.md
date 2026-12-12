@@ -45,7 +45,7 @@ xhr.post({
 
 ### Details
 
-### API 참조
+## API 참조
 
 모든 메서드는 두 가지 형식 중 하나로 매개변수를 받습니다:
 
@@ -66,7 +66,7 @@ xhr.post({
 
 - url - 서버 URL
 - method - 선택 사항, 사용할 HTTP 메서드, 기본값은 "GET"
-- data - 선택 사항, 요청과 함께 전송할 데이터; POST와 PUT은 문자열 또는 객체 모두 허용
+- data - 선택 사항, POST 요청으로 서버에 전송할 데이터. POST와 PUT은 문자열 또는 객체 모두 허용
 - async - 선택 사항, 요청이 비동기인지 여부, 기본값 true
 - callback - 선택 사항, 응답을 받으면 호출할 함수
 - headers - 선택 사항, 요청에 포함할 "key":"value" 쌍의 헤더 객체
@@ -81,9 +81,9 @@ xhr.post({
 
 아래는 ajax 모듈 API에서 사용할 수 있는 메서드 목록입니다:
 
-#### 콜백 옵션
+#### 콜백 옵션 {#callback-options}
 
-모든 메서드는 콜백과 프로미스를 모두 지원하여 응답을 처리할 수 있습니다.
+모든 메서드는 응답 처리를 위해 콜백 또는 [프로미스](#callback-options)를 사용할 수 있습니다.
 
 ajax 프로미스는 완료된 XmlHttpRequest 객체로 resolve 됩니다:
 
@@ -107,7 +107,7 @@ scheduler.ajax.post({
            paramName: "paramValue"
     },
     callback: function(result){
-           var response = result.xmlDoc;
+           const response = result.xmlDoc;
        
            alert(response.responseText);
     }
@@ -117,7 +117,7 @@ scheduler.ajax.post({
 
 #### query
 
-요청을 보내는 일반적인 메서드입니다. 파라미터에서 method를 지정하여 모든 요청 유형을 처리할 수 있습니다.
+요청을 보내는 일반적인 메서드입니다. 매개변수에서 method를 지정하여 모든 요청 유형을 처리할 수 있습니다.
 
 ~~~js
 scheduler.ajax.query({ 
@@ -198,10 +198,10 @@ scheduler.ajax.post({
 });
 ~~~
 
-### POST/PUT 메서드로 데이터 전송하기
+## POST/PUT 메서드로 데이터 전송하기
 
 **post** 또는 **put**을 사용할 때, 문자열 대신 객체를 데이터로 전달할 수 있습니다. ajax 모듈이 자동으로 객체를 직렬화합니다.  
-간단한 객체는 폼 데이터 형식(e.g. &param=value)으로 직렬화되고, 중첩 구조는 JSON.stringify()를 사용해 직렬화됩니다.
+간단한 객체는 폼 데이터 형식(&param=value)으로 직렬화되고, 중첩 구조는 JSON.stringify()를 사용해 직렬화됩니다.
 
 예를 들어, 다음 객체:
 

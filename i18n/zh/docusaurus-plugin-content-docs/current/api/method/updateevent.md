@@ -38,4 +38,4 @@ scheduler.updateEvent(id);   // 重新绘制更新后的事件
 - [getEvent](api/method/getevent.md)
 
 ### Related Guides
-- [Server-Side Integration](guides/server-integration.md#triggeringdatasavingfromscript)
+- [Server-Side Integration](guides/server-integration.md#technique)

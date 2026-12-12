@@ -28,7 +28,7 @@ scheduler.plugins({
 <div id="scheduler_here" class="dhx_cal_container" ...>
     <div class="dhx_cal_navline">
        ...
-       <div class="dhx_cal_tab" name="year_tab"></div>
+       <div class="dhx_cal_tab" name="year_tab" style="right:280px;"></div>
     </div>
     ...    
 </div>
@@ -46,7 +46,7 @@ scheduler.locale.labels.year_tab ="Year";
 ## Детали интерфейса 
 
 - Даты, к которым привязаны события, подсвечиваются.
-- При наведении курсора на дату появляется тултип со списком всех событий, запланированных на этот день. Нажатие на иконку 'details' в тултипе открывает lightbox (если только не включён режим только для чтения).
+- При наведении курсора на дату появляется tooltip со списком всех событий, запланированных на этот день. Нажатие на иконку 'details' в tooltip открывает lightbox (если только не включён режим только для чтения).
 
 
 ## Настройка количества месяцев в виде

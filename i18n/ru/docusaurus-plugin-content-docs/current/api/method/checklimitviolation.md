@@ -24,8 +24,8 @@ description: "проверяет, происходит ли указанное �
 ~~~jsx
 const event = {
    text : "New Event",
-   start_date : new Date(2013, 02, 20, 10, 00),
-   end_date : new Date(2013, 02, 20, 14, 00)
+   start_date : new Date(2027, 02, 20, 10, 00),
+   end_date : new Date(2027, 02, 20, 14, 00)
 };
 
 const isBlocked = scheduler.checkLimitViolation(event); //возвращает 'true' или 'false'

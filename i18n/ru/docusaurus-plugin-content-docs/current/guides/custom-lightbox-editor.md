@@ -5,7 +5,7 @@ sidebar_label: "Пользовательский элемент управлен
 
 # Пользовательский элемент управления лайтбокс
 
-Чтобы создать пользовательский контрол (редактор), определите новый объект следующим образом:
+Чтобы создать пользовательский элемент управления (редактор), определите новый объект следующим образом:
 
 ~~~js
 scheduler.form_blocks["my_editor"]={
@@ -34,11 +34,11 @@ scheduler.form_blocks["my_editor"]={
 };
 ~~~
 
-Usage:
+Использование:
 
 ~~~js
 scheduler.locale.labels.section_details = "Details";
-scheduler.config.lightbox.sections="["    
+scheduler.config.lightbox.sections = [ 
     { name:"details", height:35, map_to:"text", type:"my_editor", focus:true},
     { name:"time", height:72, type:"time", map_to:"auto"}    
 ];
@@ -94,7 +94,7 @@ scheduler.form_blocks["my_editor"]={
 };
 
 scheduler.locale.labels.section_description = "Details";
-scheduler.config.lightbox.sections="["    
+scheduler.config.lightbox.sections = [    
     { name:"description", map_to:"text", type:"my_editor" , focus:true},
     { name:"time", height:72, type:"time", map_to:"auto"}    
 ];

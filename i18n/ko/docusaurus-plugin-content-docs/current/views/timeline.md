@@ -35,7 +35,7 @@ scheduler.plugins({
 <div id="scheduler_here" class="dhx_cal_container" ...>
     <div class="dhx_cal_navline">
        ...
-       <div class="dhx_cal_tab" name="timeline_tab"></div>
+       <div class="dhx_cal_tab" name="timeline_tab" style="right:280px;"></div>
     </div>
     ...    
 </div>
@@ -179,7 +179,7 @@ timeline.setRange(startDate, endDate);
 
 왼쪽 패널의 내용은 두 가지 방법으로 설정할 수 있습니다.
 
-기본적으로는 하나의 컬럼만 포함합니다. 섹션 라벨은 **y_unit** 객체의 **label** 속성에서 가져오며, [timeline_scale_label](api/template/timelinename_scale_label.md) 템플릿으로 커스터마이즈할 수 있습니다.
+기본적으로 왼쪽 패널은 하나의 컬럼만 포함합니다. 섹션 라벨은 **y_unit** 객체의 **label** 속성에서 가져오며, [timeline_scale_label](api/template/timelinename_scale_label.md) 템플릿으로 커스터마이즈할 수 있습니다.
 
 여러 컬럼을 정의하려면 [createTimelineView](api/method/createtimelineview.md) 메서드에서 **columns** 속성을 사용하세요:
 
@@ -218,7 +218,7 @@ scheduler.createTimelineView({
 ### 특정 위치/날짜/섹션으로 스크롤
 
 :::note
-이 기능은 타임라인에서 수평 스크롤이 활성화된 경우에만 동작합니다.
+이 기능은 타임라인에서 [수평 스크롤이 활성화된 경우](#horizontal-scroll)에만 동작합니다.
 :::
 
 특정 지점으로 스크롤하려면 **scrollTo()** 메서드를 사용하세요. 다양한 파라미터 타입을 지원합니다:
@@ -278,13 +278,13 @@ const position = timeline.resolvePosition({top: 120, left: 400});
 ~~~
 
 
-- 시간 스케일의 특정 left 좌표에서 `Date`를 얻으려면 **dateFromPos()**를 사용하세요:
+- 시간 스케일의 특정 `left` 좌표에서 `Date`를 얻으려면 **dateFromPos()**를 사용하세요:
 
 ~~~js
 const date = timeline.dateFromPos(300);
 ~~~
 
-- 특정 이벤트의 top 좌표를 얻으려면 **getEventTop()**을 이벤트 객체와 함께 사용하세요:
+- 특정 이벤트의 `top` 좌표를 얻으려면 **getEventTop()**을 이벤트 객체와 함께 사용하세요:
 
 ~~~js
 const top = timeline.getEventTop(scheduler.getEvent(event.id));
@@ -373,7 +373,7 @@ scheduler.createTimelineView({
 
 Day, Month, Year와 같은 단순한 뷰와 달리, Units 및 Timeline과 같은 다중 리소스 뷰에서는 각 데이터 항목에 추가 필드가 반드시 포함되어야 합니다.
 
-* [y_property](api/method/createtimelineview.md) - (*string*) 이벤트를 특정 섹션에 할당하는 데 사용되는 데이터 프로퍼티를 지정합니다.
+* [y_property](api/method/createtimelineview.md) - (*string*) 이벤트를 특정 섹션에 할당하는 데 사용되는 데이터 속성의 이름입니다.
 
 ![timeline_loading](/img/timeline_loading.png)
 
@@ -530,7 +530,7 @@ scheduler.createTimelineView({
 });
 ~~~
 2. 이 모드에서는 [차단 및 표시 기능](guides/limits.md)이 지원되지 않습니다.
-3. Y축 레이블 형식은 scale_label 템플릿으로 제어할 수 있습니다:
+3. Y축 레이블 형식은 [scale_label](api/template/timelinename_scale_label.md) 템플릿으로 제어할 수 있습니다:
 ~~~js
 scheduler.templates.timeline_scale_label = function(key, label, section){
     // Day 뷰와 동일한 레이블 사용
@@ -678,7 +678,7 @@ scheduler.createTimelineView({
 
 ## 'Days' 모드의 Y축 섹션 데이터 {#dataforyaxissectionsfromtheserver}
 
-'Days' 모드에서는 [days](api/method/createtimelineview.md) 파라미터로 Y축에 표시할 일 수를 지정합니다.
+'Days' 모드에서 Y축 값을 정의하려면 [days](api/method/createtimelineview.md) 파라미터를 사용하세요.
 
 ~~~js
 scheduler.createTimelineView({
@@ -730,7 +730,7 @@ scheduler.createTimelineView({
 
 ![server_list_db](/img/server_list_db.png)
 
-응답은 [JSON format](guides/data-formats.md#json-with-collections)의 "collections" 객체에 [serverList](api/method/serverlist.md)에서 참조하는 컬렉션을 포함해야 합니다.
+응답은 [데이터 형식의 예](guides/data-formats.md#json-with-collections)의 "collections" 객체에 [serverList](api/method/serverlist.md)에서 참조하는 컬렉션을 포함해야 합니다.
 
 
 dhtmlxConnector를 사용하지 않고 컬렉션을 수동으로 생성할 수도 있습니다. 이 경우 컬렉션을 업데이트하려면 [updateCollection](api/method/updatecollection.md) 메서드를 사용하세요.
@@ -781,7 +781,7 @@ scheduler.deleteSection("p3");
 
 ## 두 번째 X축 {#secondxaxis}
 
-기본 X축 위에 두 번째 X축을 추가하여 주 시간 간격을 그룹화할 수 있습니다.
+기본 X축 위에 두 번째 X축을 추가하여 원래 스케일의 시간 간격을 그룹화할 수 있습니다.
 
 ![timeline_second_axis](/img/timeline_second_axis.png)
 
@@ -835,7 +835,7 @@ scheduler.createTimelineView({
 - **-1**: 두 번째 이벤트가 첫 번째보다 먼저 와야 함
 - **0**: 두 이벤트가 동일하다고 간주
 
-~~~js title="텍스트 길이로 정렬"
+~~~js
 scheduler.createTimelineView({
     name:   "timeline",
     render:"bar",
@@ -854,7 +854,7 @@ scheduler.createTimelineView({
 ~~~
 
 
-## 수평 스크롤 {#horizontalscroll}
+## 수평 스크롤 {#horizontal-scroll}
 
 타임라인 뷰는 네비게이션 버튼 없이도 일, 주, 월 단위로 수평 스크롤을 지원합니다.
 
@@ -895,7 +895,7 @@ scheduler.createTimelineView({
 
 ## 오토스크롤 설정 {#autoscrollconfiguration}
 
-타임라인 뷰포트 가장자리 근처에서 이벤트를 이동하거나 크기 조정시 오토스크롤이 기본적으로 활성화됩니다.
+타임라인 뷰포트 가장자리 근처에서 이벤트를 이동하거나 크기 조정 시 오토스크롤이 기본적으로 활성화됩니다.
 
 오토스크롤 민감도와 속도는 [createTimelineView](api/method/createtimelineview.md) 메서드 내 **autoscroll** 객체로 조정할 수 있습니다.
 
@@ -941,7 +941,7 @@ scheduler.locale.labels.timeline_scale_header = "Users";
 
 모든 타임라인 모드에서 셀 콘텐츠 템플릿을 정의할 수 있습니다.
 
-![Custom content in Timeline cells](/img/custom_cell_content.png)
+![타임라인 셀 내 커스텀 콘텐츠](/img/custom_cell_content.png)
 
 
 [Display labels in timeline cells](https://docs.dhtmlx.com/scheduler/samples/06_timeline/17_timeline_cell_content.html)
@@ -992,7 +992,7 @@ scheduler.templates.timeline_cell_value = function (evs, date, section){
             selectNested: true
         });
  
-        const className = "";
+        let className = "";
         if(!events.length){
             className = "load-marker-no";
         }else if(events.length < 3){
@@ -1045,7 +1045,7 @@ scheduler.createTimelineView({
 - ["일반 설정 안내"](guides/configuration.md)
 - ["타임라인 뷰 템플릿"](views/timeline-view-templates.md)
 - ["데이터 불러오기"](guides/loading-data.md)
-- ["Blocking and Marking Dates"](guides/limits.md)
+- ["날짜 차단 및 표시"](guides/limits.md)
 - ["스킨(Skins)"](guides/skins.md)
-- ["Localization"](guides/localization.md)
+- ["현지화"](guides/localization.md)
 

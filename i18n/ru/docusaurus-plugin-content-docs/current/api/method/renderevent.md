@@ -1,14 +1,14 @@
 ---
 sidebar_label: renderEvent
 title: "renderEvent метод"
-description: "генерирует HTML-содержимое бокса пользовательского события"
+description: "генерирует HTML-содержимое блока пользовательского события"
 ---
 
 # renderEvent
 
 ### Description
 
-@short: Генерирует HTML-содержимое бокса пользовательского события
+@short: Генерирует HTML-содержимое блока пользовательского события
 
 @signature: renderEvent: (container: HTMLElement, event: any) =\> boolean
 
@@ -18,14 +18,14 @@ description: "генерирует HTML-содержимое бокса поль
 - `event` - (required) *object* - объект события
 
 ### Returns
-- ` `display` - (boolean) - <ul><li><b>true</b> - планировщик отображает настраиваемую форму</li><li><b>false</b> - планировщик отображает форму по умолчанию</li></ul>
+- ` display` - (boolean) - <ul><li><b>true</b> - планировщик отображает пользовательскую форму</li><li><b>false</b> - планировщик отображает форму по умолчанию</li></ul>
 
 ### Example
 
 ~~~jsx
 scheduler.renderEvent = function(container, ev) {
     const container_width = container.style.width;
-    let html = "<div class='dhx_event_move my_event_move' style='width:" +
+    const html = "<div class='dhx_event_move my_event_move' style='width:" +
     + container_width + "'></div>";
     ...
     container.innerHTML = html;
@@ -34,7 +34,7 @@ scheduler.renderEvent = function(container, ev) {
 ~~~
 
 ### Related samples
-- [Пользовательский бокс события](https://docs.dhtmlx.com/scheduler/samples/02_customization/27_custom_event_box.html)
+- [Пользовательский блок события](https://docs.dhtmlx.com/scheduler/samples/02_customization/27_custom_event_box.html)
 
 ### Details
 

@@ -32,7 +32,7 @@ scheduler.plugins({
 <div id="scheduler_here" class="dhx_cal_container" ...>
     <div class="dhx_cal_navline">
        ...
-       <div class="dhx_cal_tab" name="grid_tab"></div>
+       <div class="dhx_cal_tab" name="grid_tab" style="right:300px;"></div>
     </div>
     ...    
 </div>

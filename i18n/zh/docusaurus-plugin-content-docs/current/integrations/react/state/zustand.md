@@ -198,7 +198,7 @@ export const useSchedulerStore = create<SchedulerStoreState>((set, get) => {
     future: [],
     maxHistory: 50,
 
-    setCurrentDate: (date) => set({ currentDate: date })),
+    setCurrentDate: (date) => set({ currentDate: date }),
     setView: (view) => set({ view }),
 
     createEvent: (event) => {
@@ -492,8 +492,8 @@ export default App;
 
 ## 下一步
 
-- 重新查看此示例背后的概念，请参考 [数据绑定与状态管理基础]（integrations/react/state/state-management-basics.md）
-- 了解 Scheduler 的配置和模板选项，请参阅 [React Scheduler 概览]（integrations/react/overview.md）
+- 重新查看此示例背后的概念，请参考 [数据绑定与状态管理基础](integrations/react/state/state-management-basics.md)
+- 了解 Scheduler 的配置和模板选项，请参阅 [React Scheduler 概览](integrations/react/overview.md)
 - 通过在 Zustand 动作中进行获取并更新存储，添加持久化（从 API 加载/保存事件）
 - 使用同样的模式与其他状态管理器配合使用：
   - [使用 Redux Toolkit 的 React Scheduler](integrations/react/state/redux-toolkit.md)

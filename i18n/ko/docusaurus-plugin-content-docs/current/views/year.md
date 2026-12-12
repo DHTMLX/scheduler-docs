@@ -28,7 +28,7 @@ scheduler.plugins({
 <div id="scheduler_here" class="dhx_cal_container" ...>
     <div class="dhx_cal_navline">
        ...
-       <div class="dhx_cal_tab" name="year_tab"></div>
+       <div class="dhx_cal_tab" name="year_tab" style="right:280px;"></div>
     </div>
     ...    
 </div>

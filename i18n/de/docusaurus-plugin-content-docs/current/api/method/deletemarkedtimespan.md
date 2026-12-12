@@ -14,7 +14,7 @@ description: "Entfernt eine Markierung oder Blockierung, die mit der Methode add
 
 ### Parameters
 
-- `config` - (optional) *string | object* -  die ID des Timespans oder ein Objekt mit dessen Konfigurationseigenschaften.
+- `config` - (optional) *string | object* -  die ID der Zeitspanne oder ein Objekt mit deren Konfigurationseigenschaften
 
 ### Example
 
@@ -44,33 +44,34 @@ Dieses Feature ist seit Version 3.5 verfügbar.
 Diese Methode unterstützt drei Aufrufarten:
 
 1. **deleteMarkedTimespan()** - keine Parameter, entfernt alle Markierungen/Blockierungen. 
-2. **deleteMarkedTimespan(id)** - entfernt den Timespan mit der angegebenen ID. 
-3. **deleteMarkedTimespan(config)** - entfernt Timespans, die den angegebenen Konfigurationseigenschaften entsprechen. 
+2. **deleteMarkedTimespan(id)** - entfernt die Zeitspanne mit der angegebenen ID. 
+3. **deleteMarkedTimespan(config)** - entfernt Zeitspannen, die den angegebenen Konfigurationseigenschaften entsprechen. 
   
 ~~~js
-const spanID = scheduler.addMarkedTimespan({  
+var spanID = scheduler.addMarkedTimespan({  
     days:  [3,4,5], 
     zones: [100,400]          
 });
 
-// entfernt die Markierung an jedem Sonntag
+// entfernt die Markierung jeden Sonntag
 scheduler.deleteMarkedTimespan({ 
     days:  0,
 });
 
-// entfernt die Markierung für den Zeitraum zwischen 250 und 350 Minuten an jedem Freitag
-// somit bleiben für Freitage zwei Markierungsblöcke übrig: 100-250 und 350-400
+//entfernt die Markierung für den Zeitraum zwischen 250 und 350 Minuten an jedem Freitag
+//jeden Freitag gibt es jetzt 2 Markierungsblöcke: 100-250, 350-400
 scheduler.deleteMarkedTimespan({ 
     days:  5,
     zones: [250,350]
 });
 
-// entfernt die Markierung für das Element mit id=3 in der Units-Ansicht an Freitagen
+// entfernt die Markierung für das Element mit id=3 in der Units-Ansicht
 scheduler.deleteMarkedTimespan({ 
     days:  5,
     zones: [250,350],
     sections:{ unit:3 }        
 });
+
 ~~~
 
 ### Related API

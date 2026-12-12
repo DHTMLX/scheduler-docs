@@ -8,6 +8,7 @@ description: "определяет элементы, отображаемые н
 :::info
  Эта функция доступна только в PRO-версии. 
 :::
+
 ### Description
 
 @short: Определяет элементы, отображаемые на вторичной оси X
@@ -25,8 +26,8 @@ description: "определяет элементы, отображаемые н
 
 ~~~jsx
 scheduler.templates.timeline_second_scale_date = function(date){
-    var timeline = scheduler.matrix.timeline;
-    var func = scheduler.date.date_to_str(
+    const timeline = scheduler.matrix.timeline;
+    const func = scheduler.date.date_to_str(
         (timeline.second_scale && timeline.second_scale.x_date)?
         timeline.second_scale.x_date:scheduler.config.hour_date
     );
@@ -34,12 +35,12 @@ scheduler.templates.timeline_second_scale_date = function(date){
 };
 ~~~
 
-**Доступные представления:** [Timeline view](views/timeline.md)
+**Доступные представления:** [Вид 'Timeline'](views/timeline.md)
 
 ### Details
 
 :::note
- Этот template работает только при включенном плагине [timeline](guides/extensions-list.md#timeline). 
+ Шаблон требует активации плагина [timeline](guides/extensions-list.md#timeline). 
 :::
 
 ### Related Guides

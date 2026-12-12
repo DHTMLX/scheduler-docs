@@ -17,7 +17,7 @@ description: "指定在 Week 和 Units 视图中 X 轴使用的日期格式"
 ~~~jsx
 scheduler.config.day_date = "%F %j";
 ...
-scheduler.init('scheduler_here', new Date(2013, 7, 5), "week");
+scheduler.init('scheduler_here', new Date(2027, 7, 5), "week");
 ~~~
 
 **Default value:** "%D, %F %j"
@@ -28,14 +28,14 @@ scheduler.init('scheduler_here', new Date(2013, 7, 5), "week");
 
 ![weekView_properties](/img/weekView_properties.png)
 
-此配置仅在调度器首次初始化之前设置时生效:
+此配置仅在调度器首次初始化之前设置时生效：
 
 ~~~js
 scheduler.config.day_date = "%F %j";
 scheduler.init('scheduler_here', new Date(2027, 7, 5), "day");
 ~~~
 
-若要在初始化后更新日期格式，需要重写 [day_date](api/template/day_date.md) 模板:
+若要在初始化后更新日期格式，需要重写 [day_date](api/template/day_date.md) 模板：
 
 ~~~js
 const formatDayDate = scheduler.date.date_to_str("%F %j");

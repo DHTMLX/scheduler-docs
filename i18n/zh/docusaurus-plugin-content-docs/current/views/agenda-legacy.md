@@ -21,9 +21,9 @@ sidebar_label: "议程视图（v6.0）"
 
 ## 初始化
 
-要在调度器中添加议程视图，请按照以下步骤操作:
+要在调度器中添加议程视图，请按照以下步骤操作：
 
-1）在页面上启用 Agenda 扩展:
+1）在页面上启用 Agenda 扩展：
 
 ~~~js
 scheduler.plugins({
@@ -31,19 +31,19 @@ scheduler.plugins({
 });
 ~~~
   
-2）在调度器的标记中添加视图的标签:
+2）在调度器的标记中添加视图的标签：
 
 ~~~html
 <div id="scheduler_here" class="dhx_cal_container" ...>
     <div class="dhx_cal_navline">
        ...
-       <div class="dhx_cal_tab" name="agenda_tab"></div>
+       <div class="dhx_cal_tab" name="agenda_tab" style="right:280px;"></div>
     </div>
     ...    
 </div>
 ~~~
   
-3）为标签设置显示文本:
+3）为标签设置显示文本：
 
 ~~~js
 //'agenda_tab' 是 div 的名称。默认标签为 'Agenda'
@@ -57,11 +57,11 @@ scheduler.locale.labels.agenda_tab = "My Agenda";
 ## 界面细节
 
 - 双击列表中的空白单元格以创建新事件。
-- 要编辑或删除事件，双击事件描述左侧的"详情"图标，打开 lightbox 进行修改。
+- 要编辑或删除事件，双击事件描述左侧的“详情”图标，打开 lightbox 进行修改。
 
 ## 本地化提示
 
-议程视图在本地化中包含 3 个标签:
+议程视图在本地化中包含 3 个标签：
 
 - **scheduler.locale.labels.(agendaName)_tab** - 视图标签的文本
 - **scheduler.locale.labels.date** - 日期列的表头
@@ -71,7 +71,7 @@ scheduler.locale.labels.agenda_tab = "My Agenda";
 
 ## 设置可显示日期的范围
 
-要定义议程视图中显示的日期范围，请使用 [agenda_end](api/config/agenda_end.md) 和 [agenda_start](api/config/agenda_start.md) 属性:
+要定义议程视图中显示的日期范围，请使用 [agenda_end](api/config/agenda_end.md) 和 [agenda_start](api/config/agenda_start.md) 属性：
 
 ~~~js
 //显示从 2026 年 6 月 1 日开始的日期
@@ -87,7 +87,7 @@ scheduler.config.agenda_end = new Date(2027, 5, 1);
 
 **scheduler.date.agenda_start(date)** 返回给定日期显示区间的起始时间。默认情况下，它返回一个固定的日期，因此议程视图不会响应导航按钮的点击。
 
-可以将这些函数重定义为例如返回当前月份的起始时间:
+可以将这些函数重定义为例如返回当前月份的起始时间：
 
 ~~~js
 scheduler.date.agenda_start = function(date){
@@ -106,7 +106,7 @@ scheduler.date.add_agenda = function(date, inc){
 
 ## 列宽设置
 
-可以通过 CSS 类自定义议程视图中各列的宽度:
+可以通过 CSS 类自定义议程视图中各列的宽度：
 
 ~~~css
 <style>
@@ -126,7 +126,7 @@ scheduler.date.add_agenda = function(date, inc){
 ## 相关指南
 
 - [通用配置说明](guides/configuration.md)
-- [Agenda View Templates](views/agenda-view-templates-legacy.md)
+- [议程视图模板](views/agenda-view-templates-legacy.md)
 - [加载数据](guides/loading-data.md)
 - [皮肤（Skins）](guides/skins.md)
-- [Localization](guides/localization.md)
+- [本地化](guides/localization.md)

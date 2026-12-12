@@ -35,7 +35,7 @@ Um Scheduler-Daten in eine Excel-Datei zu exportieren, gehen Sie wie folgt vor:
 
 #### Parameter der Exportmethode
 
-Die **exportToExcel()**-Methode akzeptiert ein optionales Objekt mit mehreren Eigenschaften:
+Die **exportToExcel()**-Methode akzeptiert als Parameter ein Objekt mit mehreren Eigenschaften (alle Eigenschaften sind optional):
 
 <table class="webixdoc_links">
   <tbody>
@@ -45,7 +45,7 @@ Die **exportToExcel()**-Methode akzeptiert ein optionales Objekt mit mehreren Ei
   </tr>
   <tr>
   <td class="webixdoc_links0"><b>columns</b></td>
-  <td>(<i>array</i>) Konfiguriert die Spalten im Ausgabeblatt <ul> <li>'id' - (string/number) Die Event-Property-ID, die der Spalte zugeordnet wird</li> <li>'header' - (string) Der Spaltenkopftext</li> <li>'width' - (number) Die Spaltenbreite in Pixeln</li> </ul></td>
+  <td>(<i>array</i>) Konfiguriert die Spalten im Ausgabeblatt <ul> <li>'id' - (string/number) Die ID der Ereigniseigenschaft, die der Spalte zugeordnet wird</li> <li>'header' - (string) Der Spaltenkopftext</li> <li>'width' - (number) Die Spaltenbreite in Pixeln</li> </ul></td>
   </tr>
   <tr>
   <td class="webixdoc_links0"><b>server</b></td>
@@ -62,8 +62,9 @@ Die **exportToExcel()**-Methode akzeptiert ein optionales Objekt mit mehreren Ei
   </tbody>
 </table>
 
+Aufruf der Exportmethode mit optionalen Eigenschaften:
 
-~~~js title="Calling the export method with optional properties"
+~~~js
 scheduler.exportToExcel({
     name:"My document.xls", 
     columns:[
@@ -78,13 +79,13 @@ scheduler.exportToExcel({
 
 #### Datumsformat festlegen
 
-Um zu steuern, wie Datumsangaben in der exportierten Excel-Datei angezeigt werden, setzen Sie das **xml_format**-Template wie folgt:
+Um zu steuern, wie Datumsangaben in der exportierten Excel-Datei angezeigt werden, setzen Sie die Vorlage **xml_format** wie folgt:
 
 ~~~js
 scheduler.templates.xml_format = scheduler.date.date_to_str("%Y-%m-%d %H:%i");
 ~~~
 
-**Related sample** [Setting date format](https://snippet.dhtmlx.com/5/6d3de8fa2)
+**Zugehöriges Beispiel** [Setting date format](https://snippet.dhtmlx.com/5/6d3de8fa2)
 
 Weitere Details zur Datumsformatierung finden Sie in der Spezifikation [hier](guides/settings-format.md).
 
@@ -114,7 +115,7 @@ Um Scheduler-Daten als iCal-String zu exportieren, gehen Sie wie folgt vor:
 
 #### Parameter der Exportmethode
 
-Die **exportToICal()**-Methode akzeptiert ein optionales Objekt mit folgender Eigenschaft:
+Die **exportToICal()**-Methode akzeptiert als Parameter ein Objekt mit folgender Eigenschaft (optional):
 
 <table class="webixdoc_links">
   <tbody>
@@ -125,8 +126,9 @@ Die **exportToICal()**-Methode akzeptiert ein optionales Objekt mit folgender Ei
   </tbody>
 </table>
 
+Aufruf der Exportmethode mit der Eigenschaft server:
 
-~~~js title="Calling the export method with server property"
+~~~js
 scheduler.exportToICal({
     server:"https://myapp.com/myexport/scheduler"
 });

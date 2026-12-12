@@ -19,30 +19,30 @@ Grid 视图显示即将到来的事件列表，与 Agenda 视图不同，它允�
 
 ## 初始化 {#initialization}
 
-要将 Grid 视图添加到调度器中，请按照以下步骤操作:
+要将 Grid 视图添加到调度器中，请按照以下步骤操作：
 
-1. 在页面上启用 "grid view" 扩展:
+1. 在页面上启用 "grid view" 扩展：
 ~~~js
 scheduler.plugins({
     grid_view: true
 });
 ~~~
-2. 将视图的标签页添加到调度器的标记中:
+2. 将视图的标签页添加到调度器的标记中：
 ~~~html
 <div id="scheduler_here" class="dhx_cal_container" ...>
     <div class="dhx_cal_navline">
        ...
-       <div class="dhx_cal_tab" name="grid_tab"></div>
+       <div class="dhx_cal_tab" name="grid_tab" style="right:300px;"></div>
     </div>
     ...    
 </div>
 ~~~
-3. 为标签页设置显示文本:
+3. 为标签页设置显示文本：
 ~~~js
 //'grid_tab' 是我们 div 的名称
 scheduler.locale.labels.grid_tab = "Grid";
 ~~~
-4. 调用 [createGridView](api/method/creategridview.md) 方法:
+4. 调用 [createGridView](api/method/creategridview.md) 方法：
 ~~~js
 scheduler.createGridView({
     name:"grid",
@@ -64,7 +64,7 @@ scheduler.createGridView({
 
 此扩展允许你限制可用日期，用户无法超出指定的范围。
 
-例如，如果你想将可用日期限制在 **2026年1月1日** 到 **2027年1月1日**，你可以这样设置:
+例如，如果你想将可用日期限制在 **2026年1月1日** 到 **2027年1月1日**，你可以这样设置：
 
 
 ~~~js
@@ -79,7 +79,7 @@ scheduler.createGridView({
 
 ## 激活导航 {#activatingnavigation}
 
-要在 grid 中启用 ![navigation_buttons](/img/navigation_buttons.png) 按钮进行导航，只需开启 [paging](api/method/creategridview.md) 属性:
+要在 grid 中启用 ![navigation_buttons](/img/navigation_buttons.png) 按钮进行导航，只需开启 [paging](api/method/creategridview.md) 属性：
 
 ~~~js
 scheduler.createGridView({
@@ -94,7 +94,7 @@ scheduler.createGridView({
 
 启用导航后，点击 ![navigation_buttons](/img/navigation_buttons.png) 按钮会使 grid 向前或向后滚动一个月。
 
-如需调整每次滚动的默认时间间隔，可以使用 **unit** 和 **step** 属性:
+如需调整每次滚动的默认时间间隔，可以使用 **unit** 和 **step** 属性：
 
 - **unit** - (<i>minute, hour, day, week, month, year</i>) 滚动的时间单位。默认值为 'month'
 - **step** - (<i>number</i>) 每次滚动的单位数。默认值为 1。
@@ -119,7 +119,7 @@ scheduler.createGridView({
 
 由于列中可能包含不同类型的数据（数字、字符串、日期），每种类型都需要自己的排序方式。
 
-因此，该视图支持3种排序类型:
+因此，该视图支持 3 种排序类型：
 
 1. **int**；
 2. **date**；
@@ -142,13 +142,13 @@ scheduler.createGridView({
 
 如果你想使用自己的排序逻辑，可以定义一个函数并将其赋值给 [sort](api/method/creategridview.md) 参数。
 
-此函数会针对每对相邻的值调用，并应返回 1、-1 或 0:
+此函数会针对每对相邻的值调用，并应返回 1、-1 或 0：
 
 - **1** - 第一个值排在第二个值前面；
 - **-1** - 第二个值排在第一个值前面；
 - **0** - 两个值相等。
 
-以下是一个通用的排序函数示例:
+以下是一个通用的排序函数示例：
 
 ~~~js
 scheduler.createGridView({
@@ -185,7 +185,7 @@ scheduler.createGridView({
 
 ~~~
 
-模板函数接收3个参数:
+模板函数接收 3 个参数：
 
 - **start** - 事件的开始日期
 - **end** - 事件的结束日期
@@ -197,5 +197,5 @@ scheduler.createGridView({
 - [Grid 视图模板](views/grid-view-templates.md)
 - [加载数据](guides/loading-data.md)
 - [事件对象操作](guides/event-object-operations.md)
-- [Blocking and Marking Dates](guides/limits.md)
+- [阻塞与标记日期](guides/limits.md)
 - [皮肤（Skins）](guides/skins.md)

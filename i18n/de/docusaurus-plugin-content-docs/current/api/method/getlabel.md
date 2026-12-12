@@ -1,24 +1,24 @@
 ---
 sidebar_label: "getLabel"
 title: "getLabel method"
-description: "ruiert das Label eines Select-Controls in der Lightbox ab"
+description: "ruft das Label eines Select-Steuerelements in der Lightbox ab"
 ---
 
 # getLabel
 
 ### Description
 
-@short: Ruiert das Label eines Select-Controls in der Lightbox ab
+@short: Ruft das Label eines Select-Steuerelements in der Lightbox ab
 
 @signature: getLabel: (property: string, key: string|number) =\> string
 
 ### Parameters
 
-- `property` - (required) *string* - der Name der mit dem Control verknüpften Daten-Eigenschaft
-- `key` - (required) *string | number* - die ID der Option. Dieser Wert wird mit der Daten-Eigenschaft des Events abgeglichen, <br> um die mit einem Event verknüpfte Select-Option zu identifizieren
+- `property` - (required) *string* - der Name der mit dem Steuerelement verknüpften Daten-Eigenschaft
+- `key` - (required) *string | number* - die ID der Option. Dieser Wert wird mit der Daten-Eigenschaft des Ereignisses abgeglichen, <br> um die Select-Option einem Ereignis zuzuordnen
 
 ### Returns
-- ` label` - (string) - das Label, das einer Option eines Select-Controls in der Lightbox entspricht
+- ` label` - (string) - das Label eines Select-Steuerelements in der Lightbox
 
 ### Example
 
@@ -30,7 +30,7 @@ scheduler.config.lightbox.sections=[
         // weitere Optionen
 ];
 
-var holder2 = scheduler.getLabel("unit_id", 2);// ->"John Williams"
+const holder2 = scheduler.getLabel("unit_id", 2);// ->"John Williams"
 ~~~
 
 ### Related samples
@@ -40,13 +40,13 @@ var holder2 = scheduler.getLabel("unit_id", 2);// ->"John Williams"
 
 :::note
 
-Diese Methode funktioniert ausschließlich mit Select-Controls in der Lightbox, um das Label einer bestimmten Option abzurufen.
+Diese Methode funktioniert ausschließlich mit Select-Steuerelementen in der Lightbox, um das Label einer bestimmten Option abzurufen.
  
 :::
 
 <br>
 
-Zum Beispiel kann diese Methode verwendet werden, um anzupassen, wie der Text eines Events angezeigt wird:
+Zum Beispiel kann diese Methode verwendet werden, um die Vorlage für die Anzeige des Ereignistextes zu ändern:
 
 ~~~js
 scheduler.templates.event_text = function(start, end, event){

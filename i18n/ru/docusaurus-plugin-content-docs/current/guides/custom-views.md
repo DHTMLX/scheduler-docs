@@ -57,7 +57,7 @@ scheduler.templates.workweek_scale_date = scheduler.templates.week_scale_date;
 <div id="scheduler_here" class="dhx_cal_container" ...>
    <div class="dhx_cal_navline">
        ...
-       <div class="dhx_cal_tab" name="workweek_tab"></div>
+       <div class="dhx_cal_tab" name="workweek_tab" style="right:280px;"></div>
    </div>
 </div>
 ~~~

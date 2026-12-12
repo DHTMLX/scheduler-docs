@@ -5,6 +5,9 @@ description: "определяет текст, отображаемый в ко�
 ---
 
 # GRID_field
+:::info
+ Эта функциональность доступна только в редакции PRO. 
+:::
 
 ### Description
 
@@ -28,7 +31,7 @@ scheduler.templates.grid_field = function(field_name, event){
 };
 ~~~
 
-**Доступные представления:** [Grid view](views/grid.md)
+**Доступные представления:** [Грид View](views/grid.md)
 
 ### Details
 

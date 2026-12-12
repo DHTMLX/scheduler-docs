@@ -6,7 +6,7 @@ description: "Diese Vorlage konvertiert einen String aus einer XML-Datei in ein 
 
 # xml_date
 :::warning
-Die Funktion ist veraltet
+Die Vorlage ist veraltet
 :::
 ### Description
 
@@ -39,8 +39,8 @@ scheduler.templates.xml_date = function(date){
 :::
 
 ~~~js
-var cfg = scheduler.config;
-var strToDate = scheduler.date.str_to_date(cfg.date_format, cfg.server_utc);
+const cfg = scheduler.config;
+const strToDate = scheduler.date.str_to_date(cfg.date_format, cfg.server_utc);
  
 scheduler.templates.parse_date = function(date){
     return strToDate(date);

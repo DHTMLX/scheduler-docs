@@ -31,7 +31,7 @@ Wenn Sie den Tab für die Tagesansicht aus dem Scheduler entfernen möchten, lö
 
 ~~~js
 //Dieses div entfernen, um den Day-Tab auszublenden
-<div class="dhx_cal_tab" name="day_tab"></div>
+<div class="dhx_cal_tab" name="day_tab" style="right:204px;"></div>
 ~~~
 
 ## Verwandte Anleitungen

@@ -15,7 +15,6 @@ description: "Wird ausgelöst, sobald das Laden der Daten aus der Datenquelle ab
 ### Example
 
 ~~~jsx
-```javascript
 scheduler.attachEvent("onLoadStart", function(){
     scheduler.config.readonly = true;
 });
@@ -23,7 +22,6 @@ scheduler.attachEvent("onLoadStart", function(){
 scheduler.attachEvent("onLoadEnd", function(){
     scheduler.config.readonly = false;
 });
-```
 ~~~
 
 ### Related API

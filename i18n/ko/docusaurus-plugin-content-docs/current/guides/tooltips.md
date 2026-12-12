@@ -38,7 +38,7 @@ scheduler.templates.tooltip_text = function(start,end,event) {
     return "<b>Event:</b> "+event.text+"
 
 <b>Start date:</b> "+
-    scheduler.templates.tooltip_date_format(start)+
+    scheduler.templates.tooltip_date_format(start)+"
 
 "+ 
     "<b>End date:</b> "+scheduler.templates.tooltip_date_format(end);
@@ -66,7 +66,7 @@ scheduler.templates.tooltip_text = function(start,end,event) {
 
 ### 메서드 {#methods}
 
-DOM 요소 위에서 마우스를 hover 할 때 툴팁의 동작을 제어할 수 있는 여러 메서드가 있습니다.
+DOM 요소 위에서 마우스를 올릴 때 툴팁의 동작을 제어할 수 있는 여러 메서드가 있습니다.
 
 <h4 id="attach">scheduler.ext.tooltips.attach()</h4>
 
@@ -99,13 +99,13 @@ DOM 요소 위에서 마우스를 hover 할 때 툴팁의 동작을 제어할 �
 
 툴팁을 제거합니다. 매개변수로는 다음이 필요합니다:
 
-- **selector** - (*string*) Scheduler 요소의 CSS 선택자
+- **selector** - (*string*) Scheduler 요소의 CSS 셀렉터
 
 ## 다양한 요소를 위한 툴팁
 
 기본적으로 툴팁은 Scheduler 이벤트에만 추가되지만, 다른 Scheduler 요소에도 툴팁을 설정할 수 있습니다.
 
-이를 위한 두 가지 해당 메서드는 [tooltip API](#tooltip-api) 에 있습니다:
+이를 위한 두 가지 해당 메서드는 [툴팁 API](#tooltip-api)에 있습니다:
 
 - [**scheduler.ext.tooltips.tooltipFor()**](#methods) 메서드
 
@@ -154,7 +154,7 @@ scheduler.ext.tooltips.tooltipFor({
 
 툴팁의 기본 동작을 수정할 가능성이 있습니다. 기본 툴팁 핸들러를 제거하고 사용자 정의 핸들러를 추가하면 됩니다. 아래 단계를 따라 주세요:
 
-- **scheduler.ext.tooltips.detach**로 내장 툴팁 핸들러를 작업에서 제거합니다:
+- [**scheduler.ext.tooltips.detach**](#methods) 메서드로 작업에서 내장 툴팁 핸들러를 제거합니다:
 
 ~~~js
 // 내장 툴팁 핸들러를 작업에서 제거
@@ -203,7 +203,7 @@ scheduler.init("scheduler_here");
 
 ## 위치
 
-툴팁의 위치는 기본 위치의 오프셋을 두 구성 속성을 바꿔 설정할 수 있습니다:
+툴팁의 위치는 기본 위치의 오프셋을 다음 두 가지 구성 속성으로 변경하여 설정할 수 있습니다:
 
 - [tooltip_offset_x](api/config/tooltip_offset_x.md) - 툴팁 위치의 수평 오프셋 설정
 - [tooltip_offset_y](api/config/tooltip_offset_y.md) - 툴팁 위치의 수직 오프셋 설정

@@ -4,7 +4,7 @@ title: "addMarkedTimespan 方法"
 description: "标记日期，但在某些设置下会实现阻塞（允许为限制设置自定义样式）"
 ---
 
-## addMarkedTimespan
+# addMarkedTimespan
 
 ### Description
 
@@ -58,7 +58,7 @@ scheduler.updateView();
 
 :::
 
-## Configuration object properties
+## 配置对象属性
 
 配置对象可以包含以下属性：
 
@@ -293,4 +293,4 @@ markTimespan
 - [checkInMarkedTimespan](api/method/checkinmarkedtimespan.md)
 
 ### Related Guides
-- [Blocking and Marking Dates](guides/limits.md)
+- [阻塞与标记日期](guides/limits.md)

@@ -14,14 +14,14 @@ Die Kartenansicht zeigt eine Liste bevorstehender Ereignisse neben Karten an. So
 
 
 :::note
-Standardmäßig zeigt die Ereignisliste auf der linken Seite Termine ab dem aktuellen Datum an. Um dieses Verhalten anzupassen, verwenden Sie die Eigenschaften [map_start](api/config/map_start.md) und [map_end](api/config/map_end.md).
+Standardmäßig zeigt die Ereignisliste auf der linken Seite Ereignisse ab dem aktuellen Datum an. Um dieses Verhalten anzupassen, verwenden Sie die Eigenschaften [map_start](api/config/map_start.md) und [map_end](api/config/map_end.md).
 :::
 
 
 ## Initialisierung {#initialization}
 
 :::note
-Um Google Maps zu verwenden, stellen Sie sicher, dass Sie [Ihren eigenen Google API-Schlüssel hinzufügen](https://developers.google.com/maps/documentation/javascript/get-api-key) auf Ihrer Seite.
+Um Google Maps zu verwenden, müssen Sie auf Ihrer Seite [Ihren eigenen Google API-Schlüssel hinzufügen](https://developers.google.com/maps/documentation/javascript/get-api-key).
 :::
 
 Fügen Sie die Kartenansicht wie folgt zum Scheduler hinzu:
@@ -29,14 +29,14 @@ Fügen Sie die Kartenansicht wie folgt zum Scheduler hinzu:
 1. Binden Sie die Code-Datei des Kartenanbieters wie unten gezeigt auf Ihrer Seite ein:
 
 ~~~html
-<!-- Verwenden Sie Ihren eigenen Google API-Schlüssel, um Google Maps einzubinden -->
+<-- use your own Google API key to include Google Maps-->
 <script src="//maps.google.com/maps/api/js?key="[your" Google API key]&sensor="false"" 
     type="text/javascript"></script>
 ~~~
 
 Sie können [den Kartenanbieter wechseln und die Einstellungen anpassen](views/map.md#setting-the-map-provider), falls nötig. Änderungen werden beim nächsten Rendern der Karte übernommen.
 
-2. Aktivieren Sie das **Map view**-Plugin:
+2. Aktivieren Sie die **Map view**-Erweiterung:
 
 ~~~js
 scheduler.plugins({
@@ -99,7 +99,7 @@ Um einen Kartenanbieter einzurichten, gehen Sie wie folgt vor:
 1. Binden Sie die Kartenbibliothek auf Ihrer Seite ein, zum Beispiel Google Maps:
 
 ~~~html
-<!-- Verwenden Sie Ihren eigenen Google API-Schlüssel, um Google Maps einzubinden -->
+<-- use your own Google API key to include Google Maps-->
 <script src="//maps.google.com/maps/api/js?key="[your" Google API key]&sensor="false"" 
     type="text/javascript"></script>
 ~~~
@@ -149,7 +149,7 @@ scheduler.init('scheduler_here',new Date(2027,5,11),"map");
 - [map_start](api/config/map_start.md) - setzt das Startdatum für die Anzeige von Ereignissen
 
 
-Ab Version 7.1 werden die meisten Karteneinstellungen über die Eigenschaft [map_settings](api/config/map_settings.md) gesetzt. Die Standardeinstellungen sind:
+Ab Version 7.1 werden die übrigen Konfigurationsoptionen der Karte über die Eigenschaft [map_settings](api/config/map_settings.md) gesetzt. Die Standardeinstellungen sind:
 
 ~~~js
 scheduler.config.map_settings = {

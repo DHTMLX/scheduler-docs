@@ -32,7 +32,7 @@ scheduler.plugins({
 <div id="scheduler_here" class="dhx_cal_container" ...>
     <div class="dhx_cal_navline">
        ...
-       <div class="dhx_cal_tab" name="grid_tab"></div>
+       <div class="dhx_cal_tab" name="grid_tab" style="right:300px;"></div>
     </div>
     ...    
 </div>
@@ -64,14 +64,14 @@ scheduler.createGridView({
 
 이 확장 기능을 사용하면 활성 날짜를 제한할 수 있어 사용자가 지정된 범위를 벗어날 수 없습니다.
 
-예를 들어, **2024년 1월 1일**부터 **2025년 1월 1일**까지로 활성 날짜를 제한하려면 다음과 같이 설정합니다:
+예를 들어, **2026년 1월 1일**부터 **2027년 1월 1일**까지로 활성 날짜를 제한하려면 다음과 같이 설정합니다:
 
 
 ~~~js
 scheduler.createGridView({
      name:"grid",
     ..
-    from:new Date(2025, 0, 1),
+    from:new Date(2026, 0, 1),
     to:new Date(2027, 0, 1)
 });
 
@@ -79,7 +79,7 @@ scheduler.createGridView({
 
 ## 네비게이션 활성화 {#activatingnavigation}
 
-그리드에서 ![navigation_buttons](/img/navigation_buttons.png) 버튼으로 네비게이션을 사용하려면 [paging](api/method/creategridview.md) 속성을 켜기만 하면 됩니다:
+그리드에서 ![navigation_buttons](/img/navigation_buttons.png) 버튼으로 네비게이션을 사용하려면 [paging](api/method/creategridview.md) 속성을 활성화하세요:
 
 
 ~~~js
@@ -146,7 +146,7 @@ scheduler.createGridView({
 
 ## 커스텀 정렬 함수 {#customsortingfunctions}
 
-직접 정렬 로직을 사용하려면, 함수를 정의하고 [sort](api/method/creategridview.md) 파라미터에 할당하세요.
+직접 정렬 로직을 사용하려면, 함수를 정의하고 [sort](api/method/creategridview.md) 매개변수에 할당하세요.
 
 이 함수는 인접한 값 쌍마다 호출되며, 1, -1, 0 중 하나를 반환해야 합니다:
 
@@ -197,7 +197,7 @@ scheduler.createGridView({
 ~~~
 
 
-템플릿 함수는 3개의 파라미터를 받습니다:
+템플릿 함수는 3개의 매개변수를 받습니다:
 
 - **start** - 이벤트의 시작 날짜
 - **end** - 이벤트의 종료 날짜
@@ -208,7 +208,7 @@ scheduler.createGridView({
 
 - ["일반 설정 안내"](guides/configuration.md)
 - ["그리드 뷰 템플릿"](views/grid-view-templates.md)
-- ["데이터 불러오기"](guides/loading-data.md)
-- ["이벤트 객체 작업"](guides/event-object-operations.md)
-- ["Blocking and Marking Dates"](guides/limits.md)
+- ["데이터 로딩"](guides/loading-data.md)
+- ["이벤트 객체 조작"](guides/event-object-operations.md)
+- ["날짜 차단 및 표시"](guides/limits.md)
 - ["스킨(Skins)"](guides/skins.md)

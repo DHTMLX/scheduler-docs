@@ -44,7 +44,7 @@ npm install @mui/material @mui/icons-material @emotion/react @emotion/styled
 
 Установите React Scheduler так, как описано в [руководстве по установке React Scheduler](integrations/react/installation.md).
 
-В этом руководстве мы используем пакет trial:
+В этом руководстве мы используем пробный пакет:
 
 ```bash
 npm install @dhtmlx/trial-react-scheduler
@@ -198,7 +198,7 @@ export const useSchedulerStore = create<SchedulerStoreState>((set, get) => {
     future: [],
     maxHistory: 50,
 
-    setCurrentDate: (date) => set({ currentDate: date })),
+    setCurrentDate: (date) => set({ currentDate: date }),
     setView: (view) => set({ view }),
 
     createEvent: (event) => {
@@ -263,7 +263,7 @@ export const useSchedulerStore = create<SchedulerStoreState>((set, get) => {
 Создайте `src/components/Toolbar.tsx`. Это небольшая панель MUI, которая позволяет:
 
 - переключать вид (day/week/month)
-- переходить к предыдущему/к сегодняшнему/к следующему шагу
+- переходить назад / к сегодняшней дате / вперёд
 - undo/redo
 
 ~~~tsx
@@ -338,7 +338,7 @@ export default React.memo(function Toolbar({
 - предоставляет колбэк `data.save`, который вызывает действия хранилища
 - возвращает созданные/обновленные сущности из `save`, чтобы Scheduler мог синхронизировать свою внутреннюю логику
 - связывает `undo/redo`
-- скрывает встроенный навбар и вместо него использует кастомную панель инструментов
+- скрывает встроенную панель навигации и вместо неё использует пользовательскую панель инструментов
 
 ~~~tsx
 import { useCallback, useMemo } from "react";
@@ -464,9 +464,9 @@ export default function DemoZustandScheduler() {
 }
 ~~~
 
-Обратите внимание: в отличие от Redux Toolkit, Zustand не требует обертку `Provider`. Хук `useSchedulerStore` читает напрямую из хранилища.
+Обратите внимание: в отличие от Redux Toolkit, Zustand не требует обёртки `Provider`. Хук `useSchedulerStore` читает напрямую из хранилища.
 
-## Отображение Scheduler во всём приложении
+## Отображение Scheduler в приложении
 
 Обновите `src/App.tsx`:
 
@@ -492,12 +492,12 @@ export default App;
 
 ## Что дальше
 
-- Пересмотрите концепции, лежащие в основе этого примера, в разделе [Основы привязки данных и управления состоянием](integrations/react/state/state-management-basics.md)
+- Пересмотрите концепции, лежащие в основе этого примера, в разделе [Привязка данных и управление состоянием. Базовый обзор в React Scheduler](integrations/react/state/state-management-basics.md)
 - Изучите конфигурацию и возможности шаблонизации Scheduler в [Обзор React Scheduler](integrations/react/overview.md)
 - Добавьте хранение данных (загрузка/сохранение событий через API) через действие Zustand и обновление хранилища
 - Исследуйте тот же паттерн с другими менеджерами состояний:
-  - [Использование React Scheduler с Redux Toolkit](integrations/react/state/redux-toolkit.md)
-  - [Использование React Scheduler с MobX](integrations/react/state/mobx.md)
-  - [Использование React Scheduler с XState](integrations/react/state/xstate.md)
+  - [React Scheduler — Руководство по Redux Toolkit](integrations/react/state/redux-toolkit.md)
+  - [React Scheduler — руководство по MobX](integrations/react/state/mobx.md)
+  - [React Scheduler - XState Руководство](integrations/react/state/xstate.md)
   - [Использование React Scheduler с Valtio](integrations/react/state/valtio.md)
-  - [Использование React Scheduler с Jotai](integrations/react/state/jotai.md)
+  - [React Scheduler - Руководство по Jotai](integrations/react/state/jotai.md)

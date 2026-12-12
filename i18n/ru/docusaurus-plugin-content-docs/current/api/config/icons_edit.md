@@ -17,12 +17,12 @@ description: "хранит коллекцию иконок, видимых в б
 ~~~jsx
 scheduler.config.icons_edit = ['icon_custom', 'icon_save', 'icon_cancel'];
 ...
-scheduler.init('scheduler_here',new Date(2013,05,11),"week");
+scheduler.init('scheduler_here',new Date(2027,05,11),"week");
 ~~~
 
 **Значение по умолчанию:** ['icon_save', 'icon_cancel']
 
-**Доступные представления:** [День](views/day.md), [Неделя](views/week.md), [Единицы](views/units.md)
+**Доступные представления:** [Day view](views/day.md), [Week view](views/week.md), [Units view](views/units.md)
 
 ### Details
 

@@ -8,7 +8,7 @@ description: "addMarkedTimespan() 메서드를 사용해 생성된 마킹 또는
 
 ### Description
 
-@short: AddMarkedTimespan() 메서드를 사용해 생성된 마킹 또는 차단을 제거합니다.
+@short: addMarkedTimespan() 메서드를 사용해 생성된 마킹 또는 차단을 제거합니다.
 
 @signature: deleteMarkedTimespan: (config?: any) =\> void
 
@@ -49,7 +49,7 @@ scheduler.deleteMarkedTimespan(spanID);
   
   
 ~~~js
-const spanID = scheduler.addMarkedTimespan({  
+var spanID = scheduler.addMarkedTimespan({  
     days:  [3,4,5], 
     zones: [100,400]          
 });

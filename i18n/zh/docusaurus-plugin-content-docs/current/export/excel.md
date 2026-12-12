@@ -14,15 +14,15 @@ sidebar_label: "导出为 Excel 和 iCal"
 
 ## 导出为 Excel
 
-要将调度器数据导出为 Excel 文件，请按照以下步骤操作:
+要将调度器数据导出为 Excel 文件，请按照以下步骤操作：
 
-1. 在页面中添加 `https://export.dhtmlx.com/scheduler/api.js` 脚本以启用在线导出服务:
+1. 在页面中添加 `https://export.dhtmlx.com/scheduler/api.js` 脚本以启用在线导出服务：
 ~~~html
 <script src="codebase/dhtmlxscheduler.js"></script>
 <script src="https://export.dhtmlx.com/scheduler/api.js"></script>  /*!*/
 <link rel="stylesheet" href="codebase/dhtmlxscheduler.css" type="text/css">
 ~~~
-2. 使用 exportToExcel 方法导出调度器数据:
+2. 使用 exportToExcel 方法导出调度器数据：
 ~~~html
 <input value="Export to Excel" type="button" onclick="scheduler.exportToExcel()">/*!*/
 
@@ -35,7 +35,7 @@ sidebar_label: "导出为 Excel 和 iCal"
 
 #### 导出方法的参数
 
-**exportToExcel()** 方法可以接受一个可选对象，包含以下属性:
+**exportToExcel()** 方法可以接受一个可选对象，包含以下属性：
 
 <table class="webixdoc_links">
   <tbody>
@@ -62,8 +62,10 @@ sidebar_label: "导出为 Excel 和 iCal"
   </tbody>
 </table>
 
+使用可选属性调用导出方法：
 
-~~~js title="调用导出方法并传入可选属性"
+
+~~~js
 scheduler.exportToExcel({
     name:"My document.xls", 
     columns:[
@@ -78,7 +80,7 @@ scheduler.exportToExcel({
 
 #### 设置日期格式
 
-如需控制导出的 Excel 文件中日期的显示方式，可以这样设置 **xml_format** 模板:
+如需控制导出的 Excel 文件中日期的显示方式，可以这样设置 **xml_format** 模板：
 
 ~~~js
 scheduler.templates.xml_format = scheduler.date.date_to_str("%Y-%m-%d %H:%i");
@@ -90,9 +92,9 @@ scheduler.templates.xml_format = scheduler.date.date_to_str("%Y-%m-%d %H:%i");
 
 ## 导出为 iCal
 
-要将调度器数据导出为 iCal 字符串，请按照以下步骤操作:
+要将调度器数据导出为 iCal 字符串，请按照以下步骤操作：
 
-- 引入 `https://export.dhtmlx.com/scheduler/api.js` 脚本以启用在线导出服务:
+- 引入 `https://export.dhtmlx.com/scheduler/api.js` 脚本以启用在线导出服务：
 
 ~~~html
 <script src="codebase/dhtmlxscheduler.js"></script>
@@ -100,7 +102,7 @@ scheduler.templates.xml_format = scheduler.date.date_to_str("%Y-%m-%d %H:%i");
 <link rel="stylesheet" href="codebase/dhtmlxscheduler.css" type="text/css">
 ~~~
 
-- 使用 <b>exportToICal</b> 方法导出调度器数据:
+- 使用 <b>exportToICal</b> 方法导出调度器数据：
 
 ~~~html
 <input value="Export to iCal" type="button" onclick="scheduler.exportToICal()">/*!*/
@@ -114,7 +116,7 @@ scheduler.templates.xml_format = scheduler.date.date_to_str("%Y-%m-%d %H:%i");
 
 #### 导出方法的参数
 
-**exportToICal()** 方法可以接受一个可选对象，包含如下属性:
+**exportToICal()** 方法可以接受一个可选对象，包含如下属性：
 
 <table class="webixdoc_links">
   <tbody>
@@ -125,8 +127,10 @@ scheduler.templates.xml_format = scheduler.date.date_to_str("%Y-%m-%d %H:%i");
   </tbody>
 </table>
 
+使用 server 属性调用导出方法：
 
-~~~js title="调用导出方法并传入可选属性"
+
+~~~js
 scheduler.exportToICal({
     server:"https://myapp.com/myexport/scheduler"
 });

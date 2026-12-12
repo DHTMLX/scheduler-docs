@@ -5,15 +5,13 @@ sidebar_label: "툴팁 (v6.0)"
 
 # 툴팁 (v6.0)
 
-*The article refers to dhtmlxScheduler 6.0 or earlier versions. If you use dhtmlxScheduler 7.0+, see details [here](guides/tooltips.md).*
-
 이 문서는 dhtmlxScheduler 6.0 또는 그 이전 버전을 다룹니다. dhtmlxScheduler 7.0+를 사용 중인 경우 자세한 내용은 [여기](guides/tooltips.md)를 참조하시기 바랍니다.
 
 이벤트에 대한 툴팁을 표시하려면 페이지에서 한 번만 **Tooltip** 확장을 활성화해야 합니다.
 
 ~~~js
 scheduler.plugins({
-    tooltip: true;
+    tooltip: true
 });
 ~~~
 

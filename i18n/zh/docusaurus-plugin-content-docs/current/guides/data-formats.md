@@ -51,19 +51,19 @@ sidebar_label: "数据格式示例"
 [
     { 
         "id":"1", 
-        "text":"会议", 
+        "text":"Meeting", 
         "start_date":"2027-04-11 14:00",
         "end_date":"2027-04-11 17:00"
     },
     {
         "id":"2", 
-        "text":"研讨会", 
+        "text":"Conference", 
         "start_date":"2027-04-15 12:00",
         "end_date":"2027-04-18 19:00"
     },
     {
         "id":"3", 
-        "text":"面试", 
+        "text":"Interview", 
         "start_date":"2027-04-24 09:00", 
         "end_date":"2027-04-24 10:00"
     }
@@ -72,8 +72,8 @@ sidebar_label: "数据格式示例"
 
 ## 带集合的 JSON {#json-with-collections}
 
-当你需要包含额外的数据集合时，这种格式非常有用。
-例如，在从服务器加载时间线和单元部分时可以使用，如[从服务器加载 Timeline 和 Units 部分](guides/loading-data.md#collections)所述:
+当您需要包含额外的数据集合时，这种格式非常有用。
+例如，在从服务器加载Timeline 和 Units 分区时可以使用，如[从服务器加载 Timeline 和 Units 部分](guides/loading-data.md#collections)所述:
 
 ~~~js
 { 
@@ -122,17 +122,17 @@ sidebar_label: "数据格式示例"
 ~~~xml
 <data>
     <event id="1">
-        <text><![CDATA[会议]]></text>
+        <text><![CDATA[Meeting]]></text>
         <start_date>04/11/2027 14:00</start_date>
         <end_date>04/11/2027 17:00</end_date>
     </event>
     <event id="2">
-        <text><![CDATA[研讨会]]></text>
+        <text><![CDATA[Conference]]></text>
         <start_date>04/15/2027 12:00</start_date>
         <end_date>04/18/2027 19:00</end_date>
     </event>
     <event id="3">
-        <text><![CDATA[面试]]></text>
+        <text><![CDATA[Interview]]></text>
         <start_date>04/24/2027 09:00</start_date>
         <end_date>04/24/2027 10:00</end_date>
     </event>
@@ -149,26 +149,26 @@ DESCRIPTION:
 BEGIN:VEVENT
 DTSTART:20270411T140000
 DTEND:20270411T170000
-SUMMARY:会议
+SUMMARY:Meeting
 END:VEVENT
 BEGIN:VEVENT
 DTSTART:20270415
 DTEND:20270418
-SUMMARY:研讨会
+SUMMARY:Conference
 END:VEVENT
 BEGIN:VEVENT
 DTSTART:20270424T090000
 DTEND:20270424T100000
-SUMMARY:面试
+SUMMARY:Interview
 END:VEVENT
 END:VCALENDAR 
 ~~~
 
 ## 带自定义属性的数据
 
-讓我們考慮一個例子，假設初始資料集（如[上方](guides/data-formats.md)所示）具有 2 個自訂屬性：
+我们来看一个示例，假设初始数据集（如[上方](guides/data-formats.md)所示）包含 2 个自定义属性：
 
-- **room** - 事件将发生在的房间号。
+- **room** - 事件举行所在的房间号。
 - **holder**  - 负责该事件的人员姓名。
 
 
@@ -177,7 +177,7 @@ END:VCALENDAR
 [
     {
         "id":"1", 
-        "text":"会议", 
+        "text":"Meeting", 
         "start_date":"2027-04-11 14:00",
         "end_date":"2027-04-11 17:00"
         "room":327,
@@ -188,7 +188,7 @@ END:VCALENDAR
 
 请注意，数据源返回的所有属性都会添加到事件对象中，并可通过[客户端 API](guides/event-object-operations.md)访问。
 
-例如:
+例如：
 
 ~~~js
 scheduler.templates.event_text = function(start, end, event){
@@ -201,7 +201,7 @@ scheduler.templates.event_text = function(start, end, event){
 ~~~xml
 <data>
     <event id="1">
-        <text><![CDATA[会议]]></text>
+        <text><![CDATA[Meeting]]></text>
         <start_date>04/11/2027 14:00</start_date>
         <end_date>04/11/2027 17:00</end_date>
         <room>327</room>
@@ -212,7 +212,7 @@ scheduler.templates.event_text = function(start, end, event){
 
 #### iCal
 
-请注意，在客户端，属性名（除了 DTSTART、DTEND 和 SUMMARY 之外）会从大写转换为小写:ROOM 会变为 room，HOLDER 会变为 holder。
+请注意，在客户端，属性名（除了 DTSTART、DTEND 和 SUMMARY 之外）会从大写转换为小写：ROOM 会变为 room，HOLDER 会变为 holder。
 
 ~~~html
 BEGIN:VCALENDAR
@@ -222,7 +222,7 @@ DESCRIPTION:
 BEGIN:VEVENT
 DTSTART:20270411T140000
 DTEND:20270411T170000
-SUMMARY:会议
+SUMMARY:Meeting
 ROOM:327
 HOLDER:James
 END:VEVENT

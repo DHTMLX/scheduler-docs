@@ -251,7 +251,7 @@ $app->group('/events', function () {
 此时 scheduler 已能从后端读取数据，接下来需要把更改保存到数据库。
 
 客户端以 REST 模式工作，对事件操作分别发送 POST、PUT 和 DELETE 请求。
-[参考 scheduler 使用的请求格式和路由](guides/server-integration.md#request-and-response-details)。
+[参考 scheduler 使用的请求格式和路由](guides/server-integration.md#request-parameters)。
 
 定义控制器处理这些操作，配置路由，并在客户端启用保存功能。
 

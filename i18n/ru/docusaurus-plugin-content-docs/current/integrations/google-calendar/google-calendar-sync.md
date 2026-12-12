@@ -1,6 +1,6 @@
 ---
 title: "Двусторонняя синхронизация с Google Calendar (Node.js)"
-sidebar_label: "Cинхронизация с Google Calendar"
+sidebar_label: "Синхронизация с Google Calendar"
 description: "Реализуйте интеграцию Node.js + Express, которая синхронизирует события DHTMLX Scheduler с Google Calendar с использованием OAuth 2.0 и Google Calendar API v3."
 ---
 
@@ -50,7 +50,7 @@ description: "Реализуйте интеграцию Node.js + Express, ко�
 - Клонировать репозиторий:
 
 ~~~bash title="Terminal"
-git clone https://github.com/dhtmlx/scheduler-google-calendar-demo.git
+git clone https://github.com/DHTMLX/scheduler-google-calendar-demo.git
 cd scheduler-google-calendar-demo
 ~~~
 
@@ -64,7 +64,7 @@ npm config set @dhx:registry https://npm.dhtmlx.com
 
 На этом шаге вы создадите учётные данные OAuth, которые бэкенд будет использовать для доступа к Google Calendar от имени пользователя.
 
-> Руководство использует OAuth в режиме тестирования (рекомендуется для разработки). В этом режиме авторизовать приложение могут только пользователи, перечисленные как тестовые.
+> Руководство использует OAuth в режиме **Testing** (рекомендуется для разработки). В этом режиме авторизовать приложение могут только пользователи, перечисленные как **Test users**.
 
 #### 2.1 Создать или выбрать проект Google Cloud
 
@@ -83,8 +83,8 @@ npm config set @dhx:registry https://npm.dhtmlx.com
 2. Выбрать **External** (типично для потребительских учётных записей Google), затем нажать **Create**.
 3. Заполнить обязательные поля:
    - **App name**
-   - **User support email**
-   - **Developer contact email**
+   - **Email для поддержки пользователей**
+   - **Контактный email разработчика**
 4. Установить **Publishing status** в **Testing**.
 5. Добавить **Test users**:
    - Добавить учётные записи Google, которыми вы будете входить при разработке/тестировании.
@@ -93,7 +93,7 @@ npm config set @dhx:registry https://npm.dhtmlx.com
 Если пропустить тестовых пользователей в режиме **Testing**, Google заблокирует авторизацию для учётных записей, не включённых явно в список.
 :::
 
-#### 2.4 Создать OAuth-клиентские креденциалы
+#### 2.4 Создать учётные данные OAuth-клиента
 
 1. Перейти в **APIs & Services → Credentials**.
 2. Нажать **Create credentials → OAuth client ID**.
@@ -124,13 +124,13 @@ http://localhost:3000/auth/google/callback
 
 ### 3) Настройка переменных окружения
 
-На этом этапе вы предоставите креденциалы OAuth и настройки сессий бэкенду.
+На этом этапе вы предоставите учётные данные OAuth и настройки сессий бэкенду.
 
 Скопируйте `.env.example` в `.env`, затем заполните значения:
 
 ~~~ini title=".env"
-GOOGLE_CLIENT_ID=<Client ID из предыдущих шагов>
-GOOGLE_CLIENT_SECRET=<Client Secret из предыдущих шагов>
+GOOGLE_CLIENT_ID=<Client ID from the previous steps>
+GOOGLE_CLIENT_SECRET=<Client Secret from the previous steps>
 GOOGLE_REDIRECT_URI=http://localhost:3000/auth/google/callback
 SESSION_SECRET=some-long-random-string
 PORT=3000
@@ -155,7 +155,7 @@ http://localhost:3000
 
 ## Реализация
 
-Оставшаяся часть руководства объясняет, как именно собирается интеграция. Если вы адаптируете это к уже существующему приложению, считайте каждый раздел ниже как этап реализации.
+Оставшаяся часть руководства объясняет, как именно собирается интеграция. Если вы адаптируете это к уже существующему приложению, считайте каждый раздел ниже этапом реализации.
 
 ## Шаг 1 - Разделение обязанностей (backend vs client)
 
@@ -185,7 +185,7 @@ scheduler-google-calendar-demo/
   .env.example
 ~~~
 
-- **server/**: OAuth, хранение токенов в сессии, вызовы Google Calendar API и REST‑концевые точки для Scheduler
+- **server/**: OAuth, хранение токенов в сессии, вызовы Google Calendar API и REST‑эндпоинты для Scheduler
 - **client/**: инициализация Scheduler + загрузка, и [DataProcessor](guides/server-integration.md) для перенаправления CRUD‑действий на сервер
 
 ## Шаг 2 - Реализация Google OAuth (Express session + Passport)
@@ -226,7 +226,7 @@ app.get("/", (req, res) => {
 });
 ~~~
 
-Inline‑middleware на `/events` гарантирует, что неавторизованные запросы получают ответ `401`, вместо того чтобы падать сервер при попытке привести `req` к `AuthenticatedRequest`.
+Inline‑middleware на `/events` гарантирует, что неавторизованные запросы получают ответ `401`, а сервер не падает при попытке обработчиков маршрутов привести `req` к `AuthenticatedRequest`.
 
 ### 2.2 Настройка стратегии Google
 
@@ -291,7 +291,7 @@ router.get("/google/logout", (req, res, next) => {
 });
 ~~~
 
-На этом этапе вы должны суметь открыть `/auth/google`, пройти консент‑экран Google и вернуться к `/` с авторизованной сессией.
+На этом этапе вы должны суметь открыть `/auth/google`, пройти экран согласия Google и вернуться к `/` с авторизованной сессией.
 
 ### Создать сервис Google Calendar
 
@@ -377,7 +377,7 @@ export async function deleteEvent(
 }
 ~~~
 
-## Шаг 3 - Экспорт REST API для CRUD Scheduler
+## Шаг 3 - Предоставление REST API для CRUD Scheduler
 
 На этом шаге вы реализуете контракт API, который использует Scheduler:
 
@@ -392,7 +392,7 @@ export async function deleteEvent(
 
 
 - `data` с событиями в формате Scheduler
-- `collections.calendars` с списком календарей, который будет [доступен на клиенте](guides/loading-data.md#collections)
+- `collections.calendars` со списком календарей, который будет [доступен на клиенте](guides/loading-data.md#collections)
 
 Ниже приведён рабочий обработчик:
 
@@ -442,7 +442,7 @@ router.get("/", async (req, res, next) => {
 });
 ~~~
 
-Связанные документы: [Loading data](guides/loading-data.md#collections).
+Связанные документы: [Загрузка данных](guides/loading-data.md#collections).
 
 ### 3.2 Перенаправление CRUD‑операций в Google Calendar
 
@@ -539,7 +539,7 @@ router.delete("/:eventId", async (req, res, next) => {
 - Scheduler ожидает `end_date` для повторяющихся серий.
 - Google может использовать `UNTIL=` в RRULE, или вовсе не указывать UNTIL (бесконечная серия).
 
-Связанные документы: [Recurring events](guides/recurring-events.md).
+Связанные документы: [Повторяющиеся события](guides/recurring-events.md).
 
 ### Google → Scheduler
 
@@ -599,9 +599,9 @@ export function toDhxEvent(gEvent: calendar_v3.Schema$Event, calendar: MappedCal
 }
 ~~~
 
-### helper calculateEndDate()
+### Хелпер `calculateEndDate()`
 
-Извлекает дату UNTIL из правила повторения Google или возвращает дату далеко в будущем для бесконечных серий. Scheduler ожидает end_date у повторяющихся событий, поэтому этот хелпер возвращает её:
+Извлекает дату `UNTIL` из правила повторения Google или возвращает дату далеко в будущем для бесконечных серий. Scheduler ожидает `end_date` у повторяющихся событий, поэтому этот хелпер возвращает её:
 
 ~~~ts title="server/mappers/eventMapper.ts"
 // convert UNTIL=20260129T205959Z -> '2026-01-29T20:59:59Z' если существует
@@ -692,7 +692,7 @@ export function toGoogleEventPayload(dhx: DhxEvent): calendar_v3.Schema$Event {
 
 ## Шаг 5 - Подключение Scheduler к бэкенду (загрузка + CRUD)
 
-На этом шаге вы инициализируете Scheduler, загрузите данные через `GET /events` и отправляете операции CRUD на бэкенд через DataProcessor.
+На этом шаге вы инициализируете Scheduler, загрузите данные через `GET /events` и настроите отправку операций CRUD на бэкенд через DataProcessor.
 
 ### 5.1 Отображение другого UI для "авторизован/не авторизован"
 
@@ -708,7 +708,7 @@ export function toGoogleEventPayload(dhx: DhxEvent): calendar_v3.Schema$Event {
 
 Обновите `client/main.ts`, чтобы инициализировать Scheduler и загрузить данные после авторизации пользователя.
 
-Только релевантная часть:
+Показана только релевантная часть:
 
 ~~~ts title="client/main.ts"
 scheduler.plugins({ recurring: true });
@@ -773,17 +773,17 @@ async function fetchEvent(action, data, id) {
 ## Устранение неполадок
 
 ### "Error 400: redirect_uri_mismatch"
-- Причина: перенаправляющий URI в учетных данных Google Cloud не совпадает с данным URL‑адресом вашего приложения.
-- Исправление: убедитесь, что Authorized redirect URI EXACTLY такой же:
+- Причина: URI перенаправления в учётных данных Google Cloud не совпадает с URL обратного вызова вашего приложения.
+- Исправление: убедитесь, что Authorized redirect URI в точности такой:
   - `http://localhost:3000/auth/google/callback`
 
-### "Access blocked: app has not completed the Google verification process"
+### "Доступ заблокирован: приложение не прошло проверку Google"
 - Причина: экран согласия не в режиме Testing или вы не добавлены в список тестовых пользователей.
 - Исправление: установите Publishing status в **Testing** и добавьте вашу учётную запись в **Test users**.
 
-### "No refresh token returned"
+### "Не возвращён refresh token"
 - Причина: Google может вернуть refresh token только при первом согласии пользователя для данного client ID.
-- Исправление: убедитесь, что ваш запрос аутентификации включает `accessType: "offline"` и `prompt: "consent"`. Если вы уже авторизованы ранее, отзовите доступ в настройках разрешений Google Account и повторно авторизуйтесь.
+- Исправление: убедитесь, что ваш запрос аутентификации включает `accessType: "offline"` и `prompt: "consent"`. Если вы уже авторизовались ранее, отзовите доступ в настройках разрешений Google Account и повторно авторизуйтесь.
 
 ## Резюме
 
@@ -792,7 +792,7 @@ async function fetchEvent(action, data, id) {
 - Бэкенд аутентифицирует пользователей через Google OAuth 2.0 и хранит токены в сессии
 - Scheduler загружает календари и события через `GET /events`
 - CRUD‑операции Scheduler пересылаются в Google Calendar через `POST/PUT/DELETE /events`
-- Сопоставитель конвертируетTimed/целодневные и повторяющиеся события между Google Calendar и Scheduler
+- Сопоставитель преобразует события с указанием времени, целодневные и повторяющиеся события между Google Calendar и Scheduler
 
 ## Ссылка на демонстрационный репозиторий
 

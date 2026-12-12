@@ -11,7 +11,7 @@ sidebar_label: "Тултипы (v6.0)"
 
 ~~~js
 scheduler.plugins({
-    tooltip: true;
+    tooltip: true
 });
 ~~~
 
@@ -25,7 +25,7 @@ scheduler.plugins({
 
 ## Методы
 
-- **hide()** - скрывает тулtip
+- **hide()** - скрывает тултип
 - **show(event,text)** - отображает тултип в месте события браузера с заданным содержимым. Метод принимает два параметра:
     - *event* - браузерное событие
     - *text* - содержимое тултипа, будет добавлено в innerHTML элемента тултипа
@@ -54,7 +54,7 @@ scheduler.config.delta_y = -20;
 ## Шаблоны
 
 - [tooltip_text](api/template/tooltip_text.md) - задаёт текст тултипов  
-- [tooltip_date_format](api/template/tooltip_date_format.md) - задаёт формат начальной и конечной даты, отображаемой во тултипе
+- [tooltip_date_format](api/template/tooltip_date_format.md) - задаёт формат начальной и конечной даты, отображаемой в тултипе
 
 ~~~js
 const format = scheduler.date.date_to_str("%Y-%m-%d %H:%i"); 

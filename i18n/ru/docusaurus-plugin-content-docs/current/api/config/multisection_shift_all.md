@@ -1,7 +1,7 @@
 ---
 sidebar_label: multisection_shift_all
 title: "multisection_shift_all конфигурация"
-description: "Указывает, следует ли при перетаскивании событий, назначенных нескольким секциям Timeline или Units view, все экземпляры должны перетаскиваться одновременно ('true') или только выбранный ('false')"
+description: "Определяет, должны ли при перетаскивании событий, назначенных нескольким секциям Timeline или Units view, перетаскиваться все экземпляры одновременно ('true') или только выбранный ('false')"
 ---
 
 # multisection_shift_all
@@ -19,12 +19,12 @@ description: "Указывает, следует ли при перетаски�
 ~~~jsx
 scheduler.config.multisection_shift_all = false;
 
-scheduler.init('scheduler_here', new Date(2012, 5, 30), "timeline");
+scheduler.init('scheduler_here', new Date(2027, 5, 30), "timeline");
 ~~~
 
 **Значение по умолчанию:** true
 
-**Доступные представления:** [Timeline view](views/timeline.md), [Units view](views/units.md)
+**Доступные представления:** [Вид 'Timeline'](views/timeline.md), [Units View](views/units.md)
 
 ### Related samples
 - [События в нескольких секциях в Timeline и Units view](https://docs.dhtmlx.com/scheduler/samples/12_multisection_events/01_multisection_events.html)

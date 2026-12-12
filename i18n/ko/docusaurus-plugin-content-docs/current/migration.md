@@ -1,9 +1,9 @@
 ---
-title: "Migration From Older Versions"
-sidebar_label: "Migration From Older Versions"
+title: "이전 버전에서의 마이그레이션"
+sidebar_label: "이전 버전에서의 마이그레이션"
 ---
 
-# Migration From Older Versions 
+# 이전 버전에서의 마이그레이션 
 
 ## 7.1 -> 7.2
 
@@ -51,7 +51,7 @@ v7.1 업데이트에는 여러 주요 변경 사항이 포함되어 있습니다
 
 ### 반복 이벤트를 위한 새로운 엔진 {#new-engine-for-recurring-events}
 
-`recurring` 플러그인이 활성화되면 [Recurring events](guides/recurring-events.md)를 위한 새로운 엔진이 사용됩니다:
+`recurring` 플러그인이 활성화되면 [반복 이벤트](guides/recurring-events.md)를 위한 새로운 엔진이 사용됩니다:
 
 ~~~js
 scheduler.plugin({
@@ -59,7 +59,7 @@ scheduler.plugin({
 });
 ~~~
 
-이 새로운 플러그인은 반복 이벤트를 정의하는 데 다른 속성 집합을 사용하므로, 현재로서는 간단한 마이그레이션 경로가 없습니다. 마이그레이션 준비가 될 때까지 [이전 반복 이벤트 엔진](guides/recurring-events-legacy.md)을 legacy 플러그인으로 계속 사용할 수 있습니다:
+이 새로운 플러그인은 반복 이벤트를 정의하는 데 다른 속성 집합을 사용하므로, 현재로서는 간단한 마이그레이션 경로가 없습니다. 마이그레이션 준비가 될 때까지 [이전 반복 이벤트 엔진](guides/recurring-events-legacy.md)을 아래 설정으로 계속 사용할 수 있습니다:
 
 ~~~js
 scheduler.plugin({
@@ -178,7 +178,7 @@ v7.0부터는 다음과 같이 동일한 효과를 얻을 수 있습니다:
 </style>
 ~~~
 
-사용 가능한 변수 목록은 ["스킨 커스터마이제이션"](guides/custom-skins.md) 페이지에서 확인할 수 있습니다.
+사용 가능한 변수 목록은 ["스킨 커스터마이징"](guides/custom-skins.md) 페이지에서 확인할 수 있습니다.
 
 :::note
 마이그레이션 후 원하는 스타일을 유지하려면 스타일을 업데이트해야 합니다.
@@ -206,7 +206,7 @@ scheduler.setSkin("material");
 
 **terrace** 이외의 스킨에서 전환할 경우 다음 단계를 따르세요:
 
-1) 기존 스킨 CSS 파일을 새 통합 CSS 파일로 교체:
+1) 기존 스킨 CSS 파일을 `dhtmlxscheduler.css` 파일로 교체:
 
 ~~~html
 <!-- 기존 -->
@@ -263,7 +263,7 @@ Material 스킨을 사용할 경우, 폰트를 수동으로 임포트해야 합�
 
 ### 일/주간 뷰 컬럼에 패딩 추가
 
-일, 주, 유닛 뷰에는 컬럼 양쪽에 작은 패딩이 추가되었습니다. 이 공간에서 사용자가 더블 클릭으로 새 이벤트를 생성할 수 있습니다.
+Day, Week, Units 뷰에는 컬럼 양쪽에 작은 패딩이 추가되었습니다. 이 공간에서 사용자가 더블 클릭으로 새 이벤트를 생성할 수 있습니다.
 
 이 패딩을 제거하려면 [day_column_padding](api/config/day_column_padding.md)를 0으로 설정하세요:
 
@@ -354,7 +354,7 @@ dp.setTransactionMode("REST", false);
 
 다음과 같이 변경:
 
-~~~js
+~~~
 // 변경된 방식
 var dp = new scheduler.DataProcessor("/scheduler/backend/events");
 dp.init(scheduler);
@@ -363,7 +363,7 @@ dp.setTransactionMode("REST", false);
 
 권장 방식은 **scheduler.createDataProcessor**를 사용하는 것입니다:
 
-~~~js
+~~~
 // 권장 방식
 var dp = scheduler.createDataProcessor({
     url: "/scheduler/backend/events",
@@ -489,7 +489,7 @@ scheduler.config.date_format = "%m/%d/%Y %H:%i";
 
 v5.2부터 Scheduler는 파싱 시 날짜 형식을 자동 감지하려고 시도합니다. 이로 인해 **scheduler.date.str_to_date**, **scheduler.templates.format_date**, **scheduler.templates.parse_date**의 동작이 달라질 수 있습니다.
 
-정확히 지정한 형식으로만 파싱하려면 다음을 활성화하세요:
+사용자가 정의한 형식으로 날짜를 가져와 이전 동작을 복원하려면 [parse_exact_format](api/config/parse_exact_format.md) 구성 옵션을 사용하세요:
 
 ~~~js
 scheduler.config.parse_exact_format = true;
@@ -568,7 +568,7 @@ POST /api
 
 ## 4.x -> 4.3
 
-v4.3부터 [Week Agenda View](views/weekagenda.md), [Grid View](views/grid.md), [Timeline View](views/timeline.md), [Units View](views/units.md), [Multisection Events](api/config/multisection.md) 확장 기능은 GNU GPL v2로 배포되는 Standard Edition에 포함되지 않습니다.
+v4.3부터 [Week Agenda View](views/weekagenda.md), [Grid View](views/grid.md), [타임라인 뷰](views/timeline.md), [Units View](views/units.md), [multisection config](api/config/multisection.md) 확장 기능은 GNU GPL v2로 배포되는 Standard Edition에 포함되지 않습니다.
 
 계속 사용하려면 4.2 이하 버전을 사용하거나, Commercial 또는 Enterprise 라이선스를 취득해야 합니다.
 
@@ -643,7 +643,7 @@ sources/locale_recurring_se.js => sources/locale_recurring_sv.js
 
 - 완전히 이전 버전과 호환됩니다.
 
-- 'createUnitsView' 명령이 다른 파라미터 집합을 허용하지만, 기존 문법도 계속 지원됩니다.
+- 'createUnitsView' 명령이 다른 매개변수 집합을 허용하지만, 기존 문법도 계속 지원됩니다.
 
 ## 2.0 -> 2.1
 

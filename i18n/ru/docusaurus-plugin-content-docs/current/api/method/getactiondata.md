@@ -23,7 +23,7 @@ description: "возвращает дату и секцию, находящие�
 
 ~~~jsx
 scheduler.attachEvent("onMouseMove", function(id, e){
-   var action_data = scheduler.getActionData(e);
+   const action_data = scheduler.getActionData(e);
    // -> {date:Tue Jun 30 2027 09:10:00, section:2}
    ...
 })
@@ -38,5 +38,5 @@ scheduler.attachEvent("onMouseMove", function(id, e){
 :::note
 
 Доступно с версии 3.5
-
+ 
 :::

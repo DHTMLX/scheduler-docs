@@ -46,13 +46,13 @@ npm run dev
 
 Теперь ваше приложение на React должно работать на **http://localhost:5173**.
 
-![Scheduler React app running](/img/scheduler_react_app_run.png)
+![Приложение Scheduler React запущено](/img/scheduler_react_app_run.png)
 
 ## Создание Scheduler
 
 Теперь нужно получить код DHTMLX Scheduler. Сначала остановим приложение, нажав **Ctrl+C** в командной строке. Затем можно приступить к установке пакета Scheduler.
 
-### Шаг 1. Установка пакета
+## Шаг 1. Установка пакета
 
 ПРО-версии библиотеки доступны для установки через **npm/yarn** из нашего приватного репозитория, пожалуйста, следуйте  
 [данной инструкции](guides/installation.md#npm---evaluation-and-pro-versions) чтобы получить доступ к нему.
@@ -118,7 +118,7 @@ import { Scheduler } from 'dhtmlx-scheduler';
 import 'dhtmlx-scheduler/codebase/dhtmlxscheduler.css';
 ~~~
 
-- если вы выбрали установить пробную версию, пути импорта должны быть как в примере:
+- если вы решили установить пробную версию, пути импорта должны быть как в примере:
 
 ~~~js title="Scheduler.jsx"
 import { Scheduler } from '@dhx/trial-scheduler';
@@ -184,7 +184,7 @@ export default App;
 
 После этого, при запуске приложения, вы увидите пустой Scheduler на странице:
 
-![Scheduler React init](/img/scheduler_init.png)
+![Инициализация Scheduler React](/img/scheduler_init.png)
 
 ## Шаг 4. Предоставление данных
 
@@ -228,7 +228,7 @@ function App() {
 export default App;
 ~~~
 
-И используйте props в методе **scheduler.parse()** внутри Scheduler-компонтента:
+И используйте props в методе **scheduler.parse()** внутри Scheduler-компонента:
 
 ~~~js title="Scheduler.jsx"
 import { useEffect, useRef } from "react";
@@ -266,7 +266,7 @@ export default function SchedulerView({events}) {
 
 Теперь, если вы снова откроете страницу приложения, вы увидите Scheduler с событиями:
 
-![Scheduler React events](/img/scheduler_events.png)
+![События Scheduler React](/img/scheduler_events.png)
 
 ## Шаг 5. Сохранение данных
 
@@ -281,12 +281,12 @@ scheduler.createDataProcessor(function(entity, action, data, id) {​
 });
 ~~~
 
-Если ваш сервис изменяет id события после создания новой записи (что обычно так и происходит), убедитесь, что ваш Promise возвращает объект вида **(id: databaseId)** или **(tid: databaseId)** в качестве результата, чтобы Scheduler мог применить новый идентификатор базы данных к запиcи. Узнать [более подробную информацию о серверной стороне](guides/server-integration.md).
+Если ваш сервис изменяет id события после создания новой записи (что обычно так и происходит), убедитесь, что ваш Promise возвращает объект вида **(id: databaseId)** или **(tid: databaseId)** в качестве результата, чтобы Scheduler мог применить новый идентификатор базы данных к записи. Узнать [более подробную информацию о серверной стороне](guides/server-integration.md).
 
-Итак, React Scheduler готов, добро пожаловать посмотреть полную демонстрацию на GitHub: [DHTMLX Scheduler with React Demo](https://github.com/DHTMLX/react-scheduler-demo).
+Итак, React Scheduler готов, добро пожаловать [посмотреть полную демонстрацию на GitHub](https://github.com/DHTMLX/react-scheduler-demo).
 
 ## XSS, CSRF и SQL-инъекции
 
 Обратите внимание, что Scheduler не предоставляет средств для предотвращения угроз в приложении, таких как инъекции SQL или атаки XSS и CSRF. Важно, чтобы ответственность за безопасность приложения лежала на разработчиках, реализующих backend.
 
-Ознакомьтесь со статьёй [Application Security](guides/app-security.md), чтобы узнать наиболее уязвимые точки компонента и меры по улучшению безопасности вашего приложения.
+Ознакомьтесь со статьёй [Безопасность приложения](guides/app-security.md), чтобы узнать наиболее уязвимые точки компонента и меры по улучшению безопасности вашего приложения.

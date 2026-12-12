@@ -10,7 +10,7 @@ sidebar_label: "Полностью настраиваемый Lightbox"
 ~~~js
 scheduler.showLightbox = (id) => {
     // id - id события
-    ... код для отображения любой пользовательской формы ...
+    ... code to show any custom form ...
 };
 ~~~
 
@@ -27,14 +27,14 @@ const customForm = document.getElementById("custom_form");
 scheduler.showLightbox = (id) => {
     const event = scheduler.getEvent(id);
     scheduler.startLightbox(id, customForm);
-    ...'здесь необходимо установить значения в форме'...
+    ...'here you need to set values in the form'...
     // document.getElementById("some_input").value = event.text;
 };
 
 // должна быть связана с кнопкой 'save'
 const saveForm = () => {
     const event = scheduler.getEvent(scheduler.getState().lightbox_id);
-    ...'здесь необходимо получить значения из формы'...
+    ...'here you need to retrieve values from the form'...
     // event.text = document.getElementById("some_input").value;
     scheduler.endLightbox(true, customForm);
 };

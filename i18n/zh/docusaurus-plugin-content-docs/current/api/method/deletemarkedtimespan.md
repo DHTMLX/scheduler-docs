@@ -41,7 +41,7 @@ scheduler.deleteMarkedTimespan(spanID);
  此方法需要启用 [limit](guides/extensions-list.md#limit) 插件。 
 :::
 
-该方法支持三种调用方式:
+该方法支持三种调用方式：
 
 1. **deleteMarkedTimespan()** - 无参数，移除所有标记/阻塞。
 2. **deleteMarkedTimespan(id)** - 移除指定 id 的时间段。
@@ -49,7 +49,7 @@ scheduler.deleteMarkedTimespan(spanID);
   
   
 ~~~js
-const spanID = scheduler.addMarkedTimespan({  
+var spanID = scheduler.addMarkedTimespan({  
     days:  [3,4,5], 
     zones: [100,400]          
 });

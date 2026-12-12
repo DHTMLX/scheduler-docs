@@ -1,7 +1,7 @@
 --- 
 title: React Scheduler – Zustand Tutorial
 sidebar_label: Zustand
-description: Lernen Sie, wie Sie den DHTMLX React Scheduler mit Zustand integrieren, einschließlich Event-CRUD, View/Date/Config-Synchronisierung und Undo/Redo.
+description: Lernen Sie, wie Sie den DHTMLX React Scheduler mit Zustand integrieren, einschließlich Ereignis-CRUD, View/Date-Synchronisierung und Undo/Redo.
 ---
 
 # React Scheduler – Zustand Tutorial
@@ -28,13 +28,13 @@ cd scheduler-zustand-demo
 npm install
 ~~~
 
-Zustand installieren:
+Installieren Sie Zustand:
 
 ~~~bash
 npm install zustand
 ~~~
 
-Material UI installieren (wird für die Demo-Toolbar verwendet):
+Installieren Sie Material UI (wird für die Demo-Toolbar verwendet):
 
 ~~~bash
 npm install @mui/material @mui/icons-material @emotion/react @emotion/styled
@@ -106,11 +106,11 @@ export interface SchedulerSnapshot {
 ~~~
 
 - `SchedulerEvent` verwendet eine Index-Signatur, damit Scheduler zur Laufzeit zusätzliche Felder anhängen kann.
-- `SchedulerSnapshot` erfasst die für Undo/redo benötigten Daten (Events).
+- `SchedulerSnapshot` erfasst die für Undo/Redo benötigten Daten (Ereignisse).
 
-## Beispiel-Daten einrichten
+## Beispieldaten einrichten
 
-Erstellen Sie `src/seed/data.ts` mit einigen Ereignissen und initialem UI-Zustand. Beachten Sie, dass `currentDate` als **Nummer** (Zeitstempel) gespeichert wird, damit der Store-Status serialisierbar bleibt.
+Erstellen Sie `src/seed/data.ts` mit einigen Ereignissen und initialem UI-Zustand. Beachten Sie, dass `currentDate` als **Zahl** (Zeitstempel) gespeichert wird, damit der Store-Status serialisierbar bleibt.
 
 ~~~ts
 export const seedEvents = [
@@ -129,7 +129,7 @@ Die begleitende Demo enthält zusätzliche Ereignisse für eine reichhaltigere v
 
 ## Zustand-Store erstellen
 
-Erstellen Sie `src/store.ts`. Dieser Store hält:
+Erstellen Sie `src/store.ts`. Dieser Store enthält:
 
 - `events` (Scheduler-Daten)
 - `currentDate` (als Zeitstempel)
@@ -137,7 +137,7 @@ Erstellen Sie `src/store.ts`. Dieser Store hält:
 - `config` (Scheduler-Konfiguration)
 - `past` / `future` (Snapshot-Arrays für Undo/Redo)
 
-Undo/redo ist direkt in den Store integriert und verwendet Snapshots. Bevor jede datenverändernde Aktion ausgeführt wird, speichert `pushHistory` einen Snapshot der aktuellen Ereignisse. Die `undo`- und `redo`-Aktionen tauschen den aktuellen Zustand gegen einen Snapshot aus der Historie aus.
+Undo/Redo ist direkt in den Store integriert und verwendet Snapshots. Bevor jede datenverändernde Aktion ausgeführt wird, speichert `pushHistory` einen Snapshot der aktuellen Ereignisse. Die `undo`- und `redo`-Aktionen tauschen den aktuellen Zustand gegen einen Snapshot aus der Historie aus.
 
 ~~~ts
 import { create } from "zustand";
@@ -198,7 +198,7 @@ export const useSchedulerStore = create<SchedulerStoreState>((set, get) => {
     future: [],
     maxHistory: 50,
 
-    setCurrentDate: (date) => set({ currentDate: date })),
+    setCurrentDate: (date) => set({ currentDate: date }),
     setView: (view) => set({ view }),
 
     createEvent: (event) => {
@@ -263,7 +263,7 @@ export const useSchedulerStore = create<SchedulerStoreState>((set, get) => {
 Erstellen Sie `src/components/Toolbar.tsx`. Dies ist eine kleine MUI-Toolbar, die Folgendes ermöglicht:
 
 - Ansicht wechseln (day/week/month)
-- vorherige/Heute/nächste navigieren
+- navigieren (zurück/heute/weiter)
 - Undo/Redo
 
 ~~~tsx
@@ -334,10 +334,10 @@ export default React.memo(function Toolbar({
 
 Erstellen Sie `src/components/Scheduler.tsx`. Diese Komponente:
 
-- liest `events/view/currentDate/config` aus dem ZustandStore mittels Selektoren
-- bietet einen `data.save` Callback, der Store-Aktionen aufruft
+- liest `events/view/currentDate/config` aus dem Zustand-Store mittels Selektoren
+- bietet einen `data.save`-Callback, der Store-Aktionen aufruft
 - gibt erstellte/aktualisierte Entitäten aus `save` zurück, damit Scheduler seine interne Buchführung synchron halten kann
-- verbindet Undo/Redo
+- verbindet `undo/redo`
 - versteckt die integrierte Navbar und nutzt stattdessen die benutzerdefinierte Toolbar
 
 ~~~tsx
@@ -483,7 +483,7 @@ export default App;
 
 ## Zusammenfassung
 
-Sie haben nun den React Scheduler vollständig über Zustand getrieben:
+Sie haben nun einen React Scheduler, der vollständig über Zustand gesteuert wird:
 
 - Zustand verwaltet `events`, `view`, `currentDate` und `config` als einzige Quelle der Wahrheit
 - Benutzereingaben werden über `data.save` → Store-Aktionen geroutet
@@ -492,12 +492,12 @@ Sie haben nun den React Scheduler vollständig über Zustand getrieben:
 
 ## Was kommt als Nächstes
 
-- Überprüfen Sie die Konzepte hinter diesem Beispiel in [Data Binding & State Management Basics](integrations/react/state/state-management-basics.md)
+- Überprüfen Sie die Konzepte hinter diesem Beispiel in [Datenbindung & Zustandsverwaltung im React Scheduler](integrations/react/state/state-management-basics.md)
 - Erkunden Sie Scheduler-Konfigurations- und Template-Optionen in [React Scheduler Überblick](integrations/react/overview.md)
-- Persistenz hinzufügen (Ereignisse von einer API laden/speichern) indem Sie eine Zustand-Aktion verwenden und den Store aktualisieren
+- Persistenz hinzufügen (Ereignisse von einer API laden/speichern), indem Sie die Daten in einer Zustand-Aktion abrufen und den Store aktualisieren
 - Dasselbe Muster mit anderen State-Management-Lösungen weiter erforschen:
-  - [Using React Scheduler with Redux Toolkit](integrations/react/state/redux-toolkit.md)
-  - [Using React Scheduler with MobX](integrations/react/state/mobx.md)
-  - [Using React Scheduler with XState](integrations/react/state/xstate.md)
-  - [Using React Scheduler with Valtio](integrations/react/state/valtio.md)
-  - [Using React Scheduler with Jotai](integrations/react/state/jotai.md)
+  - [React Scheduler mit Redux Toolkit](integrations/react/state/redux-toolkit.md)
+  - [React Scheduler mit MobX](integrations/react/state/mobx.md)
+  - [React Scheduler mit XState](integrations/react/state/xstate.md)
+  - [React Scheduler mit Valtio](integrations/react/state/valtio.md)
+  - [React Scheduler mit Jotai](integrations/react/state/jotai.md)

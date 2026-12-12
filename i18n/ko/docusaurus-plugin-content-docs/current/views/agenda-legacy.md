@@ -37,7 +37,7 @@ scheduler.plugins({
 <div id="scheduler_here" class="dhx_cal_container" ...>
     <div class="dhx_cal_navline">
        ...
-       <div class="dhx_cal_tab" name="agenda_tab"></div>
+       <div class="dhx_cal_tab" name="agenda_tab" style="right:280px;"></div>
     </div>
     ...    
 </div>
@@ -59,7 +59,7 @@ scheduler.locale.labels.agenda_tab = "My Agenda";
 - 목록의 빈 셀을 더블 클릭하면 새 이벤트를 생성할 수 있습니다.
 - 이벤트를 수정하거나 삭제하려면, 이벤트 설명 왼쪽에 있는 'Details' 아이콘을 더블 클릭하여 라이트박스를 열고 변경하세요.
 
-## 로컬라이제이션 팁
+## 현지화 팁
 
 Agenda 뷰에는 로케일에 3개의 라벨이 포함되어 있습니다:
 
@@ -129,4 +129,4 @@ Agenda 뷰에서 열의 너비는 CSS 클래스를 사용하여 조정할 수 �
 - ["Agenda View Templates"](views/agenda-view-templates-legacy.md)
 - ["데이터 불러오기"](guides/loading-data.md)
 - ["스킨(Skins)"](guides/skins.md)
-- ["Localization"](guides/localization.md)
+- ["현지화"](guides/localization.md)

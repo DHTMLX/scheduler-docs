@@ -146,7 +146,7 @@ scheduler.plugins({
 
 ~~~js
 function save(){
-    const form = document.getElementById("xml_form");
+    let form = document.getElementById("xml_form");
     form.elements.data.value = scheduler.toXML();
     form.submit();
 }

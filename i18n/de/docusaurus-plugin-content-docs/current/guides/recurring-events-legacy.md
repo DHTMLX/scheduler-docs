@@ -17,7 +17,7 @@ scheduler.plugins({
 ~~~
 
 
-Sobald die Unterstützung für wiederkehrende Ereignisse aktiviert ist, sieht das Lightbox wie unten aus: 
+Sobald die Unterstützung für wiederkehrende Ereignisse aktiviert ist, sieht die Lightbox wie unten aus: 
 
 
 ![recurring_lightbox_legacy](/img/recurring_lightbox_legacy.png)
@@ -92,7 +92,7 @@ Im üblichen Fall können Sie neben den Pflichtfeldern weitere Daten aus der DB 
 Allerdings ändern sich die Bedeutungen der Felder **start_date** und **end_date** leicht:
 
 
-- **start_date** - der Starttermin des ersten Ereignisses in einer Serie im Format 'yyyy-mm-dd hh:mm:ss' (settings_format.md).
+- **start_date** - der Startdatum des ersten Ereignisses in einer Serie im Format 'yyyy-mm-dd hh:mm:ss' (settings_format.md).
 - **end_date** - das Enddatum des letzten Ereignisses in einer Serie im Format 'yyyy-mm-dd 00:00:00' (settings_format.md).
 
 Beispiel: Ein wiederkehrendes Ereignis, das am 3. Januar 2027 um 10:00 beginnt, jeden Tag wiederholt und am 13. Januar 2027 um 12:00 endet, wird in der Datenbank wie folgt dargestellt:
@@ -135,8 +135,8 @@ Beispiele der **rec_type**-Daten:
 
 ## Parsing der Serien im Backend
 
-Ein wiederkehrendes Ereignis wird in der Datenbank als ein einzelner Datensatz gespeichert, der vom Scheduler auf dem Client-Seite zerlegt werden kann.
-Wenn Sie Datumsangaben einzelner Ereignisse auf der Serverseite erhalten möchten, verwenden Sie eine Hilfsbibliothek zur Parser-Verarbeitung von wiederkehrenden Ereignissen des dhtmlxScheduler auf ASP.NET/ASP.NET Core/PHP. 
+Ein wiederkehrendes Ereignis wird in der Datenbank als ein einzelner Datensatz gespeichert, der vom Scheduler auf der Client-Seite zerlegt werden kann.
+Wenn Sie Datumsangaben einzelner Ereignisse auf der Serverseite erhalten möchten, verwenden Sie eine Hilfsbibliothek zum Parsen wiederkehrender Ereignisse des dhtmlxScheduler auf ASP.NET/ASP.NET Core/PHP. 
 
 Sie finden die fertigen Bibliotheken auf unserem GitHub:
 
@@ -150,12 +150,12 @@ Es besteht die Möglichkeit, ein bestimmtes Vorkommnis in einer Serie zu lösche
 ### Wichtige Tipps
 
 - Für jedes Update des wiederkehrenden Ereignisses wird ein separater Datensatz in der DB erstellt.
-- Bestimmte Vorkommnisse verweisen auf das Elternevent über die Eigenschaft **event_pid**.
+- Bestimmte Vorkommnisse verweisen auf das übergeordnete Ereignis über die Eigenschaft **event_pid**.
 - Sobald Sie ein Vorkommnis in der Serie bearbeitet haben, speichert das Feld **event_length** für dieses Update den Zeitstempel des Datums, wann das Vorkommnis auftreten sollte, wenn es nicht bearbeitet wurde, anstelle der tatsächlichen Ereignislänge.  
   Wenn das Vorkommnis also am 27. Juli 2027 um 15:00 stattgefunden hat und auf den 30. Juli 2027 um 15:00 verschoben wurde, würde der Zeitstempel das ursprüngliche Datum widerspiegeln.  
  Der Zeitstempel wird in Sekunden seit der UNIX-Epoche gemessen.
-- Beachten Sie, dass, falls Ihre DB Datensätze bearbeiteter Vorkommnisse in der Serie enthält und Sie entscheiden, die Serie über das Lightbox auf 'Edit series' zu bearbeiten, alle gespeicherten Datensätze nach dem Speichern gelöscht werden. 
- Der einzige Datensatz, der verbleibt, ist das Haupt-Wiederholungs-Ereignis, während seine Vorkommnisse ihre Unterschiede verlieren (sie werden identisch).
+- Beachten Sie, dass, falls Ihre DB Datensätze bearbeiteter Vorkommnisse in der Serie enthält und Sie entscheiden, die Serie über die Lightbox auf 'Edit series' zu bearbeiten, alle gespeicherten Datensätze nach dem Speichern gelöscht werden. 
+ Der einzige Datensatz, der verbleibt, ist das wiederkehrende Hauptereignis, während seine Vorkommnisse ihre Unterschiede verlieren (sie werden identisch).
 
 ### Nehmen wir ein Beispiel
 
@@ -194,7 +194,7 @@ Neben zusätzlichen Feldern muss eine spezifische Logik in den Server-seitigen C
 
 - Wenn ein Ereignis mit **rec_type==none** eingefügt wurde - die Antwort muss den Status "deleted" haben.
 - Wenn ein Ereignis mit **rec_type!=none** aktualisiert oder gelöscht wurde - müssen alle Datensätze mit dem entsprechenden **event_pid** gelöscht werden.
-- Wenn ein Ereignis mit dem Wert von **event_pid** gelöscht wurde - muss es mit **rec_type==none** statt löschen aktualisiert werden.
+- Wenn ein Ereignis mit dem Wert von **event_pid** gelöscht wurde - muss es mit **rec_type==none** statt gelöscht zu werden aktualisiert werden.
 
 :::note
 Sie finden vollständige Codebeispiele [hier](integrations/howtostart-guides.md)
@@ -202,7 +202,7 @@ Sie finden vollständige Codebeispiele [hier](integrations/howtostart-guides.md)
 
 Implementieren Sie diese Logik in Ihrem Backend-Controller oder -Service, um wiederkehrende Serien und Ausnahmen konsistent zu halten.
 
-## Dragging all sequence
+## Verschieben der gesamten Serie
 
 Um den Benutzern die Möglichkeit zu geben, die gesamte Sequenz beim Ziehen wiederkehrender Ereignisse zu verschieben, fügen Sie vor der Scheduler-Initialisierung den folgenden Code hinzu:
 
@@ -227,7 +227,7 @@ scheduler.attachEvent("onBeforeEventChanged",function(dev){
 });
 ~~~
 
-## Custom control for the lightbox's recurring block
+## Benutzerdefiniertes Steuerelement für den Recurring-Block der Lightbox
 
 Ab Version 4.2 erlaubt dhtxmlScheduler Ihnen, ein benutzerdefiniertes HTML-Formular für den 'recurring'-Block der Lightbox anzugeben.
 
@@ -235,11 +235,11 @@ Ab Version 4.2 erlaubt dhtxmlScheduler Ihnen, ein benutzerdefiniertes HTML-Formu
 
 1. Das Markup des Formulars ändern
 2. Unnötige Elemente löschen (z. B. den 'yearly' Wiederholungs-Typ und alle zugehörigen Eingaben)
-3. Standardwerte für Eingaben festlegen (z. B. Sie möchten, dass alle Serien mit 'no end date' erstellt werden. Dann setzen Sie die Option 'no end date' standardmäßig aktiviert und verstecken den ganzen Block, der das Rekurrenz-Ende festlegt.)
+3. Standardwerte für Eingaben festlegen (z. B. Sie möchten, dass alle Serien mit 'no end date' erstellt werden. Dann setzen Sie die Option 'no end date' standardmäßig aktiviert und verstecken den ganzen Block, der das Wiederholungsende festlegt.)
 
 ### Anwendungsbeispiel
 
-Lassen Sie uns mit einem Beispiel beginnen. Stellen Sie sich vor, Sie möchten die 'monatlich' und 'jährlich' Wiederholungsarten entfernen und die Option 'no end date' für alle Ereignisse haben (d. h. den Block zum Festlegen des Rekurrenz-Endes entfernen).
+Lassen Sie uns mit einem Beispiel beginnen. Stellen Sie sich vor, Sie möchten die Wiederholungsarten 'monthly' und 'yearly' entfernen und die Option 'no end date' für alle Ereignisse haben (d. h. den Block zum Festlegen des Wiederholungsendes entfernen).
 
 1. Definieren Sie das Markup eines benutzerdefinierten Formulars und platzieren Sie es irgendwo auf der Seite (Sie können damit beginnen, das Standard-Template zu kopieren, das sich im <b>'schedulersourceslocalerecurring'</b>-Verzeichnis befindet):
 ~~~html
@@ -257,14 +257,14 @@ Lassen Sie uns mit einem Beispiel beginnen. Stellen Sie sich vor, Sie möchten d
         <input type="hidden" name="day_count" value="1" />
       </div>
       <div style="display:none;" id="dhx_repeat_week">
-        Wiederhole jede Woche folgende Tage:
-       <label><input type="checkbox" name="week_day" value="1" />Montag</label>
-       <label><input type="checkbox" name="week_day" value="2" />Dienstag</label>
-       <label><input type="checkbox" name="week_day" value="3" />Mittwoch</label>
-       <label><input type="checkbox" name="week_day" value="4" />Donnerstag</label>
-       <label><input type="checkbox" name="week_day" value="5" />Freitag</label>
-       <label><input type="checkbox" name="week_day" value="6" />Samstag</label>
-       <label><input type="checkbox" name="week_day" value="0" />Sonntag</label>
+        Repeat every week next days:
+       <label><input type="checkbox" name="week_day" value="1" />Monday</label>
+       <label><input type="checkbox" name="week_day" value="2" />Tuesday</label>
+       <label><input type="checkbox" name="week_day" value="3" />Wednesday</label>
+       <label><input type="checkbox" name="week_day" value="4" />Thursday</label>
+       <label><input type="checkbox" name="week_day" value="5" />Friday</label>
+       <label><input type="checkbox" name="week_day" value="6" />Saturday</label>
+       <label><input type="checkbox" name="week_day" value="0" />Sunday</label>
        <input type="hidden" name="week_count" value="1" />
       </div>
     </div>
@@ -287,13 +287,13 @@ scheduler.config.lightbox.sections = [
 
 ### Hauptteile
 
-Sie finden die Standard-HTML-Struktur des Lightbox-Recurrings-Blocks für verschiedene Sprachen im Verzeichnis <b>'schedulersourceslocalerecurring'</b>.
+Sie finden die Standard-HTML-Struktur des Recurring-Blocks der Lightbox für verschiedene Sprachen im Verzeichnis <b>'schedulersourceslocalerecurring'</b>.
 
 Beispielsweise, für die englische Lokalisierung, sehen Sie die Datei <b>'schedulersourceslocalerecurringrepeat_template_en.htm'</b>.
 
-Grundsätzlich enthält der Recurring-Block des Lightbox drei Kontrollgruppen:
+Grundsätzlich enthält der Recurring-Block der Lightbox drei Gruppen von Steuerelementen:
 
-1) Kontrollen zur Auswahl des Wiederholungstyps. Diese Eingaben haben den Namen 'repeat' und einen der folgenden Werte: 'daily', 'weekly', 'monthly', 'yearly'.
+1) Steuerelemente zur Auswahl des Wiederholungstyps. Diese Eingaben haben den Namen 'repeat' und einen der folgenden Werte: 'daily', 'weekly', 'monthly', 'yearly'.
 Das Formular muss mindestens eine 'repeat'-Eingabe mit dem Wert enthalten. Sie können Radiobuttons, Auswahlfelder verwenden oder den Standardtyp im versteckten Input festlegen.
 
 Betrachten Sie die folgenden Beispiele; jeder davon ist eine gültige Methode zur Auswahl des Wiederholungstyps im Formular. 
@@ -322,13 +322,13 @@ Betrachten Sie die folgenden Beispiele; jeder davon ist eine gültige Methode zu
 </select>
 ~~~
 
-- Versteckte Eingabe (das Lightbox erstellt nur 'Daily'-Serie):
+- Versteckte Eingabe (die Lightbox erstellt nur 'Daily'-Serien):
 
 ~~~html
 <input type="hidden" name="repeat" value="day" />
 ~~~
 
-2) Ein Block zur Konfiguration der Rekurrenz je nach Typ. Beispielsweise für den Wiederholungstyp 'Daily' hat der Block folgende Struktur:
+2) Ein Block zur Konfiguration der Wiederholung je nach Wiederholungstyp. Beispielsweise für den Wiederholungstyp 'Daily' hat der Block folgende Struktur:
 
 ~~~html
 <div class="dhx_repeat_center">
@@ -351,14 +351,14 @@ Betrachten Sie die folgenden Beispiele; jeder davon ist eine gültige Methode zu
          
 ~~~
 
-Beachten Sie, dass das Markup, das sich auf eine bestimmte Wiederholungstyp bezieht, in einem div mit der <b>id</b> im folgenden Format eingeschlossen werden kann `dhx_repeat_<repeat type>`, z. B. "dhx_repeat_day".
+Beachten Sie, dass das Markup, das sich auf eine bestimmte Wiederholungstyp bezieht, in einem div mit der <b>id</b> im folgenden Format eingeschlossen werden kann <b>"dhx_repeat_&lt;repeat type&gt;"</b>, z. B. "dhx_repeat_day".
 In diesem Fall wird es nur angezeigt, wenn der entsprechende Wiederholungstyp ausgewählt ist.
 
-3) Kontrollen zum Festlegen des Endes der Rekurrenz. Das Ende der Rekurrenz wird durch ein Eingabefeld mit dem Namen 'end' definiert.
+3) Steuerelemente zum Festlegen des Endes der Wiederholung. Das Ende der Wiederholung wird durch ein Eingabefeld mit dem Namen 'end' definiert.
 
 Mögliche Werte sind <b>'no'</b>, <b>'date_of_end'</b>, <b>'occurences_count'</b>.
 
-Analog zu den 'repeat'-Kontrollen muss das Formular mindestens eine Eingabe dieses Typs enthalten.
+Analog zu den 'repeat'-Steuerelementen muss das Formular mindestens eine Eingabe dieses Typs enthalten.
 
 ~~~html
 <div class="dhx_repeat_right">
@@ -379,10 +379,10 @@ Analog zu den 'repeat'-Kontrollen muss das Formular mindestens eine Eingabe dies
 </div>
 ~~~
 
-The date for the <b>'date_of_end'</b> mode must be defined in an input named 'date_of_end'. The same works for the <b>'occurences_count'</b> mode, 
-that takes the number of occurrences from an input named 'occurences_count'.
+Der Modus <b>'date_of_end'</b> muss über ein Eingabefeld mit dem Namen 'date_of_end' definiert werden. Dasselbe gilt für den Modus <b>'occurences_count'</b>, 
+der die Anzahl der Vorkommen aus einem Eingabefeld mit dem Namen 'occurences_count' übernimmt.
 
-You can remove any type or predefine it in a hidden input:
+Sie können jeden Typ entfernen oder ihn in einer versteckten Eingabe vordefinieren:
 
 ~~~html
 <input type="hidden" name="end" value="date_of_end" />
@@ -391,16 +391,16 @@ You can remove any type or predefine it in a hidden input:
   
 ### Hinweise zur Änderung des Recurring-Blocks
 
-Bitte, bevor Sie mit der Anwendung einer benutzerdefinierten Konfiguration für den Lightbox-Rekurrenzblock beginnen, beachten Sie Folgendes: 
+Bitte, bevor Sie mit der Anwendung einer benutzerdefinierten Konfiguration für den Recurring-Block der Lightbox beginnen, beachten Sie Folgendes: 
 
 1. Das 'name'-Attribut ist für alle Eingaben fest codiert - Eingaben mit anderen Namen werden ignoriert.
 2. Das 'value'-Attribut ist festgelegt für alle Eingaben, außer bei solchen, die direkte Eingaben implizieren.
-3. Wenn Sie ein neues Formular angeben - dhtmlxScheduler verwendet es nicht direkt und repliziert lediglich Ihre HTML-Struktur in das Lightbox-Template.
-Es bedeutet, dass alle Event-Handler oder benutzerdefinierten Eigenschaften, die an DOMElements Ihres Formulars vom Code angehängt wurden, nicht auf das Formular im Lightbox angewendet werden.
-Wenn Sie Ereignishandler anhängen möchten, müssen Sie ihn entweder als Inline-HTML-Attribut angeben oder einen Handler hinzufügen, wenn es im Lightbox angezeigt wird.
+3. Wenn Sie ein neues Formular angeben - dhtmlxScheduler verwendet es nicht direkt und repliziert lediglich Ihre HTML-Struktur in das Template der Lightbox.
+Das bedeutet, dass alle Event-Handler oder benutzerdefinierten Eigenschaften, die an DOMElements Ihres Formulars vom Code angehängt wurden, nicht auf das Formular in der Lightbox angewendet werden.
+Wenn Sie Event-Handler anhängen möchten, müssen Sie sie entweder als Inline-HTML-Attribut angeben oder einen Handler an das Formular anhängen, wenn es in der Lightbox angezeigt wird.
 
 :::note
-Beachten Sie, dhtmlxScheduler arbeitet nicht mit Ihrem ursprünglichen HTML-Formular und erstellt einfach eine Kopie in dem Lightbox-Template.
+Beachten Sie: dhtmlxScheduler arbeitet nicht mit Ihrem ursprünglichen HTML-Formular und erstellt einfach eine Kopie im Template der Lightbox.
 :::
 
 Beispiel:

@@ -17,7 +17,7 @@ description: "позволяет работать с повторяющимис�
 ~~~jsx
 scheduler.config.occurrence_timestamp_in_utc = true;
 ...
-scheduler.init('scheduler_here',new Date(2013,05,11),"week");
+scheduler.init('scheduler_here',new Date(2027,05,11),"week");
 ~~~
 
 **Значение по умолчанию:** false
@@ -35,7 +35,7 @@ scheduler.init('scheduler_here',new Date(2013,05,11),"week");
  
 :::
 - Если параметр включён, временные метки событий сохраняются как UNIX-время.
-- Опция доступна начиная с версии 3.5.
+- Параметр доступен начиная с версии 3.5.
 
 ### Related Guides
 - [Повторяющиеся события](guides/recurring-events.md)

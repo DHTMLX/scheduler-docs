@@ -11,7 +11,9 @@ sidebar_label: "防止在同一时间段内安排重复事件"
 
 要控制一个时间段内的事件数量，请使用 [**collision**](guides/extensions-list.md#collision) 扩展。
 
-~~~js title="激活 'collision' 扩展"
+启用 'collision' 扩展：
+
+~~~js
 scheduler.plugins({
     collision: true
 });
@@ -23,15 +25,20 @@ scheduler.plugins({
 
 默认情况下，一个时间段内允许的事件数量为 1。要调整此数量，请使用 [collision_limit](api/config/collision_limit.md) 属性：
 
+禁止在一个时间段内创建超过 2 个事件：
+~~~js
+scheduler.config.collision_limit = 2;      //允许在一个时间段内创建 2 个事件
+~~~
+
 [在一个时间段内控制事件数量](https://docs.dhtmlx.com/scheduler/samples/03_extensions/15_collision.html)
 
-*在启用 ['collision' extension](guides/extensions-list.md#collision) 的情况下，每当用户尝试在已被占用的时间段内创建新事件或修改某个现有事件时，调度程序都会触发 [onEventCollision](api/event/oneventcollision.md) 事件，该事件会检查使用 [collision_limit](api/config/collision_limit.md) 属性所设的值。*
+*在启用 ['collision' 扩展](guides/extensions-list.md#collision) 的情况下，每当用户尝试在已被占用的时间段内创建新事件或修改某个现有事件时，调度程序都会触发 [onEventCollision](api/event/oneventcollision.md) 事件，该事件会检查使用 [collision_limit](api/config/collision_limit.md) 属性所设的值。*
 
 但请记住，[onEventCollision](api/event/oneventcollision.md) 事件在加载数据时不会被触发。所以，要在向调度程序加载数据时控制一个时间段内的项目数量，您需要对前面的代码稍作扩展：
 
-[Denying creating/loading more than 2 events per time slot](Denying creating/loading more than 2 events per time slot)
+禁止在一个时间段内创建/加载超过 2 个事件：
 ~~~js
-scheduler.config.collision_limit = 2; //allows creating 2 events per time slot
+scheduler.config.collision_limit = 2; //允许在一个时间段内创建 2 个事件
 scheduler.attachEvent("onEventLoading", function(ev){ /*!*/
     return scheduler.checkCollision(ev);             /*!*/
 });                                                   /*!*/
@@ -43,7 +50,7 @@ scheduler.attachEvent("onEventLoading", function(ev){ /*!*/
 
 要获取一个时间段内存在的事件数量，请使用 [getEvents](api/method/getevents.md) 方法：
 
-[获取一个时间段内的事件数量](Getting the number of events in a time slot)
+获取一个时间段内的事件数量：
 ~~~js
 const count = scheduler.getEvents(ev.start_date, ev.end_date).length;
 ~~~
@@ -83,7 +90,7 @@ scheduler.attachEvent("onLoadEnd", function(){
 
 要启用动态加载，您需要调用 [setLoadMode](api/method/setloadmode.md) 方法，并在此之后加载您的脚本：
 
-[启用动态加载](Enabling the dynamic loading)
+启用动态加载：
 ~~~js
 scheduler.setLoadMode("month");
 scheduler.load("/some");

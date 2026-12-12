@@ -15,10 +15,10 @@ description: "устанавливает дату до которой будут
 ### Example
 
 ~~~jsx
-scheduler.config.agenda_start = new Date(2012, 7, 1);
-scheduler.config.agenda_end = new Date(2014, 7, 1);
+scheduler.config.agenda_start = new Date(2025, 7, 1);
+scheduler.config.agenda_end = new Date(2027, 7, 1);
 ...
-scheduler.init('scheduler_here', new Date(2013, 0, 10), "agenda");
+scheduler.init('scheduler_here', new Date(2026, 0, 10), "agenda");
 ~~~
 
 **Значение по умолчанию:** 'agenda_start' (значение) + 1 год

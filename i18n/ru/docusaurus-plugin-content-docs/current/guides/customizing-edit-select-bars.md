@@ -9,7 +9,7 @@ dhtmlxScheduler предоставляет возможность определ
 
 ## Панель выбора
 
-По умолчанию панель выбора содержит 3 кнопки ('Details', 'Edit', 'Delete'), которые задаются конфигурационной опцией [icons_select](api/config/icons_select.md).
+По умолчанию панель выбора содержит 3 кнопки ('Details', 'Edit', 'Delete'), которые задаются параметром конфигурации [icons_select](api/config/icons_select.md).
 
 ~~~js
 scheduler.config.icons_select = [
@@ -55,7 +55,7 @@ scheduler.locale.labels.icon_location = "Location";
 
 -  Установите CSS‑класс для кнопки:
   
-~~~css
+~~~js
 .dhx_menu_icon.icon_location{
   background-image: url('location_icon.png');  
 } 
@@ -73,7 +73,7 @@ scheduler._click.buttons.location = function(id){
 
 ## Панель редактирования
 
-Как правило, панель редактирования содержит 2 кнопки ('Save' и 'Cancel'), которые задаются конфигурационной опцией [icons_edit](api/config/icons_edit.md).
+Как правило, панель редактирования содержит 2 кнопки ('Save' и 'Cancel'), которые задаются параметром конфигурации [icons_edit](api/config/icons_edit.md).
 
 ~~~js
 scheduler.config.icons_edit = [
@@ -110,7 +110,7 @@ scheduler.locale.labels.icon_custom = "Info";
 
 -  Установите CSS‑класс для кнопки:
   
-~~~css
+~~~js
 .dhx_menu_icon.icon_custom{
   background-image: url('info_icon.png');  
 } 

@@ -14,7 +14,7 @@ description: "удаляет пометку/блокировку, установ
 
 ### Parameters
 
-- `config` - (optional) *string | object* - идентификатор временного диапазона или свойства конфигурации временного диапазона
+- `config` - (optional) *string | object* - идентификатор временного интервала или свойства конфигурации временного интервала
 
 ### Example
 
@@ -44,11 +44,11 @@ scheduler.deleteMarkedTimespan(spanID);
 Этот метод поддерживает три варианта вызова:
 
 1. **deleteMarkedTimespan()** - не принимает параметров и удаляет все блокировки/пометки.
-2. **deleteMarkedTimespan(id)** - принимает идентификатор временного диапазона.
+2. **deleteMarkedTimespan(id)** - принимает идентификатор временного интервала.
 3. **deleteMarkedTimespan(config)** - принимает некоторые свойства конфигурации.
   
 ~~~js
-const spanID = scheduler.addMarkedTimespan({  
+var spanID = scheduler.addMarkedTimespan({  
     days:  [3,4,5], 
     zones: [100,400]          
 });

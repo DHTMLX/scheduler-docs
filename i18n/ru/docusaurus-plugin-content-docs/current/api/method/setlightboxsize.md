@@ -1,21 +1,21 @@
 ---
 sidebar_label: setLightboxSize
 title: "setLightboxSize метод"
-description: "заставляет лайтбокс изменить размер"
+description: "заставляет lightbox изменить размер"
 ---
 
 # setLightboxSize
 
 ### Description
 
-@short: Заставляет лайтбокс изменить размер
+@short: Заставляет lightbox изменить размер
 
 @signature: setLightboxSize: () =\> void
 
 ### Example
 
 ~~~jsx
-var control = scheduler.formSection("description");
+const control = scheduler.formSection("description");
 control.header.style.display = "none";
 
 scheduler.setLightboxSize();
@@ -23,4 +23,4 @@ scheduler.setLightboxSize();
 
 ### Details
 
-Метод можно использовать для обновления размера лайтбокса после скрытия/показа некоторого раздела.
+Метод можно использовать для обновления размера lightbox после скрытия/показа некоторой секции.
