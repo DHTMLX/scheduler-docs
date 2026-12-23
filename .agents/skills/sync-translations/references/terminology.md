@@ -58,6 +58,9 @@ Use these terms in translated text. They are the renderings that the existing tr
 | tab | Tab | 탭 | вкладка | 标签 (选项卡) |
 | localization | Lokalisierung | 현지화 | локализация | 本地化 |
 | scheduler (the component) | Scheduler | Scheduler (스케줄러) | Scheduler (планировщик) | 调度器 (调度程序) |
+| API | API | API | API | API |
+| widget | Widget | 위젯 | виджет | 小部件 (组件) |
+| props | Props | props | props (пропсы) | props |
 
 ## Keep in English
 
