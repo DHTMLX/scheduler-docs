@@ -53,6 +53,10 @@ Hier finden Sie einen kurzen Überblick über Tutorials, die erklären, wie Sie 
   <td>[![dotnet_mvc_tutorial](/img/dotnet_mvc_tutorial.png)](/integrations/dotnet/howtostart-dotnet/)</td>
   </tr>
   <tr>
+  <td><span>[dhtmlxScheduler mit Blazor](/integrations/dotnet/howtostart-blazor.md)</span> Eine Schritt-für-Schritt-Anleitung, die zeigt, wie Sie den Scheduler über JavaScript-Interop in einer Blazor Web App hosten.</td>
+  <td>[![dotnet_core_tutorial](/img/dotnet_core_tutorial.png)](/integrations/dotnet/howtostart-blazor/)</td>
+  </tr>
+  <tr>
   <td><span>[dhtmlxScheduler mit PHP](/integrations/php/howtostart-plain-php.md)</span> Eine klare Schritt-für-Schritt-Anleitung zur Verwendung des Schedulers mit reinem PHP ohne Frameworks.</td>
   <td>[![php_tutorial](/img/php_tutorial.png)](/integrations/php/howtostart-plain-php/)</td>
   </tr> 

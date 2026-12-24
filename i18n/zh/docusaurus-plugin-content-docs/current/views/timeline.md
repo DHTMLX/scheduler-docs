@@ -301,6 +301,9 @@ timeline.getScrollPosition(); // { left: 0, top: 0 }
 
 你也可以使用 **onScroll** 事件监听滚动变化，该事件会接收新的 left 和 top 值：
 
+- **left** - (*number*) 横向滚动位置
+- **top** - (*number*) 纵向滚动位置
+
 ~~~js
 const timeline = scheduler.getView();
 timeline.attachEvent("onScroll", function(left, top){});
@@ -827,6 +830,8 @@ scheduler.createTimelineView({
 - **1** 表示第一个事件排在第二个之前
 - **-1** 表示第二个事件排在第一个之前
 - **0** 表示两者相等
+
+按文本长度排序：
 
 ~~~js
 scheduler.createTimelineView({

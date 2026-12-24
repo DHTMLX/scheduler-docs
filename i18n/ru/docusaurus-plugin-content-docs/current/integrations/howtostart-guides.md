@@ -53,6 +53,10 @@ sidebar_label: "Как начать работу с dhtmlxScheduler"
   <td>[![dotnet_mvc_tutorial](/img/dotnet_mvc_tutorial.png)](/integrations/dotnet/howtostart-dotnet/)</td>
   </tr>
   <tr>
+  <td><span>[dhtmlxScheduler с Blazor](integrations/dotnet/howtostart-blazor.md)</span> Пошаговое руководство, показывающее, как разместить Scheduler в приложении Blazor Web App с помощью JavaScript interop.</td>
+  <td>[![dotnet_core_tutorial](/img/dotnet_core_tutorial.png)](/integrations/dotnet/howtostart-blazor/)</td>
+  </tr>
+  <tr>
   <td><span>[dhtmlxScheduler с PHP](integrations/php/howtostart-plain-php.md)</span> Пошаговый урок по использованию Scheduler на чистом PHP без фреймворков.</td>
   <td>[![php_tutorial](/img/php_tutorial.png)](/integrations/php/howtostart-plain-php/)</td>
   </tr>

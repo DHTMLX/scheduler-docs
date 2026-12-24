@@ -278,7 +278,7 @@ const position = timeline.resolvePosition({top: 120, left: 400});
 ~~~
 
 
-- 시간 스케일의 특정 `left` 좌표에서 `Date`를 얻으려면 **dateFromPos()**를 사용하세요:
+- 시간 스케일의 특정 `left` 좌표에서 `Date`를 얻으려면 **dateFromPos()**를 사용하세요. 숫자를 파라미터로 전달합니다:
 
 ~~~js
 const date = timeline.dateFromPos(300);
@@ -306,6 +306,9 @@ timeline.getScrollPosition(); // { left: 0, top: 0 }
 - **top** - (*number*) 수직 스크롤 위치
 
 **onScroll** 이벤트를 사용해 스크롤 변경을 감지할 수도 있습니다. 이 이벤트는 새로운 left, top 위치를 전달받습니다:
+
+- **left** - (*number*) 수평 스크롤 위치
+- **top** - (*number*) 수직 스크롤 위치
 
 ~~~js
 const timeline = scheduler.getView();
@@ -834,6 +837,8 @@ scheduler.createTimelineView({
 - **1**: 첫 번째 이벤트가 두 번째 이벤트보다 먼저 와야 함
 - **-1**: 두 번째 이벤트가 첫 번째보다 먼저 와야 함
 - **0**: 두 이벤트가 동일하다고 간주
+
+텍스트 길이 기준 정렬:
 
 ~~~js
 scheduler.createTimelineView({

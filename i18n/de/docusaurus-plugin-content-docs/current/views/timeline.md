@@ -275,7 +275,7 @@ const position = timeline.resolvePosition({top: 120, left: 400});
 ~~~
 
 
-- Um das `Date` von einer bestimmten `left`-Koordinate auf der Zeitskala zu erhalten, verwenden Sie **dateFromPos()**:
+- Um das `Date` von einer bestimmten `left`-Koordinate auf der Zeitskala zu erhalten, verwenden Sie **dateFromPos()**. Übergeben Sie die Zahl als Parameter:
 
 ~~~js
 const date = timeline.dateFromPos(300);
@@ -303,6 +303,9 @@ Das zurückgegebene Objekt enthält:
 - **top** - (*number*) vertikale Scroll-Position
 
 Sie können auch auf Scroll-Änderungen mit dem **onScroll**-Event reagieren, das die neuen left- und top-Positionen erhält:
+
+- **left** - (*number*) horizontale Scroll-Position
+- **top** - (*number*) vertikale Scroll-Position
 
 ~~~js
 const timeline = scheduler.getView();
@@ -834,6 +837,8 @@ Diese Funktion erhält jeweils zwei benachbarte Ereignisse und gibt zurück:
 - **1**, wenn das erste Ereignis vor dem zweiten kommen soll
 - **-1**, wenn das zweite Ereignis vor dem ersten kommen soll
 - **0**, wenn sie als gleichwertig angesehen werden
+
+Sortieren nach der Textlänge:
 
 ~~~js
 scheduler.createTimelineView({

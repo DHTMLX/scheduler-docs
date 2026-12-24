@@ -278,7 +278,7 @@ const position = timeline.resolvePosition({top: 120, left: 400});
 ~~~
 
 
-- Для получения `Date` по определённой координате `left` на временной шкале используйте **dateFromPos()**:
+- Для получения `Date` по определённой координате `left` на временной шкале используйте **dateFromPos()**. Передайте число в качестве параметра:
 
 ~~~js
 const date = timeline.dateFromPos(300);
@@ -306,6 +306,9 @@ timeline.getScrollPosition(); // { left: 0, top: 0 }
 - **top** - (*number*) позиция вертикального скролла
 
 Также можно отслеживать изменения скролла через событие **onScroll**, которое получает новые значения left и top:
+
+- **left** - (*number*) позиция горизонтального скролла
+- **top** - (*number*) позиция вертикального скролла
 
 ~~~js
 const timeline = scheduler.getView();
@@ -833,6 +836,8 @@ scheduler.createTimelineView({
 - **1** - если первое событие должно идти перед вторым
 - **-1** - если второе событие должно идти перед первым
 - **0** - если они равны
+
+Сортировка по длине текста:
 
 ~~~js
 scheduler.createTimelineView({

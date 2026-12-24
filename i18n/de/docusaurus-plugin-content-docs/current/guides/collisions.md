@@ -36,6 +36,8 @@ scheduler.config.collision_limit = 2;      //allows creating 2 events per time s
 
 Aber denken Sie daran, dass das Ereignis [onEventCollision](api/event/oneventcollision.md) beim Laden von Daten nicht ausgelöst wird. Um also die Anzahl der Elemente in einem Zeitfenster während des Ladens von Daten in den Scheduler zu kontrollieren, müssen Sie den vorherigen Code etwas erweitern:
 
+Das Erstellen/Laden von mehr als 2 Ereignissen pro Zeitfenster verhindern:
+
 ~~~js
 scheduler.config.collision_limit = 2; // erlaubt das Erstellen von 2 Ereignissen pro Zeitfenster
 scheduler.attachEvent("onEventLoading", function(ev){ /*!*/
@@ -49,6 +51,8 @@ Die [checkCollision](api/method/checkcollision.md) Methode prüft, ob ein Ereign
 ## Die Anzahl der in einem Zeitfenster vorhandenen Ereignisse ermitteln
 
 Um die Anzahl der Ereignisse in einem Zeitfenster zu ermitteln, verwenden Sie die [getEvents](api/method/getevents.md)-Methode: 
+
+Ermitteln der Anzahl der Ereignisse in einem Zeitfenster:
 
 ~~~js
 const count = scheduler.getEvents(ev.start_date, ev.end_date).length;

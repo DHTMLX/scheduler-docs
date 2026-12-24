@@ -48,5 +48,8 @@ scheduler.backbone(events); //link scheduler to collection
 
 正如你所看到的，它相当简单。你所需要做的只是使用 [backbone](api/method/backbone.md) 方法，而不是通常的 [load](api/method/load.md) 或 [parse](api/method/parse.md) 方法。
 
+[backbone](api/method/backbone.md) 方法使调度程序反映 Backbone 模型中的所有数据更改，反之亦然。
+该方法接收一个 Backbone 集合作为参数。
+
  
 [Backbone 集成](https://docs.dhtmlx.com/scheduler/samples/10_integration/07_backbone.html)

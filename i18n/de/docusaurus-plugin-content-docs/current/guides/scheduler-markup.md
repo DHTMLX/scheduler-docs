@@ -74,6 +74,8 @@ Um einen neuen Tab in der Kopfzeile hinzuzufügen, fügen Sie ein Div-Element mi
 </div>
 ~~~
 
+Welche Ansicht beim Klick auf einen Tab geöffnet wird, legt das Attribut **data-tab** fest; sie wird als **(viewName)** angegeben.
+
 :::note
 Hinweis, dem Tab können mehrere CSS-Klassen zugewiesen werden, aber die **"dhx_cal_tab"**-Klasse muss zuerst stehen.
 :::
