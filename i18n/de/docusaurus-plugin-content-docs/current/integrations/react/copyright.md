@@ -17,78 +17,148 @@ Diese Seite listet außerdem Drittanbieter-Komponenten auf, die spezifisch für 
 
 Copyright 2020 The Inter Project Authors ([https://github.com/rsms/inter](https://github.com/rsms/inter))
 
-Diese Font-Software ist unter der SIL OPEN FONT LICENSE, Version 1.1, lizenziert.
-Diese Lizenz ist unten abgedruckt und ist auch mit einer FAQ unter verfügbar:
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
 [https://openfontlicense.org](https://openfontlicense.org)
 
-#### SIL OPEN FONT LICENSE Version 1.1 - 26. Februar 2007
 
-PRÄAMBEL
-Die Ziele der Open Font License (OFL) sind es, weltweit die Entwicklung kollaborativer Schriftprojekte zu fördern, die Schriftgestaltung der akademischen und linguistischen Gemeinschaften zu unterstützen und einen freien und offenen Rahmen bereitzustellen, in dem Schriftarten geteilt und in Partnerschaft mit anderen verbessert werden können.
 
-Die OFL erlaubt es, die lizenzierten Schriftarten frei zu verwenden, zu studieren, zu kopieren, zu verbinden, einzubetten, zu modifizieren, weiterzuverbreiten und modifizierte sowie unveränderte Kopien der Font Software zu verkaufen, vorausgesetzt, dass alle reservierten Namen durch Derivate nicht verwendet werden. Die Schriftarten und ihre Derivate dürfen jedoch nicht unter einer anderen Lizenzart veröffentlicht werden. Die Anforderung, dass Schriftarten unter dieser Lizenz bleiben, gilt nicht für Dokumente, die unter Verwendung der Schrift Software oder ihrer Derivate erstellt wurden.
+#### SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
 
-DEFINITIONEN
-"Font Software" bezieht sich auf den Satz von Dateien, die vom Copyright Holder(s) unter dieser Lizenz freigegeben und eindeutig als solche gekennzeichnet sind. Dies kann Quelldateien, Build-Skripte und Dokumentation umfassen.
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
 
-"Reserved Font Name" bezieht sich auf jegliche Namen, die nach der Urheberrechtsangabe als reservierter Name angegeben sind.
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
 
-"Original Version" bezieht sich auf die Sammlung von Font Software-Komponenten, wie sie vom Copyright Holder(s) verteilt wird.
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
 
-"Modified Version" bezieht sich auf jegliche Derivate, die durch Hinzufügen, Löschen oder Ersetzen – ganz oder teilweise – von Komponenten der Original Version, durch Änderung von Formaten oder durch Portierung der Font Software in eine neue Umgebung entstehen.
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
 
-"Author" bezieht sich auf jeden Designer, Ingenieur, Programmierer, technischen Redakteur oder eine andere Person, die zur Font Software beigetragen hat.
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
 
-BERECHTIGUNG UND BEDINGUNGEN
-Die Berechtigung wird hier frei von Gebühren erteilt, jedem, der eine Kopie der Font Software erhält, die Font Software zu verwenden, zu studieren, zu kopieren, zu verbinden, einzubetten, zu modifizieren, weiterzuverteilen und modifizierte sowie unveränderte Kopien der Font Software zu verkaufen, unter Einhaltung der folgenden Bedingungen:
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
 
-1) Weder die Font Software noch einzelne ihrer Bestandteile in Original- oder Mod-Version dürfen eigenständig verkauft werden.
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
 
-2) Original- oder Mod-Versionen der Font Software können mit jeder Software gebündelt, weiterverteilt und/oder verkauft werden, vorausgesetzt, jede Kopie enthält den obigen Urheberrechtshinweis und diese Lizenz. Diese können entweder als eigenständige Textdateien, als menschenlesbare Header oder in den entsprechenden maschinenlesbaren Metadatenfeldern innerhalb von Text- oder Binärdateien enthalten sein, solange diese Felder dem Benutzer leicht sichtbar bleiben.
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
 
-3) Keine modifizierte Version der Font Software darf den Reserved Font Name(s) verwenden, es sei denn, ausdrückliche schriftliche Genehmigung wird durch den entsprechenden Copyright Holder erteilt. Diese Einschränkung bezieht sich nur auf den primären Schriftartnamen, der dem Benutzer präsentiert wird.
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
 
-4) Die Namen der Copyright Holder(s) oder der Author(s) der Font Software dürfen nicht verwendet werden, um eine modifizierte Version zu bewerben, zu unterstützen oder zu empfehlen, außer um den Beitrag der Copyright Holder(s) und der Author(s) anzuerkennen oder mit deren ausdrücklicher schriftlicher Genehmigung.
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
 
-5) Die Font Software, modifiziert oder unverändert, ganz oder teilweise, muss vollständig unter dieser Lizenz verbreitet werden und darf nicht unter einer anderen Lizenz veröffentlicht werden. Die Anforderung, dass Schriftarten unter dieser Lizenz bleiben, gilt nicht für Dokumente, die unter Verwendung der Font Software erstellt wurden.
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
 
 TERMINATION
-Diese Lizenz wird unwirksam, wenn eine der oben genannten Bedingungen nicht erfüllt wird.
+This license becomes null and void if any of the above conditions are
+not met.
 
 DISCLAIMER
-DIE FONT SOFTWARE WIRD OHNE JEGLICHE GARANTIE GELIEFERT, IN JEGLICHER FORM, AUSDRÜCKLICH ODER STILLSCHWEIGEND, EINSCHLIESSLICH ABER NICHT BESCHRÄNKT AUF JEGLICHE GARANTIEN DER VERKAUFBARKEIT, TAUGLICHKEIT FÜR EINEN BESTIMMTEN ZWECK UND NICHTVERLETZUNG VON URheber-, PATENT-, MARKENRECHTEN ODER ANDEREN RECHTEN. UNTER KEINEN UMSTÄNDEN IST DER INHABER DES URHEBERRECHTS FÜR ANSPRÜCHE, SCHÄDEN ODER SONSTIGE VERANTWORTLICHKEIT VERANTWORTLICH, OB IN EINEM VERTRAGSVERHALTEN, EINER KLAGE ODER EINER ANDEREN RECHTSFORM, AUS DER VERWENDUNG ODER NICHT VERWENDUNG DER FONT SOFTWARE ODER AUS ANDEREN GESCHÄFTEN MIT DER FONT SOFTWARE.
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
 
 ### lodash-es
 
 Der React Scheduler Wrapper bündelt **[lodash-es](https://www.npmjs.com/package/lodash-es)** für Laufzeit-Funktionalität.
 
-Urheberrecht OpenJS Foundation und andere Mitwirkende https://openjsf.org/
+Copyright OpenJS Foundation and other contributors https://openjsf.org/
 
-Basierend auf Underscore.js, Urheberrecht Jeremy Ashkenas, DocumentCloud und Investigative Reporters & Editors http://underscorejs.org/
+Based on Underscore.js, copyright Jeremy Ashkenas,
+DocumentCloud and Investigative Reporters & Editors http://underscorejs.org/
 
-Diese Software besteht aus freiwilligen Beiträgen vieler Einzelpersonen. Für die genaue Beitragshistorie siehe die revisionshistorie, verfügbar unter https://github.com/lodash/lodash
+This software consists of voluntary contributions made by many
+individuals. For exact contribution history, see the revision history
+available at https://github.com/lodash/lodash
 
-Die folgende Lizenz gilt für alle Teile dieser Software, außer wie unten dokumentiert:
+The following license applies to all parts of this software except as
+documented below:
 
-#### MIT-Lizenz
+#### MIT License
 
-Erlaubt wird hier frei, unentgeltlich jeder Person, die eine Kopie dieser Software und der zugehörigen Dokumentationsdateien (die „Software“), zu behandeln, die Software ohne Einschränkungen zu verwenden, einschließlich ohne Beschränkung der Rechte zur Nutzung, Kopie, Änderung, Zusammenführung, Veröffentlichung, Verbreitung, Lizenzvergabe und/oder Verkauf von Kopien der Software, und Personen, denen die Software zur Verfügung gestellt wird, dies zu gestatten, unter den folgenden Bedingungen:
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
 
-Der obige Urheberrechtshinweis und dieser Genehmigungshinweis sind in allen Kopien oder wesentlichen Teilen der Software beizufügen.
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
 
-DIE SOFTWARE WIRD OHNE JEGLICHE GARANTIE ANGEBOTEN, OHNE GARANTIEN JEGLICHER Art, AUSDRÜCKLICH ODER STILLSCHWEIGEND, EINSCHLIESSLICH, ABER NICHT BESCHRÄNKT AUF DIE GARANTIEN DER MARKTFÄHIGKEIT, EIGNUNG FÜR EINEN BESTIMMTEN ZWECK UND NICHTVERLETZUNG VON RECHTEN.
-
-DIE AUTORIN UND DIE RECHTEINHABER SIND NICHT FÜR ANSPRÜCHE, SCHÄDEN ODER SONSTIGE VERANTWORTLICHKEIT GEGENÜBER DEM NUTZER VERANTWORTLICH, WURDE DIE VERWENDUNG DER SOFTWARE ODER ANDEREN VERHALTENS BEZÜGLICH DER SOFTWARE ERREICHEN, ENTWICKELT ODER VERWENDET.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ====
 
-Urheber- und verwandte Rechte für Beispielcode werden über CC0 verzichtet. Beispielcode ist definiert als sämtlicher Quellcode, der innerhalb des Fließtexts der Dokumentation angezeigt wird.
+Copyright and related rights for sample code are waived via CC0. Sample
+code is defined as all source code displayed within the prose of the
+documentation.
 
 CC0: http://creativecommons.org/publicdomain/zero/1.0/
 
 ====
 
-In den node_modules- und vendor-Verzeichnissen befindliche Dateien sind extern gepflegte Bibliotheken, die von dieser Software verwendet werden und eigene Lizenzen haben; wir empfehlen, dass Sie diese lesen, da deren Bedingungen von den oben genannten Bedingungen abweichen können.
+Files located in the node_modules and vendor directories are externally
+maintained libraries used by this software which have their own
+licenses; we recommend you read them, as their terms may differ from the
+terms above.
 
 
 ## Komponenten, die in der React Scheduler-Beispielanwendung verwendet werden
