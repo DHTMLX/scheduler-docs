@@ -37,7 +37,7 @@ Folgen Sie dem Link einer Ansicht, um die von ihr unterstützten Vorlagen zu seh
 
 Sie können Vorlagen auf zwei Arten festlegen: entweder aus dem Code oder aus HTML-Markup.
 
-### Vorlagen mit Code definieren
+### Vorlagen mit Code definieren {#specifying-templates-with-code}
 
 Standardmäßig können Vorlagen als JS-Funktionen definiert werden, die das Event-Objekt oder Datumsargumente entgegennehmen und eine HTML-Zeichenkette zurückgeben müssen, die in das Layout eingefügt wird:
 
@@ -54,7 +54,7 @@ Nachdem Sie die Erweiterung auf der Seite aktiviert haben, können Sie Vorlagen 
 
 ~~~html
 <div class="template:event_text">
-    <a href='http://some.com/details.php?for="{event.id}"'>{event.text}</a>
+    <a href='http://some.com/details.php?for={event.id}'>{event.text}</a>
 </div>
 ~~~
 

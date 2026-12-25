@@ -13,7 +13,7 @@ sidebar_label: "多个调度器之间的拖放"
 
 要为调度器启用拖放支持，请在页面中包含 "**drag_between**" 扩展:
 
-[Enabling drag-and-drop support for several schedulers](Enabling drag-and-drop support for several schedulers)
+为多个调度器启用拖放支持：
 
 ~~~html
 <script src="codebase/dhtmlxscheduler.js"></script>

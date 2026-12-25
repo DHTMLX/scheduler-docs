@@ -18,7 +18,7 @@ description: "라이트박스의 HTML 요소를 가져옵니다"
 ### Example
 
 ~~~jsx
-scheduler.getLightbox(); //-><div class=​"dhx_cal_light">​...</div>
+scheduler.getLightbox(); //-><div class="dhx_cal_light">...</div>
 ~~~
 
 ### Related samples

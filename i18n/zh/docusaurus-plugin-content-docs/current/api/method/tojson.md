@@ -33,4 +33,4 @@ const str = scheduler.toJSON();
 如果需要，您可以[配置自定义属性](export/serialization.md)。
 
 ### Related Guides
-- [데이터 직렬화: XML, JSON, iCal](export/serialization.md)
+- [数据序列化为 XML、JSON、iCal](export/serialization.md)

@@ -25,4 +25,4 @@ scheduler.config.section_delimiter = ";";
 
 ### Related Guides
 - [Units View](views/units.md#assigningeventstoseveralunits)
-- [타임라인 뷰](views/timeline.md#assignmentofeventstoseveralsections)
+- [Timeline 视图](views/timeline.md#assignmentofeventstoseveralsections)

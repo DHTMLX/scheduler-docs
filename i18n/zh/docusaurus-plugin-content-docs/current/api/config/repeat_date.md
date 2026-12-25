@@ -34,4 +34,4 @@ scheduler.init('scheduler_here',new Date(2027,05,11),"month");
 - [include_end_by](api/config/include_end_by.md)
 
 ### Related Guides
-- [반복 이벤트](guides/recurring-events.md)
+- [重复事件](guides/recurring-events.md)

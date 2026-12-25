@@ -77,7 +77,7 @@ scheduler.locale.labels.section_select = "Alert";
   </tbody>
 </table>
 
-## 用数据填充控件
+## 用数据填充控件 {#populating-the-control-with-data}
 
 通常，要为 Select 控件设置值，应使用 [options](api/config/lightbox.md) 参数：
 

@@ -33,11 +33,13 @@ scheduler.plugins({
 
 ## Export auslösen 
 
-Um Schedulerdaten als PDF zu exportieren, fügen Sie einen Button hinzu, der die **toPDF()**-Methode aufruft. Diese Methode benötigt die URL zum zuvor installierten Skript:
+Um Schedulerdaten als PDF zu exportieren, fügen Sie eine Schaltfläche hinzu, der die **toPDF()**-Methode aufruft. Diese Methode benötigt die URL zum zuvor installierten Skript:
 
 ~~~html
 <input type="button" name="save" value="save" 
-onclick="scheduler.toPDF('path/to/folder/generate.php')">
+onclick="scheduler.toPDF('path/to/folder/generate.php')" 
+style="right:300px; width:80px; position:absolute; top:1px;">
+
 ~~~
 
 ## Dienst konfigurieren 

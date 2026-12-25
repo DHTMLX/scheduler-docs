@@ -13,7 +13,7 @@ Ab Version 4.1 bietet dhtmlxScheduler einen neuen Ansatz für den Export des Sch
 Der Dienst ist kostenlos, aber die Ausgabe-PDF-Datei enthält das Wasserzeichen der Bibliothek unter der GPL-Lizenz. Falls Sie eine Lizenz erwerben, ist das Export-Ergebnis während der gültigen Support-Periode (12 Monate für alle PRO-Lizenzen) ohne Wasserzeichen verfügbar.
 :::
 
-## Verwendung von Export-Services
+## Verwendung von Export-Services {#using-export-services}
 
 Es gibt mehrere Export-Services. Sie können sie auf Ihrem Computer installieren und Scheduler lokal nach PDF exportieren.
 
@@ -23,7 +23,7 @@ Hinweis: Export-Services sind nicht im Scheduler-Paket enthalten. Lesen Sie den 
 
 Es gibt einen gemeinsamen API-Endpunkt `https://export.dhtmlx.com/scheduler`, der Export-Methoden wie `exportToPDF()` und `exportToPNG()` bereitstellt. Die maximale Anforderungsgröße beträgt 10 MB.
 
-## Standard-Export nach PDF
+## Standard-Export nach PDF {#default-export-to-pdf}
 
 Um einen Scheduler als PDF-Dokument zu exportieren, führen Sie die folgenden Schritte aus:
 
@@ -54,7 +54,7 @@ Wenn Sie eine Scheduler-Version verwenden, die älter als 7.0 ist, müssen Sie d
 ### Zu den Beispielen
 - [Export nach PDF/PNG](https://docs.dhtmlx.com/scheduler/samples/04_export/06_online_export.html)
 
-## Parameter der Export-Methode
+## Parameter der Export-Methode {#parameters-of-the-export-method}
 
 Die [`exportToPDF()`](api/method/exporttopdf.md) Methode nimmt ein Objekt mit mehreren Eigenschaften als Parameter entgegen. Alle Eigenschaften sind optional:
 
@@ -121,7 +121,7 @@ scheduler.exportToPDF({
 ~~~
 
 
-## Header/Footer der Ausgabedatei
+## Header/Footer der Ausgabedatei {#headerfooter-of-the-output-file}
 
 Um der Ausgabedatei PDF einen Header/Footer hinzuzufügen, verwenden Sie die Eigenschaften `header`/`footer` im Parameter der [`exportToPDF()`](export/pdf.md#parameters-of-the-export-method) Methode:
 

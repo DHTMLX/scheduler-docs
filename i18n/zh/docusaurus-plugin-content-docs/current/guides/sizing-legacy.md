@@ -17,7 +17,7 @@ sidebar_label: "刻度与事件框尺寸（v6.0）"
   
 **Problem 4:** [默认的刻度间距是 1 小时。我想改变它，例如设为 30 分钟。](guides/sizing-legacy.md#how-to-change-the-scale-spacing)
 
-## 如何让短事件适应刻度
+## 如何让短事件适应刻度 {#how-to-make-short-events-fit-the-scale}
 
 首先，让我们了解事件框的默认行为：
 
@@ -65,7 +65,7 @@ scheduler.renderEvent = function(container, ev) {
 [Custom event box](https://docs.dhtmlx.com/scheduler/samples/02_customization/27_custom_event_box.html)
 
 
-## 防止短事件相互重叠
+## 防止短事件相互重叠 {#preventing-short-events-from-overlapping}
 
 为了让短事件单独显示，避免它们重叠，你应该将 [separate_short_events](api/config/separate_short_events.md) 选项设为 true：
 
@@ -75,7 +75,7 @@ scheduler.config.separate_short_events = true;
 
 ![overlapping.png](/img/overlapping.png)
 
-## 如何根据设定的刻度改变背景
+## 如何根据设定的刻度改变背景 {#how-to-change-the-background-according-to-the-set-scale}
 
 日程表背景是通过一张图片来设置的。要更改背景图片，应重新定义相关的 CSS 类，即 **.dhx_scale_holder**：
 
@@ -93,7 +93,7 @@ scheduler.init(...);
 
 ![changing_background.png](/img/changing_background.png)
 
-## 如何改变刻度间距
+## 如何改变刻度间距 {#how-to-change-the-scale-spacing}
 
 要改变默认的刻度间距，需要重写 [hour_scale](api/template/hour_scale.md) 模板。要使刻度间距等于 30 分钟，可以按如下方式重写模板：
 

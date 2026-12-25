@@ -38,4 +38,4 @@ scheduler.templates.tooltip_date_format=function (date){
 - [tooltip_text](api/template/tooltip_text.md)
 
 ### Related Guides
-- [공통 템플릿](guides/common-templates.md#tooltips)
+- [通用模板](guides/common-templates.md#tooltips)

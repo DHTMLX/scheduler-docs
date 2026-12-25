@@ -1,22 +1,23 @@
-﻿---
+---
 title: "dhtmlxScheduler 与 PHP:Laravel 集成指南"
 sidebar_label: "dhtmlxScheduler 与 PHP:Laravel 集成指南"
 ---
 
-# dhtmlxScheduler 与 PHP:Laravel 集成指南
+# dhtmlxScheduler 与 PHP:Laravel 集成指南 (v11+)
 
 本指南将介绍如何在 [Laravel](https://laravel.com/) 应用中集成 dhtmlxScheduler。
 
 同时也提供了其它平台的服务端集成指南:
 
-- [dhtmlxScheduler와 ASP.NET Core](integrations/dotnet/howtostart-dotnet-core.md)
-- [dhtmlxScheduler와 ASP.NET MVC](integrations/dotnet/howtostart-dotnet.md)
-- [dhtmlxScheduler와 Node.js](integrations/node/howtostart-nodejs.md)
-- [dhtmlxScheduler와 PHP](integrations/php/howtostart-plain-php.md)
-- [dhtmlxScheduler와 PHP:Slim](integrations/php/howtostart-php-slim4.md)
-- [dhtmlxScheduler와 SalesForce LWC 통합하기](integrations/salesforce/howtostart-salesforce.md)
-- [dhtmlxScheduler와 Ruby on Rails 연동하기](integrations/other/howtostart-ruby.md)
-- [dhtmlxScheduler와 dhtmlxConnector 연동하기](integrations/other/howtostart-connector.md)
+- [dhtmlxScheduler 与 ASP.NET Core 集成](integrations/dotnet/howtostart-dotnet-core.md)
+- [dhtmlxScheduler 与 ASP.NET MVC 集成](integrations/dotnet/howtostart-dotnet.md)
+- [dhtmlxScheduler 与 Node.js 集成](integrations/node/howtostart-nodejs.md)
+- [dhtmlxScheduler 与 FastAPI 集成](integrations/python/howtostart-fastapi.md)
+- [dhtmlxScheduler 与 PHP 集成](integrations/php/howtostart-plain-php.md)
+- [dhtmlxScheduler 与 PHP:Slim 集成](integrations/php/howtostart-php-slim4.md)
+- [dhtmlxScheduler 与 SalesForce LWC 集成](integrations/salesforce/howtostart-salesforce.md)
+- [dhtmlxScheduler 与 Ruby on Rails 集成](integrations/other/howtostart-ruby.md)
+- [dhtmlxScheduler 与 dhtmlxConnector 集成](integrations/other/howtostart-connector.md)
 
 你可以在 [GitHub 上查看完整示例](https://github.com/DHTMLX/scheduler-howto-laravel)，也可以按照以下步骤操作。
 
@@ -51,14 +52,14 @@ php artisan serve
 
 接下来，向应用中添加一个包含 dhtmlxScheduler 的新页面。在 *resources/views* 目录下创建一个名为 *scheduler.blade.php* 的视图文件:
 
-~~~js title="resources/views/scheduler.blade.php"
+~~~html title="resources/views/scheduler.blade.php"
 <!DOCTYPE html>
 <head>
-   <meta http-equiv="Content-type" content="text/html; charset="utf-8"">
+   <meta http-equiv="Content-type" content="text/html; charset=utf-8">
 
    <script src="https://cdn.dhtmlx.com/scheduler/edge/dhtmlxscheduler.js"></script>
    <link href="https://cdn.dhtmlx.com/scheduler/edge/dhtmlxscheduler.css"
-           rel="stylesheet">
+         rel="stylesheet">
 
    <style type="text/css">
        html, body{
@@ -71,7 +72,7 @@ php artisan serve
    </style>
 </head>
 <body>
-<div id="scheduler_here" class="dhx_cal_container">
+<div id="scheduler_here" class="dhx_cal_container" style='width:100%; height:100%;'>
    <div class="dhx_cal_navline">
        <div class="dhx_cal_prev_button">&nbsp;</div>
        <div class="dhx_cal_next_button">&nbsp;</div>
@@ -85,7 +86,7 @@ php artisan serve
    <div class="dhx_cal_data"></div>
 </div>
 <script type="text/javascript">
-   scheduler.init("scheduler_here");
+    scheduler.init("scheduler_here", new Date(2026, 0, 6), "week");
 </script>
 </body>
 ~~~
@@ -100,8 +101,10 @@ php artisan serve
 
 编辑 *routes/web.php*，修改根路由如下:
 
-~~~js title="routes/web.php"
+~~~php title="routes/web.php"
 <?php
+
+use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('scheduler');
@@ -120,31 +123,31 @@ Route::get('/', function () {
 
 请确保在 *.env* 文件中正确配置数据库连接，例如:
 
-~~~js title=".env"
-DB_CONNECTION="mysql"
-DB_HOST="127.0.0.1"
-DB_PORT="3306"
-DB_DATABASE="scheduler-test"
-DB_USERNAME="root"
+~~~php title=".env"
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=scheduler-test
+DB_USERNAME=root
 DB_PASSWORD=
 ~~~
 
 然后，使用 Artisan 创建 [模型类](https://laravel.com/docs/11.x/eloquent#defining-models) 和 [迁移文件](https://laravel.com/docs/11.x/migrations#generating-migrations):
 
-~~~js
+~~~php
 php artisan make:model Event --migration
 ~~~
 
-该命令会在 `database/migrations` 文件夹中生成迁移文件。请根据 [Scheduler 期望的表结构](guides/loading-data.md#databasestructure) 定义数据库结构。
+该命令会在 `database/migrations` 文件夹中生成迁移文件。请根据 [Scheduler 期望的表结构](guides/loading-data.md#database-structure) 定义数据库结构。
 
 以下为 Events 表的迁移代码:
 
-~~~js title="database/migrations/_create_events_table.php"
+~~~php title="database/migrations/_create_events_table.php"
 <?php
 
-use IlluminateSupportFacadesSchema;
-use IlluminateDatabaseSchemaBlueprint;
-use IlluminateDatabaseMigrationsMigration;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Database\Migrations\Migration;
 
 class CreateEventsTable extends Migration
 {
@@ -182,32 +185,6 @@ class CreateEventsTable extends Migration
 php artisan migrate
 ~~~
 
-:::note
-如果你在较老的 MySQL 版本下遇到 "Syntax error or access violation: 1071 Specified key was too long; max key length is 1000 bytes" 错误，请按照以下步骤操作。
-:::
-
-为解决该问题，打开 `app/Providers/AppServiceProvider.php`，在 **AppServiceProvider** 类中添加如下内容:
-
-~~~php
-<?php
-
-namespace AppProviders;
-
-use IlluminateSupportServiceProvider;
-use IlluminateSupportFacadesSchema; /*!*/
-
-class AppServiceProvider extends ServiceProvider
-{
-   public function boot()
-   {
-       Schema::defaultStringLength(191); /*!*/
-   }
-   ...
-}
-~~~
-
-[关于此错误的更多信息请见此处](https://laravel-news.com/laravel-5-4-key-too-long-error)。
-
 接下来，使用 [seeder](https://laravel.com/docs/11.x/seeding) 类生成一些示例数据:
 
 ~~~php
@@ -216,26 +193,30 @@ php artisan make:seeder EventsTableSeeder
 
 在 **EventsTableSeeder** 中添加示例事件:
 
-~~~js title="database/seeds/EventsTableSeeder.php"
+~~~php title="database/seeds/EventsTableSeeder.php"
 <?php
-use IlluminateDatabaseSeeder;
+namespace Database\Seeders;
+
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
+
 class EventsTableSeeder extends Seeder
 {
    public function run()
    {
        DB::table('events')->insert([
-           ['id'=>1, 'text'=>'Event #1', 'start_date'=>'2018-12-05 08:00:00',
-                'end_date'=>'2018-12-05 12:00:00'],
-           ['id'=>2, 'text'=>'Event #2', 'start_date'=>'2018-12-06 15:00:00',
-                'end_date'=>'2018-12-06 16:30:00'],
-           ['id'=>3, 'text'=>'Event #3', 'start_date'=>'2018-12-04 00:00:00',
-                'end_date'=>'2018-12-20 00:00:00'],
-           ['id'=>4, 'text'=>'Event #4', 'start_date'=>'2018-12-01 08:00:00',
-                'end_date'=>'2018-12-01 12:00:00'],
-           ['id'=>5, 'text'=>'Event #5', 'start_date'=>'2018-12-20 08:00:00',
-                'end_date'=>'2018-12-20 12:00:00'],
-           ['id'=>6, 'text'=>'Event #6', 'start_date'=>'2018-12-25 08:00:00',
-                'end_date'=>'2018-12-25 12:00:00']
+           ['id'=>1, 'text'=>'Event #1', 'start_date'=>'2026-01-05 08:00:00',
+                'end_date'=>'2026-01-05 12:00:00'],
+           ['id'=>2, 'text'=>'Event #2', 'start_date'=>'2026-01-06 15:00:00',
+                'end_date'=>'2026-01-06 16:30:00'],
+           ['id'=>3, 'text'=>'Event #3', 'start_date'=>'2026-01-04 00:00:00',
+                'end_date'=>'2026-01-20 00:00:00'],
+           ['id'=>4, 'text'=>'Event #4', 'start_date'=>'2026-01-07 08:00:00',
+                'end_date'=>'2026-01-07 12:00:00'],
+           ['id'=>5, 'text'=>'Event #5', 'start_date'=>'2026-01-07 08:00:00',
+                'end_date'=>'2026-01-07 12:00:00'],
+           ['id'=>6, 'text'=>'Event #6', 'start_date'=>'2026-01-09 12:00:00',
+                'end_date'=>'2026-01-09 18:00:00']
        ]);
    }
 }
@@ -243,10 +224,12 @@ class EventsTableSeeder extends Seeder
 
 然后，在 **DatabaseSeeder.php** 中调用该 seeder:
 
-~~~js title="database/seeds/DatabaseSeeder.php"
+~~~php title="database/seeds/DatabaseSeeder.php"
 <?php
 
-use IlluminateDatabaseSeeder;
+namespace Database\Seeders;
+
+use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
@@ -279,14 +262,17 @@ php artisan make:controller EventController
 
 打开 **app/Http/Controllers/EventController.php** 并添加 `index` 方法:
 
-~~~js title="app/Http/Controllers/EventController.php"
+~~~php title="app/Http/Controllers/EventController.php"
 <?php
-namespace AppHttpControllers;
-use AppEvent; /*!*/
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\Event;
 
 class EventController extends Controller
 {
-    public function index(){ /*!*/
+    public function index(){
         $events = new Event();
 
         return response()->json([
@@ -298,21 +284,63 @@ class EventController extends Controller
 
 注册一个路由以便客户端访问该方法。将以下内容添加到 [api.php 路由文件](https://laravel.com/docs/8.x/routing#basic-routing):
 
-~~~js title="routes/api.php"
+~~~php title="routes/api.php"
 <?php
 
-use IlluminateHttpRequest;
+use App\Http\Controllers\EventController;
+use Illuminate\Support\Facades\Route;
 
-Route::get('/data', 'EventController@index');
+Route::middleware('api')->group(function () {
+    Route::get('/events', [EventController::class, 'index']);
+});
+~~~
+
+### 添加路由提供者
+
+为避免 CSRF token 不匹配，我们将创建以下路由提供者:
+
+~~~php title="app/Providers/RouteServiceProvider.php"
+<?php
+
+namespace App\Providers;
+
+use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;
+use Illuminate\Support\Facades\Route;
+
+class RouteServiceProvider extends ServiceProvider
+{
+    public function boot(): void
+    {
+        $this->routes(function () {
+            Route::middleware('api')
+                ->prefix('api') // 添加 /api 前缀
+                ->group(base_path('routes/api.php'));
+
+            Route::middleware('web')
+                ->group(base_path('routes/web.php'));
+        });
+    }
+}
+~~~
+
+并将其添加到 bootstrap 文件夹中的 providers 存储中:
+
+~~~php title="bootstrap/providers.php"
+<?php
+
+return [
+    App\Providers\AppServiceProvider::class,
+    App\Providers\RouteServiceProvider::class, // 我们新的路由提供者
+];
 ~~~
 
 最后，更新 scheduler 视图以从该接口加载数据:
 
 ~~~js title="resources/views/scheduler.blade.php"
 scheduler.config.date_format = "%Y-%m-%d %H:%i:%s";
-scheduler.init("scheduler_here", new Date(2018, 11, 3), "week");
+scheduler.init("scheduler_here", new Date(2026, 0, 6), "week");
 
-scheduler.load("/api/data");
+scheduler.load("/api/events", "json");
 ~~~
 
 [scheduler.load](api/method/load.md) 方法会向指定 URL 发送 AJAX 请求，并期望收到如上结构的 JSON 响应。
@@ -336,13 +364,13 @@ scheduler.config.date_format = "%Y-%m-%d %H:%i:%s";
 
 scheduler.setLoadMode("day"); /*!*/
 
-scheduler.init("scheduler_here", new Date(2018, 5, 6), "week");
-scheduler.load("/api/events");
+scheduler.init("scheduler_here", new Date(2026, 0, 6), "week");
+scheduler.load("/api/events", "json");
 ~~~
 
 调整控制器以根据请求的日期范围过滤事件:
 
-~~~js title="app/Http/Controllers/EventController.php"
+~~~php title="app/Http/Controllers/EventController.php"
 class EventController extends Controller
 {
     public function index(Request $request){
@@ -364,86 +392,90 @@ class EventController extends Controller
 
 到目前为止，scheduler 已能从后端读取数据。下一步是支持将更改保存回数据库。
 
-客户端以 REST 模式运行，会针对事件操作发送 POST、PUT 和 DELETE 请求。[请求与路由格式详见](guides/server-integration.md#request-and-response-details)。
+客户端以 REST 模式运行，会针对事件操作发送 POST、PUT 和 DELETE 请求。[请求与路由格式详见](guides/server-integration.md#request-parameters)。
 
 此时，需要创建控制器处理这些操作、定义相应路由，并在客户端启用数据保存功能。
 
 ### 添加控制器
 
-首先设置控制器。对于每个模型，我们将创建一个 RESTful [resource controller](https://laravel.com/docs/controllers#resource-controllers)，包含添加、删除和更新模型的方法。
+首先设置控制器。对于每个模型，我们将创建一个 RESTful [resource controller](https://laravel.com/docs/12.x/controllers#resource-controllers)，包含添加、删除和更新模型的方法。
 
-#### 事件控制器
-
-~~~php
+~~~php title="app/Http/Controllers/EventController.php"
 <?php
 
-namespace AppHttpControllers;
+namespace App\Http\Controllers;
 
-use IlluminateHttpRequest;
-use AppEvent;
+use Illuminate\Http\Request;
+use App\Models\Event;
 
 class EventController extends Controller
 {
-   public function index(Request $request){
-       $events = new Event();
+    public function index(Request $request){
+        $events = new Event();
 
-       $from = $request->from;
-       $to = $request->to;
+        $from = $request->from;
+        $to = $request->to;
 
-       return response()->json([
-           "data" => $events->
-               where("start_date", "<", $to)->
-               where("end_date", ">=", $from)->get()
-       ]);
-   }
+        return response()->json([
+            "data" => $events->
+                where("start_date", "<", $to)->
+                where("end_date", ">=", $from)->get()
+        ]);
+    }
 
-   public function store(Request $request){
+    public function store(Request $request){
 
-       $event = new Event();
+        $event = new Event();
 
-       $event->text = strip_tags($request->text);
-       $event->start_date = $request->start_date;
-       $event->end_date = $request->end_date;
-       $event->save();
+        $event->text = strip_tags($request->text);
+        $event->start_date = $request->start_date;
+        $event->end_date = $request->end_date;
+        $event->save();
 
-       return response()->json([
-           "action"=> "inserted",
-           "tid" => $event->id
-       ]);
-   }
+        return response()->json([
+            "action"=> "inserted",
+            "tid" => $event->id
+        ]);
+    }
 
-   public function update($id, Request $request){
-       $event = Event::find($id);
+    public function update($id, Request $request){
+        $event = Event::find($id);
 
-       $event->text = strip_tags($request->text);
-       $event->start_date = $request->start_date;
-       $event->end_date = $request->end_date;
-       $event->save();
+        $event->text = strip_tags($request->text);
+        $event->start_date = $request->start_date;
+        $event->end_date = $request->end_date;
+        $event->save();
 
-       return response()->json([
-           "action"=> "updated"
-       ]);
-   }
+        return response()->json([
+            "action"=> "updated"
+        ]);
+    }
 
-   public function destroy($id){
-       $event = Event::find($id);
-       $event->delete();
+    public function destroy($id){
+        $event = Event::find($id);
+        $event->delete();
 
-       return response()->json([
-           "action"=> "deleted"
-       ]);
-   }
+        return response()->json([
+            "action"=> "deleted"
+        ]);
+    }
 }
 ~~~
 
-以下是对应的 [路由](https://laravel.com/docs/controllers#resource-controllers):
+以下是对应的 [路由](https://laravel.com/docs/12.x/controllers#resource-controllers):
 
-~~~js title="routes/api.php"
+~~~php title="routes/api.php"
 <?php
 
-use IlluminateHttpRequest;
+use App\Http\Controllers\EventController;
+use Illuminate\Support\Facades\Route;
 
-Route::resource('events', 'EventController');
+Route::middleware('api')->group(function () {
+    Route::get('/events', [EventController::class, 'index']);
+    Route::post('/events', [EventController::class, 'store']);
+    Route::put('/events/{id}', [EventController::class, 'update']);
+    Route::delete('/events/{id}', [EventController::class, 'destroy']);
+});
 ~~~
 
 关于上述代码，有几点说明:
@@ -458,14 +490,13 @@ Route::resource('events', 'EventController');
 
 ~~~js title="resources/views/scheduler.blade.php"
 scheduler.config.date_format = "%Y-%m-%d %H:%i:%s";
-scheduler.setLoadMode("day"); /*!*/
-
-scheduler.init("scheduler_here", new Date(2018, 11, 3), "week");
-
-scheduler.load("/api/events"); /*!*/
-var dp = scheduler.createDataProcessor("/api/events"); /*!*/
-dp.init(scheduler);
-dp.setTransactionMode("REST");
+scheduler.setLoadMode("day");
+scheduler.init("scheduler_here", new Date(2026, 0, 6), "week");
+scheduler.load("/api/events", "json");
+const dp = scheduler.createDataProcessor({
+    url: "/api/events",
+    mode: "REST"
+});
 ~~~
 
 这样你就拥有了一个完全交互式的日程表，事件可以被查看、添加、更新和删除。
@@ -480,7 +511,7 @@ dp.setTransactionMode("REST");
 
 首先，在 **scheduler.blade.php** 中启用循环扩展:
 
-~~~js title="resourcesviewsscheduler.blade.php"
+~~~html title="resources/views/scheduler.blade.php"
 <!DOCTYPE html>
 ...
 <body>
@@ -489,10 +520,8 @@ dp.setTransactionMode("REST");
         scheduler.plugins({
             recurring: true /*!*/
         });
-        
-        scheduler.config.date_format = "%Y-%m-%d %H:%i:%s";
-        scheduler.init("scheduler_here", new Date(2018, 11, 3), "week");
-    </script> 
+        ...
+    </script>
 </body>
 ~~~
 
@@ -500,80 +529,36 @@ dp.setTransactionMode("REST");
 
 如果你是全新开始，可以使用如下完整数据表结构:
 
-~~~php
+~~~php title="database/migrations/yourMigration.php"
+...
 Schema::create('events', function (Blueprint $table) {
     $table->increments('id');
     $table->string('text');
     $table->dateTime('start_date');
     $table->dateTime('end_date');
 
-    $table->string('rec_type')->nullable();
-    $table->bigInteger('event_length')->nullable();
-    $table->string('event_pid')->nullable();
+    $table->integer('duration')->nullable();
+    $table->string('rrule')->nullable();
+    $table->string('recurring_event_id')->nullable();
+    $table->string('original_start')->nullable();
+    $table->boolean('deleted')->nullable();
 
     $table->timestamps();
 });
+...
 ~~~
 
-或者，你也可以创建如下迁移:
+并且可以使用以下命令更新迁移:
 
 ~~~php
-php artisan make:migration add_recurrings_to_events_table --table="events"
+php artisan migrate:refresh
 ~~~
 
+加载数据时无需更改，但写操作需要更新，因为编辑循环系列[需要一些特殊步骤](guides/recurring-events.md#editingdeleting-a-certain-occurrence-in-the-series)。
 
-~~~php
-<?php
+循环系列本身作为单条记录存储，系列中被删除的实例则作为单独的记录存储，并与标记为 'deleted' 的系列相关联。由于当前实现方式，当服务器接收到此类项时，应返回 "deleted" 状态。这些记录可以通过 `$event->deleted` 为 true 来识别:
 
-use IlluminateSupportFacadesSchema;
-use IlluminateDatabaseSchemaBlueprint;
-use IlluminateDatabaseMigrationsMigration;
-
-class AddRecurringsToEventsTable extends Migration
-{
-    /**
-     * Run the migrations.
-     *
-     * @return void
-     */
-    public function up()
-    {
-        Schema::table('events', function (Blueprint $table) {
-            $table->string('rec_type')->nullable();
-            $table->bigInteger('event_length')->nullable()->default(null);
-            $table->string('event_pid')->nullable();
-        });
-    }
-
-    /**
-     * Reverse the migrations.
-     *
-     * @return void
-     */
-    public function down()
-    {
-        Schema::table('events', function (Blueprint $table) {
-            $table->dropColumn('rec_type');
-            $table->dropColumn('event_length');
-            $table->dropColumn('event_pid');
-        });
-    }
-}
-~~~
-
-然后运行迁移:
-
-~~~php
-php artisan migrate
-~~~
-
-现在，更新控制器。
-
-加载数据时无需更改，但写操作需要更新，因为编辑循环系列[需要一些特殊步骤](guides/recurring-events.md#editingdeletingacertainoccurrenceintheseries)。
-
-首先，确保在 "store" 和 "update" 方法中包含 Event 模型的新属性:
-
-~~~php
+~~~php title="app/Http/Controllers/EventController.php"
 public function store(Request $request){
 
     $event = new Event();
@@ -581,53 +566,17 @@ public function store(Request $request){
     $event->text = strip_tags($request->text);
     $event->start_date = $request->start_date;
     $event->end_date = $request->end_date;
-    $event->rec_type = $request->rec_type;
-    $event->event_length = $request->event_length;
-    $event->event_pid = $request->event_pid;
-    $event->save();
 
-    return response()->json([
-        "action"=> "inserted",
-        "tid" => $event->id
-    ]);
-}
+    $event->duration = $request->duration;
+    $event->rrule = $request->rrule;
+    $event->recurring_event_id = $request->recurring_event_id;
+    $event->original_start = $request->original_start;
+    $event->deleted = $request->deleted;
 
-public function update($id, Request $request){
-    $event = Event::find($id);
-
-    $event->text = strip_tags($request->text);
-    $event->start_date = $request->start_date;
-    $event->end_date = $request->end_date;
-    $event->rec_type = $request->rec_type;
-    $event->event_length = $request->event_length;
-    $event->event_pid = $request->event_pid;
-    $event->save();
-
-    return response()->json([
-        "action"=> "updated"
-    ]);
-}
-~~~
-
-还有三种情况需要处理。
-
-循环系列本身作为单条记录存储，而系列中被删除的实例作为单独的记录存储，并与系列关联且标记为 'deleted'。当服务器遇到这样的项时，应返回 "deleted" 状态。这些记录可以通过检查 **$event->rec_type == "none"** 来判断:
-
-~~~php
-public function store(Request $request){
-
-    $event = new Event();
-
-    $event->text = strip_tags($request->text);
-    $event->start_date = $request->start_date;
-    $event->end_date = $request->end_date;
-    $event->rec_type = $request->rec_type;
-    $event->event_length = $request->event_length;
-    $event->event_pid = $request->event_pid;
     $event->save();
 
     $status = "inserted";
-    if($event->rec_type == "none"){
+    if($event->deleted){
         $status = "deleted";
     }
 
@@ -638,77 +587,62 @@ public function store(Request $request){
 }
 ~~~
 
-被修改的循环实例也作为单独记录存储，并通过时间戳与循环系列关联，以防止渲染原始实例。当用户删除已修改的实例时，不是直接删除，而是将 *rec_type* 设为 "none":
+被修改的循环实例同样作为单独的实例存储。它们与循环系列相关联，并记录所修改的默认实例的时间戳，因此调度器不会渲染由循环规则生成的该实例。此外，还需要处理另一种特殊情况：当循环系列被修改时，必须删除该系列的所有已修改实例:
 
-~~~js
+~~~php
+public function update($id, Request $request){
+    $event = Event::find($id);
+
+    $event->text = strip_tags($request->text);
+    $event->start_date = $request->start_date;
+    $event->end_date = $request->end_date;
+
+    $event->duration = $request->duration;
+    $event->rrule = $request->rrule;
+    $event->recurring_event_id = $request->recurring_event_id;
+    $event->original_start = $request->original_start;
+    $event->deleted = $request->deleted;
+
+    $event->save();
+
+    // 如果设置了 rrule 且 recurring_event_id 为 null，则删除已修改的实例
+    if ($event->rrule && $event->recurring_event_id === null) {
+        Event::where('recurring_event_id', $id)->delete();
+    }
+
+    return response()->json([
+        "action" => "updated"
+    ]);
+}
+~~~
+
+最后是 `DELETE` 操作。这里需要检查两种特殊情况:
+
+- 如果要删除的事件是循环系列的已修改实例，则不直接删除，而是将该记录更新为 `deleted`
+- 如果用户删除整个循环系列，还需要删除该系列的所有已修改实例。
+
+~~~php
 public function destroy($id){
     $event = Event::find($id);
 
     // 删除循环系列的已修改实例
-    if($event->event_pid){
-        $event->rec_type = "none";
-        $event->save();
-    }else{
-        // 删除普通实例
+    if ($event->recurring_event_id) {
+        // 删除循环系列中已修改的实例
+        // 不直接删除，而是将记录标记为 deleted（软删除）
+        Event::where('id', $id)->update(['deleted' => 1]);
+    } else {
+        if ($event->rrule) {
+            // 如果删除的是循环系列，则同时删除该系列的所有已修改实例
+            Event::where('recurring_event_id', $id)->delete();
+        }
         $event->delete();
     }
 
-    $this->deleteRelated($event);
     return response()->json([
         "action"=> "deleted"
     ]);
 }
 ~~~
-
-最后，当循环系列被更新或删除时，其所有已修改的实例也应被移除。由于修改的实例通过时间戳与原始事件关联，这一步是必须的:
-
-~~~php
-private function deleteRelated($event){
-  if($event->event_pid && $event->event_pid !== "none"){
-      Event::where("event_pid", $event->id)->delete();
-  }
-}
-
-public function update($id, Request $request){
-        $event = Event::find($id);
-
-        $event->text = strip_tags($request->text);
-        $event->start_date = $request->start_date;
-        $event->end_date = $request->end_date;
-        $event->rec_type = $request->rec_type;
-        $event->event_length = $request->event_length;
-        $event->event_pid = $request->event_pid;
-        $event->save();
-        $this->deleteRelated($event); /*!*/
-        return response()->json([
-        "action"=> "updated"
-    ]);
-}
-
-public function destroy($id){
-    $event = Event::find($id);
-
-       // 删除循环系列的已修改实例
-    if($event->event_pid){
-        $event->rec_type = "none";
-        $event->save();
-    }else{
-         // 删除普通实例
-        $event->delete();
-    }
-    $this->deleteRelated($event);/*!*/
-    return response()->json([
-          "action"=> "deleted"
-    ]);
-}
-~~~
-
-### 解析循环系列
-
-循环事件在数据库中作为一条记录存储，但在客户端 Scheduler 中可以被拆分为单独的实例。如果你需要在服务器端获取每个事件的日期，可以使用 PHP 的循环事件解析辅助库。 
-
-
-你可以在 [GitHub 上找到现成的库](https://github.com/DHTMLX/scheduler-helper-php)。
 
 ## 应用安全性
 
@@ -716,7 +650,7 @@ Scheduler 本身不提供内置的 SQL 注入、XSS 或 CSRF 等安全防护。�
 
 ## 故障排查
 
-如果你已按照步骤将 Scheduler 与 PHP 集成，但事件未显示，请参阅 [백엔드 통합 문제 해결](guides/troubleshooting.md) 文章，获取识别和解决常见问题的指导。
+如果你已按照步骤将 Scheduler 与 PHP 集成，但事件未显示，请参阅 [后端集成问题排查](guides/troubleshooting.md) 文章，获取识别和解决常见问题的指导。
 
 ## 后续步骤
 

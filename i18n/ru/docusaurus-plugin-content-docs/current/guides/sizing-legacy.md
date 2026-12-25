@@ -17,7 +17,7 @@ sidebar_label: "Изменение размера шкалы и блоков с�
   
 **Проблема 4:** [Расстояние по умолчанию между шкалами равно 1 часу. Я хочу изменить его и сделать, например, 30 минут.](guides/sizing-legacy.md#how-to-change-the-scale-spacing)
 
-## Как привести короткие события к размеру шкалы
+## Как привести короткие события к размеру шкалы {#how-to-make-short-events-fit-the-scale}
 
 Сначала давайте изучим поведение коробок событий по умолчанию:
 
@@ -63,7 +63,7 @@ scheduler.renderEvent = function(container, ev) {
 
 [Custom event box](https://docs.dhtmlx.com/scheduler/samples/02_customization/27_custom_event_box.html)
 
-## Предотвращение перекрытия коротких событий
+## Предотвращение перекрытия коротких событий {#preventing-short-events-from-overlapping}
 
 Чтобы отображать короткие события отдельно и исключить их перекрытие, следует установить опцию [separate_short_events](api/config/separate_short_events.md) в значение *true*:
 
@@ -73,7 +73,7 @@ scheduler.config.separate_short_events = true;
 
 ![overlapping.png](/img/overlapping.png)
 
-## Как изменить фон в соответствии с установленной шкалой
+## Как изменить фон в соответствии с установленной шкалой {#how-to-change-the-background-according-to-the-set-scale}
 
 Фон планировщика задаётся изображением. Чтобы изменить фоновое изображение, переопределите соответствующий CSS-класс, который является **.dhx_scale_holder**:
 
@@ -91,7 +91,7 @@ scheduler.init(...);
 
 ![changing_background.png](/img/changing_background.png)
 
-## Как изменить расстояние между шкалами
+## Как изменить расстояние между шкалами {#how-to-change-the-scale-spacing}
 
 Чтобы изменить значение по умолчанию расстояния между шкалами, нужно переписать шаблон [hour_scale](api/template/hour_scale.md). Чтобы сделать расстояние между шкалами равным 30 минутам, можно переписать шаблон следующим образом:
 

@@ -13,7 +13,7 @@ sidebar_label: "Создание нескольких планировщиков
 
 Теперь, для версии PRO, мы должны переформулировать это утверждение и сказать: _более чем один экземпляр_ dhtmlxScheduler может существовать на странице. У вас по-прежнему есть один экземпляр планировщика по умолчанию, доступ к которому осуществляется через глобальный объект **scheduler**, но вы также можете создавать новые экземпляры планировщика.
 
-## Конфигурация экземпляра Scheduler
+## Конфигурация экземпляра Scheduler {#scheduler-instance-configuration}
 
 Чтобы создать новый экземпляр dhtmlxScheduler, используйте метод `Scheduler.getSchedulerInstance()`:
 
@@ -99,7 +99,7 @@ window.addEventListener("DOMContentLoaded", () => {
 </body>
 ~~~
 
-## Уничтожение экземпляров Scheduler и DataProcessor
+## Уничтожение экземпляров Scheduler и DataProcessor {#destructor-of-scheduler-and-dataprocessor-instances}
 
 Начиная с версии 6.0, объект dhtmlxScheduler имеет метод [`destructor()`](api/method/destructor.md), который можно использовать для удаления ненужных экземпляров Scheduler.
 

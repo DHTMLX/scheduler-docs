@@ -5,7 +5,9 @@ description: "holt das Objekt für einen bestimmten Abschnitt innerhalb der aktu
 ---
 
 # getSection
-
+:::info
+ Dieses Feature ist nur in der PRO-Edition enthalten. 
+:::
 ### Description
 
 @short: Holt das Objekt für einen bestimmten Abschnitt innerhalb der aktuell aktiven Ansicht
@@ -14,7 +16,7 @@ description: "holt das Objekt für einen bestimmten Abschnitt innerhalb der aktu
 
 ### Parameters
 
-- `section_id` - (required) *string* - die Kennung des Abschnitts
+- `section_id` - (required) *string* - die ID des Abschnitts
 
 ### Returns
 - ` section` - (object) - das Abschnittsobjekt
@@ -40,10 +42,6 @@ scheduler.getSection("sales");//->{key:"sales",label:"Sales and Marketing"}
 **Applicable views:** [Timeline view](views/timeline.md)
 
 ### Details
-
-:::note
- Dieses Feature ist nur in der PRO-Edition enthalten. 
-:::
 
 :::note
  Die Methode funktioniert nur, wenn das [treetimeline](guides/extensions-list.md#treetimeline) Plugin aktiviert ist. 

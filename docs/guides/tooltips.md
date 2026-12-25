@@ -38,12 +38,8 @@ To set a custom text for tooltips, use the [tooltip_text](api/template/tooltip_t
 
 ~~~js
 scheduler.templates.tooltip_text = function(start,end,event) {
-    return "<b>Event:</b> "+event.text+"
-
-<b>Start date:</b> "+
-    scheduler.templates.tooltip_date_format(start)+"
-
-"+
+    return "<b>Event:</b> "+event.text+"<br/><b>Start date:</b> "+
+    scheduler.templates.tooltip_date_format(start)+"<br/>"+
     "<b>End date:</b> "+scheduler.templates.tooltip_date_format(end);
 };
 ~~~

@@ -43,4 +43,4 @@ some.php?from=DATEHERE&to=DATEHERE
 - [load_date](api/config/load_date.md)
 
 ### Related Guides
-- [데이터 불러오기](guides/loading-data.md#dynamic-loading)
+- [加载数据](guides/loading-data.md#dynamic-loading)

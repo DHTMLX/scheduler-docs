@@ -5,16 +5,16 @@ sidebar_label: "自定义事件内容"
 
 # 自定义事件内容
 
-要定制事件的内容并决定显示哪些数据，模板是最佳方式。不同的视图依赖于不同的模板，想要了解某个特定视图使用了哪些模板，请参阅文章 [레이블, 날짜, 스타일 포매팅](guides/templates.md)。
+要定制事件的内容并决定显示哪些数据，模板是最佳方式。不同的视图依赖于不同的模板，想要了解某个特定视图使用了哪些模板，请参阅文章 [标签、日期与样式格式化](guides/templates.md)。
 
-本文重点介绍如何修改最常用视图 [Day View](views/day.md) 和 [주간 보기](views/week.md) 的模板。
+本文重点介绍如何修改最常用视图 [Day View](views/day.md) 和 [Week View](views/week.md) 的模板。
 
 这些视图通过两个模板来自定义事件文本:
 
 - [event_header](api/template/event_header.md) - 定义事件的标题
 - [event_text](api/template/event_text.md) - 定义事件的文本内容
 
-此外，还有 [event_bar_text](api/template/event_bar_text.md) 模板，用于设置多日事件的文本。该模板被 [Month View](views/month.md) 和 [타임라인 뷰](views/timeline.md) 使用。
+此外，还有 [event_bar_text](api/template/event_bar_text.md) 模板，用于设置多日事件的文本。该模板被 [Month View](views/month.md) 和 [Timeline View](views/timeline.md) 使用。
 
 :::note
 建议在 [onTemplatesReady](api/event/ontemplatesready.md) 事件的处理函数中重定义模板，这样可以防止你的模板被默认模板覆盖。
@@ -40,19 +40,21 @@ scheduler.templates.event_header = function(start,end,ev){
 实现方法如下:
 
 ~~~js
-scheduler.attachEvent("onTemplatesReady", function(){
-    scheduler.templates.event_header = function(start,end,ev){
-        if (event.important == true){
-            return ("![red_check](/img/red_check.png) <b>"+
-                scheduler.templates.event_date(start)+" - "+
-        } else {
-            return(scheduler.templates.event_date(start)+" - "+
-            scheduler.templates.event_date(end))
-        }
-    };
+scheduler.attachEvent("onTemplatesReady", function () {
+	scheduler.templates.event_header = function (start, end, ev) {
+		if (event.important) {
+			return `<div class="customHeader">
+						<img src='red_check.png'/>
+						<b>${scheduler.templates.event_date(start)} - ${scheduler.templates.event_date(end)}</b>
+					</div>`
+		} else {
+			return (scheduler.templates.event_date(start) + " - " +
+				scheduler.templates.event_date(end))
+		}
+	};
 }); 
 ...
-scheduler.init('scheduler_here', new Date(2019, 6, 5), "week");
+scheduler.init('scheduler_here', new Date(2027, 6, 5), "week");
 ~~~
 
 ## 自定义事件文本内容
@@ -74,13 +76,11 @@ scheduler.templates.event_text = function(start,end,ev){
 实现方法如下:
 
 ~~~js
-scheduler.attachEvent("onTemplatesReady", function(){
-    scheduler.templates.event_text="function(start,end,event){"
-        return "<b>" + event.text + "</b>
-
-<i>" + event.location + "</i>";
+scheduler.attachEvent("onTemplatesReady", function() {
+    scheduler.templates.event_text = function(start,end,event) {
+        return `<b>${event.text}</b><br><i>${event.location}</i>`;
     }
 }); 
 ...
-scheduler.init('scheduler_here', new Date(2019, 6, 5), "week");
+scheduler.init('scheduler_here', new Date(2027, 6, 5), "week");
 ~~~

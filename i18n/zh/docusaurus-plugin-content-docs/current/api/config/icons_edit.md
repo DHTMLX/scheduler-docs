@@ -32,4 +32,4 @@ scheduler.init('scheduler_here',new Date(2027,05,11),"week");
 - [icons_select](api/config/icons_select.md)
 
 ### Related Guides
-- ['Select' 및 'Edit' 바 커스터마이징](guides/customizing-edit-select-bars.md)
+- [自定义 'Select' 与 'Edit' 栏](guides/customizing-edit-select-bars.md)

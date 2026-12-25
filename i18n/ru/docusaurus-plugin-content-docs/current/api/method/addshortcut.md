@@ -14,15 +14,15 @@ description: "добавляет новую комбинацию клавиш"
 
 ### Parameters
 
-- `shortcut` - (required) *string* - имя клавиши или имя комбинации клавиш для ярлыка (синтаксис ярлыка)
-- `handler` - (required) *function* - обработчик вызова ярлыка
+- `shortcut	` - (required) *string* - имя клавиши или имя комбинации клавиш для сочетания клавиш (синтаксис сочетаний клавиш)
+- `handler` - (required) *function* - обработчик вызова сочетания клавиш
 - `scope` - (optional) *string* - имя контекстного элемента, к которому привязывается функция-обработчик (список областей)
 
 ### Example
 
 ~~~jsx
 scheduler.addShortcut("shift+w", function(e){ 
-    var eventId = scheduler.locate(e); 
+    const eventId = scheduler.locate(e); 
     if(eventId) 
         scheduler.showQuickInfo(eventId);
 },"event");

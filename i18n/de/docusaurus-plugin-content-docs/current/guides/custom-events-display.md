@@ -45,7 +45,8 @@ Hier ist ein Beispiel für ein benutzerdefiniertes Aussehen:
 
 ![custom_event_box](/img/custom_event_box.png)
 
-[Festlegen eines benutzerdefinierten Aussehens für die Ereignis-Box](Specifying a custom look for the event's box)
+Festlegen eines benutzerdefinierten Aussehens für die Ereignis-Box:
+
 ~~~js
 scheduler.templates.event_class = function(start, end, event) {
     return "my_event";
@@ -64,9 +65,7 @@ scheduler.renderEvent = function(container, ev) {
     //zwei Optionen hier: Nur das Startdatum für kurze Ereignisse oder Start-+Enddatum für längere
     if ((ev.end_date - ev.start_date)/60000>40){ // wenn das Ereignis länger als 40 Minuten dauert
         html += scheduler.templates.event_header(ev.start_date, ev.end_date, ev);
-        html += "</span>
-
-";
+        html += "</span><br/>";
     } else {
         html += scheduler.templates.event_date(ev.start_date) + "</span>";
     }

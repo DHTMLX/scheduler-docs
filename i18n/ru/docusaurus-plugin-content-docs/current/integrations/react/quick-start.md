@@ -15,7 +15,7 @@ description: 'Пошаговое руководство по использов�
 Компонент **React Scheduler** — официальная обёртка для **DHTMLX Scheduler**.
 Это руководство проведёт вас через создание небольшого приложения на React и отображение базового Scheduler с использованием trial-пакета.
 
-Если вы новичок в React, начните с официальной [документации по React](https://react.dev/learn). Ознакомьтесь с [полным рабочим проектом, соответствующим этому руководству, на GitHub](https://github.com/dhtmlx/react-scheduler-quick-start).
+Если вы новичок в React, начните с официальной [документации по React](https://react.dev/learn). Ознакомьтесь с [полным рабочим проектом, соответствующим этому руководству, на GitHub](https://github.com/DHTMLX/react-scheduler-quick-start).
 
 ## Требования к версии
 
@@ -309,7 +309,7 @@ const templates: SchedulerTemplates = useMemo(
 
 ## Репозиторий демонстрации GitHub
 
-Полностью рабочий проект, следующий за этим руководством, доступен на GitHub: https://github.com/dhtmlx/react-scheduler-quick-start
+Полностью рабочий проект, следующий за этим руководством, доступен на GitHub: https://github.com/DHTMLX/react-scheduler-quick-start
 
 ## Следующие шаги
 

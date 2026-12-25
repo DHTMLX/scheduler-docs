@@ -41,7 +41,7 @@ scheduler.plugins({
 
 如果调度程序检测到尝试创建/修改一个日期不被允许的事件，将生成 [onLimitViolation](api/event/onlimitviolation.md) 事件。
 
-## 如何阻塞某些日期？
+## 如何阻塞某些日期？ {#how-to-block-certain-dates}
 
 有几种方法可以在调度程序中指定一个限制：
 
@@ -53,7 +53,7 @@ scheduler.plugins({
 [Blocking dates](https://docs.dhtmlx.com/scheduler/samples/03_extensions/25_advanced_limitation.html)
 
 
-## 如何标记某些日期？
+## 如何标记某些日期？ {#how-to-mark-certain-dates}
 
 有两种方法可用于标记指定日期（们）：
 
@@ -77,7 +77,7 @@ scheduler.plugins({
 [Handling the pointer highlighting](https://docs.dhtmlx.com/scheduler/samples/09_api/06_hightlight_and_single_click_create.html)
 
 
-## 阻塞优先级
+## 阻塞优先级 {#blocking-priority}
 
 当你多次调用“blocking”方法并阻塞不同的范围时，阻塞将按以下优先级（从高到低）执行：
 
@@ -120,7 +120,7 @@ scheduler.addMarkedTimespan({
 调用这些方法的结果将如下：
 
 
-1. 首先，调度程序将在 Timeline 视图中的项（id="2"）的每个周日和周三阻塞，并将它们显示为灰色。  
+1. 首先，调度程序将**在 Timeline 视图中的项（id="2"）的每个周日和周三**阻塞，并**将它们显示为灰色**。  
 2. 接着，将阻塞 2027 年 7 月 4 日，并将其着色为红色。  
 3. 最后，将阻塞每个周日、周一、周三，并将它们着色为蓝色。
 

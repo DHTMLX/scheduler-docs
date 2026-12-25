@@ -37,7 +37,7 @@ sidebar_label: "Форматирование подписей, дат, стил�
 
 Вы можете задавать шаблоны двумя способами: либо из кода, либо с помощью HTML-разметки.
 
-### Указание шаблонов с помощью кода
+### Указание шаблонов с помощью кода {#specifying-templates-with-code}
 
 По умолчанию шаблоны можно определить как JS-функции, которые принимают объект события или аргументы даты и должны возвращать HTML-строку, которая будет вставлена в разметку:
 
@@ -54,7 +54,7 @@ scheduler.templates.event_text = (start, end, event) => {
 
 ~~~html
 <div class="template:event_text">
-    <a href='http://some.com/details.php?for="{event.id}"'>{event.text}</a>
+    <a href='http://some.com/details.php?for={event.id}'>{event.text}</a>
 </div>
 ~~~
 

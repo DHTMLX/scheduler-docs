@@ -9,24 +9,24 @@ sidebar_label: "dhtmlxLayout와의 통합"
 설명된 기능은 더 이상 사용되지 않으며 유지 관리되지 않습니다.
 :::
 
-여러 개의 스케줄러를 페이지에 배치하는 좋은 방법은 dhtmlxLayout를 사용하는 것입니다. 이는 아름다운 프레임을 제공할 뿐만 아니라 페이지의 다른 요소와의 올바른 상호 작용을 보장하고, 페이지 크기 변경에 따라 작동하도록 합니다.
+[여러 개의 스케줄러](guides/multiple-per-page.md)를 페이지에 배치하는 좋은 방법은 dhtmlxLayout를 사용하는 것입니다. 이는 아름다운 프레임을 제공할 뿐만 아니라 페이지의 다른 요소와의 올바른 상호 작용을 보장하고, 페이지 크기 변경에 따라 작동하도록 합니다.
 
 :::note
 dhtmlxLayout은 dhtmlxScheduler 라이브러리의 일부가 아닙니다.
-레이아웃의 버전에 따라 선택할 수 있는 두 가지 버전이 있으며, 이는 dhtmlxSuite 라이브러리의 버전에 따라 다릅니다.
-::-
+dhtmlxSuite 라이브러리의 버전에 따라 선택할 수 있는 두 가지 버전의 Layout이 있습니다.
+:::
 
 ## dhtmlxSuite v5+
 
 이 버전에서 dhtmlxLayout는 독립적인 제품으로 사용하거나 dhtmlxSuite 라이브러리의 일부로 사용할 수 있습니다. 응용 프로그램에서 dhtmlxLayout v5.X를 사용하려면 [라이선스 구매](https://dhtmlx.com/docs/products/dhtmlxSuite/)를 해야 합니다.
 
-**To attach a dhtmlxScheduler instance to a layout cell**, use the [attachScheduler()] 메서드를 사용하세요.
+**dhtmlxScheduler 인스턴스를 레이아웃 셀에 연결하려면**, [attachScheduler()](https://docs.dhtmlx.com/api__dhtmlxcell_attachscheduler.html) 메서드를 사용하세요.
   
 **참고**: 셀에 스케줄러를 연결하면 자동으로 초기화됩니다. 따라서 레이아웃에 배치하기 전에 스케줄러를 구성하십시오.
 
 ~~~js
 function init() {
-    const dhxLayout = new dhtmlXLayoutObject(document.body, "2U");
+    var dhxLayout = new dhtmlXLayoutObject(document.body, "2U");
 
     sched1 = Scheduler.getSchedulerInstance();
     sched1.config.multi_day = true;
@@ -47,8 +47,7 @@ function init() {
 dhtmlxSuite 6.0부터, dhtmlxLayout은 전체 Suite 라이브러리에서 별도로 얻을 수 없습니다.
 이 방식으로 사용하려면 [Suite 6.X 라이브러리](https://dhtmlx.com/docs/products/dhtmlxSuite/#licensing)의 라이선스를 구매해야 합니다.
 
-dhtmlxScheduler of [version 5.3](whats-new.md#53) and newer implements a common View interface used in dhtmlxSuite v6+ and can be
-[attached to any cell directly](https://docs.dhtmlx.com/suite/layout/api/cell/layout_cell_attach_method/):
+[5.3 버전](whats-new.md#53) 이상의 dhtmlxScheduler는 dhtmlxSuite v6+에서 사용되는 공통 View 인터페이스를 구현하며, [모든 셀에 직접 연결](https://docs.dhtmlx.com/suite/layout/api/cell/layout_cell_attach_method/)할 수 있습니다:
 
 ~~~js
 // create and configure the scheduler instance
@@ -85,7 +84,7 @@ layout.cell("scheduler-cell").attach(scheduler);
 
 
 
-### Pay attention
+### 주의
 
 - 주의: `dhtmlxSuite Layout`은 비동기식이며, `.attach` 호출 직후에 스케줄러가 초기화되지 않습니다.
 - 초기화 이후 설정을 위해 onSchedulerReady를 캡처해야 합니다.

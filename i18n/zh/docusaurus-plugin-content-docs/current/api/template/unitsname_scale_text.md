@@ -45,4 +45,4 @@ scheduler.templates.unit_scale_text = function(key, label, unit, date) {
 :::
 
 ### Related Guides
-- [Units View 템플릿](views/units-view-templates.md)
+- [Units 视图模板](views/units-view-templates.md)

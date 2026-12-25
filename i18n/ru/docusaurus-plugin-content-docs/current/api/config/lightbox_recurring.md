@@ -11,7 +11,6 @@ description: "определяет поведение lightbox, когда по�
 @short: Определяет поведение lightbox, когда пользователь открывает lightbox для редактирования повторяющегося события
 
 @signature: lightbox_recurring: string
-
 ### Parameters
 
 - `ask | instance | series` - (required) *string* <br> <b>ask:</b> перед открытием lightbox появляется окно сообщения, которое уведомляет пользователя и спрашивает, будет ли он редактировать конкретный экземпляр или всё повторяющееся событие. <br> <b>instance:</b> lightbox открывается сразу для редактирования конкретного экземпляра события. <br> <b>series:</b> lightbox открывается сразу для редактирования всего повторяющегося события.
@@ -22,7 +21,7 @@ description: "определяет поведение lightbox, когда по�
 ~~~jsx
 scheduler.config.lightbox_recurring = 'series';
 ...
-scheduler.init('scheduler_here',new Date(2013,05,11),"week");
+scheduler.init('scheduler_here',new Date(2027,05,11),"week");
 ~~~
 
 **Значение по умолчанию:** 'ask'
@@ -33,4 +32,4 @@ scheduler.init('scheduler_here',new Date(2013,05,11),"week");
  Свойство требует включённого расширения [recurring](guides/extensions-list.md#recurring). 
 :::
 
-Эта опция доступна с версии 3.5.
+Параметр доступен начиная с версии 3.5.

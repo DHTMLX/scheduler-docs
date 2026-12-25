@@ -30,7 +30,7 @@ scheduler.load("/data/events");
 
 ~~~js
 // удалите этот div, чтобы убрать вкладку Month
-<div class="dhx_cal_tab" name="month_tab"></div>
+<div class="dhx_cal_tab" name="month_tab" style="right:204px;"></div>
 ~~~
 
 ## Ограничение количества событий в ячейке {#limitingthenumberofeventsinacell}
@@ -44,7 +44,7 @@ scheduler.load("/data/events");
 ~~~
 scheduler.config.max_month_events = 3;
 ..
-scheduler.init('scheduler_here', new Date(2019,5,30), "month");
+scheduler.init('scheduler_here', new Date(2027,5,30),"month");
 ~~~
 
 Если событий больше, чем указанный лимит, появляется ссылка 'View more'. При нажатии на неё пользователь перейдёт в дневной вид, где все события будут показаны полностью.
@@ -55,7 +55,7 @@ scheduler.init('scheduler_here', new Date(2019,5,30), "month");
 
 ## Скрытие дней на оси X в месячном виде {#hidingdaysinthexaxisoftheview}
 
-Чтобы исключить определённые дни из шкалы - например, отображать только рабочие дни и скрывать выходные - используйте метод **ignore_month()**. 
+Чтобы исключить определённые дни из шкалы - например, отображать только рабочие дни и скрывать праздничные дни - используйте метод **ignore_month()**. 
 
 
 Эта функция получает в качестве параметра дату ячейки. Верните *true* для любого дня, который нужно скрыть.

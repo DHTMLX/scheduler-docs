@@ -12,6 +12,10 @@ description: "控制编辑重复事件时 lightbox 的行为方式"
 
 @signature: lightbox_recurring: string
 
+### Parameters
+
+- `ask | instance | series` - (必填) *string* <br> <b>ask：</b> 在打开 lightbox 之前，消息框会提示用户选择编辑某个实例还是整个重复事件。 <br> <b>instance：</b> 直接打开 lightbox 以编辑某个事件实例。 <br> <b>series：</b> 直接打开 lightbox 以编辑整个重复事件。
+
 ### Example
 
 ~~~jsx

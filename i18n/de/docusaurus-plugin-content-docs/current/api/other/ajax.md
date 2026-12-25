@@ -83,7 +83,7 @@ Nachfolgend die Liste der im ajax Modul API verfügbaren Methoden:
 
 #### Callback Optionen {#callback-options}
 
-Alle Methoden unterstützen sowohl callbacks als auch [promises](#callback-options) zur Behandlung von Antworten.
+Alle Methoden unterstützen sowohl Callbacks als auch [promises](#callback-options) zur Behandlung von Antworten.
 
 Ein ajax Promise wird mit einem abgeschlossenen XmlHttpRequest Objekt aufgelöst:
 
@@ -117,7 +117,7 @@ scheduler.ajax.post({
 
 #### query
 
-Dies ist die allgemeine Methode zum Senden von Anfragen. Sie kann jede Anfragetyp verarbeiten, indem die Methode in den Parametern angegeben wird.
+Dies ist die allgemeine Methode zum Senden von Anfragen. Sie kann jeden Anfragetyp verarbeiten, indem die Methode in den Parametern angegeben wird.
 
 ~~~js
 scheduler.ajax.query({ 
@@ -224,15 +224,15 @@ Um ein Promise zu erstellen, verwenden Sie:
 const promise = new scheduler.Promise(function(resolve, reject) {...});
 ~~~
 
-Die Promise-Implementierung ist innerhalb von Scheduler scoped, also nicht global.
+Promise ist innerhalb von Scheduler deklariert, nicht global für die Anwendung.
 
-Das AJAX Modul gibt promises zurück, sodass Sie die Promise-Syntax anstelle von callbacks verwenden können. Zum Beispiel, anstatt
+Das AJAX Modul gibt ein Promise zurück, sodass Sie anstelle von Callbacks die Promise-Schnittstelle verwenden können. Statt
 
 ~~~js
 scheduler.ajax.post(url, params, callback);
 ~~~
 
-können Sie schreiben
+Beim Senden einer POST-Anfrage können Sie zum Beispiel Folgendes schreiben:
 
 ~~~js
 scheduler.ajax.post(url, params).then(function(){…});
@@ -254,4 +254,4 @@ scheduler.Promise.all([
 ~~~
 
 ### Change log
-- added in version 6.0
+- hinzugefügt in Version 6.0

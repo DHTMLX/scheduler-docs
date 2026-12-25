@@ -117,7 +117,7 @@ Die folgenden Eigenschaften sind größtenteils wichtig und werden häufig für 
 Im Allgemeinen sollten Sie, um Werte für die Combo-Steuerung festzulegen, den Parameter [options](api/config/lightbox.md) verwenden:
 
 ~~~js
-scheduler.config.lightbox.sections = 
+scheduler.config.lightbox.sections = [
     { 
         name:"holders", type:"combo", 
         ...
@@ -159,7 +159,7 @@ Die URL wird in zwei Fällen angefragt:
 Die Anfrage enthält einen Query-Parameter **id**:
 
 ~~~
-GET /url?id="1"
+GET /url?id=1
 ~~~
 
 Die Antwort sollte ein Array mit nur dem Element mit der angegebenen id im folgenden Format zurückgeben:
@@ -174,7 +174,7 @@ Die Antwort sollte ein Array mit nur dem Element mit der angegebenen id im folge
 2) Wenn der Benutzer Text in das Eingabefeld eingibt – das Steuerelement lädt gefilterte Werte. Die Client-Anwendung sendet eine Anfrage mit dem eingegebenen Text im Parameter **mask** der Abfrage:
 
 ~~~
-GET /url?mask="al"
+GET /url?mask=al
 ~~~
 
 Die Server-Antwort sollte alle Elemente zurückgeben, die dem Maskenwert entsprechen:

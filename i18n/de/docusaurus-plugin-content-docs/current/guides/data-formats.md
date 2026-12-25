@@ -71,7 +71,7 @@ In diesem Artikel finden Sie Beispiele für alle unterstützten Datenformate.
 ]
 ~~~
 
-## JSON mit Sammlungen
+## JSON mit Sammlungen {#json-with-collections}
 
 Dieses Format ist nützlich, wenn Sie zusätzliche Datensammlungen übermitteln müssen. 
 Zum Beispiel ist es nützlich, wenn Sie die [Timeline- und Units-Sektionen vom Server laden möchten](guides/loading-data.md#collections):
@@ -182,7 +182,7 @@ Betrachten wir ein Beispiel, bei dem das anfängliche Set (oben [siehe](guides/d
         "id":"1", 
         "text":"Meeting", 
         "start_date":"2027-04-11 14:00",
-        "end_date":"2027-04-11 17:00"
+        "end_date":"2027-04-11 17:00",
         "room":327,
         "holder":"James"
     }

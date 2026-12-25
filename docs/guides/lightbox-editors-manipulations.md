@@ -176,8 +176,8 @@ To make a section hidden for specific events, redefine its **set_value** method 
 scheduler.form_blocks.textarea.set_value = function(node,value,ev){
     node.firstChild.value= value || "";
     let style = ev.some_property ? "" : "none";
-    node.style.display = "style;" // editor area
-    node.previousSibling.style.display = "style;" //section header
+    node.style.display = style; // editor area
+    node.previousSibling.style.display = style; //section header
     scheduler.setLightboxSize(); //correct size of lightbox
 }
 ~~~

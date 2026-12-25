@@ -31,7 +31,7 @@ scheduler.templates.timeline_scale_label = function(key, label, section){
 };
 ~~~
 
-**Доступные представления:** [Timeline view](views/timeline.md)
+**Доступные представления:** [Вид 'Timeline'](views/timeline.md)
 
 ### Details
 
@@ -39,11 +39,11 @@ scheduler.templates.timeline_scale_label = function(key, label, section){
  Шаблон требует активации плагина [timeline](guides/extensions-list.md#timeline). 
 :::
 
-При использовании Tree режима в Timeline view вставка длинного текста в заголовок папки по умолчанию может вызвать проблемы с отображением.
+При использовании режима Tree в представлении Timeline длинный текст, вставленный в заголовок папки, по умолчанию отображается некорректно.
 
 Начиная с версии 5.3.12, длинный текст будет усечён. Чтобы предотвратить усечение и сохранить весь текст в одной строке, можно применить следующий CSS:
 
-~~~css
+~~~js
 .dhx_matrix_scell.folder > div,
 .dhx_matrix_scell.folder .dhx_scell_name {
     white-space: nowrap;
@@ -62,7 +62,7 @@ scheduler.createTimelineView({
 });
 ~~~
 
-И применением CSS:
+и примените CSS:
 
 ~~~css
 .dhx_matrix_scell.folder .dhx_scell_name{
@@ -72,7 +72,7 @@ scheduler.createTimelineView({
 
 ![split_text_timeline](/img/split_text_timeline.png)
 
-Для версий 5.3.11 и ниже длинный текст переносится на новую строку, из-за чего он может частично скрываться. Чтобы весь текст оставался видимым в одной строке, требуется более детальная настройка CSS:
+Для версий 5.3.11 и ниже длинный текст переносится на новую строку, и в результате становится невидимым. Чтобы весь текст оставался видимым в одной строке, требуется более детальная настройка CSS:
 
 ~~~css
 .dhx_timeline_label_col,

@@ -33,14 +33,14 @@ scheduler.config.lightbox.sections = [
 
 ### Details
 
-- 이 메서드는 [onOptionsLoad](api/event/onoptionsload.md) 이벤트를 트리거하고 lightbox를 새로 고칩니다. 
-- 컬렉션은 처음에 [serverList](api/method/serverlist.md) 메서드를 사용하여 생성할 수 있습니다.
+- 이 메서드는 [onOptionsLoad](api/event/onoptionsload.md) 이벤트를 트리거하고 라이트박스를 초기화합니다. 
+- 컬렉션은 [serverList](api/method/serverlist.md) 메서드를 사용하여 생성할 수 있습니다.
 
-### 예제
+## 예제
 
 #### Select 컨트롤
 
-다음과 같이 구성된 lightbox를 고려해보세요:
+다음과 같이 구성된 라이트박스가 있다고 가정해봅시다:
 
 ~~~js
 scheduler.config.lightbox.sections = [
@@ -52,7 +52,7 @@ scheduler.config.lightbox.sections = [
 ~~~
 
 이 설정에서는 'sections'라는 이름의 리스트를 수정하여 select 컨트롤의 옵션을 업데이트할 수 있습니다. <br>
-'sections' 리스트를 업데이트하려면 다음과 같이 하십시오:
+'sections' 리스트를 업데이트하려면 다음과 같이 하세요:
 ~~~js
 scheduler.updateCollection("sections", [
     { key: 5, label: "Section E" },

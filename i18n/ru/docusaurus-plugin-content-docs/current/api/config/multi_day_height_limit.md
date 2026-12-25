@@ -17,12 +17,12 @@ description: "устанавливает высоту области, отобр
 ~~~jsx
 scheduler.config.multi_day_height_limit = 30;
 ...
-scheduler.init('scheduler_here',new Date(2013,7,11),"week");
+scheduler.init('scheduler_here',new Date(2027,7,11),"week");
 ~~~
 
 **Значение по умолчанию:** 200
 
-**Доступные представления:** [Day view](views/day.md), [Week view](views/week.md), [Units view](views/units.md)
+**Доступные представления:** [Дневной вид](views/day.md), [Week View](views/week.md), [Units View](views/units.md)
 
 ### Details
 

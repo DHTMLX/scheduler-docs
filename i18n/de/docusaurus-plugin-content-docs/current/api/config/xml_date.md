@@ -1,33 +1,36 @@
 ---
 sidebar_label: "xml_date"
 title: "xml_date config"
-description: "definiert das Datumsformat, das zur Interpretation der Daten aus dem Datensatz verwendet wird"
+description: "definiert die Datumsformate, die zum Parsen von Daten aus einem Datensatz und zum Senden von Daten an einen Server verwendet werden"
 ---
 
 # xml_date
 :::warning
-Die Funktion ist veraltet
+Die Eigenschaft ist veraltet
 :::
 ### Description
 
-@short: Definiert das Datumsformat, das zur Interpretation der Daten aus dem Datensatz verwendet wird
+@short: Definiert die Datumsformate, die zum Parsen von Daten aus einem Datensatz und zum Senden von Daten an einen Server verwendet werden
 
 @signature: xml_date: string
 
 ### Example
 
 ~~~jsx
-
+gantt.config.xml_date="%Y-%m-%d %H:%i";
+...
+gantt.init("gantt_here");
+gantt.load("../data/tasks.json");
 ~~~
 
 **Default value:** %m/%d/%Y %H:%i
 
-### Related samples
-- [Basic initialization](https://docs.dhtmlx.com/scheduler/samples/01_initialization_loading/01_basic_init.html)
-- [Setting the Y-Axis format](https://docs.dhtmlx.com/scheduler/samples/01_initialization_loading/02_hour_scale_format.html)
+### Details
+Die Eigenschaft xml_date ist veraltet. Verwenden Sie stattdessen `date_format`:
+
 
 ### Related Guides
 - [Datumsformat-Spezifikation](guides/settings-format.md)
 
 ### Change log
-- veraltet seit Version 5.2
+- veraltet seit v6.2, entfernt seit v7.0

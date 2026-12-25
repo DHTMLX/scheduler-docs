@@ -56,7 +56,7 @@ scheduler.focus();
 </style>
 ~~~
 
-## Контексты
+## Контексты {#scopes}
 
 Действие, вызываемое по клику клавишей, зависит от контекста. Это означает, что разные действия могут быть привязаны к разным элементам (контекстам). В Scheduler существуют следующие элементы контекста (scopes):
 
@@ -79,8 +79,9 @@ scheduler.focus();
 ~~~js
 scheduler.addShortcut("shift+w", function(e){ 
     const target = e.target;
+    let eventId;
     if(target.closest("[event_id]"))
-        const eventId = target.getAttribute("event_id");
+        eventId = target.getAttribute("event_id");
 
     if(eventId) 
         scheduler.showQuickInfo(eventId);
@@ -111,7 +112,7 @@ const shortcut_handler = scheduler.getShortcutHandler("shift+w","event");
 
 Метод возвращает функцию, которая представляет обработчик вызова сочетания клавиш.
 
-## Синтаксис сочетания клавиш
+## Синтаксис сочетания клавиш {#shortcut-syntax}
 
 Клавиатурное сочетание может состоять из следующих клавиш или комбинаций клавиш:
 

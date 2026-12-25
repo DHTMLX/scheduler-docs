@@ -22,9 +22,10 @@ description: "为特定日期添加一个 CSS 类"
 
 ~~~jsx
 <style>
-my_style{
-    color:red !important; // 使用 'important' 关键字确保样式应用于该日期
-}                        
+.my_style{
+    /* 使用 'important' 关键字确保样式应用于该日期 */
+    color:red !important;
+}
 </style>
 <script>
     // 获取日历对象有两种方式：
@@ -43,7 +44,7 @@ my_style{
 ### Details
 
 :::note
- 该方法需要启用 [minical](guides/extensions-list.md#minicalendardatepicker) 插件。 
+ 该方法需要启用 [minical](guides/extensions-list.md#mini-calendar-date-picker) 插件。 
 :::
 
 :::note
@@ -56,4 +57,4 @@ my_style{
 - [unmarkCalendar](api/method/unmarkcalendar.md)
 
 ### Related Guides
-- [미니 캘린더(날짜 선택기)](guides/minicalendar.md)
+- [迷你日历（日期选择器）](guides/minicalendar.md)

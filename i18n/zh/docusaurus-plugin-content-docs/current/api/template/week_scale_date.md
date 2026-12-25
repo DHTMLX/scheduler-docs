@@ -22,7 +22,7 @@ description: "定义视图子标题中显示的日期"
 ### Example
 
 ~~~jsx
-var format = scheduler.date.date_to_str(scheduler.config.day_date);
+const format = scheduler.date.date_to_str(scheduler.config.day_date);
 scheduler.templates.week_scale_date = function(date){
     return format(date);
 };
@@ -31,4 +31,4 @@ scheduler.templates.week_scale_date = function(date){
 **Applicable views:** [Week view](views/week.md)
 
 ### Related Guides
-- [주간 뷰 템플릿](views/week-view-templates.md)
+- [周视图模板](views/week-view-templates.md)

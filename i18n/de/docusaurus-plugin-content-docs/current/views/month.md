@@ -11,7 +11,7 @@ Die Monatsansicht zeigt einen einzelnen Kalendermonat an.
 
 ## Initialisierung {#initialization}
 
-Die Monatsansicht ist standardmäßig in das [Grund-Layout des Schedulers](guides/scheduler-markup.md) integriert, daher sind keine zusätzlichen Schritte erforderlich, um sie hinzuzufügen.
+Die Monatsansicht ist standardmäßig in das [Grund-Markup des Schedulers](guides/scheduler-markup.md) integriert, daher sind keine zusätzlichen Schritte erforderlich, um sie hinzuzufügen.
 
 ~~~js
 // Standard-Initialisierung; die Monatsansicht ist automatisch enthalten
@@ -30,7 +30,7 @@ Wenn Sie den Tab für die Monatsansicht entfernen möchten, löschen Sie einfach
 
 ~~~js
 // Entfernen Sie dieses div, um den Monatstab zu entfernen
-<div class="dhx_cal_tab" name="month_tab"></div>
+<div class="dhx_cal_tab" name="month_tab" style="right:204px;"></div>
 ~~~
 
 ## Begrenzung der Anzahl von Ereignissen in einer Zelle {#limiting-the-number-of-events-in-a-cell}
@@ -41,7 +41,7 @@ Ab Version 4.0 können Sie steuern, wie viele Ereignisse in jeder Zelle angezeig
 
 Um die maximale Anzahl von Ereignissen pro Zelle festzulegen, verwenden Sie die Option [max_month_events](api/config/max_month_events.md):
 
-~~~js
+~~~
 scheduler.config.max_month_events = 3;
 ..
 scheduler.init('scheduler_here', new Date(2027,5,30), "month");
@@ -55,7 +55,7 @@ Wenn mehr Ereignisse als das festgelegte Limit vorhanden sind, erscheint ein "Me
 
 ## Ausblenden von Tagen auf der X-Achse der Ansicht {#hidingdaysinthexaxisoftheview}
 
-Um bestimmte Tage aus der Skala auszuschließen - zum Beispiel nur Arbeitstage anzuzeigen und Wochenenden auszublenden - verwenden Sie die Methode **ignore_month()**. 
+Um bestimmte Tage aus der Skala auszuschließen - zum Beispiel nur Arbeitstage anzuzeigen und Feiertage auszublenden - verwenden Sie die Methode **ignore_month()**. 
 
 
 Diese Funktion erhält das Datum der Zelle als Parameter. Geben Sie *true* für jeden Tag zurück, den Sie ausblenden möchten.
@@ -96,11 +96,11 @@ scheduler.init('scheduler_here', new Date(2027,7,6), "month");
 [Month days as links](https://docs.dhtmlx.com/scheduler/samples/03_extensions/06_links_plugin.html)
 
 
-## Events per Drag-and-Drop in der Größe verändern (ab Version 4.1) {#resizing-events-by-drag-n-drop-ver-41}
+## Ändern der Größe von Ereignissen per Drag-and-Drop (ab Version 4.1) {#resizing-events-by-drag-n-drop-ver-41}
 
-Standardmäßig ist das Größenändern von Ereignissen in der Monatsansicht per Drag-and-Drop nicht aktiviert (nur über das Bearbeitungsformular möglich).
+Standardmäßig ist das Ändern der Größe von Ereignissen in der Monatsansicht per Drag-and-Drop nicht aktiviert (nur über das Bearbeitungsformular möglich).
 
-Um das Größenändern von mehrtägigen Ereignissen per Drag-and-Drop zu ermöglichen, aktivieren Sie die Option [resize_month_events](api/config/resize_month_events.md):
+Um das Ändern der Größe von mehrtägigen Ereignissen per Drag-and-Drop zu ermöglichen, aktivieren Sie die Option [resize_month_events](api/config/resize_month_events.md):
 
 ~~~js
 // Aktiviert das Größenändern von mehrtägigen Ereignissen per Drag-and-Drop
@@ -112,7 +112,7 @@ scheduler.init('scheduler_here', new Date(2027,0,10), "month");
 [Resizable events in Month view](https://docs.dhtmlx.com/scheduler/samples/02_customization/32_resizable_month_events.html)
 
 
-Um das Größenändern sowohl für mehrtägige als auch für eintägige Ereignisse per Drag-and-Drop zu ermöglichen, setzen Sie zusätzlich die Option [resize_month_timed](api/config/resize_month_timed.md) auf *true*:
+Um das Ändern der Größe sowohl für mehrtägige als auch für eintägige Ereignisse per Drag-and-Drop zu ermöglichen, setzen Sie zusätzlich die Option [resize_month_timed](api/config/resize_month_timed.md) auf *true*:
 
 ~~~js
 // Aktiviert das Größenändern für ein- und mehrtägige Ereignisse per Drag-and-Drop

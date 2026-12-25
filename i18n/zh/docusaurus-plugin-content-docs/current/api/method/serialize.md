@@ -35,7 +35,7 @@ console.log(scheduler.serialize());
 
 此方法返回一个数组，包含当前加载到Scheduler中的所有事件。
 
-结果数组中不包含由[반복 이벤트](guides/recurring-events.md)扩展创建的任何临时记录。
+结果数组中不包含由[重复事件](guides/recurring-events.md)扩展创建的任何临时记录。
 
 返回对象中以`_`或`$`开头的属性会被省略，所有`Date`类型的属性会使用[format_date](api/template/format_date.md)模板转换为字符串。
 

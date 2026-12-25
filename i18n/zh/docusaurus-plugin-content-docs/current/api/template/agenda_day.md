@@ -32,7 +32,7 @@ scheduler.templates.agenda_day = function(date){
 ~~~
 
 ### Related Guides
-- [아젠다 뷰](views/agenda.md)
+- [议程视图](views/agenda.md)
 
 ### Change log
 - v7.0版本新增

@@ -49,7 +49,7 @@ console.log(date);
 
 Das Update auf v7.1 enthält mehrere Breaking Changes.
 
-### Neue Engine für wiederkehrende Ereignisse
+### Neue Engine für wiederkehrende Ereignisse {#new-engine-for-recurring-events}
 
 Eine neue Engine für [Wiederkehrende Ereignisse](guides/recurring-events.md) wird verwendet, wenn das `recurring` Plugin aktiviert ist:
 
@@ -184,7 +184,7 @@ Eine Liste der verfügbaren Variablen finden Sie auf der Seite [Skins-Anpassung]
 Ein Update Ihrer Styles ist notwendig, um das gewünschte Aussehen nach der Migration beizubehalten.
 :::
 
-### Eine einzige CSS-Datei fur alle Themes {#single-css-file}
+### Eine einzige CSS-Datei für alle Themes {#single-css-file}
 
 Alle Themes sind jetzt in einer einzigen **dhtmlxscheduler.css** Datei zusammengefasst.
 
@@ -206,7 +206,7 @@ Beachten Sie, dass `scheduler.setSkin()` ein Neuzeichnen des Schedulers auslöst
 
 Wenn Sie von einem anderen Skin als **terrace** wechseln, gehen Sie folgendermaßen vor:
 
-1) Ersetzen Sie die alte Skin-CSS-Datei durch die neue kombinierte CSS-Datei:
+1) Ersetzen Sie die alte Skin-CSS-Datei durch die neue kombinierte CSS-Datei `dhtmlxscheduler.css`:
 
 ~~~html
 <!-- ALT -->
@@ -263,7 +263,7 @@ Tooltips verfügen jetzt über eine überarbeitete API, die das Anbinden von Too
 
 ### Padding in Tages-/Wochenansicht-Spalten hinzugefügt
 
-Die Tages-, Wochen- und Einheitenansichten enthalten jetzt einen kleinen Abstand an den Seiten der Spalten. Dies bietet einen leeren Bereich, in dem Benutzer durch Doppelklick neue Ereignisse erstellen können.
+Die Tages-, Wochen- und Units-Ansichten enthalten jetzt einen kleinen Abstand an den Seiten der Spalten. Dies bietet einen leeren Bereich, in dem Benutzer durch Doppelklick neue Ereignisse erstellen können.
 
 Um dieses Padding zu entfernen, setzen Sie [day_column_padding](api/config/day_column_padding.md) auf null:
 
@@ -354,7 +354,7 @@ dp.setTransactionMode("REST", false);
 
 Ersetzen Sie dies durch:
 
-~~~js
+~~~
 // aktualisierte Methode
 var dp = new scheduler.DataProcessor("/scheduler/backend/events");
 dp.init(scheduler);
@@ -363,7 +363,7 @@ dp.setTransactionMode("REST", false);
 
 Die empfohlene Vorgehensweise ist die Verwendung von **scheduler.createDataProcessor**:
 
-~~~js
+~~~
 // bevorzugte Methode
 var dp = scheduler.createDataProcessor({
     url: "/scheduler/backend/events",
@@ -438,16 +438,16 @@ Diese Änderung sollte keine sichtbaren Unterschiede verursachen, aber falls Sie
 
 <h3 id="dnd">Drag-and-Drop-Verhalten</h3>
 
-Ab Version 5.2 können Ereignisse an jedem Teil ihres Körpers gezogen werden, nicht mehr nur am Header wie zuvor. Um das alte Verhalten wiederherzustellen, setzen Sie die 
+Ab Version 5.2 können Ereignisse an jeder beliebigen Stelle gezogen werden, nicht mehr nur am Header wie zuvor. Um das alte Verhalten wiederherzustellen, setzen Sie die 
 [drag_event_body](api/config/drag_event_body.md) Eigenschaft auf *false* (standardmäßig aktiviert):
 
 ~~~js
 scheduler.config.drag_event_body = false;
 ~~~
 
-### onXLE/onXLS Events sind veraltet
+### onXLE/onXLS-Ereignisse sind veraltet
 
-Diese Events funktionieren weiterhin, werden aber zukünftig entfernt. Ersetzen Sie sie wie folgt:
+Diese Ereignisse funktionieren weiterhin, werden aber zukünftig entfernt. Ersetzen Sie sie wie folgt:
 
 ~~~js
 scheduler.attachEvent("onXLS",function(){}); → 
@@ -489,18 +489,18 @@ Um das vorherige Standardformat wiederherzustellen, verwenden Sie:
 scheduler.config.date_format = "%m/%d/%Y %H:%i";
 ~~~
 
-#### Verbesserte Datums-Parsing
+#### Verbessertes Parsen von Datumsangaben
 
 Ab v5.2 versucht Scheduler, Datumsformate beim Parsen automatisch zu erkennen, was das Verhalten von **scheduler.date.str_to_date**, 
 **scheduler.templates.format_date** und **scheduler.templates.parse_date** beeinflussen kann.
 
-Um zum alten Verhalten zurückzukehren, bei dem Datumsangaben exakt wie angegeben geparst werden, aktivieren Sie:
+Um zum alten Verhalten zurückzukehren, bei dem Datumsangaben exakt wie angegeben geparst werden, verwenden Sie die Konfigurationsoption [parse_exact_format](api/config/parse_exact_format.md):
 
 ~~~js
 scheduler.config.parse_exact_format = true;
 ~~~
 
-### "vertical"-Einstellung des [Multiselect](guides/multiselect.md#properties) Controls akzeptiert jetzt nur noch Boolean
+### "vertical"-Einstellung des [Multiselect](guides/multiselect.md#properties) Steuerelements akzeptiert jetzt nur noch Boolean
 
 Früher konnte *vertical* als String gesetzt werden, z. B.:
 
@@ -529,14 +529,14 @@ Hier ein Vergleich der CSS-Selektoren vor und nach dem Update:
 Vorher:
 
 - **.dhx_cal_data > table > tbody > tr > td.dhx_matrix_scell** - linke Beschriftungsspalte
-- **.dhx_cal_data > table > tbody > tr > td > div.dhx_matrix_line** - Timeline-Zeile mit Datumzellen
-- **.dhx_cal_data > table > tbody > tr > td > div.dhx_matrix_line > table > tbody > tr > td.dhx_matrix_cell** - einzelne Datumzelle innerhalb einer Timeline-Zeile
+- **.dhx_cal_data > table > tbody > tr > td > div.dhx_matrix_line** - Timeline-Zeile mit Datumszellen
+- **.dhx_cal_data > table > tbody > tr > td > div.dhx_matrix_line > table > tbody > tr > td.dhx_matrix_cell** - einzelne Datumszelle innerhalb einer Timeline-Zeile
 
 Nachher:
 
 - **.dhx_cal_data .dhx_timeline_table_wrapper .dhx_timeline_label_row .dhx_matrix_scell** - linke Beschriftungsspalte
-- **.dhx_cal_data .dhx_timeline_data_wrapper .dhx_matrix_line** - Timeline-Zeile mit Datumzellen
-- **.dhx_cal_data .dhx_timeline_data_wrapper .dhx_matrix_line .dhx_matrix_cell** - einzelne Datumzelle innerhalb einer Timeline-Zeile
+- **.dhx_cal_data .dhx_timeline_data_wrapper .dhx_matrix_line** - Timeline-Zeile mit Datumszellen
+- **.dhx_cal_data .dhx_timeline_data_wrapper .dhx_matrix_line .dhx_matrix_cell** - einzelne Datumszelle innerhalb einer Timeline-Zeile
 
 ## 4.4 -> 5.0
 
@@ -554,9 +554,9 @@ Es gibt keine universelle Lösung; die Migration erfordert eine Überprüfung un
 
 ### REST-Modus POST-Route korrigiert
 
-Das Update behebt die **POST** (Insert)-Route des dataProcessor im **REST**-Modus, sodass keine temporäre Event-ID mehr an den Server gesendet wird.
+Das Update behebt die **POST** (Insert)-Route des dataProcessor im **REST**-Modus, sodass keine temporäre Ereignis-ID mehr an den Server gesendet wird.
 
-Vorher:
+Die folgende Route:
 
 ~~~js
 POST /api/{tempId}
@@ -565,7 +565,7 @@ POST /api/{tempId}
 POST /api/1234567890
 ~~~
 
-Jetzt:
+sollte wie folgt geändert werden:
 
 ~~~js
 POST /api
@@ -573,7 +573,7 @@ POST /api
 
 ## 4.x -> 4.3
 
-Ab v4.3 sind die Erweiterungen [Week Agenda View](views/weekagenda.md), [Grid View](views/grid.md), [Timeline View](views/timeline.md), [Units View](views/units.md) und [Multisection Events](api/config/multisection.md) nicht mehr in der Standard Edition enthalten, die unter GNU GPL v2 vertrieben wird.
+Ab v4.3 sind die Erweiterungen [Week-Agenda-Ansicht](views/weekagenda.md), [Grid-Ansicht](views/grid.md), [Timeline-Ansicht](views/timeline.md), [Units-Ansicht](views/units.md) und [Multisection-Ereignisse](api/config/multisection.md) nicht mehr in der Standard Edition enthalten, die unter GNU GPL v2 vertrieben wird.
 
 Um sie weiterhin zu nutzen, verwenden Sie entweder Version 4.2 oder früher oder erwerben Sie eine Commercial- oder Enterprise-Lizenz.
 
@@ -609,7 +609,7 @@ vor dem Aufruf von *scheduler.init*.
 
 Diese Methoden sind veraltet, aber noch verfügbar, und werden in Scheduler 5.x entfernt: getEventText, getEventStartDate, getEventEndDate, setEventText, setEventStartDate, setEventEndDate.
 
-Verwenden Sie stattdessen *scheduler.getEvent()* und greifen Sie direkt auf die Eigenschaften des Event-Objekts zu bzw. passen Sie diese an.
+Verwenden Sie stattdessen *scheduler.getEvent()* und greifen Sie direkt auf die Eigenschaften des Ereignisobjekts zu bzw. passen Sie diese an.
 
 
 ## 3.6 -> 3.7
@@ -669,8 +669,8 @@ codebase/dhtmlxgrid_units.js => codebase/ext/dhtmlxgrid_units.js
 
 - API und Datenformat sind vollständig abwärtskompatibel.
 
-- Die Events 'onEventChanged' und 'onEventAdded' werden beim Laden von Daten nicht mehr ausgelöst.
+- Die Ereignisse 'onEventChanged' und 'onEventAdded' werden beim Laden von Daten nicht mehr ausgelöst.
 
 - Die spanische Sprachdatei wurde von locale_sp.js in locale_es.js umbenannt.
 
-- Die Option 'drag_create' steuert jetzt nur noch das Erstellen neuer Events per Drag-and-Drop; das Erstellen per Doppelklick wird jetzt durch 'dblclick_create' gesteuert.
+- Die Option 'drag_create' steuert jetzt nur noch das Erstellen neuer Ereignisse per Drag-and-Drop; das Erstellen per Doppelklick wird jetzt durch 'dblclick_create' gesteuert.

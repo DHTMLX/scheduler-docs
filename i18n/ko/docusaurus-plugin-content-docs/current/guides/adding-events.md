@@ -16,9 +16,9 @@ sidebar_label: "이벤트 추가/삭제"
 가장 권장되는 방법은 [addEvent](api/method/addevent.md) 메서드를 사용하는 것입니다:
 
 ~~~js
-var eventId = scheduler.addEvent({
-    start_date: "16-06-2019 09:00",
-    end_date:   "16-06-2019 12:00",
+const eventId = scheduler.addEvent({
+    start_date: new Date(2026, 5, 16, 9, 0),
+    end_date:   new Date(2026, 5, 16, 12, 0),
     text:   "Meeting",
     holder: "John",  // 사용자 데이터
     room:   "5"      // 사용자 데이터
@@ -37,16 +37,16 @@ var eventId = scheduler.addEvent({
 스케줄러에서 이벤트를 수정하는 경우는 두 가지 시나리오가 있습니다:
 
 1. 변경사항을 서버로 전송하지 않고 단순히 이벤트를 다시 렌더링하고 싶을 때는 [updateEvent](api/method/updateevent.md) 를 사용하세요.
-2. 변경사항을 적용하고 서버에 저장해야 할 때는 [addEvent](guides/adding-events.md#addingevents) 메서드를 사용하는 것이 더 좋습니다.
+2. 변경사항을 적용하고 서버에 저장해야 할 때(예: dataProcessor를 통해)는 이벤트 객체를 수정한 후 [addEvent](guides/adding-events.md#addingevents)를 호출하세요.
 
 ~~~js
-var eventId = scheduler.addEvent({
-    start_date: "16-06-2019 09:00",
-    end_date:   "16-06-2019 12:00",
+const eventId = scheduler.addEvent({
+    start_date: new Date(2026, 5, 16, 9, 0),
+    end_date:   new Date(2026, 5, 16, 12, 0),
     text:   "Meeting"
 });
  
-var event = scheduler.getEvent(eventId);
+const event = scheduler.getEvent(eventId);
 event.text = "Conference"; // 이벤트 데이터 수정
 
 scheduler.updateEvent(event.id); // 서버로 전송하지 않고 다시 렌더링
@@ -60,10 +60,12 @@ scheduler.addEvent(event.id); // 다시 렌더링하고 서버에 업데이트 �
 스케줄러에서 이벤트를 제거하려면 [deleteEvent](api/method/deleteevent.md) 메서드를 사용하세요:
 
 ~~~js
-scheduler.parse([
-   {id:1, start_date:"06/30/2009 09:00", end_date:"06/30/2009 12:00", text:"Task1"},
-   {id:2, start_date:"06/30/2009 12:00", end_date:"06/30/2009 20:00", text:"Task2"}
-],"json");
+const data = [
+    { id: 1, start_date: "2026-04-01 09:00", end_date: "2026-04-01 12:00", text: "Task1" },
+    { id: 2, start_date: "2026-04-02 12:00", end_date: "2026-04-02 20:00", text: "Task2" }
+];
+
+scheduler.parse(data);
 ...
 scheduler.deleteEvent(2);
 ~~~

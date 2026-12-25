@@ -45,7 +45,8 @@ const html = "<div class='dhx_event_move my_event_move' "
 
 ![custom_event_box](/img/custom_event_box.png)
 
-[이벤트 상자의 사용자 정의 모양 지정](Specifying a custom look for the event's box)
+이벤트 상자의 사용자 정의 모양 지정:
+
 ~~~js
 scheduler.templates.event_class = function(start, end, event) {
     return "my_event";
@@ -64,9 +65,7 @@ scheduler.renderEvent = function(container, ev) {
     //두 가지 옵션 here: 짧은 이벤트의 시작 날짜만 표시하거나 긴 이벤트의 경우 시작+종료를 표시
     if ((ev.end_date - ev.start_date)/60000>40){//이벤트가 40분을 넘으면
         html += scheduler.templates.event_header(ev.start_date, ev.end_date, ev);
-        html += "</span>
-
-";
+        html += "</span><br/>";
     } else {
         html += scheduler.templates.event_date(ev.start_date) + "</span>";
     }

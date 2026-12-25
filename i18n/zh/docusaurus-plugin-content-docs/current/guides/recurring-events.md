@@ -21,7 +21,7 @@ scheduler.plugins({
 });
 ~~~
 
-一旦启用对重复事件的支持，弹出框将变成如下所示：
+一旦启用对重复事件的支持，灯箱将变成如下所示：
 
 ![recurring_lightbox](/img/recurring_lightbox.png)
 
@@ -30,7 +30,7 @@ scheduler.plugins({
 
 库提供了以下选项用于配置重复事件：
 
-- [`repeat_date`](api/config/repeat_date.md) - 设置在“recurring”弹出框中 “End by” 字段的日期格式
+- [`repeat_date`](api/config/repeat_date.md) - 设置在“recurring”灯箱中 “End by” 字段的日期格式
 
 ~~~js
 scheduler.config.repeat_date = "%m/%d/%Y";
@@ -40,10 +40,10 @@ scheduler.init('scheduler_here', new Date(2027, 7, 5), "month");
 
 **相关示例** [Recurring events](https://docs.dhtmlx.com/scheduler/samples/03_extensions/01_recurring_events.html)
 
-## “Recurring” 弹出框
+## “Recurring” 灯箱
 
-默认情况下，一旦启用重复扩展，弹出框会多出一个部分——“Repeat event”。  
-“recurring” 弹出框的默认定义如下：
+默认情况下，一旦启用重复扩展，灯箱会多出一个部分——“Repeat event”。  
+“recurring” 灯箱的默认定义如下：
 
 ~~~js
 scheduler.config.lightbox.sections = [
@@ -66,7 +66,7 @@ scheduler.config.lightbox.sections = [
 4. **duration** - (_number_) 重复实例的持续时间
 5. **recurring_event_id** - (_string|number_) 父系列的 id，仅在修改或删除的发生中填写
 6. **original_start** - (_datetime_) 修改过的实例的原始日期，仅在修改或删除的发生中填写
-7. **deleted** - (_boolean_) 指定序列中已删除的实例，仅在已删除的发生中填写
+7. **deleted** - (_boolean_) 指定系列中已删除的实例，仅在已删除的发生中填写
 
 **rrule** 遵循 RFC-5545 中规定的 iCalendar 格式，详细描述了控制重复模式的频率、间隔和其他参数。
 
@@ -76,9 +76,9 @@ scheduler.config.lightbox.sections = [
 
 #### 将 STDATE 和 DTEND 分开存储：
 
-在 iCalendar 格式中，重复序列的开始日期和结束日期通常作为 **RRULE** 字符串的一部分，被包含在 **STDATE** 和 **DTEND** 属性中。我们的格式中，**stdate** 和 **dtend** 作为独立字段存储。这种分离便于按日期对重复事件进行更直观的操作和查询，而无需解析 **RRULE** 字符串。
+在 iCalendar 格式中，重复系列的开始日期和结束日期通常作为 **RRULE** 字符串的一部分，被包含在 **STDATE** 和 **DTEND** 属性中。我们的格式中，**stdate** 和 **dtend** 作为独立字段存储。这种分离便于按日期对重复事件进行更直观的操作和查询，而无需解析 **RRULE** 字符串。
 
-下面是一个示例，表示从 2027 年 6 月 1 日起至 2027 年 12 月 1 日，每周一重复的重复事件序列：
+下面是一个示例，表示从 2027 年 6 月 1 日起至 2027 年 12 月 1 日，每周一重复的重复事件系列：
 
 ~~~js
 {
@@ -95,7 +95,7 @@ scheduler.config.lightbox.sections = [
 
 #### 处理异常
 
-异常，也称为对序列的修改或删除的发生，被存储为与父系列相连的单独事件记录。异常具有三个附加属性：**recurring_event_id**、**original_start**、和 **deleted**。这些属性让我们能够轻松识别被修改或删除的实例及其与父系列的关系。
+异常，也称为对系列的修改或删除的发生，被存储为与父系列相连的单独事件记录。异常具有三个附加属性：**recurring_event_id**、**original_start**、和 **deleted**。这些属性让我们能够轻松识别被修改或删除的实例及其与父系列的关系。
 
 :::note
 与传统的 iCalendar 格式不同，异常（被修改或删除的实例）不会存储在系列的 **RRULE** 的 **EXDATE** 属性中。
@@ -103,7 +103,7 @@ scheduler.config.lightbox.sections = [
 
 下面是一个包含一个修改后的发生和一个删除发生的重复系列示例：
 
-~~~
+~~~js
 [
     {
         "id": 1,
@@ -143,42 +143,42 @@ scheduler.config.lightbox.sections = [
 
 被删除实例的 **text**、**start_date** 和 **end_date** 也会被忽略，这些字段的值不会影响 Scheduler 的行为。
 
-## 编辑/删除序列中的某个特定发生
+## 编辑/删除系列中的某个特定发生 {#editingdeleting-a-certain-occurrence-in-the-series}
 
-可以在序列中删除或编辑某个特定的发生。
+可以在系列中删除或编辑某个特定的发生。
 
 ### 重要提示
 
 - 对重复事件的每次更新，数据库中会创建一个单独的记录。
 - 具体发生通过 **recurring_event_id** 属性与父事件相关联。
-- 一旦你在序列中编辑了某个发生，更新的 **original_start** 字段将存储若该事件未被编辑时应发生的日期，而不是实际事件长度。所以若该发生在 2027 年 7 月 27 日 15:00 已发生并被移动到 2027 年 7 月 30 日 15:00，则时间戳将反映最初的日期。
+- 一旦你在系列中编辑了某个发生，更新的 **original_start** 字段将存储若该事件未被编辑时应发生的日期，而不是实际事件长度。所以若该发生在 2027 年 7 月 27 日 15:00 已发生并被移动到 2027 年 7 月 30 日 15:00，则时间戳将反映最初的日期。
 
-### 服务器端逻辑
+### 服务器端逻辑 {#server-side-logic}
 
 除了额外字段外，服务器端控制器还需要添加一套特定的逻辑：
 
 - 如果插入了一个已删除的实例，服务器响应必须具有 “deleted” 状态。
   - 可以通过 **deleted** 属性的非空值来识别一个已删除的实例。
-- 如果一个序列被修改，序列的所有修改和已删除的发生都应被删除。
-  - 序列可以通过 **rrule** 属性的非空值以及 **recurring_event_id** 的空值来识别。
-  - 序列中的修改发生是所有 **recurring_event_id** 与序列的 **id** 相匹配的记录。
-- 如果删除了一个具有非空 **recurring_event_id** 的事件，需要将其更新为删除（即删除属性设为 true），而不是直接删除。
+- 如果一个系列被修改，系列的所有修改和已删除的发生都应被删除。
+  - 系列可以通过 **rrule** 属性的非空值以及 **recurring_event_id** 的空值来识别。
+  - 系列中的修改发生是所有 **recurring_event_id** 与系列的 **id** 相匹配的记录。
+- 如果删除了一个具有非空 **recurring_event_id** 的事件，需要将其更新为 **deleted="true"**，而不是直接删除。
 
 :::note
-完整代码示例请参阅 [integrations/howtostart-guides.md](integrations/howtostart-guides.md)
+完整代码示例请参阅 [如何开始使用 dhtmlxScheduler](integrations/howtostart-guides.md)
 :::
 
-## 自定义弹出框的重复块
+## 自定义灯箱的重复块 {#custom-control-for-the-lightboxs-recurring-block}
 
-从版本 4.2 开始，Scheduler 允许你为弹出框中的 “recurring” 块指定自定义 HTML。
+从版本 4.2 开始，Scheduler 允许你为灯箱中的 “recurring” 块指定自定义 HTML。
 
 #### 你可以进行哪些自定义？
 
 1. 修改标记
-2. 删除不必要的元素（例如，“ yearly” 重复类型）
-3. 为输入设置默认值（例如，所有序列都设为“无结束日期”）
+2. 删除不必要的元素（例如，“yearly” 重复类型）
+3. 为输入设置默认值（例如，所有系列都设为“无结束日期”）
 
-### 弹出框的重复块默认模板
+### 灯箱的重复块默认模板
 
 重复块的默认模板如下（其中 `loc` 对象是 Scheduler 的一个 [locale](api/other/locale.md) 对象（区域特定标签））：
 
@@ -260,7 +260,7 @@ scheduler.config.lightbox.sections = [
 
 #### 主要的重复选择控件
 
-基本上，弹出框的重复块包含主重复选择控件，默认有 5 种重复类型，选项如下： “Every day”、“Every week”、“Every month”、“Every year”、“Every weekday”。此外，还包含用于创建所需类型的 “Custom” 选项以及用于禁用重复的 “Never” 选项：
+基本上，灯箱的重复块包含主重复选择控件，默认有 5 种重复类型，选项如下： “Every day”、“Every week”、“Every month”、“Every year”、“Every weekday”。此外，还包含用于创建所需类型的 “Custom” 选项以及用于禁用重复的 “Never” 选项：
 
 ~~~html
 <div class="dhx_form_repeat_pattern">
@@ -412,35 +412,35 @@ scheduler.config.lightbox.sections = [
 ];
 ~~~
 
-含自定义重复块的弹出框如下图所示：
+含自定义重复块的灯箱如下图所示：
 
 <div style="text-align:center;">![custom_recurring_form](/img/custom_recurring_form.png)</div>
 
-下方片段演示了如何实现上述具有自定义重复块的弹出框：
+下方片段演示了如何实现上述具有自定义重复块的灯箱：
 
 **相关示例** [Lightbox with a custom recurring block](https://snippet.dhtmlx.com/0ha0edlk)
 
 ### 更改重复块的注意事项
 
-在开始为弹出框的重复块应用自定义配置之前，请注意以下事项：
+在开始为灯箱的重复块应用自定义配置之前，请注意以下事项：
 
 1. **name** 属性对所有输入都是硬编码的：具有不同名称的输入将被忽略。
 2. **value** 属性对所有输入都是固定的，除了那些需要直接输入的。
-3. 当你指定一个新表单时，Scheduler 不会直接使用它，而是将你的 HTML 结构复制到弹出框的模板中。这意味着通过代码附加到表单 DOM 元素的所有事件处理程序或自定义属性不会应用到弹出框中的表单上。如果你想附加事件处理程序，你需要将其作为内联 HTML 属性指定，或在弹出框显示时通过 `addEventListener()` 为表单附加处理程序。
+3. 当你指定一个新表单时，Scheduler 不会直接使用它，而是将你的 HTML 结构复制到灯箱的模板中。这意味着通过代码附加到表单 DOM 元素的所有事件处理程序或自定义属性不会应用到灯箱中的表单上。如果你想附加事件处理程序，你需要将其作为内联 HTML 属性指定，或在灯箱显示时通过 `addEventListener()` 为表单附加处理程序。
 
 :::note
-请注意，Scheduler 不会使用你原始的 HTML 表单，而是会在弹出框模板中创建它的副本。
+请注意，Scheduler 不会使用你原始的 HTML 表单，而是会在灯箱模板中创建它的副本。
 :::
 
 例如：
 
-- 以下行将被复制到弹出框中：
+- 以下行将被复制到灯箱中：
 
 ~~~html
 <input onclick="handler()">
 ~~~
 
-- 下面这一行不会被复制到弹出框中：
+- 下面这一行不会被复制到灯箱中：
 
 ~~~js
 node.addEventListener("click", () => {
@@ -450,7 +450,7 @@ node.addEventListener("click", () => {
 
 ## 自定义确认模态框 {#customconfirmationmodal}
 
-当用户编辑或拖动重复事件时，Scheduler 会显示一个内置模态框，询问是仅修改此发生、修改此及后续事件，还是修改整个序列。你可以通过覆盖 `scheduler.ext.recurring.confirm` 来用你自己的界面替换它。
+当用户编辑或拖动重复事件时，Scheduler 会显示一个内置模态框，询问是仅修改此发生、修改此及后续事件，还是修改整个系列。你可以通过覆盖 `scheduler.ext.recurring.confirm` 来用你自己的界面替换它。
 
 ~~~js
 scheduler.ext.recurring.confirm = (context) => {
@@ -479,7 +479,7 @@ context 对象具有以下属性：
 
 | 属性 | 类型 | 描述 |
 |---|---|---|
-| `origin` | `"lightbox" \| "dnd"` | 动作是否来自弹出框还是拖放操作 |
+| `origin` | `"lightbox" \| "dnd"` | 动作是来自灯箱还是拖放操作 |
 | `occurrence` | `object` | 正在编辑的具体发生对象 |
 | `series` | `object` | 父级重复事件 |
 | `labels` | `object` | 本地化字符串：`title`、`ok`、`cancel`、`occurrence`、`following`、`series` |
@@ -487,7 +487,7 @@ context 对象具有以下属性：
 
 该函数必须返回 `"occurrence"`、`"following"`、`"series"`，或 `null` 以取消。也可以直接返回值，或作为 Promise 返回。
 
-如需在 React 实现，请参阅 [React Scheduler 文档](integrations/react/overview.md#customizing-the-recurrence-confirmation-modal)。
+如需在 React 中实现，请参阅 [React Scheduler 文档](integrations/react/overview.md#customizingtherecurrenceconfirmationmodal)。
 
 
 ## 旧版重复事件格式

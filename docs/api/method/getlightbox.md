@@ -18,7 +18,7 @@ description: "gets the lightbox's HTML object element"
 ### Example
 
 ~~~jsx
-scheduler.getLightbox(); //-><div class=​"dhx_cal_light">​...</div>
+scheduler.getLightbox(); //-><div class="dhx_cal_light">...</div>
 ~~~
 
 ### Related samples

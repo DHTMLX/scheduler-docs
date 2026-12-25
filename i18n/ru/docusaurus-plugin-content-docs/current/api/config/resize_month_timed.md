@@ -38,4 +38,4 @@ scheduler.init('scheduler_here',new Date(2027,0,10),"month");
 - [resize_month_events](api/config/resize_month_events.md)
 
 ### Related Guides
-- [Месячный просмотр](views/month.md#resizing-events-by-drag-n-drop-ver-41)
+- [Месячный просмотр](views/month.md#resizingeventsbydragndropver41)

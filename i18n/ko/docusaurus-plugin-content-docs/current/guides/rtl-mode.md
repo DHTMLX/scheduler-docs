@@ -19,7 +19,7 @@ RTL 모드를 구현하면 달력의 모든 요소가 자동으로 오른쪽에�
 
 스케줄러 헤더의 요소 순서를 재정렬하려면 아래처럼 요소의 CSS 클래스를 재정의해야 합니다:
 
-~~~css
+~~~js
 <style type="text/css" >
     html, body{
         margin:0px;
@@ -47,7 +47,7 @@ RTL 모드를 구현하면 달력의 모든 요소가 자동으로 오른쪽에�
 
 <b>RTL 모드의 월 뷰</b>
 
-RTL 모드에서 월 뷰가 어떻게 보이는지 확인해 봅시다. 이벤트의 제목과 세부 정보는 이제 이벤트 상자의 오른쪽에 위치합니다.
+RTL 모드에서 월 뷰가 어떻게 보이는지 확인해 봅시다. 이벤트의 제목과 세부 정보는 이제 이벤트 박스의 오른쪽에 위치합니다.
 
 ![month_view_rtl](/img/month_view_rtl.png)
 
@@ -71,7 +71,7 @@ RTL 모드에서 각 요소에 고유한 스타일을 적용하려면 추가 CSS
 
 - <b>dhx_cal_container_rtl</b> - 컨테이너 전체에 스타일을 적용합니다
 - <b>dhx_tooltip_rtl</b> - 툴팁에 스타일을 적용합니다
-- <b>dhx_quick_info_rtl</b> - '빠른 정보(quick info)' 팝업에 스타일을 적용합니다
+- <b>dhx_quick_info_rtl</b> - 'Quick Info' 팝업에 스타일을 적용합니다
 - <b>dhx_cal_light_rtl</b> - 라이트박스에 스타일을 적용합니다
 
 예를 들면:

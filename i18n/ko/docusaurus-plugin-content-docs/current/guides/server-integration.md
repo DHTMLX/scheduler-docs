@@ -49,7 +49,7 @@ dp.init(scheduler);
 
 자세한 내용은 다음 섹션에서 확인할 수 있습니다.
 
-### DataProcessor 생성하기 {#createdp}
+<h3 id="createdp">DataProcessor 생성하기</h3>
 
 API 메서드 [createDataProcessor](api/method/createdataprocessor.md)를 통해 DataProcessor를 생성할 때 여러 방식으로 파라미터를 전달할 수 있습니다.
 
@@ -348,7 +348,7 @@ Scheduler에서 이벤트 추가, 수정, 삭제 등 액션이 발생할 때마�
 각 요청은 데이터베이스에 변경사항을 저장하는 데 필요한 모든 데이터를 포함합니다. dataProcessor가 REST 모드로 설정되어 있으므로, 작업 유형에 따라 다른 HTTP 메서드를 사용합니다.
 
 :::note
-REST API를 사용하지 않으려는 경우, 좋은 대안으로 [dhtmlxConnector 라이브러리를 사용하는 방법](integrations/other/howtostart-connector.md)이 있습니다.
+REST API가 적합하지 않은 경우, [사용자 정의 라우터](#custom-routing)를 `createDataProcessor()`와 함께 사용하거나 직접 저장을 처리할 수 있습니다([DataProcessor 없이 변경사항 저장](#savingchangeswithoutdataprocessor) 참조).
 :::
 
 ## 반복 이벤트 {#recurringevents}
@@ -450,7 +450,7 @@ payload는 요청의 쿼리 스트링에 추가됩니다.
 또 다른 방법으로, DataProcessor의 [onBeforeUpdate](https://docs.dhtmlx.com/api__dataprocessor_onbeforeupdate_event.html) 이벤트를 사용할 수 있습니다:
 
 ~~~js
-const dp = scheduler.createDataProcessor("data/events.php");
+const dp = scheduler.createDataProcessor("/api/events");
 
 dp.attachEvent("onBeforeUpdate", function(id, state, data){
     data.productName = "Product 2";
@@ -529,7 +529,7 @@ RESTful AJAX API가 백엔드 요구 사항에 맞지 않거나, 서버로 전�
 
 예를 들어, Angular나 React 같은 프레임워크에서는 변경사항을 서버로 직접 전송하지 않고, 데이터를 저장하는 다른 컴포넌트로 전달할 수 있습니다.
 
-DataProcessor에 커스텀 라우팅을 설정하려면 [**createDataProcessor()**](#createdp) 메서드를 사용하세요:
+DataProcessor에 커스텀 라우팅을 설정하려면 [**createDataProcessor()**](api/method/createdataprocessor.md) 메서드를 사용하세요:
 
 ~~~js
 const server = "/api";
@@ -616,7 +616,7 @@ dp.attachEvent("onAfterUpdate", function(id, action, tid, response){
 });
 ~~~
 
-모든 데이터를 다시 로드하는 것이 원치 않을 경우, [deleteEvent](api/method/deleteevent.md) 메서드의 **silent** 파라미터를 사용해 단일 이벤트만 클라이언트에서 제거할 수 있습니다:
+모든 데이터를 다시 로드하고 싶지 않은 경우, [deleteEvent](api/method/deleteevent.md) 메서드의 **silent** 파라미터를 사용해 단일 이벤트만 클라이언트에서 제거할 수 있습니다:
 
 ~~~js
 // 서버 호출 없이 지정된 이벤트만 클라이언트에서 제거

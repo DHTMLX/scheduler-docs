@@ -28,7 +28,7 @@ scheduler.init('scheduler_here',new Date(2027,0,10),"week");
 ### Details
 
 :::note
- 此属性在启用 [container_autoresize](guides/extensions-list.md#containerautoresize) 插件后生效。 
+ 此属性在启用 [container_autoresize](guides/extensions-list.md#container-autoresize) 插件后生效。 
 ::: 
 
 ![container_autoresize_property](/img/container_autoresize_property.png)

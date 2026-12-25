@@ -75,7 +75,7 @@ Let's assume, you want to have the events assigned to managers and employees in 
  ![extended_data_model](/img/extended_data_model.png)
 2. Specify the related CSS classes for these types, e.g. named as 'manager_event' and 'employee_event'. For such names, CSS definition will look as in:
 
-[Redefining the default CSS classes](Redefining the default CSS classes)
+Redefining the default CSS classes:
 
 ~~~html
 
@@ -129,7 +129,8 @@ For older versions of Scheduler (v6.0 and earlier), CSS variables are not availa
  
 
 
-[Applying additional CSS classes to events:](Applying additional CSS classes to events:)
+Applying additional CSS classes to events:
+
 ~~~js
 scheduler.templates.event_class = function (start, end, event) {
     if (event.type == 'manager') return "manager_event";

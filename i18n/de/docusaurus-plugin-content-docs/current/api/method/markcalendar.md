@@ -22,9 +22,10 @@ description: "fügt einem bestimmten Datum eine CSS-Klasse hinzu"
 
 ~~~jsx
 <style>
-my_style{
-    color:red !important; // Verwenden Sie das Schlüsselwort 'important', um sicherzustellen, dass der Stil auf das Datum angewendet wird
-}                        // 
+.my_style{
+    /* Verwenden Sie das Schlüsselwort 'important', um sicherzustellen, dass der Stil auf das Datum angewendet wird */
+    color:red !important;
+}
 </style>
 <script>
     // Es gibt zwei Möglichkeiten, das Kalender-Objekt zu erhalten:

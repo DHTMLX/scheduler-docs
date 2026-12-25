@@ -43,15 +43,15 @@ npm install
 npm run dev
 ~~~
 
-이제 React 프로젝트가 `http://localhost:5173` 에서 실행 중이어야 합니다.
+이제 React 프로젝트가 **http://localhost:5173** 에서 실행 중이어야 합니다.
 
-![Scheduler React app running](/img/scheduler_react_app_run.png)
+![React 앱에서 실행 중인 Scheduler](/img/scheduler_react_app_run.png)
 
 ## Scheduler 만들기
 
 이제 DHTMLX Scheduler 코드를 가져와야 합니다. 먼저 명령줄에서 **Ctrl+C**를 눌러 앱을 중지한 뒤 Scheduler 패키지 설치를 진행할 수 있습니다.
 
-### 1단계. 패키지 설치
+## 1단계. 패키지 설치
 
 라이브러리의 PRO 버전은 우리의 프라이빗 저장소에서 **npm/yarn** 설치로 이용 가능합니다. 아래 [지침](guides/installation.md#npm---evaluation-and-pro-versions)을 따라 접근 권한을 얻으십시오.
 
@@ -71,7 +71,7 @@ yarn add @dhx/trial-scheduler
 
 또는 라이브러리의 zip 패키지가 **npm** 모듈로 구성되어 있기 때문에, [로컬 폴더에서 설치](guides/installation.md#installing-the-package-from-a-local-folder) 할 수 있습니다.
 
-### 2단계. 컴포넌트 생성
+## 2단계. 컴포넌트 생성
 
 이제 애플리케이션에 Scheduler를 추가하기 위한 React 컴포넌트를 생성해야 합니다. ***src/components/Scheduler*** 폴더를 만들어 봅시다. 여기에서 ***Scheduler.jsx***, ***Scheduler.css***, 그리고 ***index.js*** 파일을 생성합니다.
 
@@ -155,7 +155,7 @@ export default function SchedulerView( ) {
     }, []);
 
     return (
-        <div ref="{container}" style="{{" width: "100%", height: "100%" }}></div>
+        <div ref={container} style={{ width: "100%", height: "100%" }}></div>
     );
 }
 ~~~
@@ -180,7 +180,7 @@ export default App;
 
 그 후 앱을 시작하면 페이지에 빈 Scheduler가 표시되어야 합니다:
 
-![Scheduler React init](/img/scheduler_init.png)
+![초기화된 Scheduler React 앱](/img/scheduler_init.png)
 
 ## 4단계. 데이터 제공
 
@@ -206,7 +206,7 @@ export function getData() {
 }
 ~~~
 
-그리고 ***App.jsx***에서 Scheduler 컴포넌트에 props(데이터)를 전달해야 합니다:
+그리고 ***App.jsx***에서 Scheduler 컴포넌트에 [props(데이터)를 전달](https://react.dev/learn/passing-props-to-a-component)해야 합니다:
 
 ~~~ js title="App.jsx"
 import { getData } from "./data.js";
@@ -216,7 +216,7 @@ import "./App.css";
 function App() {
     return (
         <div className="scheduler-container">
-               <Scheduler events="{getData()}/">
+               <Scheduler events={getData()}/>
         </div>
     );
 }
@@ -254,14 +254,14 @@ export default function SchedulerView({events}) {
     }, []);
 
     return (
-        <div ref="{container}" style="{{" width: "100%", height: "100%" }}></div>
+        <div ref={container} style={{ width: "100%", height: "100%" }}></div>
     );
 }
 ~~~
 
 이제 앱 페이지를 다시 열면 이벤트가 있는 Scheduler가 표시되어야 합니다:
 
-![Scheduler React events](/img/scheduler_events.png)
+![이벤트가 표시된 Scheduler React 앱](/img/scheduler_events.png)
 
 ## 5단계. 데이터 저장
 
@@ -270,12 +270,12 @@ Scheduler에서 수행된 변경 사항을 캡처하려면 서버 측 백엔드�
 다음과 같이 API 메서드인 **createDataProcessor()**를 통해 **DataProcessor**를 생성하고 변경 사항을 캡처할 수 있습니다:
 
 ~~~ 
-scheduler.createDataProcessor(function(entity, action, data, id) {​
-    scheduler.message(`${​entity} ${​action}`);
+scheduler.createDataProcessor(function(entity, action, data, id) {
+    scheduler.message(`${entity} ${action}`);
 });
 ~~~
 
-서비스가 새 레코드를 만든 뒤 이벤트 id를 변경하는 경우가 흔튼데, Promise가 데이터베이스 ID를 가진 객체를 반환하도록 하여(예: **(id: databaseId)** 또는 **(tid: databaseId)**) Scheduler가 새 데이터베이스 id를 레코드에 적용할 수 있도록 해야 합니다. 서버 측에 대한 자세한 내용은 [guides/server-integration.md](guides/server-integration.md)를 참조하십시오.
+서비스가 새 레코드를 만든 뒤 이벤트 id를 변경하는 경우가 흔한데, Promise가 데이터베이스 ID를 가진 객체를 반환하도록 하여(예: **(id: databaseId)** 또는 **(tid: databaseId)**) Scheduler가 새 데이터베이스 id를 레코드에 적용할 수 있도록 해야 합니다. 서버 측에 대한 자세한 내용은 [Server-Side Integration](guides/server-integration.md)를 참조하십시오.
 
 자, React Scheduler가 준비되었습니다. 전체 데모를 GitHub에서 확인하려면 [GitHub의 전체 데모 확인하기](https://github.com/DHTMLX/react-scheduler-demo)를 참고하세요.
 
@@ -283,4 +283,4 @@ scheduler.createDataProcessor(function(entity, action, data, id) {​
 
 Scheduler는 SQL 인젝션이나 XSS 및 CSRF 공격과 같은 다양한 위협으로부터 애플리케이션을 방지하는 방법을 제공하지 않는다는 점에 주의하십시오. 애플리케이션의 보안을 유지하는 책임은 백엔드를 구현하는 개발자에게 있습니다.
 
-구성 요소의 가장 취약한 지점과 애플리케이션 보안을 강화하기 위한 조치를 알아보려면 [Application Security](guides/app-security.md) 문서를 참조하십시오.
+구성 요소의 가장 취약한 지점과 애플리케이션 보안을 강화하기 위한 조치를 알아보려면 [애플리케이션 보안](guides/app-security.md) 문서를 참조하십시오.

@@ -5,6 +5,8 @@ sidebar_label: "Многопользовательские Live-обновлен
 
 # Многопользовательские Live-обновления
 
+В этой статье описано, как реализовать серверную поддержку модуля обновлений в реальном времени DHTMLX Scheduler.
+
 :::note
 Полный исходный код доступен на [GitHub](https://github.com/DHTMLX/scheduler-multiuser-backend-demo/).
 :::

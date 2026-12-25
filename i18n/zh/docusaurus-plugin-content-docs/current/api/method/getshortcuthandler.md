@@ -14,7 +14,7 @@ description: "获取一个键盘导航快捷键的处理函数"
 
 ### Parameters
 
-- `shortcut` - (required) *string* - 定义快捷键的按键或按键组合 ([快捷键语法](guides/keyboard-navigation.md#shortcutsyntax))
+- `shortcut` - (required) *string* - 定义快捷键的按键或按键组合 ([快捷键语法](guides/keyboard-navigation.md#shortcut-syntax))
 - `scope` - (optional) *string* - （可选）处理函数将附加的上下文元素名称 ([作用域列表](guides/keyboard-navigation.md#scopes))
 
 ### Returns
@@ -43,4 +43,4 @@ const shortcut_handler = scheduler.getShortcutHandler("ctrl+a", "event");
 - [focus](api/method/focus.md)
 
 ### Related Guides
-- [키보드 내비게이션](guides/keyboard-navigation.md)
+- [键盘导航](guides/keyboard-navigation.md)

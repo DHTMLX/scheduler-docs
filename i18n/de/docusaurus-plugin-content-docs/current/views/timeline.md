@@ -33,7 +33,7 @@ scheduler.plugins({
 <div id="scheduler_here" class="dhx_cal_container" ...>
     <div class="dhx_cal_navline">
        ...
-       <div class="dhx_cal_tab" name="timeline_tab"></div>
+       <div class="dhx_cal_tab" name="timeline_tab" style="right:280px;"></div>
     </div>
     ...    
 </div>
@@ -172,7 +172,7 @@ Verwenden Sie die Methode **setRange()**, um den Skalenbereich zu definieren. Si
 timeline.setRange(startDate, endDate);
 ~~~
 
-### Spalten des linken Panels festlegen
+### Spalten des linken Panels festlegen {#specifying-columns-of-the-left-hand-panel}
 
 Der Inhalt des linken Panels kann auf zwei Arten definiert werden.
 
@@ -212,10 +212,10 @@ Jedes Spaltenobjekt kann folgende Eigenschaften haben:
 [Timeline Sidebar columns](https://docs.dhtmlx.com/scheduler/samples/06_timeline/19_columns_sidebar.html)
 
 
-### Scrollen zu einer bestimmten Position/Datum/Sektion
+### Scrollen zu einer bestimmten Position/Datum/Abschnitt
 
 :::note
-Diese Funktion ist nur verfügbar, wenn der horizontale Bildlauf für die Timeline aktiviert ist.
+Diese Funktion ist nur verfügbar, wenn der [horizontale Bildlauf](#horizontal-scroll) für die Timeline aktiviert ist.
 :::
 
 Um zu einem bestimmten Punkt zu scrollen, verwenden Sie die Methode **scrollTo()**. Sie unterstützt verschiedene Parametertypen:
@@ -232,7 +232,7 @@ timeline.scrollTo(new Date());
 timeline.scrollTo(500);
 ~~~
 
-- Sowohl horizontal als auch vertikal zu einer bestimmten Sektion an einem bestimmten Datum scrollen, indem Sie ein Objekt mit date und section übergeben:
+- Sowohl horizontal als auch vertikal zu einem bestimmten Abschnitt an einem bestimmten Datum scrollen, indem Sie ein Objekt mit date und section übergeben:
 
 ~~~js
 timeline.scrollTo({date:new Date(), section:4});
@@ -245,7 +245,7 @@ timeline.scrollTo({left:300, top:500});
 ~~~
 
 
-### Koordinaten einer bestimmten Position abrufen
+### Koordinaten einer bestimmten Position abrufen {#getting-coordinates-of-a-specific-position}
 
 - Um die X-Koordinate für ein bestimmtes Datum auf der Skala zu erhalten, verwenden Sie **posFromDate()** mit einem Date-Parameter:
 
@@ -257,7 +257,7 @@ const left = timeline.posFromDate(new Date());
 Diese Methode gibt 0 oder die maximale X-Koordinate zurück, wenn das Datum außerhalb der Skala liegt.
 :::
 
-- Um die Y-Koordinate einer bestimmten Zeile zu erhalten, verwenden Sie **getSectionTop()** mit der Sektionsnummer:
+- Um die Y-Koordinate einer bestimmten Zeile zu erhalten, verwenden Sie **getSectionTop()** mit der Abschnittsnummer:
 
 ~~~js
 const top = timeline.getSectionTop(section.key);
@@ -268,14 +268,14 @@ Gibt -1 zurück, wenn die Zeile nicht gefunden wurde.
 :::
 
 
-- Um Datum und Sektion zu ermitteln, die bestimmten Timeline-Koordinaten entsprechen, verwenden Sie **resolvePosition()** mit einem Objekt `(left: number, top: number)`:
+- Um Datum und Abschnitt zu ermitteln, die bestimmten Timeline-Koordinaten entsprechen, verwenden Sie **resolvePosition()** mit einem Objekt `(left: number, top: number)`:
 
 ~~~js
 const position = timeline.resolvePosition({top: 120, left: 400});
 ~~~
 
 
-- Um das `Date` von einer bestimmten `left`-Koordinate auf der Zeitskala zu erhalten, verwenden Sie **dateFromPos()**:
+- Um das `Date` von einer bestimmten `left`-Koordinate auf der Zeitskala zu erhalten, verwenden Sie **dateFromPos()**. Übergeben Sie die Zahl als Parameter:
 
 ~~~js
 const date = timeline.dateFromPos(300);
@@ -304,15 +304,18 @@ Das zurückgegebene Objekt enthält:
 
 Sie können auch auf Scroll-Änderungen mit dem **onScroll**-Event reagieren, das die neuen left- und top-Positionen erhält:
 
+- **left** - (*number*) horizontale Scroll-Position
+- **top** - (*number*) vertikale Scroll-Position
+
 ~~~js
 const timeline = scheduler.getView();
 timeline.attachEvent("onScroll", function(left, top){});
 ~~~
 
  
-### Ereignisse einer bestimmten Sektion abrufen 
+### Ereignisse einem bestimmten Abschnitt abrufen 
 
-Um ein Array von Ereignissen zu erhalten, die einer bestimmten Sektion zugeordnet sind, verwenden Sie **timeline.selectEvents()** mit einem Konfigurationsobjekt:
+Um ein Array von Ereignissen zu erhalten, die einem bestimmten Abschnitt zugeordnet sind, verwenden Sie **timeline.selectEvents()** mit einem Konfigurationsobjekt:
 
 ~~~js
 {
@@ -322,11 +325,11 @@ Um ein Array von Ereignissen zu erhalten, die einer bestimmten Sektion zugeordne
 }
 ~~~
 
-wo:
+wobei:
 
-- **section** - die ID der Sektion
+- **section** - die ID des Abschnitts
 - **date** - optional, filtert Ereignisse, die die angegebene Datumsspalte überlappen
-- **selectNested** - optional, wenn true und die Sektion ist ein Tree-Timeline-Ordner, werden Ereignisse aus allen verschachtelten Sektionen ausgewählt
+- **selectNested** - optional, wenn true und der Abschnitt ein Tree-Timeline-Ordner ist, werden Ereignisse aus allen verschachtelten Abschnitten ausgewählt
 
 Diese Methode gibt ein Array von Ereignisobjekten zurück.
 
@@ -387,11 +390,11 @@ scheduler.createTimelineView({
 
 scheduler.init('scheduler_here');
 scheduler.parse([
-    {text:"Conference",    start_date:"17/09/2012 12:00", end_date:"18/09/2012 21:00", 
+    {text:"Conference",    start_date:"17/09/2027 12:00", end_date:"18/09/2027 21:00", 
     room_id:"1"},
-     {text:"Meeting",     start_date:"17/09/2012 09:00", end_date:"17/09/2012 21:00", 
+     {text:"Meeting",     start_date:"17/09/2027 09:00", end_date:"17/09/2027 21:00", 
     room_id:"2"},
-     {text:"Conference", start_date:"17/09/2012 15:00", end_date:"18/09/2012 15:00", 
+     {text:"Conference", start_date:"17/09/2027 15:00", end_date:"18/09/2027 15:00", 
     room_id:"3"}
 ]);                                 
 ~~~
@@ -442,7 +445,7 @@ scheduler.createTimelineView({
     y_property: "section_id", /*!*/
     ...
 });
-scheduler.init('scheduler_here', new Date(2012, 5, 30), "timeline");
+scheduler.init('scheduler_here', new Date(2027, 5, 30), "timeline");
 
 scheduler.parse([
     { id:1, text:"Task A", section_id:'1',         ...},/*!*/
@@ -514,7 +517,7 @@ scheduler.createTimelineView({
 
 Beachten Sie beim Verwenden des Days-Modus Folgendes:
 
-1. Die Zeitskala sollte genau einen Tag abdecken. Wenn sie für einen kürzeren oder längeren Zeitraum konfiguriert ist, wird die Timeline möglicherweise nicht korrekt dargestellt:
+1. Die Zeitskala muss genau einen Tag abdecken. Wenn sie für einen kürzeren oder längeren Zeitraum konfiguriert ist, wird die Timeline nicht korrekt dargestellt:
 ~~~js
 scheduler.createTimelineView({
     name:"timeline", 
@@ -528,7 +531,7 @@ scheduler.createTimelineView({
     x_start:16       /*!*/
 });
 ~~~
-2. Dieser Modus unterstützt keine [Blocking and Marking functionality](guides/limits.md)
+2. Dieser Modus unterstützt keine [Blockieren und Markieren von Terminen](guides/limits.md)
 
 Das Format der Y-Achsen-Beschriftungen wird über das [scale_label](api/template/timelinename_scale_label.md)-Template gesteuert:
 ~~~js
@@ -711,11 +714,11 @@ Die Antwort für die Methode [load](api/method/load.md) sollte eine Collection m
 
 Alternativ können Sie auch den [OptionsConnector](https://docs.dhtmlx.com/connector__php__optionsconnector.html) verwenden:
 
-~~~js
+~~~php
 <?php
     include('connector-php/codebase/scheduler_connector.php');// Datei einbinden
 
-    $res="mysql_connect(""localhost","root","");// Verbindung zum DB-Server
+    $res=mysql_connect("localhost","root","");// Verbindung zum DB-Server
     mysql_select_db("sampleDB");// Datenbank auswählen
 
     $list = new OptionsConnector($res, $dbtype);
@@ -835,7 +838,9 @@ Diese Funktion erhält jeweils zwei benachbarte Ereignisse und gibt zurück:
 - **-1**, wenn das zweite Ereignis vor dem ersten kommen soll
 - **0**, wenn sie als gleichwertig angesehen werden
 
-~~~js title="Sortierung nach Textlänge"
+Sortieren nach der Textlänge:
+
+~~~js
 scheduler.createTimelineView({
     name:   "timeline",
     render:"bar",
@@ -874,7 +879,7 @@ scheduler.createTimelineView({
     render: "bar",
     scrollable: true, /*!*/ 
     column_width: 70, /*!*/
-    scroll_position:new Date(2018, 0, 15) /*!*/  
+    scroll_position:new Date(2027, 0, 15) /*!*/  
 });
 ~~~
 
@@ -889,7 +894,7 @@ Die Timeline-Ansicht aktiviert **smart rendering** standardmäßig bei aktiviert
 
 
 :::note
-Beachten Sie, dass das Scrollen in der Timeline nicht unendlich ist und der Zeitbereich begrenzt bleibt. Um zwischen Zeitintervallen zu wechseln, sind weiterhin Navigationskontrollen erforderlich.
+Beachten Sie, dass das Scrollen in der Timeline nicht unendlich ist und der Zeitbereich begrenzt bleibt. Um zwischen Zeitintervallen zu wechseln, sind weiterhin Navigationssteuerelemente erforderlich.
 :::
 
 
@@ -941,7 +946,7 @@ Es ist möglich, benutzerdefinierten Inhalt in Timeline-Zellen anzuzeigen, nicht
 
 Sie können auch ein Template für den Zellinhalt in allen Timeline-Modi definieren.
 
-![Custom content in Timeline cells](/img/custom_cell_content.png)
+![Benutzerdefinierter Inhalt in Timeline-Zellen](/img/custom_cell_content.png)
 
 
 [Display labels in timeline cells](https://docs.dhtmlx.com/scheduler/samples/06_timeline/17_timeline_cell_content.html)
@@ -1032,6 +1037,7 @@ scheduler.createTimelineView({
         {key: 3, label: "Room 3", height: 120},
         {key: 4, label: "Room 4", height: 900},
     ],
+});
 ~~~
 
 Sie können die **height**-Eigenschaft auch nach der Initialisierung des Schedulers dynamisch ändern.
@@ -1045,6 +1051,6 @@ Sie können die **height**-Eigenschaft auch nach der Initialisierung des Schedul
 - [Allgemeine Konfigurationsanweisungen](guides/configuration.md)
 - [Timeline-Ansichtsvorlagen](views/timeline-view-templates.md)
 - [Daten laden](guides/loading-data.md)
-- [Blockieren und Markieren von Daten](guides/limits.md)
+- [Blockieren und Markieren von Terminen](guides/limits.md)
 - [Skins](guides/skins.md)
 - [Lokalisierung](guides/localization.md)

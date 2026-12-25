@@ -15,7 +15,7 @@ description: 'React Scheduler 컴포넌트 사용에 대한 단계별 가이드'
 **React Scheduler** 컴포넌트는 **DHTMLX Scheduler**의 공식 래퍼입니다.
 이 가이드는trial 패키지를 사용하여 간단한 React 애플리케이션을 만들고 기본 Scheduler를 렌더링하는 과정을 안내합니다.
 
-React가 처음이라면 공식 [React 문서](https://react.dev/learn)부터 시작하세요. 이 튜토리얼을 따라 작동하는 완전한 프로젝트를 GitHub에서 확인하려면 [GitHub의 전체 작동 예제](https://github.com/dhtmlx/react-scheduler-quick-start)를 확인하세요.
+React가 처음이라면 공식 [React 문서](https://react.dev/learn)부터 시작하세요. 이 튜토리얼을 따라 작동하는 완전한 프로젝트를 GitHub에서 확인하려면 [GitHub의 전체 작동 예제](https://github.com/DHTMLX/react-scheduler-quick-start)를 확인하세요.
 
 ## 버전 요구사항
 
@@ -195,9 +195,118 @@ npm run dev
 - React ref를 통해 Scheduler 인스턴스 연결
 - `data.save` 콜백을 통해 이벤트 수신
 
-GitHub 데모 프로젝트에 동일한 최소 예제가 있습니다: [GitHub 데모 프로젝트](https://github.com/dhtmlx/react-scheduler-quick-start).
+GitHub 데모 프로젝트에 동일한 최소 예제가 있습니다: [GitHub 데모 프로젝트](https://github.com/DHTMLX/react-scheduler-quick-start).
 
-다음 단계
+여기서부터 다음과 같은 고급 기능을 추가하며 계속 진행할 수 있습니다:
+
+- React 상태와 데이터 동기화
+- 백엔드에서 데이터 로드/저장
+- 템플릿 및 사용자 정의 렌더러 추가
+- 필터링 추가
+- Lightbox를 사용자 정의 컴포넌트로 교체
+
+다음 섹션에서는 이러한 기능을 하나씩 소개합니다.
+
+## React 상태를 단일 기준 데이터로 사용하기
+
+_(대부분의 React 앱에 권장)_
+
+실제 애플리케이션에서는 이벤트가 보통 React 상태에서 가져옵니다.
+아래는 Scheduler가 `data.save` 콜백을 통해 **변경 사항을 React로 다시 전달**하는 전체 예제입니다.
+
+~~~tsx
+import { useState } from 'react';
+import ReactScheduler, { Event } from '@dhtmlx/trial-react-scheduler';
+import '@dhtmlx/trial-react-scheduler/dist/react-scheduler.css';
+import { events as initialEvents } from './demoData';
+
+export default function App() {
+  const [events, setEvents] = useState<Event[]>(initialEvents);
+
+  const data = {
+    save: (entity, action, item, id) => {
+      if (entity === 'event') {
+        if (action === 'create') setEvents((prev) => [...prev, item]);
+        if (action === 'update') setEvents((prev) => prev.map((x) => (x.id === id ? item : x)));
+        if (action === 'delete') setEvents((prev) => prev.filter((x) => x.id !== id));
+      }
+    },
+  };
+
+  return (
+    <div style={{ height: '100vh', width: '100vw' }}>
+      <ReactScheduler
+        events={events}
+        data={data}
+        // ...other props
+      />
+    </div>
+  );
+}
+~~~
+
+### 이 모드를 선택하는 이유
+
+- React가 항상 Scheduler UI와 동일한 데이터를 확인합니다
+- Redux / Zustand / Jotai / MobX와 완벽하게 호환됩니다
+- 백엔드 API와 쉽게 동기화할 수 있습니다
+
+## 대체 모드: Scheduler를 단일 기준 데이터로 사용하기
+
+_(매우 큰 데이터셋에 유용)_
+
+이 모드에서는 React가 이벤트를 소유하지 않습니다.
+
+~~~tsx
+<ReactScheduler
+  data={{
+    load: '/api/data', // scheduler가 여기에서 초기 이벤트를 로드합니다
+    save: '/api/data', // scheduler가 업데이트를 여기로 다시 전송합니다
+  }}
+/>
+~~~
+
+### 이 모드를 선호해야 하는 경우
+
+- 수만 개의 이벤트
+- 빈번한 사용자 상호작용 및 업데이트
+- React 렌더링 오버헤드를 최소화하려는 경우
+
+## 템플릿 사용하기
+
+_(템플릿 함수에서 React 요소를 반환)_
+
+템플릿을 사용하면 scheduler의 거의 모든 부분을 사용자 정의할 수 있습니다.
+
+~~~tsx
+import ReactScheduler, { SchedulerTemplates } from '@dhtmlx/trial-react-scheduler';
+import { useMemo } from 'react';
+import EventTextBox from './components/EventTextBox';
+
+const templates: SchedulerTemplates = useMemo(
+  () => ({
+    event_class: (start, end, event) => {
+      return 'templates-' + event.classname || '';
+    },
+    event_text: (start, end, event) => {
+      return <EventTextBox event={event} />;
+    },
+  }),
+  []
+);
+
+<ReactScheduler templates={templates} />;
+~~~
+
+### 자세한 내용
+
+전체 섹션은 여기에서 확인하세요: [React Scheduler 템플릿 문서](integrations/react/configuration-props.md).
+
+## GitHub 데모 저장소
+
+이 튜토리얼을 따라 작동하는 완전한 프로젝트는 [GitHub에서 제공됩니다](https://github.com/DHTMLX/react-scheduler-quick-start).
+
+## 다음 단계
 
 - 사용 가능한 모든 [React Scheduler props](integrations/react/configuration-props.md)을 공부하기
 - [Guides](/guides/)에서 고급 Scheduler 기능 탐색하기

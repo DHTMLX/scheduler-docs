@@ -29,8 +29,8 @@ const check = scheduler.isCalendarVisible(); // -> <div class="dhx_minical_popup
 ### Details
 
 :::note
- 此方法仅在启用了[minical](guides/extensions-list.md#minicalendardatepicker) 插件时有效。 
+ 此方法仅在启用了[minical](guides/extensions-list.md#mini-calendar-date-picker) 插件时有效。 
 :::
 
 ### Related Guides
-- [미니 캘린더(날짜 선택기)](guides/minicalendar.md)
+- [迷你日历（日期选择器）](guides/minicalendar.md)

@@ -31,7 +31,7 @@ scheduler.init('scheduler_here',new Date(2027,7,6),"month");
 ### Details
 
 :::note
- 该设置需要启用 [active_links](guides/extensions-list.md#activelinks) 插件。 
+ 该设置需要启用 [active_links](guides/extensions-list.md#active-links) 插件。 
 :::
 
 将此属性设置为希望月份日期数字链接到的视图名称。

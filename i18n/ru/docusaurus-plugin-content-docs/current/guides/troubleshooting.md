@@ -61,7 +61,7 @@ sidebar_label: "Устранение проблем с интеграцией Ba
 
 - `start_date`, `end_date` - убедитесь, что формат дат соответствует формату, указанному в настройке [date_format](api/config/date_format.md) Scheduler.
 
-[Подробнее о свойствах данных](guides/loading-data.md#dataproperties).
+[Подробнее о свойствах данных](guides/loading-data.md#data-properties).
 
 Если формат даты не соответствует ожиданиям Scheduler, события могут иметь некорректные даты и не отображаться, либо отображаться на неправильные даты.
 

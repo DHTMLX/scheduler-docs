@@ -121,7 +121,7 @@ scheduler.addMarkedTimespan({
 As a result of calling these methods you will get the following:
 
 
-1. First of all, the scheduler will block **each Sunday and Wednesday for the item (id="2)" in the Timeline view** and **color them in gray**.
+1. First of all, the scheduler will block **each Sunday and Wednesday for the item (id="2") in the Timeline view** and **color them in gray**.
 2. Then, will block **4th July, 2012** and **color it in red**.
 3. Finally, will block **each Sunday, Monday, Wednesday** and **color them in blue**.
 

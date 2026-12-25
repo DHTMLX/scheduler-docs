@@ -13,7 +13,7 @@ sidebar_label: "사용자 정의 이벤트의 색상"
 
 ![custom_event_color](/img/custom_event_color.png)
 
-## 이벤트 객체의 속성에서 색상 지정
+## 이벤트 객체의 속성에서 색상 지정 {#specifying-colors-in-properties-of-the-event-object}
 
 이벤트에 대한 사용자 정의 색상을 지정하려면 데이터 객체에 2개의 추가 속성을 더하거나 두 속성 중 하나만 추가하면 됩니다:
 
@@ -45,7 +45,7 @@ ev.color = "rgb(255,0,0)";
 ~~~
 
 
-## 이벤트에 추가 CSS 클래스 적용하기
+## 이벤트에 추가 CSS 클래스 적용하기 {#attaching-additional-css-classes-to-an-event}
 
 이벤트에 색상을 지정하는 두 번째 방법은 추가 CSS 클래스(들)를 이벤트에 적용하는 것입니다.
 
@@ -72,7 +72,7 @@ scheduler.templates.event_class = function(start, end, ev){
  ![extended_data_model](/img/extended_data_model.png)
 2. 이 유형들에 대해 관련 CSS 클래스를 지정합니다. 예를 들어 'manager_event'와 'employee_event'로 명명합니다. 이러한 이름에 대한 CSS 정의는 다음과 같이 보일 것입니다:
 
-[기본 CSS 클래스 재정의](Redefining the default CSS classes)
+기본 CSS 클래스 재정의:
 
 ~~~html
 
@@ -123,7 +123,8 @@ Scheduler의 이전 버전(v6.0 이하)에서는 CSS 변수 사용이 불가능�
 ~~~
 3. 그리고 마지막으로 [event_class](api/template/event_class.md) 템플릿을 재정의합니다.
 
-[Applying additional CSS classes to events:](Applying additional CSS classes to events:)
+이벤트에 추가 CSS 클래스 적용:
+
 ~~~js
 scheduler.templates.event_class = function (start, end, event) {
     if (event.type == 'manager') return "manager_event";
@@ -136,7 +137,7 @@ scheduler.templates.event_class = function (start, end, event) {
 [템플릿으로 이벤트 스타일링](https://docs.dhtmlx.com/scheduler/samples/02_customization/06_templates.html)
 
 
-## 데이터로 색상 로딩
+## 데이터로 색상 로딩 {#loading-colors-with-data}
 
 색상이 백엔드에서 오는 데이터의 일부인 경우(예: 작업 색상이 단계(stage)와 연관되거나 페이지에서 하드코딩할 수 없는 작업에 할당된 리소스), 데이터를 기반으로 스타일을 수동으로 생성하는 것이 좋은 해결책일 수 있습니다.
 

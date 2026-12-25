@@ -13,11 +13,11 @@ Validation(유효성 검사)는 사용자가 입력한 데이터가 정확한지
 
 데이터 유효성 검사를 위해 자주 사용되는 주요 이벤트는 다음과 같습니다:
 
-- [onEventSave](api/event/oneventsave.md) - 사용자가 lightbox의 'Save' 버튼을 클릭할 때 발생
+- [onEventSave](api/event/oneventsave.md) - 사용자가 라이트박스의 'Save' 버튼을 클릭할 때 발생
 - [onBeforeEventCreated](api/event/onbeforeeventcreated.md) - 새로운 이벤트가 Scheduler에 추가되기 전에 발생
 - [onBeforeEventChanged](api/event/onbeforeeventchanged.md) - 이벤트가 업데이트되기 전에 발생
 
-가장 간단한 유효성 검사 방법은 [onEventSave](api/event/oneventsave.md) 이벤트를 사용하는 것입니다. 이 이벤트는 폼에서 'Save' 버튼이 클릭될 때 발생합니다. *true*를 반환하면 변경 사항이 저장되고, *false*를 반환하면 저장이 취소되며 lightbox가 계속 열려 있습니다.
+가장 간단한 유효성 검사 방법은 [onEventSave](api/event/oneventsave.md) 이벤트를 사용하는 것입니다. 이 이벤트는 폼에서 'Save' 버튼이 클릭될 때 발생합니다. *true*를 반환하면 변경 사항이 저장되고, *false*를 반환하면 저장이 취소되며 라이트박스가 계속 열려 있습니다.
 
 예를 들어, 설명이 없거나 너무 짧은 텍스트가 입력된 이벤트의 저장을 막으려면 다음과 같은 코드를 사용할 수 있습니다:
 
@@ -43,14 +43,16 @@ scheduler.attachEvent("onEventSave", function(id,ev){
 
 위 방법의 한계는 Scheduler 내에서 인라인 편집이나 드래그를 통해 변경이 이루어질 경우 이벤트가 발생하지 않는다는 점입니다.
 
-모든 변경 사항(편집, 생성, 삭제 포함)을 처리하려면 [dataProcessor](guides/server-integration.md) 객체, 특히 [onBeforeUpdate](https://docs.dhtmlx.com/api__dataprocessor_onbeforeupdate_event.html) 이벤트를 사용하세요. 이 이벤트는 데이터가 서버로 전송되기 전에 발생하며, lightbox뿐만 아니라 Scheduler에서 이루어지는 모든 수정을 포괄합니다.
+모든 변경 사항(편집, 생성, 삭제 포함)을 처리하려면 [dataProcessor](guides/server-integration.md) 객체, 특히 [onBeforeUpdate](https://docs.dhtmlx.com/api__dataprocessor_onbeforeupdate_event.html) 이벤트를 사용하세요. 이 이벤트는 데이터가 서버로 전송되기 전에 발생하며, 라이트박스뿐만 아니라 Scheduler에서 이루어지는 모든 수정을 포괄합니다.
 
 ~~~js
 scheduler.init("scheduler_here");
-scheduler.load("data.php");
- 
-var dp = new gantt.dataProcessor("data.php");
-dp.init(scheduler);
+scheduler.load("/api/events");
+
+const dp = scheduler.createDataProcessor({
+    url: "/api/events",
+    mode: "REST"
+});
 
 dp.attachEvent("onBeforeUpdate", function (id, status, data) {
     if (!data.text) {

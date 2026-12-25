@@ -60,7 +60,7 @@ PRO 版包含了标准版的所有功能，并在此基础上提供了一些实�
   <td style="text-align:center;">✔️</td>
   </tr>
   <tr>
-  <td>[Dynamic loading](guides/loading-data#dynamic-loading.md)</td>
+  <td>[Dynamic loading](guides/loading-data.md#dynamic-loading)</td>
   <td style="text-align:center;">✔️</td>
   <td style="text-align:center;">✔️</td>
   </tr>

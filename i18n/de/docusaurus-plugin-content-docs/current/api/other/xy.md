@@ -129,7 +129,7 @@ Beachten Sie, dass alle Eigenschaften unter **xy** vom Datentyp 'number' sind.
  
 :::
 
-## Illustrationsbilder
+## Illustrationsbilder {#illustration-images}
 
 ### Monatsansicht {#month} 
 ![month_xy_property](/img/month_xy_property.png)

@@ -12,12 +12,6 @@ description: "Definiert den Tooltip, der über einer Tageszelle angezeigt wird, 
 
 @signature: year_tooltip: (start: Date, end: Date, event: any) =\> string
 
-### Parameters
-
-- `start` - (required) *Date* - Das Datum, an dem ein Ereignis beginnt
-- `end` - (required) *Date* - Das Datum, an dem ein Ereignis endet
-- `event` - (required) *object* - Das Ereignisobjekt
-
 ### Returns
 - ` text` - (string) - HTML-Inhalt, der im Scheduler-Tooltip angezeigt wird
 
@@ -29,7 +23,7 @@ scheduler.templates.year_tooltip = function(start,end,ev){
 };
 ~~~
 
-**Applicable views:** [Year view](views/year.md)
+**Anwendbare Ansichten:** [Jahresansicht](views/year.md)
 
 ### Details
 

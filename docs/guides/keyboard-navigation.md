@@ -85,8 +85,9 @@ To create a new keyboard shortcut, you need to use the [addShortcut](api/method/
 ~~~js
 scheduler.addShortcut("shift+w", function(e){ 
     const target = e.target;
+    let eventId;
     if(target.closest("[event_id]"))
-        const eventId = target.getAttribute("event_id");
+        eventId = target.getAttribute("event_id");
 
     if(eventId) 
         scheduler.showQuickInfo(eventId);

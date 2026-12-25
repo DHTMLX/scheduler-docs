@@ -19,8 +19,8 @@ scheduler.plugins({
     tooltip: true
 });
 
-scheduler.config.tooltip_hide_timeout = 5000;
-scheduler.init('scheduler_here',new Date(2027,10,20),"week");
+scheduler.config.tooltip_timeout = 1000;
+scheduler.init("scheduler_here", new Date(2027, 10, 20), "week");
 ~~~
 
 **Default value:** 30
@@ -28,7 +28,7 @@ scheduler.init('scheduler_here',new Date(2027,10,20),"week");
 ### Details
 
 :::note
- Diese Einstellung ist Teil der **tooltip** Erweiterung, daher stellen Sie sicher, dass das [tooltip](guides/extensions-list.md#tooltip) Plugin aktiviert ist. Für weitere Details lesen Sie den Artikel [Tooltips](guides/tooltips.md). 
+ Diese Option ist Teil der **tooltip** Erweiterung, daher stellen Sie sicher, dass das [tooltip](guides/extensions-list.md#tooltip) Plugin aktiviert ist. Für weitere Details lesen Sie den Artikel [Tooltips](guides/tooltips.md). 
 :::
 
 ### Related API

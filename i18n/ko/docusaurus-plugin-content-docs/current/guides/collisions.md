@@ -11,7 +11,9 @@ sidebar_label: "시간 슬롯에서의 이중 이벤트 방지"
 
 시간 슬롯의 이벤트 수를 제어하려면 [**collision**](guides/extensions-list.md#collision) 확장을 사용하세요.
 
-~~~js title="'collision' 확장 기능 활성화하기"
+'collision' 확장 활성화:
+
+~~~js
 scheduler.plugins({
     collision: true
 });
@@ -25,7 +27,8 @@ scheduler.plugins({
 
 기본적으로 시간 슬롯당 허용되는 이벤트 수는 1입니다. 이 수치를 조정하려면 [collision_limit](api/config/collision_limit.md) 속성을 사용하세요:
 
-[Denying creating more than 2 events per time slot](Denying creating more than 2 events per time slot)
+시간 슬롯당 2개를 초과하는 이벤트 생성 거부:
+
 ~~~js
 scheduler.config.collision_limit = 2;      //allows creating 2 events per time slot
 ~~~
@@ -33,14 +36,15 @@ scheduler.config.collision_limit = 2;      //allows creating 2 events per time s
 [시간 슬롯의 이벤트 수 제어](https://docs.dhtmlx.com/scheduler/samples/03_extensions/15_collision.html)
 
 
-*['collision' extension](guides/extensions-list.md#collision)이 활성화된 상태에서, 사용자가 이미 점유된 시간 슬롯 안에서 새 이벤트를 만들거나 기존 이벤트를 수정하려고 할 때마다,
+*['collision' 확장 기능](guides/extensions-list.md#collision)이 활성화된 상태에서, 사용자가 이미 점유된 시간 슬롯 안에서 새 이벤트를 만들거나 기존 이벤트를 수정하려고 할 때마다,
 스케줄러는 [onEventCollision](api/event/oneventcollision.md) 이벤트를 호출하고 이 이벤트는
 [collision_limit](api/config/collision_limit.md) 속성으로 설정된 값을 확인합니다.*
 
 
-하지만, [onEventCollision](api/event/oneventcollision.md) 이벤트는 데이터를 로드하는 동안에는 트리거되지 않는다는 점을 기억하십시오. 따라서 스케줄러에 데이터를 로드하는 동안 시간 슬롯의 아이템 수를 제어하려면 이전 코드를 조금 확장해야 합니다:
+하지만, [onEventCollision](api/event/oneventcollision.md) 이벤트는 데이터를 로드하는 동안에는 트리거되지 않는다는 점을 기억하세요. 따라서 스케줄러에 데이터를 로드하는 동안 시간 슬롯의 아이템 수를 제어하려면 이전 코드를 조금 확장해야 합니다:
 
-[Denying creating/loading more than 2 events per time slot](Denying creating/loading more than 2 events per time slot)
+시간 슬롯당 2개를 초과하는 이벤트 생성/로딩 거부:
+
 ~~~js
 scheduler.config.collision_limit = 2; //allows creating 2 events per time slot
 scheduler.attachEvent("onEventLoading", function(ev){ /*!*/
@@ -49,14 +53,15 @@ scheduler.attachEvent("onEventLoading", function(ev){ /*!*/
 
 ~~~
 [checkCollision](api/method/checkcollision.md) 메서드는 이미 다른 이벤트에 의해 점유된 시간에 이벤트가 발생하는지 확인하고
-onEventCollision 이벤트를 호출합니다.
+[onEventCollision](api/event/oneventcollision.md) 이벤트를 호출합니다.
 
 
 ## 시간 슬롯에 존재하는 이벤트 수 얻기
 
 시간 슬롯에 존재하는 이벤트 수를 얻으려면 [getEvents](api/method/getevents.md) 메서드를 사용하세요:
 
-[시간 슬롯의 이벤트 수 얻기](Getting the number of events in a time slot)
+시간 슬롯의 이벤트 수 얻기:
+
 ~~~js
 const count = scheduler.getEvents(ev.start_date, ev.end_date).length;
 ~~~
@@ -79,7 +84,7 @@ scheduler.plugins({
 2) 서버에서 데이터를 로드하는 동안 새 이벤트의 생성을 차단합니다.
 
 따라서 데이터가 로드되지 않았고 달력이 비어 있을 때 사용자가 이벤트를 만들 수 없도록 합니다.
-이 목적을 달성하려면 아래와 같이 onLoadEnd와 onLoadStart 이벤트 핸들러와 readonly 속성을 사용해야 합니다:
+이 목적을 달성하려면 아래와 같이 [onLoadEnd](api/event/onloadend.md)와 [onLoadStart](api/event/onloadstart.md) 이벤트 핸들러와 [readonly](api/config/readonly.md) 속성을 사용해야 합니다:
 
 ~~~js
 // 데이터 소스에서 데이터를 로딩하기 시작하기 전에 스케줄러를 읽기 전용으로 만듭니다
@@ -97,7 +102,8 @@ scheduler.attachEvent("onLoadEnd", function(){
 
 동적 로딩을 활성화하려면 [setLoadMode](api/method/setloadmode.md) 메서드를 호출하고 그 후 스크립트를 로드합니다:
 
-[Enabling the dynamic loading](Enabling the dynamic loading)
+동적 로딩 활성화:
+
 ~~~js
 scheduler.setLoadMode("month");
 scheduler.load("/some");
@@ -107,7 +113,7 @@ scheduler.load("/some");
 
 또한 확인 실패 시 클라이언트 측에서도 데이터를 다시 로드할 수 있습니다.
 
-정확성 검사를 처리하려면 DataProcessor 이벤트 [onValidationError] 및 [onAfterUpdate]를 사용하고, 데이터를 다시 로드하려면 Scheduler 메서드 [clearAll]과 [load]를 사용하세요:
+검사 실패를 처리하려면 DataProcessor 이벤트 [onValidationError](https://docs.dhtmlx.com/api__dataprocessor_onvalidationerror_event.html) 및 [onAfterUpdate](https://docs.dhtmlx.com/api__dataprocessor_onafterupdate_event.html)를 사용하고, 데이터를 다시 로드하려면 Scheduler 메서드 [clearAll](api/method/clearall.md)과 [load](api/method/load.md)를 사용하세요:
 
 a. [onValidationError](https://docs.dhtmlx.com/api__dataprocessor_onvalidationerror_event.html)
 

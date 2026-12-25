@@ -113,7 +113,7 @@ scheduler.locale.labels.section_holders = "Holder";
 В целом, чтобы задать значения для элемента управления Combo, следует использовать параметр [options](api/config/lightbox.md):
 
 ~~~js
-scheduler.config.lightbox.sections = 
+scheduler.config.lightbox.sections = [
     { 
         name:"holders", type:"combo", 
         ...
@@ -155,7 +155,7 @@ URL запрашивается в двух случаях:
 Запрос будет иметь параметр запроса **id**:
 
 ~~~
-GET /url?id="1"
+GET /url?id=1
 ~~~
 
 Ответ должен вернуть массив, содержащий только элемент с указанным id в следующем формате:
@@ -171,7 +171,7 @@ GET /url?id="1"
 Клиент отправит запрос с введённым текстом в параметре запроса **mask**:
 
 ~~~
-GET /url?mask="al"
+GET /url?mask=al
 ~~~
 
 Ответ сервера должен вернуть все элементы, которые соответствуют значению mask:

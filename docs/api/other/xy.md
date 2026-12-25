@@ -80,7 +80,7 @@ The **xy** object has the following properties:
   </tr>
   <tr>
   <td>[margin_top](#month)</td>
-  <td>the bottom margin of the main scheduler area</td>
+  <td>the top margin of the main scheduler area</td>
   <td>0</td>
   <td>all views</td>
   </tr>

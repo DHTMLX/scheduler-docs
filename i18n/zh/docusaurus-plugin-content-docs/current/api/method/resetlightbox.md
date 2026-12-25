@@ -43,4 +43,4 @@ scheduler.attachEvent("onBeforeLightbox", function(event_id) {
 此方法允许动态更新 lightbox 的配置:它首先移除当前的 lightbox 元素，然后根据[lightbox 配置](api/config/lightbox.md)创建一个新的 lightbox。
 
 ### Related Guides
-- [Lightbox 조작하기](guides/lightbox-editors-manipulations.md#dynamic-changing-of-the-lightbox-sections)
+- [Lightbox 的操作](guides/lightbox-editors-manipulations.md#dynamic-changing-of-the-lightbox-sections)

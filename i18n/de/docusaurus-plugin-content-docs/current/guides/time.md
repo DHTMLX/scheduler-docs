@@ -74,7 +74,7 @@ Mit dieser Konfiguration wird jedes Mal, wenn die Startzeit oder das Startdatum 
 Die Reihenfolge der Datums-/Zeit-Steuerelemente innerhalb des Abschnitts 'Time period' kann angepasst oder bestimmte Selektoren entfernt werden. Dies geschieht über die Eigenschaft [time_format](api/config/lightbox.md):
 
 ~~~js
-scheduler.config.lightbox.sections="["
+scheduler.config.lightbox.sections=[
   {name:"description", height:130, map_to:"text", type:"textarea", focus:true},
   {name:"time", ..., time_format:["%H:%i","%m","%d","%Y"]}
 ];
@@ -115,7 +115,7 @@ scheduler.plugins({
 2. Ändern Sie den type des time-Abschnitts von time zu calendar_time:
 ~~~js
 //Standard Lightbox-Konfiguration
-scheduler.config.lightbox.sections="["
+scheduler.config.lightbox.sections=[
   {name:"description", height:200, map_to:"text", type:"textarea", focus:true},
   {name:"time", height:72, type:"time", map_to:"auto"}
 ];

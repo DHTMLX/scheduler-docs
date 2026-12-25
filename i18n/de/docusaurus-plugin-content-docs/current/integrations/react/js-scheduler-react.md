@@ -54,7 +54,7 @@ Jetzt sollten wir den DHTMLX Scheduler-Code holen. Zunächst müssen Sie die Anw
 ## Schritt 1. Paketinstallation
 
 Die PRO-Versionen der Bibliothek sind für die **npm/yarn**-Installation aus unserem privaten Repository verfügbar. Bitte folgen Sie 
-[dieser Anleitung](guides/installation.md#npm---evaluation-and-pro versions), um Zugriff darauf zu erhalten.
+[dieser Anleitung](guides/installation.md#npm---evaluation-and-pro-versions), um Zugriff darauf zu erhalten.
 
 Nachdem Sie die Evaluierungsversion des Schedulers erhalten haben, können Sie ihn mit den folgenden Befehlen installieren:
 
@@ -162,7 +162,7 @@ export default function SchedulerView( ) {
     }, []);
 
     return (
-        <div ref="{container}" style="{{" width: "100%", height: "100%" }}></div>
+        <div ref={container} style={{ width: "100%", height: "100%" }}></div>
     );
 }
 ~~~
@@ -225,7 +225,7 @@ import "./App.css";
 function App() {
     return (
         <div className="scheduler-container">
-               <Scheduler events="{getData()}/">
+               <Scheduler events={getData()}/>
         </div>
     );
 }
@@ -264,7 +264,7 @@ export default function SchedulerView({events}) {
     }, []);
 
     return (
-        <div ref="{container}" style="{{" width: "100%", height: "100%" }}></div>
+        <div ref={container} style={{ width: "100%", height: "100%" }}></div>
     );
 }
 ~~~
@@ -281,8 +281,8 @@ dhtmlxScheduler akzeptiert eine Promise-Antwort vom Handler, sodass Ihr Schedule
 Sie können einen **DataProcessor** über die API-Methode **createDataProcessor()** erstellen und Änderungen so erfassen:
 
 ~~~
-scheduler.createDataProcessor(function(entity, action, data, id) {​
-    scheduler.message(`${​entity} ${​action}`);
+scheduler.createDataProcessor(function(entity, action, data, id) {
+    scheduler.message(`${entity} ${action}`);
 });
 ~~~
 

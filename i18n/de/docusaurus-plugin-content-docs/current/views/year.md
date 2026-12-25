@@ -28,7 +28,7 @@ scheduler.plugins({
 <div id="scheduler_here" class="dhx_cal_container" ...>
     <div class="dhx_cal_navline">
        ...
-       <div class="dhx_cal_tab" name="year_tab"></div>
+       <div class="dhx_cal_tab" name="year_tab" style="right:280px;"></div>
     </div>
     ...    
 </div>
@@ -67,5 +67,5 @@ scheduler.config.year_y = 3; //3 Monate pro Spalte
 - [Jahresansicht-Vorlagen](views/year-view-templates.md)
 - [Daten laden](guides/loading-data.md)
 - [Event-Objekt-Operationen](guides/event-object-operations.md)
-- [Blockieren und Markieren von Daten](guides/limits.md)
+- [Blockieren und Markieren von Terminen](guides/limits.md)
 - [Skins](guides/skins.md)

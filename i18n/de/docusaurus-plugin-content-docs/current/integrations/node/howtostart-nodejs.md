@@ -7,6 +7,7 @@ sidebar_label: "dhtmlxScheduler mit Node.js"
 
 Dieses Tutorial führt Sie durch den Aufbau eines Schedulers mit Node.js und einer REST-API auf der Serverseite. Wenn Sie mit anderen Technologien arbeiten, schauen Sie sich die unten aufgeführten Integrationsmöglichkeiten an:
 
+- [dhtmlxScheduler mit FastAPI](/integrations/python/howtostart-fastapi.md)
 - [dhtmlxScheduler mit ASP.NET Core](/integrations/dotnet/howtostart-dotnet-core.md)
 - [dhtmlxScheduler mit ASP.NET MVC](/integrations/dotnet/howtostart-dotnet.md)
 - [dhtmlxScheduler mit PHP](/integrations/php/howtostart-plain-php.md)
@@ -187,7 +188,7 @@ Erstellen Sie im **public**-Ordner eine Datei *index.html* mit folgendem Inhalt:
         </div>
         <script>
             scheduler.config.load_date="%Y-%m-%d %H:%i";
-            scheduler.init("scheduler_here", new Date(2022, 0, 20), "week");
+            scheduler.init("scheduler_here", new Date(2027, 0, 20), "week");
             scheduler.setLoadMode("day");
  
             // Daten vom Backend laden
@@ -241,7 +242,7 @@ CREATE TABLE `events` (
  `end_date` datetime NOT NULL,
  `text` varchar(255) DEFAULT NULL,
  PRIMARY KEY (`id`)
-) DEFAULT CHARSET="utf8;"
+) DEFAULT CHARSET=utf8;
 ~~~
 
 Alternativ können Sie das obige SQL in einer *dump.sql*-Datei speichern und per MySQL-Konsole importieren:
@@ -436,7 +437,7 @@ Beginnen Sie damit, dynamisches Laden auf der Client-Seite über die [setLoadMod
 
 ~~~js title="public/index.html"
 scheduler.config.load_date="%Y-%m-%d %H:%i";
-scheduler.init("scheduler_here", new Date(2022, 0, 20), "week");
+scheduler.init("scheduler_here", new Date(2027, 0, 20), "week");
 scheduler.setLoadMode("day"); /*!*/
  
 // load data from backend
@@ -512,7 +513,7 @@ CREATE TABLE `events` (
  `event_length` bigint(20) unsigned DEFAULT '0',
  `rec_type` varchar(25) DEFAULT '""',
  PRIMARY KEY (`id`)
-) DEFAULT CHARSET="utf8;"
+) DEFAULT CHARSET=utf8;
 ~~~
 
 ### Backend anpassen
@@ -603,7 +604,7 @@ async delete(id) {
     // logic specific to recurring events support
     // https://docs.dhtmlx.com/scheduler/server_integration.html#recurringevents
     let event = await this._db.query(
-        "SELECT * FROM ?? WHERE id="?" LIMIT 1;",
+        "SELECT * FROM ?? WHERE id=? LIMIT 1;",
         [this.table, id]);
 
     if (event.event_pid) {

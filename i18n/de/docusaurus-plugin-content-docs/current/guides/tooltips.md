@@ -38,12 +38,8 @@ Um benutzerdefinierten Text für Tooltips festzulegen, verwenden Sie die [toolti
 
 ~~~js
 scheduler.templates.tooltip_text = function(start,end,event) {
-    return "<b>Event:</b> "+event.text+"
-
-<b>Start date:</b> "+
-    scheduler.templates.tooltip_date_format(start)+"
-
-"+
+    return "<b>Event:</b> "+event.text+"<br/><b>Start date:</b> "+
+    scheduler.templates.tooltip_date_format(start)+"<br/>"+
     "<b>End date:</b> "+scheduler.templates.tooltip_date_format(end);
 };
 ~~~
@@ -68,7 +64,7 @@ Sie können auf das Tooltip-Objekt als **scheduler.ext.tooltips.tooltip** zugrei
 - **setContent()**- fügt HTML-Inhalt in den Tooltip ein. Als Parameter wird übergeben:
     - **html** - (*string*) ein String mit HTML-Inhalt für den Tooltip
 
-### Methoden
+### Methoden {#methods}
 
 Es gibt mehrere Methoden, die das Verhalten des Tooltips beim Überfahren von DOM-Elementen steuern können.
 

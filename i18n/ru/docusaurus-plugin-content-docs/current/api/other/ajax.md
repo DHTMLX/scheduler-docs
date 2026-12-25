@@ -81,9 +81,9 @@ xhr.post({
 
 Ниже приведён список методов, доступных в API модуля ajax:
 
-#### Опции callback
+#### Опции callback {#callback-options}
 
-Все методы поддерживают как callback, так и [promises](#promises) для обработки ответов.
+Все методы поддерживают как callback, так и [promises](#callback-options) для обработки ответов.
 
 Промис ajax резолвится с завершённым объектом XmlHttpRequest:
 
@@ -215,7 +215,7 @@ scheduler.ajax.post({
 
 будет преобразован в строку вида `id=1&text=My%20Task&users=%5B1%2C2%2C3%5D`.
 
-### Promises {#promises}
+<h3 id="promises">Промисы</h3>
 
 dhtmlxScheduler поддерживает promises (включая IE8+). Внутри используется библиотека [Bluebird](https://github.com/petkaantonov/bluebird) для работы с промисами. 
 Для создания промиса используйте:
@@ -254,4 +254,4 @@ scheduler.Promise.all([
 ~~~
 
 ### Change log
-- добавлено в версии v6.0
+- добавлено в версии 6.0

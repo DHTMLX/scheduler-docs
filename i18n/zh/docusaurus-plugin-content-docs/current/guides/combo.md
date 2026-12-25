@@ -120,7 +120,7 @@ scheduler.locale.labels.section_holders = "Holder";
 一般而言，要为 Combo 控件设置值，应使用 [options](api/config/lightbox.md) 参数：
 
 ~~~js
-scheduler.config.lightbox.sections = 
+scheduler.config.lightbox.sections = [
     { 
         name:"holders", type:"combo", 
         ...
@@ -161,7 +161,7 @@ Combo 选择器基于 [dhtmlxCombo](https://docs.dhtmlx.com/combo__index.html)�
 请求将包含一个 id 查询参数：
 
 ~~~
-GET /url?id="1"
+GET /url?id=1
 ~~~
 
 响应应返回仅包含指定 id 的项的数组，格式如下：
@@ -178,7 +178,7 @@ GET /url?id="1"
 客户端将发送带有输入文本的 mask 参数的请求：
 
 ~~~
-GET /url?mask="al"
+GET /url?mask=al
 ~~~
 
 服务器的响应应返回所有与 mask 值匹配的项：

@@ -41,11 +41,11 @@ Die Methode kann auf verschiedene Arten verwendet werden, zum Beispiel:
 
 
 ~~~js
-//blockiert den ganzen Tag am 3. Mai 2009
-scheduler.blockTime(new Date(2009,5,3), "fullday");
+//blockiert den ganzen Tag am 3. Mai 2027
+scheduler.blockTime(new Date(2027,5,3), "fullday");
 
-//blockiert Events von Mitternacht bis 10 Uhr morgens am 3. Juni 2009
-scheduler.blockTime(new Date(2009,6,3), [0,10*60]);
+//blockiert Events von Mitternacht bis 10 Uhr morgens am 3. Juni 2027
+scheduler.blockTime(new Date(2027,6,3), [0,10*60]);
 
 //blockiert Events von Mitternacht bis 8 Uhr morgens und von 18 Uhr bis Mitternacht jeden Samstag
 scheduler.blockTime(6, [0,8*60,18*60,24*60]);
@@ -87,8 +87,8 @@ scheduler.blockTime({
   <tr>
   <td colspan="2">
 ~~~js
-//verhindert das Erstellen von Events ab dem 3. Mai 2012 bis 'end_date' 
-start_date:new Date(2012,4,3)
+//verhindert das Erstellen von Events ab dem 3. Mai 2027 bis 'end_date' 
+start_date:new Date(2027,4,3)
 ~~~
   </td>
   </tr>
@@ -99,8 +99,8 @@ start_date:new Date(2012,4,3)
   <tr>
   <td colspan="2" >
 ~~~js
-//verhindert das Erstellen von Events von 'start_date' bis zum 3. September 2012
-end_date:new Date(2012,8,3)
+//verhindert das Erstellen von Events von 'start_date' bis zum 3. September 2027
+end_date:new Date(2027,8,3)
 ~~~
   </td>
   </tr>
@@ -113,7 +113,7 @@ end_date:new Date(2012,8,3)
 ~~~js
 days:[0, 2, 6] //blockiert Sonntag, Dienstag und Samstag
 days:"fullweek" //blockiert die ganze Woche
-days:new Date(2012,6,1) //blockiert den 1. Juli 2012
+days:new Date(2027,6,1) //blockiert den 1. Juli 2027
 ~~~
   </td>
   </tr>

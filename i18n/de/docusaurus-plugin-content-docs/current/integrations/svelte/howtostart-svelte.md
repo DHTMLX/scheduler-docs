@@ -56,7 +56,7 @@ Um DHTMLX Scheduler hinzuzufügen, stoppen Sie zunächst die App mit **Ctrl+C** 
 ## Schritt 1. Paketinstallation
 
 PRO-Versionen der Bibliothek sind über **npm/yarn** aus unserem privaten Repository verfügbar. Folgen Sie 
-[dieser Anleitung](/guides/installation.md#npmevaluationandproversions), um Zugriff zu erhalten.
+[dieser Anleitung](/guides/installation.md#npm---evaluation-and-pro-versions), um Zugriff zu erhalten.
 
 Sobald Sie die Evaluierungsversion haben, installieren Sie sie mit:
 
@@ -73,7 +73,7 @@ yarn add @dhx/trial-scheduler
 ~~~
 
 Alternativ, da das Zip-Paket der Bibliothek als **npm**-Modul strukturiert ist, können Sie es auch 
-[aus einem lokalen Ordner installieren](/guides/installation.md#installfromlocalfolder).
+[aus einem lokalen Ordner installieren](/guides/installation.md#installing-the-package-from-a-local-folder).
 
 ## Schritt 2. Komponentenerstellung
 
@@ -114,13 +114,13 @@ Um den Scheduler anzuzeigen, definieren Sie ein Containerelement, in dem er gere
     onMount(() => {
         scheduler = Scheduler.getSchedulerInstance();
         scheduler.skin = "terrace";
-        scheduler.init(container, new Date(2023, 9, 6), "week");
+        scheduler.init(container, new Date(2027, 9, 6), "week");
 
         return () => scheduler.destructor();
     });
 </script>
 
-<div bind:this="{container}"></div>
+<div bind:this={container} style="width: 100%; height: 100vh;"></div>
 ~~~
 
 Damit der Scheduler-Container den gesamten Body ausfüllt, entfernen Sie die Standard-Styles aus ***app.css*** in ***src/*** und fügen Sie Folgendes hinzu:
@@ -158,14 +158,14 @@ Um Termine anzuzeigen, müssen Sie dem Scheduler Daten bereitstellen. Erstellen 
 export function getData() {
     const data = [
         {
-            start_date: "2024-06-10 6:00",
-            end_date: "2024-06-10 8:00",
+            start_date: "2027-06-10 6:00",
+            end_date: "2027-06-10 8:00",
             text: "Event 1",
             id: 1,
         },
         {
-            start_date: "2024-06-13 10:00",
-            end_date: "2024-06-13 18:00",
+            start_date: "2027-06-13 10:00",
+            end_date: "2027-06-13 18:00",
             text: "Event 2",
             id: 2,
         },
@@ -182,7 +182,7 @@ export function getData() {
   import { getData } from "./data.js";
 </script>
 
-<Scheduler data="{getData()}" />
+<Scheduler data={getData()} />
 ~~~
 
 Verwenden Sie in ***Scheduler.svelte*** das Prop mit **scheduler.parse()**:
@@ -200,7 +200,7 @@ Verwenden Sie in ***Scheduler.svelte*** das Prop mit **scheduler.parse()**:
     onMount(() => {
         scheduler = Scheduler.getSchedulerInstance();
         scheduler.skin = "terrace"
-        scheduler.init(container, new Date(2024, 5, 10), "week");
+        scheduler.init(container, new Date(2027, 5, 10), "week");
 
         return () => scheduler.destructor();
     });
@@ -208,7 +208,7 @@ Verwenden Sie in ***Scheduler.svelte*** das Prop mit **scheduler.parse()**:
     $: scheduler?.parse(data); /*!*/
 </script>
 
-<div bind:this="{container}"></div>
+<div bind:this={container} style="width: 100%; height: 100vh;"></div>
 ~~~
 
 Nach dem Neuladen der App wird der Scheduler mit Terminen angezeigt:
@@ -222,8 +222,8 @@ Um Änderungen im Scheduler zu verarbeiten, verwenden Sie den [dataProcessor](ht
 Erstellen Sie einen **DataProcessor** mit **createDataProcessor()** und erfassen Sie Änderungen wie folgt:
 
 ~~~js
-scheduler.createDataProcessor(function(entity, action, data, id) {​
-    scheduler.message(`${​entity} ${​action}`);
+scheduler.createDataProcessor(function(entity, action, data, id) {
+    scheduler.message(`${entity} ${action}`);
 });
 ~~~
 

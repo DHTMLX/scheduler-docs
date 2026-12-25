@@ -19,7 +19,7 @@ description: "OAuth 2.0 및 Google Calendar API v3를 사용하는 Node.js + Exp
 
 - Google OAuth 2.0을 사용하는 Node.js + Express 백엔드([Passport](https://www.npmjs.com/package/passport) 포함)와 Scheduler용 간단한 REST API
 - Google ↔ Scheduler 간 매핑 계층(기본 반복 이벤트/예외 처리 포함)
-- 백엔드를 통해 프런트엔드에 연결된 Scheduler 클라이언트(`scheduler.createDataProcessor()` 사용)
+- `scheduler.createDataProcessor()`를 통해 백엔드에 연결된 Scheduler 클라이언트
 
 :::note
 전체 소스 코드는 [GitHub에서 확인 가능](https://github.com/DHTMLX/scheduler-google-calendar-demo).
@@ -35,7 +35,7 @@ description: "OAuth 2.0 및 Google Calendar API v3를 사용하는 Node.js + Exp
 ## 데모 저장소
 
 이 가이드와 일치하는 완전한 작동 프로젝트는 GitHub에서 확인할 수 있습니다:
-- https://github.com/dhtmlx/scheduler-google-calendar-demo
+- https://github.com/DHTMLX/scheduler-google-calendar-demo
 
 가이드는 핵심 단계와 중요한 통합 코드를 설명합니다. 저장소는 “실행 가능한 전체 참조”입니다.
 
@@ -50,7 +50,7 @@ description: "OAuth 2.0 및 Google Calendar API v3를 사용하는 Node.js + Exp
 - 저장소를 클론합니다:
 
 ~~~bash title="Terminal"
-git clone https://github.com/dhtmlx/scheduler-google-calendar-demo.git
+git clone https://github.com/DHTMLX/scheduler-google-calendar-demo.git
 cd scheduler-google-calendar-demo
 ~~~
 
@@ -64,7 +64,7 @@ npm config set @dhx:registry https://npm.dhtmlx.com
 
 이 단계에서 백엔드가 사용자를 대신해 Google Calendar에 접근할 수 있도록 OAuth 자격 증명을 생성합니다.
 
-> 이 가이드는 개발에 적합한 권장 모드로 OAuth를 사용합니다. 이 모드에서는 명시적으로 등록된 테스트 사용자만 앱에 인증할 수 있습니다.
+> 이 가이드는 **Testing** 모드(개발에 권장)로 OAuth를 사용합니다. 이 모드에서는 **Test users**로 등록된 사용자만 앱을 승인할 수 있습니다.
 
 #### 2.1 Google Cloud 프로젝트 생성 또는 선택
 
@@ -80,7 +80,7 @@ npm config set @dhx:registry https://npm.dhtmlx.com
 #### 2.3 OAuth 동의 화면 구성
 
 1. APIs & Services → OAuth consent screen으로 이동합니다.  
-2. External를 선택한 다음 Create를 클릭합니다.  
+2. External(일반 Google 계정에 일반적)을 선택한 다음 Create를 클릭합니다.  
 3. 필수 필드를 입력합니다:
    - App name(앱 이름)
    - User support email(사용자 지원 이메일)
@@ -118,7 +118,7 @@ http://localhost:3000/auth/google/callback
 
 백엔드는 Google Calendar 액세스를 다음을 통해 요청합니다:
 
-- https://www.googleapis.com/auth/calendar
+- `https://www.googleapis.com/auth/calendar`
 
 이 범위는 달력 목록 조회 및 이벤트 CRUD 작업에 충분합니다.
 
@@ -129,10 +129,10 @@ http://localhost:3000/auth/google/callback
 `.env.example`을 `.env`로 복사한 뒤 값을 채웁니다:
 
 ~~~ini title=".env"
-GOOGLE_CLIENT_ID=<이전 단계에서 얻은 Client ID>
-GOOGLE_CLIENT_SECRET=<이전 단계에서 얻은 Client Secret>
+GOOGLE_CLIENT_ID=<Client ID from the previous steps>
+GOOGLE_CLIENT_SECRET=<Client Secret from the previous steps>
 GOOGLE_REDIRECT_URI=http://localhost:3000/auth/google/callback
-SESSION_SECRET=일부 길고 임의의 문자열
+SESSION_SECRET=some-long-random-string
 PORT=3000
 ~~~
 
@@ -226,7 +226,7 @@ app.get("/", (req, res) => {
 });
 ~~~
 
-`/events`의 인라인 미들웨어는 인증되지 않은 요청이 라우트 핸들러가 `AuthenticatedRequest`로 타입 캐스팅되었을 때 서버가 크래시 나는 것을 방지합니다.
+`/events`의 인라인 미들웨어는 인증되지 않은 요청이 `401` 응답을 받도록 하여, 라우트 핸들러가 `req`를 `AuthenticatedRequest`로 타입 캐스팅할 때 서버가 크래시하지 않도록 합니다.
 
 ### 2.2 Google 전략 구성
 
@@ -381,17 +381,17 @@ export async function deleteEvent(
 
 이 단계에서 Scheduler가 사용하는 API 계약을 구현합니다:
 
-- GET /events — 달력 + 이벤트 로드
-- POST /events — 생성
-- PUT /events/:eventId — 수정
-- DELETE /events/:eventId — 삭제
+- `GET /events` — 달력 + 이벤트 로드
+- `POST /events` — 생성
+- `PUT /events/:eventId` — 수정
+- `DELETE /events/:eventId` — 삭제
 
 ### 3.1 달력 + 이벤트 로드(GET /events)
 
 `server/routes/events.route.ts`를 업데이트하여 아래를 반환합니다:
 
 - Scheduler 스타일의 이벤트를 담은 `data`
-- [클라이언트에서 사용 가능한] 목록 달력의 CALENDARS를 담은 `collections.calendars`
+- `collections.calendars`: [클라이언트에서 사용 가능한](guides/loading-data.md#collections) 달력 목록을 담음
 
 다음은 작동하는 핸들러의 예시입니다:
 
@@ -531,11 +531,11 @@ router.delete("/:eventId", async (req, res, next) => {
 - Google은 반복을 배열 문자열로 `RRULE:` 접두사와 함께 저장
 - Scheduler는 접두사 없이 `rrule`을 사용
 
-3) 반복 시퀀스 종료일
-- Scheduler는 반복 시퀀스의 종료일인 `end_date`를 기대합니다.
-- Google은 RRULE에서 `UNTIL=`를 사용하거나 무한 반복일 수 있습니다.
+3) 반복 시리즈 종료일
+- Scheduler는 반복 시리즈의 종료일인 `end_date`를 기대합니다.
+- Google은 RRULE에서 `UNTIL=`를 사용하거나, UNTIL이 없을 수 있습니다(무한 시리즈).
 
-관련 문서: [Recurring events](guides/recurring-events.md).
+관련 문서: [반복 이벤트](guides/recurring-events.md).
 
 ### Google → Scheduler
 
@@ -597,7 +597,7 @@ export function toDhxEvent(gEvent: calendar_v3.Schema$Event, calendar: MappedCal
 
 ### `calculateEndDate()` 헬퍼
 
-Google의 반복 규칙에서 UNTIL 날짜를 추출하거나 무한 반복의 경우 먼 미래의 날짜를 반환합니다. 반복되는 이벤트의 종료일을 Scheduler가 기대하므로 이를 제공합니다:
+Google의 반복 규칙에서 `UNTIL` 날짜를 추출하거나 무한 반복의 경우 먼 미래의 날짜를 반환합니다. Scheduler는 반복 이벤트에 `end_date`를 기대하므로 이를 제공합니다:
 
 ~~~ts title="server/mappers/eventMapper.ts"
 // UNTIL=20260129T205959Z를 'YYYY-MM-DDTHH:mm:ssZ' 형식으로 변환
@@ -688,7 +688,7 @@ export function toGoogleEventPayload(dhx: DhxEvent): calendar_v3.Schema$Event {
 
 ## 5단계 - Scheduler를 백엔드와 연결(로드 + CRUD)
 
-이 단계에서는 Scheduler를 초기화하고 `/events`에서 데이터를 로드하며 DataProcessor를 통해 CRUD를 백엔드로 보냅니다.
+이 단계에서는 Scheduler를 초기화하고 `GET /events`에서 데이터를 로드하며 DataProcessor를 통해 CRUD를 백엔드로 보냅니다.
 
 ### 5.1 권한 부여된 상태와 그렇지 않은 상태의 UI 구분 렌더링
 
@@ -702,7 +702,7 @@ export function toGoogleEventPayload(dhx: DhxEvent): calendar_v3.Schema$Event {
 
 ### 5.2 Scheduler 초기화 및 이벤트 로드
 
-데이터를 로드하도록 `client/main.ts`를 업데이트합니다. 사용자가 인증된 경우에만 데이터를 로드합니다.
+Scheduler를 초기화하고 사용자가 인증되면 데이터를 로드하도록 `client/main.ts`를 업데이트합니다.
 
 다음은 관련 부분만 발췌한 예시입니다:
 
@@ -766,18 +766,18 @@ async function fetchEvent(action, data, id) {
 
 ---
 
-## Troubleshooting(문제 해결)
+## 문제 해결
 
 ### "Error 400: redirect_uri_mismatch"
 - 원인: Google Cloud 자격 증명의 Redirect URI가 앱의 콜백 URL과 일치하지 않음
 - 해결: Authorized redirect URI가 정확히 아래와 같도록 설정
-  - http://localhost:3000/auth/google/callback
+  - `http://localhost:3000/auth/google/callback`
 
-### "Access blocked: app has not completed the Google verification process"
+### "Access blocked: app has not completed the Google verification process" (Google 인증 절차가 완료되지 않은 앱)
 - 원인: Consent 화면이 Testing 모드가 아니거나 테스트 사용자로 목록에 없음
 - 해결: Publishing status를 Testing으로 설정하고 계정을 **Test users**에 추가
 
-### "No refresh token returned"
+### "No refresh token returned" (갱신 토큰이 반환되지 않음)
 - 원인: 특정 클라이언트 ID에 대해 사용자가 최초로 동의할 때만 갱신 토큰이 반환될 수 있음
 - 해결: auth 요청에 `accessType: "offline"` 및 `prompt: "consent"`를 포함했는지 확인. 이미 인증한 경우 Google 계정 권한에서 액세스를 취소하고 다시 인증하십시오.
 

@@ -7,7 +7,7 @@ sidebar_label: "Lightbox-Steuerelemente"
 
 Das Lightbox ist ein Bearbeitungsformular, das für die Änderung der Details eines Ereignisses konzipiert ist. Das Standard-Lightbox wird im folgenden Bild dargestellt.
 
-![lightbox](/img/lightbox.png)
+![lightbox](/img/standard_form.png)
 
 ## Aufbau des Lightbox
 

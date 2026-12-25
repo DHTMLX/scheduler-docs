@@ -31,7 +31,7 @@ scheduler.load("/data/events");
 
 ~~~js
 // удалите этот div, чтобы убрать вкладку "Неделя"
-<div class="dhx_cal_tab" name="week_tab"></div>
+<div class="dhx_cal_tab" name="week_tab" style="right:204px;"></div>
 ~~~
 
 

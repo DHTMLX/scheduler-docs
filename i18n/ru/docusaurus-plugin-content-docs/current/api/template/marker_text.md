@@ -36,7 +36,7 @@ scheduler.templates.marker_text = function(start,end,ev){
 ### Details
 
 :::note
- Этот template работает только если плагин [map_view](guides/extensions-list.md#mapview) включен. 
+ Этот template работает только если плагин [map_view](guides/extensions-list.md#map-view) включен. 
 :::
 
 ### Related Guides

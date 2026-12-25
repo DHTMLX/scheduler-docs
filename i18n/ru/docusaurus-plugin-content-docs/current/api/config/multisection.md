@@ -19,12 +19,12 @@ description: "позволяет отображать те же события �
 ~~~jsx
 scheduler.config.multisection = true; 
 
-scheduler.init('scheduler_here', new Date(2012, 5, 30), "timeline");
+scheduler.init('scheduler_here', new Date(2027, 5, 30), "timeline");
 ~~~
 
 **Значение по умолчанию:** false
 
-**Доступные представления:**  [Timeline view](views/timeline.md), [Units view](views/units.md)
+**Доступные представления:**  [Вид 'Timeline'](views/timeline.md), [Units View](views/units.md)
 
 ### Related samples
 - [События с несколькими секциями в Timeline и Units view](https://docs.dhtmlx.com/scheduler/samples/12_multisection_events/01_multisection_events.html)
@@ -33,5 +33,5 @@ scheduler.init('scheduler_here', new Date(2012, 5, 30), "timeline");
 - [multisection_shift_all](api/config/multisection_shift_all.md)
 
 ### Related Guides
-- [Units View](views/units.md#displaying-units-for-multiple-days)
-- [Timeline View](views/timeline.md#assignment-of-events-to-several-sections)
+- [Units View](views/units.md#displayingunitsformultipledays)
+- [Timeline View](views/timeline.md#assignmentofeventstoseveralsections)

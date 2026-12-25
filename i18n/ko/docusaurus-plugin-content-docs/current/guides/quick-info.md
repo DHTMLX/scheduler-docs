@@ -19,7 +19,7 @@ sidebar_label: "더 쉬운 내비게이션을 위한 대형 버튼"
     });
     scheduler.init('scheduler_here',new Date(2027,5,30),"day");
     ...
-<script>
+</script>
 ~~~
 
 [터치 지향 스케줄러](https://docs.dhtmlx.com/scheduler/samples/03_extensions/29_quick_info.html)

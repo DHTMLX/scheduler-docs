@@ -36,7 +36,7 @@ scheduler.plugins({
 <div id="scheduler_here" class="dhx_cal_container" ...>
     <div class="dhx_cal_navline">
        ...
-       <div class="dhx_cal_tab" name="timeline_tab"></div>
+       <div class="dhx_cal_tab" name="timeline_tab" style="right:280px;"></div>
     </div>
     ...    
 </div>
@@ -175,7 +175,7 @@ scheduler.setCurrentView();
 timeline.setRange(startDate, endDate);
 ~~~
 
-### Задание колонок в левой панели
+### Задание колонок в левой панели {#specifying-columns-of-the-left-hand-panel}
 
 Содержимое левой панели можно задать двумя способами.
 
@@ -218,7 +218,7 @@ scheduler.createTimelineView({
 ### Прокрутка к определённой позиции/дате/секции
 
 :::note
-Эта функциональность работает только при включённой горизонтальной прокрутке Timeline.
+Эта функциональность работает только при включённой [горизонтальной прокрутке Timeline](#horizontalscroll).
 :::
 
 Для прокрутки к определённой точке используйте метод **scrollTo()**. Поддерживаются различные типы параметров:
@@ -248,7 +248,7 @@ timeline.scrollTo({left:300, top:500});
 ~~~
 
 
-### Получение координат определённой позиции
+### Получение координат определённой позиции {#getting-coordinates-of-a-specific-position}
 
 - Для получения X-координаты определённой даты на шкале используйте **posFromDate()** с параметром Date:
 
@@ -278,7 +278,7 @@ const position = timeline.resolvePosition({top: 120, left: 400});
 ~~~
 
 
-- Для получения `Date` по определённой координате `left` на временной шкале используйте **dateFromPos()**:
+- Для получения `Date` по определённой координате `left` на временной шкале используйте **dateFromPos()**. Передайте число в качестве параметра:
 
 ~~~js
 const date = timeline.dateFromPos(300);
@@ -306,6 +306,9 @@ timeline.getScrollPosition(); // { left: 0, top: 0 }
 - **top** - (*number*) позиция вертикального скролла
 
 Также можно отслеживать изменения скролла через событие **onScroll**, которое получает новые значения left и top:
+
+- **left** - (*number*) позиция горизонтального скролла
+- **top** - (*number*) позиция вертикального скролла
 
 ~~~js
 const timeline = scheduler.getView();
@@ -530,7 +533,7 @@ scheduler.createTimelineView({
 });
 ~~~
 2. Этот режим не поддерживает [функционал блокировки и выделения](guides/limits.md)
-3. Формат подписей Y-оси управляется шаблоном scale_label:
+3. Формат подписей Y-оси управляется шаблоном [scale_label](api/template/timelinename_scale_label.md):
 ~~~js
 scheduler.templates.timeline_scale_label = function(key, label, section){
     // используются те же подписи, что и в представлении Day
@@ -714,7 +717,7 @@ scheduler.createTimelineView({
 <?php
     include('connector-php/codebase/scheduler_connector.php');// подключение файла
 
-    $res="mysql_connect(""localhost","root","");// подключение к серверу БД
+    $res=mysql_connect("localhost","root","");// подключение к серверу БД
     mysql_select_db("sampleDB");// выбор БД
 
     $list = new OptionsConnector($res, $dbtype);
@@ -834,7 +837,9 @@ scheduler.createTimelineView({
 - **-1** - если второе событие должно идти перед первым
 - **0** - если они равны
 
-~~~js title="Сортировка по длине текста"
+Сортировка по длине текста:
+
+~~~js
 scheduler.createTimelineView({
     name:   "timeline",
     render:"bar",
@@ -1031,6 +1036,7 @@ scheduler.createTimelineView({
         {key: 3, label: "Room 3", height: 120},
         {key: 4, label: "Room 4", height: 900},
     ],
+});
 ~~~
 
 Также можно динамически изменять свойство **height** после инициализации планировщика.

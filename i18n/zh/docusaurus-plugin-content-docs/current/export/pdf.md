@@ -13,7 +13,7 @@ sidebar_label: "导出为 PDF"
 该服务是免费的，但输出的 PDF 文件将包含在 GPL 许可下的库水印。若您购买许可证，导出结果在有效支持期内（所有 PRO 许可证为 12 个月）将不带水印。
 :::
 
-## 使用导出服务
+## 使用导出服务 {#using-export-services}
 
 有多种导出服务可用。您可以将它们安装在本地计算机上，并本地将 Scheduler 导出为 PDF。
 
@@ -23,7 +23,7 @@ sidebar_label: "导出为 PDF"
 
 有一个通用 API 端点 `https://export.dhtmlx.com/scheduler`，提供诸如 `exportToPDF()` 与 `exportToPNG()` 等导出方法。最大请求大小为 10 MB。
 
-## 默认导出为 PDF
+## 默认导出为 PDF {#default-export-to-pdf}
 
 要将调度器导出为 PDF 文档，请完成以下步骤：
 
@@ -53,7 +53,7 @@ scheduler.plugins({
 ### 相关示例
 - [Export to PDF/PNG](https://docs.dhtmlx.com/scheduler/samples/04_export/06_online_export.html)
 
-## export 方法的参数
+## export 方法的参数 {#parameters-of-the-export-method}
 
 [`exportToPDF()`](api/method/exporttopdf.md) 方法接收一个包含若干属性的对象作为参数。所有属性都是可选的：
 
@@ -117,7 +117,7 @@ scheduler.exportToPDF({
 });
 ~~~
 
-## 输出文件的页眉/页脚
+## 输出文件的页眉/页脚 {#headerfooter-of-the-output-file}
 
 要为输出的 PDF 文件添加页眉/页脚，请在 [`exportToPDF()`](export/pdf.md#parameters-of-the-export-method) 方法的参数中使用 `header`/`footer` 属性：
 

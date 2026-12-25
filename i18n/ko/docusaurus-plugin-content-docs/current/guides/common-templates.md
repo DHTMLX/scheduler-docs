@@ -13,7 +13,7 @@ sidebar_label: "공통 템플릿"
 템플릿을 사용하면 이벤트의 텍스트와 색상을 조정할 수 있습니다. 자세한 내용은 다음 문서를 참고하세요:
 
 - ["커스텀 이벤트 내용"](guides/custom-events-content.md)
-- ["Custom Event's Color"](guides/custom-events-color.md#attachingadditionalcssclassestoanevent)
+- ["Custom Event's Color"](guides/custom-events-color.md#attaching-additional-css-classes-to-an-event)
 
 ## 라이트박스 {#lightbox}
 
@@ -125,7 +125,7 @@ scheduler.plugins({
 - [tooltip_date_format](api/template/tooltip_date_format.md) - 툴팁 텍스트에서 사용되는 날짜 포맷을 정의
 
   ~~~js
-  scheduler.templates.tooltip_date_format="function" (date){
+  scheduler.templates.tooltip_date_format = function(date){
   const formatFunc = scheduler.date.date_to_str("%Y-%m-%d %H:%i");
   return formatFunc(date);
   }
@@ -139,9 +139,9 @@ scheduler.plugins({
 
   ~~~js
   scheduler.templates.tooltip_text = function(start,end,ev){
-  return "<b>Event:</b> "+ev.text+"
-  <b>Start date:</b> " + scheduler.templates.tooltip_date_format(start)+ "
-  <b>End date:</b> "+scheduler.templates.tooltip_date_format(end)"
+  return "<b>Event:</b> "+ev.text+"<br/><b>Start date:</b> " + 
+            scheduler.templates.tooltip_date_format(start)+ 
+            "<br/><b>End date:</b> "+scheduler.templates.tooltip_date_format(end);
   };
   ~~~
 

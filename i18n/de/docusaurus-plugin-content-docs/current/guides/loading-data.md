@@ -93,7 +93,7 @@ Für das Speichern von Änderungen zurück an den Server verwenden Sie [`createD
 
 - [Serverseitige Integration](guides/server-integration.md)
 
-## Daten aus mehreren Quellen laden
+## Daten aus mehreren Quellen laden {#loading-data-from-multiple-sources}
 
 Um Daten aus mehreren Quellen zu laden, rufen Sie die benötigten Endpunkte ab und kombinieren Sie die Ergebnisse, bevor Sie [`parse()`](api/method/parse.md) aufrufen:
 
@@ -114,7 +114,7 @@ Promise.all([
 
 - [Datenformate](guides/data-formats.md)
 
-## Daten-Eigenschaften
+## Daten-Eigenschaften {#data-properties}
 
 ### Obligatorische Eigenschaften
 
@@ -150,7 +150,7 @@ Siehe Beispiele von Daten mit benutzerdefinierten Eigenschaften [hier](guides/da
 
 - [Ereignis-Objekt](guides/event-object-operations.md)
 
-## Datenbankstruktur
+## Datenbankstruktur {#database-structure}
 
 Wenn Sie eine Datenbank einrichten, ergibt sich die erwartete Struktur für Scheduler-Ereignisse wie folgt:
 
@@ -174,7 +174,7 @@ Sie können beliebige zusätzliche Spalten definieren, sie können auf den Clien
 
 - [Wiederkehrende Ereignisse](guides/recurring-events.md)
 
-## Dynamisches Laden
+## Dynamisches Laden {#dynamic-loading}
 
 Standardmäßig lädt dhtmlxScheduler alle Daten auf einmal. Das kann problematisch werden, wenn Sie große Ereignis-Sammlungen verwenden.
 In solchen Situationen können Sie den dynamischen Ladevorgang verwenden und Daten schrittweise laden, die erforderlich sind, um den aktuell sichtbaren Bereich des Schedulers auszufüllen.

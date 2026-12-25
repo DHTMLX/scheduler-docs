@@ -24,3 +24,6 @@ yarn-debug.log*
 yarn-error.log*
 package-lock.json
 tmp
+
+# Translation work files (scripts/i18n)
+/.i18n-work/

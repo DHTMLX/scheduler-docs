@@ -20,7 +20,7 @@ To activate the big-buttons scheduler, enable the ["Quick Info"](guides/extensio
     });
     scheduler.init('scheduler_here',new Date(2027,5,30),"day");
     ...
-<script>
+</script>
 ~~~
 
 [Touch-oriented scheduler](https://docs.dhtmlx.com/scheduler/samples/03_extensions/29_quick_info.html)

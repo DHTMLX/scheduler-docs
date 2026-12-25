@@ -7,7 +7,7 @@ sidebar_label: "Export nach PNG"
 
 Ab Version 4.1 bietet dhtmlxScheduler einen [Online-Exportdienst](export/png.md#defaultexporttopng) an, mit dem Sie den Scheduler als PNG-Bild exportieren können.
 
-:::note
+:::info
 Der Dienst ist kostenlos, aber das exportierte PNG enthält ein Wasserzeichen der Bibliothek unter der GPL-Lizenz. Wenn Sie eine Lizenz erwerben, werden Exporte während des aktiven Supportzeitraums (12 Monate für alle PRO-Lizenzen) ohne Wasserzeichen erstellt.
 :::
 
@@ -91,7 +91,9 @@ Die Methode [exportToPNG()](api/method/exporttopng.md) akzeptiert ein Objekt mit
 </table>
 
 
-~~~js title="Beispiel für den Aufruf der Exportmethode mit optionalen Eigenschaften"
+Aufruf der Exportmethode mit optionalen Eigenschaften:
+
+~~~js
 scheduler.exportToPNG({
     format:"A4",
     orientation:"portrait",
@@ -155,7 +157,7 @@ scheduler.exportToPNG({
 });
 ~~~
 
-Wenn Ihr CSS lokal oder im Intranet gehostet ist, können Sie alle Styles inline einbinden, z. B.:
+Beachten Sie, dass die oben beschriebene Lösung für globale HTTP-Referenzen funktioniert. Wenn Ihr CSS lokal oder im Intranet gehostet ist, können Sie alle Styles inline einbinden, z. B.:
 
 ~~~js
 scheduler.exportToPNG({

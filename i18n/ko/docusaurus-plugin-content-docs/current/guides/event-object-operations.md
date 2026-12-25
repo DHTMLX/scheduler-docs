@@ -59,9 +59,10 @@ scheduler.parse([
 ...
 
 const evs = scheduler.getEvents(); // scheduler의 모든 이벤트를 가져옴
+let eventId;
 for(let i = 0; i < evs.length; i++){  // 필요한 이벤트를 찾기 위해 모든 이벤트를 순회
     if (evs[i].text == "Event 2") 
-        const eventId = evs[i].id;// -> 2
+        eventId = evs[i].id;// -> 2
 };
 ~~~
 
@@ -69,9 +70,10 @@ for(let i = 0; i < evs.length; i++){  // 필요한 이벤트를 찾기 위해 �
 
 ~~~js
 const evs = scheduler.getEvents(new Date(2027,05,01),new Date(2027,05,10)); 
+let eventId;
 for(let i = 0; i < evs.length; i++){  
     if (evs[i].text == "Event 2") 
-        const eventId = evs[i].id;// -> 2
+        eventId = evs[i].id;// -> 2
 };
 ~~~
 

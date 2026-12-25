@@ -12,6 +12,7 @@ sidebar_label: "dhtmlxScheduler와 Ruby on Rails 연동하기"
 - ["dhtmlxScheduler와 ASP.NET Core"](integrations/dotnet/howtostart-dotnet-core.md)
 - ["dhtmlxScheduler와 ASP.NET MVC"](integrations/dotnet/howtostart-dotnet.md)
 - ["dhtmlxScheduler와 Node.js"](integrations/node/howtostart-nodejs.md)
+- ["dhtmlxScheduler와 FastAPI"](integrations/python/howtostart-fastapi.md)
 - ["dhtmlxScheduler와 PHP"](integrations/php/howtostart-plain-php.md)
 - ["dhtmlxScheduler와 PHP:Slim"](integrations/php/howtostart-php-slim4.md)
 - ["dhtmlxScheduler와 PHP:Laravel 연동하기"](integrations/php/howtostart-php-laravel.md)
@@ -127,15 +128,15 @@ Rails.application.config.assets.precompile += %w( dhtmlxscheduler.js )
 <html>
 <head>
  <title>SchedulerRubyRest</title>
- (= stylesheet_link_tag 'application',media:'all','data-turbolinks-track'=>true )
- (= javascript_include_tag 'application', 'data-turbolinks-track' => true )
- (= stylesheet_link_tag 'dhtmlxscheduler',media:'all','data-turbolinks-track'=>true )
- (= javascript_include_tag 'dhtmlxscheduler', 'data-turbolinks-track' => true )
- (= csrf_meta_tags )
+ <%= stylesheet_link_tag 'application',media:'all','data-turbolinks-track'=>true %>
+ <%= javascript_include_tag 'application', 'data-turbolinks-track' => true %>
+ <%= stylesheet_link_tag 'dhtmlxscheduler',media:'all','data-turbolinks-track'=>true %>
+ <%= javascript_include_tag 'dhtmlxscheduler', 'data-turbolinks-track' => true %>
+ <%= csrf_meta_tags %>
 </head>
 <body>
 
-(= yield )
+<%= yield %>
 
 </body>
 </html>
@@ -144,15 +145,15 @@ Rails.application.config.assets.precompile += %w( dhtmlxscheduler.js )
 다음으로, [2단계](integrations/other/howtostart-ruby.md#2단계-컨트롤러-생성)에서 생성한 "home" 컨트롤러의 뷰를 지정합니다. *app/views/home/index.html.erb* 파일을 열고, 스케줄러 컨테이너와 초기화 코드를 추가하세요:
 
 ~~~html
-<div id="scheduler_here" class="dhx_cal_container">
+<div id="scheduler_here" class="dhx_cal_container" style='width:100%; height:800px;'>
     <div class="dhx_cal_navline">
         <div class="dhx_cal_prev_button">&nbsp;</div>
         <div class="dhx_cal_next_button">&nbsp;</div>
         <div class="dhx_cal_today_button"></div>
         <div class="dhx_cal_date"></div>
-        <div class="dhx_cal_tab" name="day_tab"></div>
-        <div class="dhx_cal_tab" name="week_tab"></div>
-        <div class="dhx_cal_tab" name="month_tab"></div>
+        <div class="dhx_cal_tab" name="day_tab" style="right:204px;"></div>
+        <div class="dhx_cal_tab" name="week_tab" style="right:140px;"></div>
+        <div class="dhx_cal_tab" name="month_tab" style="right:76px;"></div>
       </div>
       <div class="dhx_cal_header">
       </div>
@@ -171,7 +172,7 @@ Rails.application.config.assets.precompile += %w( dhtmlxscheduler.js )
 
 이 단계에서는 스케줄러에서 이벤트를 추가 및 수정할 수 있지만, 아직 저장 기능은 동작하지 않습니다. 저장 기능을 위해서는 모델을 생성해야 합니다.
 
-## 6단계. 모델 생성
+## 6단계. 모델 생성 {#step-6-creating-models}
 
 Scheduler는 이벤트 엔티티와 함께 동작하므로, 이벤트 모델을 생성해야 합니다.
 
@@ -200,10 +201,10 @@ rails c
 2. 아래와 같이 이벤트를 추가하세요:
 
 ~~~js
-Event.create 
+Event.create(
     :start_date => "2016-05-27 10:00:00", 
     :end_date => "2016-05-27 15:00:00", 
-    :text => "Test";
+    :text => "Test")
 ~~~
 
 3. 모든 이벤트를 확인하려면 다음을 입력하세요:
@@ -254,11 +255,11 @@ class EventController < ApplicationController
     end
     
     def add
-        event = Event.create 
+        event = Event.create(
             :text=>params["text"], 
             :start_date=>params["start_date"], 
             :end_date=>params["end_date"]
-            
+        )
         render :json=>{:action => "inserted", :tid => event.id}
     end
     
@@ -298,9 +299,9 @@ Task Controller 코드는 여러 요청 타입을 지원합니다:
 ~~~js
 scheduler.config.xml_date="%Y-%m-%d %H:%i";
 scheduler.init("scheduler_here", new Date(2016,4,27), "week");
-scheduler.load("(= data_path )/");
+scheduler.load("<%= data_path %>/");
 
-var dp = scheduler.createDataProcessor("(= data_path )/");
+var dp = scheduler.createDataProcessor("<%= data_path %>/");
 dp.init(scheduler);
 dp.setTransactionMode("REST");
 ~~~
@@ -309,7 +310,7 @@ dp.setTransactionMode("REST");
 
 ![ruby_ready_scheduler](/img/ruby_ready_scheduler.png)
 
-여기서는 scheduler에 이벤트가 표시되어 있습니다. 이 이벤트는 [Step 6](integrations/other/howtostart-ruby.md#6단계-모델-생성)에서 미리 추가한 것입니다. 이제 이벤트를 추가하거나 수정할 수 있으며, 모든 변경 사항은 데이터베이스에 저장됩니다.
+여기서는 scheduler에 이벤트가 표시되어 있습니다. 이 이벤트는 [Step 6](integrations/other/howtostart-ruby.md#step-6-creating-models)에서 미리 추가한 것입니다. 이제 이벤트를 추가하거나 수정할 수 있으며, 모든 변경 사항은 데이터베이스에 저장됩니다.
 
 ## 반복 이벤트(Recurring events)
 
@@ -332,7 +333,7 @@ rails destroy model Event
 그리고 다음과 같이 추가 필드를 포함한 새 모델을 생성합니다:
 
 ~~~
-rails generate model Event start_date:datetime end_date:datetime text:string 
+rails generate model Event start_date:datetime end_date:datetime text:string \
 rec_type:string event_length:integer event_pid:integer
 ~~~
 
@@ -430,10 +431,10 @@ scheduler.plugins({
 });
 
 scheduler.init("scheduler_here", new Date(2016,4,27), "week");
-scheduler.load("(= data_path )/");
+scheduler.load("<%= data_path %>/");
 
 var dp = scheduler.createDataProcessor({
-    url: "(= data_path )/",
+    url: "<%= data_path %>/",
     mode: "REST"
 });
 ~~~

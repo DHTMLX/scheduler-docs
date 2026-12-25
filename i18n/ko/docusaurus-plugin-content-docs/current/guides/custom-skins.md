@@ -78,7 +78,9 @@ sidebar_label: "스킨 커스터마이징"
 }
 ~~~
 
-모든 변수는 패키지의 **codebase/sources/less/src/themes/variables.less** 파일에서 확인할 수 있습니다.
+모든 변수는 패키지의 **codebase/sources/less/src/themes/variables.less** 파일에서 확인할 수 있습니다. Scheduler Standard 에디션의 Github 저장소 [https://github.com/DHTMLX/scheduler/blob/master/codebase/sources/less/src/themes/variables.less](https://github.com/DHTMLX/scheduler/blob/master/codebase/sources/less/src/themes/variables.less)에서도 확인할 수 있습니다.
+
+주요 테마 변수와 기본 상속 관계에 대한 간략한 참조는 [Theme CSS Variables](guides/theme-css-variables.md)를 참고하세요.
 
 ## 스킨 커스터마이즈 방법
 

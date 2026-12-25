@@ -5,90 +5,285 @@ sidebar_label: "서드파티 라이선스"
 
 # 서드파티 라이선스
 
-이 문서에서는 DHTMLX Scheduler 라이브러리에 포함된 서드파티 소프트웨어 컴포넌트에 대한 고지 및 추가 조건을 안내합니다.
+이 문서에는 DHTMLX Scheduler 라이브러리에 포함된 타사 소프트웨어 고지 및/또는 추가 약관과 조건이 나와 있습니다.
 
-**Roboto Google 폰트**는 기본적으로 라이브러리에 포함되어 있지 않습니다. Scheduler v5.0부터 Material 스킨은 `https://fonts.googleapis.com`에서 Roboto 폰트를 동적으로 로드합니다. 이 폰트는 Apache Software License로 라이선스가 부여되어 있습니다.
+**Roboto Google font**는 기본적으로 라이브러리와 함께 컴파일되지 않습니다. Scheduler v5.0부터 Material 스킨은 `https://fonts.googleapis.com`에서 Roboto 글꼴을 동적으로 가져옵니다. 이 글꼴은 Apache Software License에 따라 사용됩니다.
 
-DHTMLX Scheduler 라이브러리는 Scheduler 스킨의 소스 LESS 파일을 제공합니다. NPM 패키지를 설치하고 *codebase/sources/less/package.json* 파일의 npm-watch 스크립트를 사용하여 스킨을 커스터마이즈하고 재빌드할 수 있습니다. 이 목적을 위해 사용되는 **npm-watch** 및 **less** 라이브러리는 각각 MIT 및 Apache 라이선스 하에 배포되며, 기본적으로 scheduler 패키지에 포함되어 있지 않습니다.
+DHTMLX Scheduler 라이브러리는 Scheduler 스킨의 less 소스 파일을 제공합니다. NPM 패키지를 설치한 다음 *codebase/sources/less/package.json* 파일의 npm-watch 스크립트를 실행하여 기존 스킨을 수정하고 다시 빌드할 수 있습니다. **npm-watch** 및 **less** 라이브러리는 MIT 및 Apache 라이선스에 따라 사용되며, 기본적으로 scheduler 패키지에 포함되어 있지 않습니다.
 
-또한, 샘플 애플리케이션에서는 **DHTMLX Suite 5.x** 및 **DHTMLX Suite 6.x**와 같은 오픈 소스 라이브러리가 사용됩니다. 샘플에는 **Underscore** 및 **Backbone** Node.js 모듈도 포함되어 있습니다. **jQuery** 라이브러리는 CDN에서 로드됩니다. 백엔드 샘플에서는 **Express, body-parser, helmet** 등과 같은 Node.js 모듈을 사용합니다.
+또한 샘플에서는 몇 가지 오픈 소스 라이브러리를 사용합니다. 예를 들어 **DHTMLX Suite 5.x** 및 **DHTMLX Suite 6.x**가 있습니다.
+샘플 패키지에서 **Underscore** 및 **Backbone** Node.js 모듈을 찾을 수 있습니다.
+**jQuery** 라이브러리는 CDN에서 포함됩니다.
+샘플을 실행하기 위해 백엔드에서 **Express, body-parser, helmet, etc.,** 같은 Node.js 라이브러리 모듈이 사용됩니다.
 
-## Scheduler 코어 라이브러리에서 사용된 컴포넌트
+## Scheduler 핵심 라이브러리에서 사용되는 구성 요소 {#components-used-in-the-core-library-of-scheduler}
 
-### Roboto Google Font
+### RRule 2.8.1. {#rrule-281}
+
+RRule.js는 캘린더 날짜의 반복 규칙을 다루기 위한 JavaScript 라이브러리입니다. DHTMLX Scheduler의 반복 이벤트 확장 기능에서 사용됩니다.
+
+Copyright 2010, Jakub Roztocil and Lars Schöning
+
+라이선스: BSD 3-Clause License
+
+라이선스 URL: https://github.com/jakubroztocil/rrule
+
+전체 라이선스 텍스트 (전체 라이선스 텍스트는 node_modules/rrule/LICENCE 파일에도 있습니다):
+rrule.js: 캘린더 날짜의 반복 규칙을 다루기 위한 라이브러리입니다.
+
+Copyright 2010, Jakub Roztocil &lt;jakub@roztocil.name&gt; and Lars Schöning
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+
+    1. Redistributions of source code must retain the above copyright notice,
+       this list of conditions and the following disclaimer.
+
+
+    2. Redistributions in binary form must reproduce the above copyright
+       notice, this list of conditions and the following disclaimer in the
+       documentation and/or other materials provided with the distribution.
+
+
+    3. Neither the name of The author nor the names of its contributors may
+       be used to endorse or promote products derived from this software
+       without specific prior written permission.
+
+
+THIS SOFTWARE IS PROVIDED BY THE AUTHOR AND CONTRIBUTORS "AS IS" AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE AUTHOR AND CONTRIBUTORS BE LIABLE FOR
+ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON
+ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+./rrule.js 및 ./test/tests.js는 python-dateutil을 기반으로 합니다. 라이선스:
+
+
+python-dateutil - 표준 Python datetime 모듈의 확장 기능.
+====================================================================
+
+
+Copyright (c) 2003-2011 - Gustavo Niemeyer &lt;gustavo@niemeyer.net&gt;
+Copyright (c) 2012 - Tomi Pieviläinen &lt;tomi.pievilainen@iki.fi&gt;
+
+
+All rights reserved.
+
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+
+    * Redistributions of source code must retain the above copyright notice,
+      this list of conditions and the following disclaimer.
+    * Redistributions in binary form must reproduce the above copyright notice,
+      this list of conditions and the following disclaimer in the documentation
+      and/or other materials provided with the distribution.
+    * Neither the name of the copyright holder nor the names of its
+      contributors may be used to endorse or promote products derived from
+      this software without specific prior written permission.
+
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR
+CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+### Inter Font {#inter-font}
+
+Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
+
+SIL Open Font License, Version 1.1
+
+이 Font Software는 SIL Open Font License, Version 1.1에 따라 라이선스가 부여됩니다.
+이 라이선스는 아래에 복사되어 있으며, FAQ와 함께 다음 위치에서도 확인할 수 있습니다:
+https://openfontlicense.org
+ 
+
+------------------------
+
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+------------------------
+
+ 
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide development of collaborative font projects, to support the font creation efforts of academic and linguistic communities, and to provide a free and open framework in which fonts may be shared and improved in partnership with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and redistributed freely as long as they are not sold by themselves. The fonts, including any derivative works, can be bundled, embedded, redistributed and/or sold with any software provided that any reserved names are not used by derivative works. The fonts and derivatives, however, cannot be released under any other type of license. The requirement for fonts to remain under this license does not apply to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright Holder(s) under this license and clearly marked as such. This may include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting, or substituting - in part or in whole - any of the components of the Original Version, by changing formats or by porting the Font Software to a new environment.
+
+"Author" refers to any designer, engineer, programmer, technical writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining a copy of the Font Software, to use, study, copy, merge, embed, modify, redistribute, and sell modified and unmodified copies of the Font Software, subject to the following conditions:
+
+Neither the Font Software nor any of its individual components, in Original or Modified Versions, may be sold by itself.
+
+Original or Modified Versions of the Font Software may be bundled, redistributed and/or sold with any software, provided that each copy contains the above copyright notice and this license. These can be included either as stand-alone text files, human-readable headers or in the appropriate machine-readable metadata fields within text or binary files as long as those fields can be easily viewed by the user.
+
+No Modified Version of the Font Software may use the Reserved Font Name(s) unless explicit written permission is granted by the corresponding Copyright Holder. This restriction only applies to the primary font name as presented to the users.
+
+The name(s) of the Copyright Holder(s) or the Author(s) of the Font Software shall not be used to promote, endorse or advertise any Modified Version, except to acknowledge the contribution(s) of the Copyright Holder(s) and the Author(s) or with their explicit written permission.
+
+The Font Software, modified or unmodified, in part or in whole, must be distributed entirely under this license, and must not be distributed under any other license. The requirement for fonts to remain under this license does not apply to any document created using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.
+
+### Roboto Google Font {#roboto-google-font}
 
 Copyright 2020 DHTMLX
 
-Apache License, Version 2.0 (이하 "라이선스")에 따라 라이선스가 부여됩니다.
-이 파일의 사용은 라이선스 조건에 따릅니다.
-라이선스 전문은 아래에서 확인하실 수 있습니다.
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
 
 
-<p>http://www.apache.org/licenses/LICENSE-2.0</p>
+<p >http://www.apache.org/licenses/LICENSE-2.0</p>
 
-법률에 의해 요구되거나 서면으로 동의하지 않는 한,
-라이선스하에 배포되는 소프트웨어는 "있는 그대로(AS IS)" 제공되며,
-명시적 또는 묵시적 보증이 제공되지 않습니다.
-특정 권한 및 제한사항에 대해서는 라이선스를 참고하시기 바랍니다.
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
 
 
-## 샘플 애플리케이션에서 사용된 컴포넌트
+## 샘플 애플리케이션에서 사용되는 구성 요소 {#components-used-in-the-samples-application}
 
-### Underscore.js 1.5.1
+### CodeMirror {#codemirror}
 
-~~~js title="http://underscorejs.org"
+[https://codemirror.net](https://codemirror.net)
+
+
+Copyright (C) by Marijn Haverbeke and others
+
+MIT License
+
+Copyright (C) 2017 by Marijn Haverbeke &lt;marijn@haverbeke.berlin&gt; and others
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+### Underscore.js 1.5.1 {#underscorejs-151}
+
+[http://underscorejs.org](http://underscorejs.org)
+
 
 (c) 2009-2013 Jeremy Ashkenas, DocumentCloud and Investigative Reporters & Editors
 
 
-Underscore는 MIT 라이선스로 제공됩니다.
+Underscore는 MIT 라이선스에 따라 자유롭게 배포할 수 있습니다.
 
-### Backbone.js 1.0.0
+### Backbone.js 1.0.0 {#backbonejs-100}
 
 (c) 2010-2013 Jeremy Ashkenas, DocumentCloud Inc.
 
 
-Backbone은 MIT 라이선스 하에 배포됩니다.
+Backbone은 MIT 라이선스에 따라 자유롭게 배포할 수 있습니다.
 
 
-자세한 내용 및 문서는:
+모든 세부 정보와 문서는 다음에서 확인할 수 있습니다:
 
 
-~~~js title="https://backbonejs.org/"
-### body-parser 1.19.0
+[https://backbonejs.org/](https://backbonejs.org/)
 
-MIT 라이선스
+### body-parser 1.19.0 {#body-parser-1190}
+
+The MIT License
 
 Copyright (c) 2014 Jonathan Ong &lt;me@jongleberry.com&gt;
 
 
 Copyright (c) 2014-2015 Douglas Christopher Wilson &lt;doug@somethingdoug.com&gt;
 
-이 소프트웨어 및 관련 문서 파일(이하 '소프트웨어')의 복사본을 무료로 얻는 모든 사람에게, 조건을 충족하는 한 사용, 복사, 수정, 병합, 게시, 배포, 서브라이선스, 또는 판매할 권리를 허가합니다. 또한 소프트웨어가 제공된 다른 사람에게도 동일하게 허가할 수 있습니다.
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+'Software'), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
 
-저작권 고지 및 이 허가 고지는 소프트웨어의 모든 복사본 또는 주요 부분에 포함되어야 합니다.
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
 
-이 소프트웨어는 "있는 그대로(AS IS)" 제공되며, 명시적 또는 묵시적 어떠한 보증도 제공되지 않습니다.
-상업성, 특정 목적에 대한 적합성 및 비침해에 대한 보증을 포함하나 이에 국한되지 않습니다.
-저자 또는 저작권 보유자는 소프트웨어 또는 소프트웨어의 사용 또는 기타 거래로 인해 발생하는 어떠한 청구, 손해 또는 기타 책임에 대해서도 계약, 불법행위 또는 기타 사유를 불문하고 책임지지 않습니다.
+THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-### date-format-lite 17.7.0
+### date-format-lite 17.7.0 {#date-format-lite-1770}
 
-MIT 라이선스
+THE MIT LICENSE
 
 Copyright (c) 2012-2016 Lauri Rooden &lt;lauri@rooden.ee&gt;
 
-이 소프트웨어 및 관련 문서 파일(이하 "소프트웨어")의 복사본을 무료로 얻는 모든 사람에게, 조건을 충족하는 한 사용, 복사, 수정, 병합, 게시, 배포, 서브라이선스, 또는 판매할 권리를 허가합니다. 또한 소프트웨어가 제공된 다른 사람에게도 동일하게 허가할 수 있습니다.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-저작권 고지 및 이 허가 고지는 소프트웨어의 모든 복사본 또는 주요 부분에 포함되어야 합니다.
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
 
-이 소프트웨어는 "있는 그대로(AS IS)" 제공되며, 명시적 또는 묵시적 어떠한 보증도 제공되지 않습니다.
-상업성, 특정 목적에 대한 적합성 및 비침해에 대한 보증을 포함하나 이에 국한되지 않습니다.
-저자 또는 저작권 보유자는 소프트웨어 또는 소프트웨어의 사용 또는 기타 거래로 인해 발생하는 어떠한 청구, 손해 또는 기타 책임에 대해서도 계약, 불법행위 또는 기타 사유를 불문하고 책임지지 않습니다.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
 
-### express 4.17.0
+### express 4.17.0 {#express-4170}
 
-MIT 라이선스
+The MIT License
 
 Copyright (c) 2009-2014 TJ Holowaychuk &lt;tj@vision-media.ca&gt;
 
@@ -98,65 +293,113 @@ Copyright (c) 2013-2014 Roman Shtylman &lt;shtylman+expressjs@gmail.com&gt;
 
 Copyright (c) 2014-2015 Douglas Christopher Wilson &lt;doug@somethingdoug.com&gt;
 
-이 소프트웨어 및 관련 문서 파일(이하 '소프트웨어')의 복사본을 무료로 얻는 모든 사람에게, 조건을 충족하는 한 사용, 복사, 수정, 병합, 게시, 배포, 서브라이선스, 또는 판매할 권리를 허가합니다. 또한 소프트웨어가 제공된 다른 사람에게도 동일하게 허가할 수 있습니다.
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+'Software'), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
 
-저작권 고지 및 이 허가 고지는 소프트웨어의 모든 복사본 또는 주요 부분에 포함되어야 합니다.
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
 
-이 소프트웨어는 "있는 그대로(AS IS)" 제공되며, 명시적 또는 묵시적 어떠한 보증도 제공되지 않습니다.
-상업성, 특정 목적에 대한 적합성 및 비침해에 대한 보증을 포함하나 이에 국한되지 않습니다.
-저자 또는 저작권 보유자는 소프트웨어 또는 소프트웨어의 사용 또는 기타 거래로 인해 발생하는 어떠한 청구, 손해 또는 기타 책임에 대해서도 계약, 불법행위 또는 기타 사유를 불문하고 책임지지 않습니다.
+THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-### helmet 3.18.0
+### helmet 3.18.0 {#helmet-3180}
 
-MIT 라이선스
+The MIT License
 
 Copyright (c) 2012-2019 Evan Hahn, Adam Baldwin
 
-이 소프트웨어 및 관련 문서 파일(이하 '소프트웨어')의 복사본을 무료로 얻는 모든 사람에게, 조건을 충족하는 한 사용, 복사, 수정, 병합, 게시, 배포, 서브라이선스, 또는 판매할 권리를 허가합니다. 또한 소프트웨어가 제공된 다른 사람에게도 동일하게 허가할 수 있습니다.
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+'Software'), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
 
-저작권 고지 및 이 허가 고지는 소프트웨어의 모든 복사본 또는 주요 부분에 포함되어야 합니다.
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
 
-이 소프트웨어는 "있는 그대로(AS IS)" 제공되며, 명시적 또는 묵시적 어떠한 보증도 제공되지 않습니다.
-상업성, 특정 목적에 대한 적합성 및 비침해에 대한 보증을 포함하나 이에 국한되지 않습니다.
-저자 또는 저작권 보유자는 소프트웨어 또는 소프트웨어의 사용 또는 기타 거래로 인해 발생하는 어떠한 청구, 손해 또는 기타 책임에 대해서도 계약, 불법행위 또는 기타 사유를 불문하고 책임지지 않습니다.
+THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-### morgan 1.9.1
+### morgan 1.9.1 {#morgan-191}
 
-MIT 라이선스
+The MIT License
 
 Copyright (c) 2014 Jonathan Ong &lt;me@jongleberry.com&gt; 
 
 
 Copyright (c) 2014-2017 Douglas Christopher Wilson &lt;doug@somethingdoug.com&gt;
 
-이 소프트웨어 및 관련 문서 파일(이하 '소프트웨어')의 복사본을 무료로 얻는 모든 사람에게, 조건을 충족하는 한 사용, 복사, 수정, 병합, 게시, 배포, 서브라이선스, 또는 판매할 권리를 허가합니다. 또한 소프트웨어가 제공된 다른 사람에게도 동일하게 허가할 수 있습니다.
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+'Software'), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
 
-저작권 고지 및 이 허가 고지는 소프트웨어의 모든 복사본 또는 주요 부분에 포함되어야 합니다.
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
 
-이 소프트웨어는 "있는 그대로(AS IS)" 제공되며, 명시적 또는 묵시적 어떠한 보증도 제공되지 않습니다.
-상업성, 특정 목적에 대한 적합성 및 비침해에 대한 보증을 포함하나 이에 국한되지 않습니다.
-저자 또는 저작권 보유자는 소프트웨어 또는 소프트웨어의 사용 또는 기타 거래로 인해 발생하는 어떠한 청구, 손해 또는 기타 책임에 대해서도 계약, 불법행위 또는 기타 사유를 불문하고 책임지지 않습니다.
+THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-### xss-filters 1.2.7
+### xss-filters 1.2.7 {#xss-filters-127}
 
 Copyright (c) 2015, Yahoo! Inc. All rights reserved.
 
-이 소프트웨어의 소스 및 바이너리 형태의 재배포 및 사용은, 수정 유무와 관계없이 아래 조건을 충족하는 한 허용됩니다:
+Redistribution and use of this software in source and binary forms,
+with or without modification, are permitted provided that the following
+conditions are met:
 
-* 소스 코드의 재배포는 위 저작권 고지, 이 조건 목록, 그리고 다음의 면책 조항을 반드시 포함해야 합니다.
+* Redistributions of source code must retain the above
+  copyright notice, this list of conditions and the
+  following disclaimer.
 
-* 바이너리 형태로 재배포하는 경우, 위 저작권 고지, 이 조건 목록, 그리고 다음의 면책 조항을 문서 및/또는 배포와 함께 제공되는 기타 자료에 반드시 포함해야 합니다.
+* Redistributions in binary form must reproduce the above
+  copyright notice, this list of conditions and the
+  following disclaimer in the documentation and/or other
+  materials provided with the distribution.
 
-* Yahoo! Inc.의 이름이나 그 기여자의 이름은 사전 서면 동의 없이 이 소프트웨어에서 파생된 제품을 홍보 또는 보증하는 데 사용될 수 없습니다.
+* Neither the name of Yahoo! Inc. nor the names of its
+  contributors may be used to endorse or promote products
+  derived from this software without specific prior
+  written permission of Yahoo! Inc.
 
-이 소프트웨어는 저작권 보유자 및 기여자에 의해 "있는 그대로(AS IS)" 제공되며,
-명시적이거나 묵시적인 어떠한 보증도 제공되지 않습니다.
-상업성 및 특정 목적에 대한 적합성에 대한 묵시적 보증을 포함하나 이에 국한되지 않습니다.
-저작권 보유자 또는 기여자는, 계약, 엄격 책임 또는 불법행위(과실 또는 기타)에 관계없이,
-이 소프트웨어의 사용 또는 기타 거래로 인해 발생하는 직접적, 간접적, 우발적, 특별, 예시적 또는 결과적 손해(대체 상품 또는 서비스 조달, 사용, 데이터 또는 이익 손실, 업무 중단 등 포함)에 대해,
-그러한 손해의 가능성이 사전에 통지된 경우에도 책임지지 않습니다.
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS
+IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED
+TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
+PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-Authors: 
+작성자: 
 
 Adonis Fung &lt;adon@yahoo-inc.com&gt;
 

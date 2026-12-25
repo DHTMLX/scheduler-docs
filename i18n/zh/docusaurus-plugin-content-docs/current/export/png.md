@@ -7,7 +7,7 @@ sidebar_label: "导出为 PNG"
 
 从 4.1 版本开始，dhtmlxScheduler 提供了一个[在线导出服务](export/png.md#defaultexporttopng)，允许您将调度器导出为 PNG 图像。
 
-:::note
+:::info
 该服务是免费的，但导出的 PNG 图片将在 GPL 许可下包含库的水印。如果您购买了许可证，在有效支持期内（所有 PRO 许可证为 12 个月），导出将不会有水印。
 :::
 
@@ -24,9 +24,9 @@ sidebar_label: "导出为 PNG"
 
 ## 默认导出为 PNG {#defaultexporttopng}
 
-要将调度器导出为 PNG 图像，请按照以下步骤操作:
+要将调度器导出为 PNG 图像，请按照以下步骤操作：
 
-- 使用 [plugins](api/method/plugins.md) 方法启用 <b>export_api</b> 插件:
+- 使用 [plugins](api/method/plugins.md) 方法启用 <b>export_api</b> 插件：
 
 ~~~js
 scheduler.plugins({
@@ -35,7 +35,7 @@ scheduler.plugins({
 ~~~
 
 :::note
-对于 7.0 之前的 Scheduler 版本，还需要在页面中引入 `https://export.dhtmlx.com/scheduler/api.js` 脚本以激活在线导出服务，例如:
+对于 7.0 之前的 Scheduler 版本，还需要在页面中引入 `https://export.dhtmlx.com/scheduler/api.js` 脚本以激活在线导出服务，例如：
 
 ~~~js
 <script src="codebase/dhtmlxscheduler.js"></script>
@@ -43,7 +43,7 @@ scheduler.plugins({
 ~~~
 :::
 
-- 使用 <a href="#parametersoftheexportmethod">exportToPNG</a> 方法触发导出:
+- 使用 <a href="#parametersoftheexportmethod">exportToPNG</a> 方法触发导出：
 
 ~~~html
 <input value="Export to PNG" type="button" onclick='scheduler.exportToPNG()'>/*!*/
@@ -55,7 +55,7 @@ scheduler.plugins({
 
 ## 导出方法的参数 {#parametersoftheexportmethod}
 
-[exportToPNG()](api/method/exporttopng.md) 方法接受一个包含多个可选属性的对象:
+[exportToPNG()](api/method/exporttopng.md) 方法接受一个包含多个可选属性的对象：
 
 <table class="webixdoc_links">
   <tbody>
@@ -90,8 +90,10 @@ scheduler.plugins({
   </tbody>
 </table>
 
+使用可选属性调用导出方法：
 
-~~~js title="调用导出方法并带有可选参数的示例"
+
+~~~js
 scheduler.exportToPNG({
     format:"A4",
     orientation:"portrait",
@@ -105,7 +107,7 @@ scheduler.exportToPNG({
 
 ## 输出文件名 {#nameoftheoutputfile}
 
-您可以在 [exportToPNG](export/png.md#parametersoftheexportmethod) 方法中通过 **name** 属性自定义导出的 PNG 文件名:
+您可以在 [exportToPNG](export/png.md#parametersoftheexportmethod) 方法中通过 **name** 属性自定义导出的 PNG 文件名：
 
 ~~~js
 scheduler.exportToPNG({
@@ -116,7 +118,7 @@ scheduler.exportToPNG({
 
 ## 输出文件的页眉/页脚 {#headerfooteroftheoutputfile}
 
-要在输出 PNG 中包含页眉或页脚，请在 [exportToPNG](export/png.md#parametersoftheexportmethod) 方法中使用 **header** 和 **footer** 属性:
+要在输出 PNG 中包含页眉或页脚，请在 [exportToPNG](export/png.md#parametersoftheexportmethod) 方法中使用 **header** 和 **footer** 属性：
 
 :::note
 这里可以插入任意 HTML。若包含图片，请确保 "src" 属性使用全局 URL。
@@ -133,9 +135,9 @@ scheduler.exportToPNG({
 
 ## 输出文件的自定义样式 {#customstylefortheoutputfile}
 
-要为导出的调度器应用自定义样式，可以通过以下任一方法添加 CSS:
+要为导出的调度器应用自定义样式，可以通过以下任一方法添加 CSS：
 
-- 引入样式表链接:
+- 引入样式表链接：
 
 ~~~js
 scheduler.exportToPNG({
@@ -144,7 +146,7 @@ scheduler.exportToPNG({
 });
 ~~~
 
-- 或直接通过 'style' 标签内嵌样式:
+- 或直接通过 'style' 标签内嵌样式：
 
 ~~~js
 scheduler.exportToPNG({
@@ -153,7 +155,7 @@ scheduler.exportToPNG({
 });
 ~~~
 
-如果您的 CSS 存放在本地或内网，也可以将所有样式内联嵌入，如下所示:
+请注意，上述方法适用于全局 HTTP 引用。如果您的 CSS 类是在内网/本地环境中指定的，可以按如下方式嵌入所有样式：
 
 ~~~js
 scheduler.exportToPNG({
@@ -166,15 +168,15 @@ scheduler.exportToPNG({
 
 导出 Scheduler 为 PNG 时，请注意，出于安全考虑，某些 HTML 元素的导出是受限的。
 
-如 `<canvas>`、`<svg>`、`<script>` 以及 Base64 *src* 属性的图片等元素并不完全支持。但您可以通过安全方式在 SVG 和 Base64 格式中包含图片:
+如 `<canvas>`、`<svg>`、`<script>` 以及 Base64 *src* 属性的图片等元素并不完全支持。但您可以通过安全方式在 SVG 和 Base64 格式中包含图片：
 
-- 使用带 *src* 属性的 `<img>` 标签，指向 SVG 图片 URL（适用于 PNG 和 JPG 导出，但不适用于 Base64），例如:
+- 使用带 *src* 属性的 `<img>` 标签，指向 SVG 图片 URL（适用于 PNG 和 JPG 导出，但不适用于 Base64），例如：
 
 ~~~html
 <img src="https://www.svgrepo.com/download/530597/hat.svg">
 ~~~
 
-- 使用 CSS 样式如 *background* 或 *background-image*，其 `url` 可指向图片 URL 或 Base64 编码的图片（适用于 PNG/JPG/SVG 导出）:
+- 使用 CSS 样式如 *background* 或 *background-image*，其 `url` 可指向图片 URL 或 Base64 编码的图片（适用于 PNG/JPG/SVG 导出）：
 
 ~~~css
 .red {

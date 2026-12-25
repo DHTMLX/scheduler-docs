@@ -91,7 +91,7 @@ scheduler.load("/data");
 
 - [Server-Side Integration](guides/server-integration.md)
 
-## 다중 소스에서 데이터 로드
+## 다중 소스에서 데이터 로드 {#loading-data-from-multiple-sources}
 
 다중 소스에서 데이터를 로드하려면 필요한 엔드포인트를 요청하고 결과를 합친 다음 [`parse()`](api/method/parse.md)를 호출합니다:
 
@@ -112,7 +112,7 @@ Promise.all([
 
 - [데이터 형식](guides/data-formats.md)
 
-## 데이터 속성
+## 데이터 속성 {#data-properties}
 
 ### 필수 속성
 
@@ -148,7 +148,7 @@ scheduler.init("scheduler_here", new Date(2027, 4, 18), "week");
 
 - [Event object](guides/event-object-operations.md)
 
-## 데이터베이스 구조
+## 데이터베이스 구조 {#database-structure}
 
 데이터베이스를 설정할 때 Scheduler 이벤트에 기대되는 구조는 다음과 같습니다:
 
@@ -172,7 +172,7 @@ scheduler.init("scheduler_here", new Date(2027, 4, 18), "week");
 
 - [Recurring Events](guides/recurring-events.md)
 
-## 동적 로딩
+## 동적 로딩 {#dynamic-loading}
 
 기본적으로 dhtmlxScheduler는 모든 데이터를 한 번에 로드합니다. 큰 이벤트 컬렉션을 사용하는 경우 문제가 될 수 있습니다.
 이러한 상황에서는 동적 로딩 모드를 사용하고 Scheduler의 현재 보기 영역을 채우는 데 필요한 부분만 로드할 수 있습니다.

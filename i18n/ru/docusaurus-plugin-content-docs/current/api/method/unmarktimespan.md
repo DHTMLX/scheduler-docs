@@ -19,7 +19,7 @@ description: "удаляет пометку/блокировку, установ
 ### Example
 
 ~~~jsx
-var spanDIV = scheduler.markTimespan({  
+const spanDIV = scheduler.markTimespan({  
     days:  [0,6],  
     zones: "fullday"
 });
@@ -39,7 +39,7 @@ scheduler.unmarkTimespan(spanDIV);
 :::
 
 :::note
- Методу требуется активированый плагин [limit](guides/extensions-list.md#limit).
+ Методу требуется активированный плагин [limit](guides/extensions-list.md#limit).
 :::
 
 ### Related API

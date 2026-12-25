@@ -57,25 +57,25 @@ CLI를 통해 Salesforce DX 프로젝트를 만듭니다:
 ~~~js
 $ cd ~/salesforce
 $ sfdx project generate -n scheduler-salesforce-app
-    target dir = C:UsersUsersalesforce
-        create scheduler-salesforce-appconfigproject-scratch-def.json
-        create guides/scheduler-salesforce-appREADME.md
-        create scheduler-salesforce-appsfdx-project.json
-        create scheduler-salesforce-app.huskypre-commit
-        create scheduler-salesforce-app.vscodeextensions.json
-        create scheduler-salesforce-app.vscodelaunch.json
-        create scheduler-salesforce-app.vscodesettings.json
-        create scheduler-salesforce-appforce-appmaindefaultlwc.eslintrc.json
-        create scheduler-salesforce-appforce-appmaindefaultaura.eslintrc.json
-        create scheduler-salesforce-appscriptssoqlaccount.soql
-        create scheduler-salesforce-appscriptsapexhello.apex
-        create scheduler-salesforce-app.eslintignore
-        create scheduler-salesforce-app.forceignore
-        create scheduler-salesforce-app.gitignore
-        create scheduler-salesforce-app.prettierignore
-        create scheduler-salesforce-app.prettierrc
-        create scheduler-salesforce-appjest.config.js
-        create scheduler-salesforce-apppackage.json
+    target dir = C:\Users\User\salesforce
+        create scheduler-salesforce-app\config\project-scratch-def.json
+        create scheduler-salesforce-app\README.md
+        create scheduler-salesforce-app\sfdx-project.json
+        create scheduler-salesforce-app\.husky\pre-commit
+        create scheduler-salesforce-app\.vscode\extensions.json
+        create scheduler-salesforce-app\.vscode\launch.json
+        create scheduler-salesforce-app\.vscode\settings.json
+        create scheduler-salesforce-app\force-app\main\default\lwc\.eslintrc.json
+        create scheduler-salesforce-app\force-app\main\default\aura\.eslintrc.json
+        create scheduler-salesforce-app\scripts\soql\account.soql
+        create scheduler-salesforce-app\scripts\apex\hello.apex
+        create scheduler-salesforce-app\.eslintignore
+        create scheduler-salesforce-app\.forceignore
+        create scheduler-salesforce-app\.gitignore
+        create scheduler-salesforce-app\.prettierignore
+        create scheduler-salesforce-app\.prettierrc
+        create scheduler-salesforce-app\jest.config.js
+        create scheduler-salesforce-app\package.json
 ~~~
 
 생성된 프로젝트로 이동합니다:
@@ -208,11 +208,11 @@ Lightning Web Component를 만들려면 다음 명령을 실행합니다:
 ~~~js
 $ sfdx lightning generate component --type lwc -n scheduler -d force-app/main/default/lwc
 
-target dir = C:UsersUsersourcesalesforcescheduler-salesforce-appforce-appmaindefaultlwc
-   create force-appmaindefaultlwcschedulerscheduler.js
-   create force-appmaindefaultlwcschedulerscheduler.html
-   create force-appmaindefaultlwcscheduler__tests__scheduler.test.js
-   create force-appmaindefaultlwcschedulerscheduler.js-meta.xml
+target dir = C:\Users\User\source\salesforce\scheduler-salesforce-app\force-app\main\default\lwc
+   create force-app\main\default\lwc\scheduler\scheduler.js
+   create force-app\main\default\lwc\scheduler\scheduler.html
+   create force-app\main\default\lwc\scheduler\__tests__\scheduler.test.js
+   create force-app\main\default\lwc\scheduler\scheduler.js-meta.xml
 ~~~
 
 컴포넌트 정의를 *scheduler.js-meta.xml*에서 Lightning App Builder에 노출되도록 변경합니다:
@@ -376,9 +376,9 @@ export default class SchedulerView extends LightningElement {
 ~~~js
 $ sfdx apex generate class -n SchedulerData -d force-app/main/default/classes
 
-target dir = C:UsersUsersalesforcescheduler-salesforce-appforce-appmaindefaultclasses
-   create force-appmaindefaultclassesSchedulerData.cls
-   create force-appmaindefaultclassesSchedulerData.cls-meta.xml
+target dir = C:\Users\User\salesforce\scheduler-salesforce-app\force-app\main\default\classes
+   create force-app\main\default\classes\SchedulerData.cls
+   create force-app\main\default\classes\SchedulerData.cls-meta.xml
 ~~~
 
 생성 후 *SchedulerData.cls*를 열고 다음 코드를 추가합니다:
@@ -388,7 +388,7 @@ target dir = C:UsersUsersalesforcescheduler-salesforce-appforce-appmaindefaultcl
 public with sharing class SchedulerData {
  
     @RemoteAction
-    @AuraEnabled(cacheable="true)"
+    @AuraEnabled(cacheable=true)
     public static Map<String, Object> getEvents() {
        
         // fetching the Records via SOQL

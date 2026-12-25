@@ -40,19 +40,21 @@ scheduler.templates.event_header = function(start,end,ev){
 Вот пример кода для реализации этого:
 
 ~~~js
-scheduler.attachEvent("onTemplatesReady", function(){
-    scheduler.templates.event_header = function(start,end,ev){
-        if (event.important == true){
-            return ("![red_check](/img/red_check.png) <b>"+
-                scheduler.templates.event_date(start)+" - "+
-        } else {
-            return(scheduler.templates.event_date(start)+" - "+
-            scheduler.templates.event_date(end))
-        }
-    };
+scheduler.attachEvent("onTemplatesReady", function () {
+	scheduler.templates.event_header = function (start, end, ev) {
+		if (event.important) {
+			return `<div class="customHeader">
+						<img src='red_check.png'/>
+						<b>${scheduler.templates.event_date(start)} - ${scheduler.templates.event_date(end)}</b>
+					</div>`
+		} else {
+			return (scheduler.templates.event_date(start) + " - " +
+				scheduler.templates.event_date(end))
+		}
+	};
 }); 
 ...
-scheduler.init('scheduler_here', new Date(2019, 6, 5), "week");
+scheduler.init('scheduler_here', new Date(2027, 6, 5), "week");
 ~~~
 
 ## Настройка текста события
@@ -74,13 +76,11 @@ scheduler.templates.event_text = function(start,end,ev){
 Вот как это можно реализовать:
 
 ~~~js
-scheduler.attachEvent("onTemplatesReady", function(){
-    scheduler.templates.event_text="function(start,end,event){"
-        return "<b>" + event.text + "</b>
-
-<i>" + event.location + "</i>";
+scheduler.attachEvent("onTemplatesReady", function() {
+    scheduler.templates.event_text = function(start,end,event) {
+        return `<b>${event.text}</b><br><i>${event.location}</i>`;
     }
 }); 
 ...
-scheduler.init('scheduler_here', new Date(2019, 6, 5), "week");
+scheduler.init('scheduler_here', new Date(2027, 6, 5), "week");
 ~~~

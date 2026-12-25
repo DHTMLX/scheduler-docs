@@ -20,13 +20,11 @@ description: "在当前视图或指定视图中显示并高亮指定的事件"
 ### Example
 
 ~~~jsx
-```js
-// 在“week”视图中显示id为someId的事件
-scheduler.showEvent(someId, "week");
+//在 Week 视图中显示 id=someId 的事件
+scheduler.showEvent(someId,"week");
 
-// 在当前激活的视图中显示id为someId的事件
+//在当前激活的视图中显示 id=someId 的事件
 scheduler.showEvent(someId);
-```
 ~~~
 
 ### Related samples
@@ -37,7 +35,7 @@ scheduler.showEvent(someId);
 - 默认的视图名称包括 'day'、'week' 和 'month'。如果想使用其他视图，请传入对应的**name**参数。  
 - 此方法会触发 [onBeforeEventDisplay](api/event/onbeforeeventdisplay.md) 和 [onAfterEventDisplay](api/event/onaftereventdisplay.md) 事件。  
 
-例如，在程序中添加一个新事件后，可以这样在scheduler中显示它:
+例如，在程序中添加一个新事件后，可以这样在scheduler中显示它：
 
 ~~~js
 const eventId = scheduler.addEvent({

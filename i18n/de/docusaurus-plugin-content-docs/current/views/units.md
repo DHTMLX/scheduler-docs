@@ -139,7 +139,7 @@ scheduler.date.units_start = function (date) {
 
 Ab Version 4.1 ist es möglich, Ereignisse gleichzeitig mehreren Units zuzuweisen.
 
-![multiple_sections](/img/multiple_sections.png)
+![multiple_sections](/img/multiple_sections_units.png)
 
 
 So aktivieren Sie diese Funktion:
@@ -269,7 +269,7 @@ Alternativ können Sie auch den [OptionsConnector](https://docs.dhtmlx.com/conne
 <?php
     include('connector-php/codebase/scheduler_connector.php');//Datei einbinden
 
-    $res="mysql_connect(""localhost","root","");//Verbindung zum Server mit unserer DB
+    $res=mysql_connect("localhost","root","");//Verbindung zum Server mit unserer DB
     mysql_select_db("sampleDB");//Verbindung zur DB. 'sampleDB' ist der Name der DB
 
     $list = new OptionsConnector($res, $dbtype);

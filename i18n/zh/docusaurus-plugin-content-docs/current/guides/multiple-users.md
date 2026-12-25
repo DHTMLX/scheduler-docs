@@ -5,44 +5,60 @@ sidebar_label: "多用户"
 
 # 多用户
 
-虽然调度器本身不支持独立的日历，但你可以通过将多个数据源加载到同一个调度器实例中来模拟这一功能。
+本指南介绍一种处理由不同用户或资源拥有的事件的现代方法。核心思路是在每个事件中存储 owner 字段，在服务器端强制执行权限，并在客户端体现归属关系。
+
+## 数据模型 {#data-model}
+
+为事件数据添加 owner 字段，例如 `ownerId`。它可以表示用户、团队或任何用于访问控制的资源。
+
+## 客户端设置 {#client-side-setup}
+
+使用单一数据端点和 DataProcessor，并在创建事件时分配归属。这样可以确保新记录的归属保持一致。
 
 ~~~js
-// 加载两个数据源
-scheduler.load("events_shared.php?user="1"");
-scheduler.load("events_shared.php?user="2"");
-scheduler.config.readonly = true;
-~~~
+const CURRENT_USER_ID = 1;
 
-在服务器端，你可以这样处理:
+scheduler.init("scheduler_here", new Date(), "month");
+scheduler.load("/api/events");
 
-~~~php
-$scheduler->render_sql("select * from events_shared where event_type="1" AND 
-userId = ".$user_id,"event_id","start_date,end_date,text,event_type,userId");
-~~~
+const dp = scheduler.createDataProcessor({
+    url: "/api/events",
+    mode: "REST"
+});
 
-这种方法允许同时显示来自多个来源的数据。示例中的 **userId** 只是一个占位符--实际应用中，你可以根据需求应用任何规则。
-
-这种方式还可以扩展到更高级的场景，例如用户可以查看所有事件，但只能编辑自己的事件:
-
-~~~js
-//为第一个数据源启用保存功能
-var dp =  scheduler.createDataProcessor("events.php?user");
-dp.init(scheduler);
-        
-//只允许对自己的事件进行编辑操作
-function allow_own(id){
-    var ev = this.getEvent(id);
-    return ev.userId == 1;
-}
-scheduler.attachEvent("onClick",allow_own);
-scheduler.attachEvent("onDblClick",allow_own);
-
-//新建事件的默认属性
-scheduler.attachEvent("onEventCreated",function(id){
-    const ev = this.getEvent(id);
-    // userId 会通过 DataProcessor 发送到后端，
-    // 请务必进行校验
-    ev.userId = CURRENT_USER_ID; 
+scheduler.attachEvent("onEventCreated", function(id){
+    const ev = scheduler.getEvent(id);
+    ev.ownerId = CURRENT_USER_ID;
 });
 ~~~
+
+有关 DataProcessor 的详细设置，请参阅 [服务器端集成](guides/server-integration.md) 和 [createDataProcessor](api/method/createdataprocessor.md)。
+
+## 按归属设置样式 {#styling-by-owner}
+
+要在视觉上区分归属，请使用 [event_class](api/template/event_class.md) 模板并定义 CSS 类，具体方法见 [自定义事件的颜色](guides/custom-events-color.md)。
+
+~~~js
+scheduler.templates.event_class = function(start, end, ev){
+    if (ev.ownerId === CURRENT_USER_ID) return "event_owner_current";
+    return "event_owner_other";
+};
+~~~
+
+~~~css
+.event_owner_current {
+    --dhx-scheduler-event-background: #3f7cff;
+    --dhx-scheduler-event-color: #ffffff;
+}
+
+.event_owner_other {
+    --dhx-scheduler-event-background: #e6e9f2;
+    --dhx-scheduler-event-color: #1b1f2a;
+}
+~~~
+
+## 只读权限强制执行 {#read-only-enforcement}
+
+服务器必须通过为当前用户过滤数据，并拒绝对非其拥有事件的更新，来强制执行权限。在客户端，您还可以阻止对非自有事件的编辑，例如设置 `event.readonly = true` 并启用 [readonly](guides/readonly.md) 扩展，或使用事件处理程序在用户尝试编辑非自有事件时返回 `false`。
+
+有关创建时的归属分配，请参阅 [onEventCreated](api/event/oneventcreated.md)。

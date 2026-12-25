@@ -22,11 +22,11 @@ sidebar_label: "Интеграция с dhtmlxLayout"
 
 **Чтобы привязать экземпляр dhtmlxScheduler к ячейке макета**, используйте метод [attachScheduler()](https://docs.dhtmlx.com/api__dhtmlxcell_attachscheduler.html).
 
-**Примечание**, привязывая планировщик к ячейке, он автоматически инициализируется. Поэтому сначала сконфигурируйте планировщик перед размещением его в макете.
+**Примечание**: при привязке планировщика к ячейке он автоматически инициализируется. Поэтому настройте планировщик до размещения его в макете.
 
 ~~~js
 function init() {
-    const dhxLayout = new dhtmlXLayoutObject(document.body, "2U");
+    var dhxLayout = new dhtmlXLayoutObject(document.body, "2U");
 
     sched1 = Scheduler.getSchedulerInstance();
     sched1.config.multi_day = true;
@@ -39,13 +39,13 @@ function init() {
 }
 ~~~
 
-[Интеграция с dhtmlxLayout (sкин dhx_terrace, Suite v5.1)](https://docs.dhtmlx.com/scheduler/samples/10_integration/05_dhtmlxlayout_terrace.html)
+[Интеграция с dhtmlxLayout (скин dhx_terrace, Suite v5.1)](https://docs.dhtmlx.com/scheduler/samples/10_integration/05_dhtmlxlayout_terrace.html)
 
 ## dhtmlxSuite v6+
 
 Начиная с dhtmlxSuite 6.0, dhtmlxLayout нельзя получить отдельно от всей библиотеки Suite.
 Если вы собираетесь использовать этот подход, вам следует приобрести лицензию на
-[Suite 6.X library](https://dhtmlx.com/docs/products/dhtmlxSuite/#licensing).
+[библиотеки Suite 6.X](https://dhtmlx.com/docs/products/dhtmlxSuite/#licensing).
 
 dhtmlxScheduler версии [5.3](whats-new.md#53) и выше реализует общий интерфейс View, который используется в dhtmlxSuite v6+ и может быть
 [прикреплён к любой ячейке напрямую](https://docs.dhtmlx.com/suite/layout/api/cell/layout_cell_attach_method/):

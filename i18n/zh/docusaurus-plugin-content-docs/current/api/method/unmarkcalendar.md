@@ -33,7 +33,7 @@ const calendar = scheduler.renderCalendar({
 });
 
 // 或者通过选择包含迷你日历的容器
-var calendar = document.querySelector(".dhx_mini_calendar");
+const calendar = document.querySelector(".dhx_mini_calendar");
 
 scheduler.markCalendar(calendar, new Date(2027,3,1), "my_style");
 ...
@@ -43,7 +43,7 @@ scheduler.unmarkCalendar(calendar, new Date(2027,3,1), "my_style");
 ### Details
 
 :::note
- 该方法需要激活 [minical](guides/extensions-list.md#minicalendardatepicker) 插件。 
+ 该方法需要激活 [minical](guides/extensions-list.md#mini-calendar-date-picker) 插件。 
 ::: 
 
 :::note
@@ -56,4 +56,4 @@ scheduler.unmarkCalendar(calendar, new Date(2027,3,1), "my_style");
 - [markCalendar](api/method/markcalendar.md)
 
 ### Related Guides
-- [미니 캘린더(날짜 선택기)](guides/minicalendar.md)
+- [迷你日历（日期选择器）](guides/minicalendar.md)

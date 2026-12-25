@@ -74,7 +74,8 @@ $ composer require illuminate/database "~5.1"
         </style>
     </head>
     <body>
-        <div id="scheduler_here" class="dhx_cal_container">
+        <div id="scheduler_here" class="dhx_cal_container" 
+            style='width:100%; height:100%;'>
             <div class="dhx_cal_navline">
                 <div class="dhx_cal_prev_button">&nbsp;</div>
                 <div class="dhx_cal_next_button">&nbsp;</div>
@@ -89,7 +90,7 @@ $ composer require illuminate/database "~5.1"
         </div>
         <script>
             scheduler.config.xml_date="%Y-%m-%d %H:%i";
-            scheduler.init('scheduler_here', new Date(2019,0,20), "week");
+            scheduler.init('scheduler_here', new Date(2027,0,20), "week");
             scheduler.load("/events");
 
             var dp = scheduler.createDataProcessor("/events");
@@ -133,7 +134,7 @@ CREATE TABLE `events` (
   `end_date` datetime NOT NULL,
   `text` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`id`)
-) DEFAULT CHARSET="utf8;"
+) DEFAULT CHARSET=utf8;
 ~~~
 
 MySQL 콘솔에서 위 내용을 *dump.sql* 파일로 저장한 후 다음과 같이 실행할 수 있습니다:
@@ -169,8 +170,8 @@ $ mysql -uuser -ppass scheduler < mysql_dump.sql
 $container['database'] = function($container) {
 
    $config = $container->get('settings')['pdo'];
-   $dsn = "{$config['engine']}:host="{$config["'host']};dbname="{$config["'database']};
-   charset="{$config["'charset']}";
+   $dsn = "{$config['engine']}:host={$config['host']};dbname={$config['database']};
+   charset={$config['charset']}";
    $username = $config['username'];
    $password = $config['password'];
 
@@ -209,11 +210,11 @@ $app->group('/events', function () {
 
 동적 로딩을 사용하면 현재 화면에 보이는 날짜 범위의 이벤트만 요청합니다. 사용자가 뷰를 변경할 때마다 스케줄러는 해당 기간의 데이터만 불러옵니다.
 
-이를 위해, 클라이언트에서 *setLoadMode* 옵션을 "day", "week" 또는 "month"로 설정하세요:
+이를 위해, 클라이언트에서 *setLoadMode* 옵션을 "day", "week" 또는 "month"로 설정하세요. 먼저 [setLoadMode](api/method/setloadmode.md) 메서드를 사용하여 클라이언트에서 동적 로딩을 활성화하세요:
 
 ~~~js
 scheduler.config.xml_date="%Y-%m-%d %H:%i";
-scheduler.init("scheduler_here", new Date(2019, 0, 20), "week");
+scheduler.init("scheduler_here", new Date(2027, 0, 20), "week");
 scheduler.setLoadMode("day");
 scheduler.load("/events");
 ~~~
@@ -346,7 +347,7 @@ $this->delete('/{id}', function (Request $request, Response $response, array $ar
 
 ~~~js title="templates/basic.phtml"
 scheduler.config.xml_date="%Y-%m-%d %H:%i";
-scheduler.init("scheduler_here", new Date(2019, 0, 20), "week");
+scheduler.init("scheduler_here", new Date(2027, 0, 20), "week");
 scheduler.setLoadMode("day");
 
 // 백엔드에서 데이터 로드
@@ -377,7 +378,7 @@ dp.setTransactionMode("REST");/*!*/
         scheduler.plugins({
             recurring: true /*!*/
         });
-        scheduler.init('scheduler_here', new Date(2019,0,20), "week");
+        scheduler.init('scheduler_here', new Date(2027,0,20), "week");
         ...
        </script> 
 </body>
@@ -399,7 +400,7 @@ CREATE TABLE `events` (
   `event_length` bigint(20) unsigned DEFAULT 0,
   `rec_type` varchar(25) DEFAULT '',
   PRIMARY KEY (`id`)
-) DEFAULT CHARSET="utf8;"
+) DEFAULT CHARSET=utf8;
 ~~~
 
 또는, 이전 단계에서 생성한 events 테이블에 아래 명령어로 컬럼을 추가할 수 있습니다:
@@ -522,7 +523,7 @@ $this->delete('/{id}', function (Request $request, Response $response, array $ar
 
     // 반복 일정 지원을 위한 로직
     // https://docs.dhtmlx.com/scheduler/server_integration.html#recurringevents
-    $subQueryText = 'SELECT * FROM `recurring_events` WHERE id="?" LIMIT 1;';/*!*/
+    $subQueryText = 'SELECT * FROM `recurring_events` WHERE id=? LIMIT 1;';/*!*/
     $subQuery = $db->prepare($subQueryText);/*!*/
     $subQuery->execute([$id]);/*!*/
     $event = $subQuery->fetch(PDO::FETCH_ASSOC);/*!*/
@@ -530,15 +531,16 @@ $this->delete('/{id}', function (Request $request, Response $response, array $ar
     if ($event['event_pid']) {/*!*/
         // 반복 시리즈에서 수정된 항목 삭제
         // 삭제 대신 해당 이벤트의 rec_type을 'none'으로 업데이트
-       $subQueryText='UPDATE `recurring_events` SET `rec_type`='none' WHERE `id`=?;';
+       $subQueryText='UPDATE `recurring_events` SET `rec_type`=\'none\' WHERE `id`=?;';
        $subQuery = $db->prepare($subQueryText);
-       $subQuery->execute([$id]);
+       $query->execute($queryParams);
 
         $result = [
             'action' => 'deleted'
         ];
 
-        return $response->withJson($result);
+        $response->withJson($result);
+        return;
     }
 
     if ($event['rec_type'] && $event['rec_type'] != 'none') {//!
@@ -598,7 +600,7 @@ $schedulerApiMiddleware = function ($request, $response, $next) {
         $response = $next($request, $response);
     } catch (Exception $e) {
         // 응답을 초기화하고 에러 상세 정보 전송
-        $response = new SlimHttpResponse();
+        $response = new \Slim\Http\Response();
         return $response->withJson([
             'action' => 'error',
             'message' => $e->getMessage()

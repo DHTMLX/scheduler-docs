@@ -5,7 +5,7 @@ sidebar_label: "Wiederkehrende Ereignisse"
 
 # Wiederkehrende Ereignisse
 
-Wiederkehrende Ereignisse sind eine gängige Funktion in Kalenderanwendungen, die es Benutzern ermöglicht, Ereignisse zu erstellen, die sich in festgelegten Intervallen wiederholen. Ab Version 7.1 verwendet der Scheduler das RFC-5545-basierte Format für wiederkehrende Ereignisse.
+Wiederkehrende Ereignisse sind eine gängige Funktion in Kalenderanwendungen, die es Benutzern ermöglicht, Ereignisse zu erstellen, die sich in festgelegten Intervallen wiederholen. Ab Version 7.1 verwendet der Scheduler das auf [RFC-5545](https://datatracker.ietf.org/doc/html/rfc5545) basierende Format für wiederkehrende Ereignisse.
 
 Dieser Artikel erklärt, wie man wiederkehrende Ereignisse im Scheduler verwendet und wie sie in der Datenbank gespeichert werden.
 
@@ -21,7 +21,7 @@ scheduler.plugins({
 });
 ~~~
 
-Sobald die Unterstützung für wiederkehrende Ereignisse aktiviert ist, sieht das Lightbox-Fenster wie unten beschrieben aus:
+Sobald die Unterstützung für wiederkehrende Ereignisse aktiviert ist, sieht das Lightbox-Fenster wie unten gezeigt aus:
 
 ![recurring_lightbox](/img/recurring_lightbox.png)
 
@@ -30,7 +30,7 @@ Sobald die Unterstützung für wiederkehrende Ereignisse aktiviert ist, sieht da
 
 Die Bibliothek bietet folgende Option zur Konfiguration wiederkehrender Ereignisse:
 
-- [`repeat_date`](api/config/repeat_date.md) - legt das Datumsformat des Feldes 'Ende' im 'recurring'-Lightbox fest
+- [`repeat_date`](api/config/repeat_date.md) - legt das Datumsformat des Feldes 'Ende' in der 'recurring'-Lightbox fest
 
 ~~~js
 scheduler.config.repeat_date = "%m/%d/%Y";
@@ -140,13 +140,13 @@ Hier ist ein Beispiel der wiederkehrenden Serie mit einem geänderten und einem 
 ]
 ~~~
 
-Der wiederholte Termin, der am `2027-06-10 09:00:00` geplant war, wird durch den Datensatz `Special Team Meeting` ersetzt, und der Termin, der für `2027-06-17 09:00:00` vorgesehen war, wird übersprungen.
+Das wiederholte Ereignis, das für `2027-06-10 09:00:00` geplant war, wird durch den Datensatz `Special Team Meeting` ersetzt, und das Ereignis, das für `2027-06-17 09:00:00` vorgesehen war, wird übersprungen.
 
 Beachten Sie, dass das **rrule** der geänderten oder gelöschten Vorkommen ignoriert wird.
 
 **text**, **start_date** und **end_date** gelöschter Instanzen werden ebenfalls ignoriert und die Werte dieser Felder beeinflussen das Verhalten des Scheduler nicht.
 
-## Bearbeiten/Löschen eines bestimmten Vorkommens in der Serie
+## Bearbeiten/Löschen eines bestimmten Vorkommens in der Serie {#editingdeleting-a-certain-occurrence-in-the-series}
 
 Es gibt die Möglichkeit, ein bestimmtes Vorkommen in einer Serie zu löschen oder zu bearbeiten.
 
@@ -157,9 +157,9 @@ Es gibt die Möglichkeit, ein bestimmtes Vorkommen in einer Serie zu löschen od
 - Sobald Sie ein Vorkommen in der Serie bearbeitet haben, wird das Feld **original_start** für dieses Update das Datum speichern, an dem das Vorkommen hätte stattfinden sollen, falls es nicht bearbeitet worden wäre, statt der tatsächlichen Länge des Ereignisses.
 - Wenn das Vorkommen am 27. Juli 2027 um 15:00 Uhr stattgefunden hat und auf den 30. Juli 2027 um 15:00 Uhr verschoben wurde, würde der Zeitstempel auf das erste Datum verweisen.
 
-### Serverseitige Logik
+### Serverseitige Logik {#server-side-logic}
 
-Zusätzlich zu zusätzlichen Feldern muss auf dem Server-Controller eine spezielle Logik implementiert werden:
+Zusätzlich zu den zusätzlichen Feldern muss im serverseitigen Controller eine spezielle Logik implementiert werden:
 
 - Falls eine gelöschte Instanz eingefügt wurde – die Serverantwort muss den Status "deleted" haben.
   - Eine gelöschte Instanz lässt sich durch einen nicht-leeren Wert der Eigenschaft **deleted** identifizieren.
@@ -173,19 +173,19 @@ Sie finden die vollständigen Codebeispiele [hier](integrations/howtostart-guide
 :::
 
 
-## Benutzerdefinierte Steuerung für den Lightbox's Recurring-Block
+## Benutzerdefiniertes Steuerelement für den Recurring-Block der Lightbox {#custom-control-for-the-lightboxs-recurring-block}
 
 Ab Version 4.2 ermöglicht Scheduler das Festlegen eines benutzerdefinierten HTML für den 'recurring'-Block der Lightbox.
 
 #### Welche Anpassungen können Sie vornehmen?
 
 1. Das Markup ändern
-2. Unnötige Elemente löschen (z. B. den Wiederholungstyp YEARLY)
+2. Unnötige Elemente löschen (z. B. den Wiederholungstyp "yearly")
 3. Standardwerte für Eingaben festlegen (z. B. sollen alle Serien ohne Enddatum erstellt werden)
 
-### Standardvorlage des Steuerelements für den Lightboxs recurring-Block
+### Standardvorlage des Steuerelements für den Recurring-Block der Lightbox
 
-Die Standardvorlage des Steuerelements für den Lightbox-Block wiederholen sieht wie der folgende Code aus, wobei das `loc`-Objekt ein [Locale](api/other/locale.md) Objekt (regionalspezifische Bezeichnungen) des Scheduler ist:
+Die Standardvorlage des Steuerelements für den Recurring-Block der Lightbox sieht wie der folgende Code aus, wobei das `loc`-Objekt ein [Locale](api/other/locale.md)-Objekt (regionalspezifische Bezeichnungen) des Scheduler ist:
 
 ~~~html
 <div class="dhx_form_rrule">
@@ -429,15 +429,15 @@ Der folgende Ausschnitt zeigt, wie eine Lightbox mit dem oben beschriebenen benu
 
 Bevor Sie mit der Anwendung einer benutzerdefinierten Konfiguration für den Lightbox-Wiederholungsblock beginnen, beachten Sie bitte Folgendes:
 
-1. Das `name`-Attribut ist für alle Eingaben fest codiert: Eingaben mit anderen Namen werden ignoriert.
-2. Das `value`-Attribut ist für alle Eingaben festgelegt, außer für solche, die direkte Eingaben implizieren.
+1. Das **name**-Attribut ist für alle Eingaben fest codiert: Eingaben mit anderen Namen werden ignoriert.
+2. Das **value**-Attribut ist für alle Eingaben festgelegt, außer für solche, die direkte Eingaben implizieren.
 3. Wenn Sie ein neues Formular angeben, verwendet Scheduler es nicht direkt und kopiert lediglich Ihre HTML-Struktur in die Lightbox-Vorlage.
    Das bedeutet, dass alle Event-Handler oder benutzerdefinierte Eigenschaften, die an DOM-Elementen Ihres Formulars aus dem Code angehängt wurden, nicht auf das Formular in der Lightbox angewendet werden.
    Wenn Sie einen Event-Handler anhängen möchten, müssen Sie ihn entweder als Inline-HTML-Attribut angeben oder einen Handler an das Formular anhängen, wenn es in der Lightbox angezeigt wird, mit `addEventListener()`.
 
 :::note
 Vorsicht, Scheduler arbeitet nicht mit Ihrem ursprünglichen HTML-Formular und erstellt stattdessen eine Kopie davon in der Lightbox-Vorlage.
-::>
+:::
 
 Zum Beispiel:
 
@@ -488,13 +488,13 @@ Das Kontext-Objekt hat die folgenden Eigenschaften:
 |---|---|---|
 | `origin` | `"lightbox" \| "dnd"` | Ob die Aktion aus der Lightbox oder Drag-and-Drop ausgelöst wurde |
 | `occurrence` | `object` | Das spezifische Vorkommen, das bearbeitet wird |
-| `series` | `object` | Die übergeordnete wiederkehrende Ereignisserie |
+| `series` | `object` | Das übergeordnete wiederkehrende Ereignis |
 | `labels` | `object` | Lokalisierte Zeichenketten: `title`, `ok`, `cancel`, `occurrence`, `following`, `series` |
-| `options` | `string[]` | Verfügbare Optionen, z.B. `["occurrence", "following", "series"]` |
+| `options` | `string[]` | Verfügbare Optionen, z. B. `["occurrence", "following", "series"]` |
 
-Die Funktion muss `"occurrence"`, `"following"`, `"series"`, oder `null` zurückgeben, um abzubrechen. Sie kann den Wert direkt oder als Promise zurückgeben.
+Die Funktion muss `"occurrence"`, `"following"`, `"series"` oder `null` zurückgeben, um abzubrechen. Sie kann den Wert direkt oder als Promise zurückgeben.
 
-Für eine React-Implementierung siehe die [React Scheduler-Dokumentation](integrations/react/overview.md#customizing-the-recurrence-confirmation-modal).
+Für eine React-Implementierung siehe die [React Scheduler-Dokumentation](integrations/react/overview.md#customizingtherecurrenceconfirmationmodal).
 
 
 ## Legacy-Format der wiederkehrenden Ereignisse

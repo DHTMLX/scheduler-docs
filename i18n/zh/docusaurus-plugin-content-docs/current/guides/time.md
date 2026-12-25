@@ -74,7 +74,7 @@ scheduler.config.auto_end_date = true;
 可以修改"Time period"区块内日期时间控件的顺序，或移除某些选择器。通过 [time_format](api/config/lightbox.md) 属性实现:
 
 ~~~js
-scheduler.config.lightbox.sections="["
+scheduler.config.lightbox.sections=[
   {name:"description", height:130, map_to:"text", type:"textarea", focus:true},
   {name:"time", ..., time_format:["%H:%i","%m","%d","%Y"]}
 ];
@@ -115,7 +115,7 @@ scheduler.plugins({
 2. 将 time 区块的 type 从 time 更改为 calendar_time:
 ~~~js
 //默认弹出框设置
-scheduler.config.lightbox.sections="["
+scheduler.config.lightbox.sections=[
   {name:"description", height:200, map_to:"text", type:"textarea", focus:true},
   {name:"time", height:72, type:"time", map_to:"auto"}
 ];

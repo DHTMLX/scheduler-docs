@@ -25,7 +25,7 @@ description: "创建自定义事件框的HTML内容"
 ~~~jsx
 scheduler.renderEvent = function(container, ev) {
     const container_width = container.style.width;
-    let html = "<div class='dhx_event_move my_event_move' style='width:" +
+    const html = "<div class='dhx_event_move my_event_move' style='width:" +
     + container_width + "'></div>";
     ...
     container.innerHTML = html;
@@ -41,4 +41,4 @@ scheduler.renderEvent = function(container, ev) {
 请注意，此方法仅适用于具有垂直刻度的视图，如Day视图或Week视图。
 
 ### Related Guides
-- [커스텀 이벤트 박스](guides/custom-events-display.md)
+- [自定义事件框](guides/custom-events-display.md)

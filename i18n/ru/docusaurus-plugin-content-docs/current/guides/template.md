@@ -20,9 +20,7 @@ scheduler.config.lightbox.sections = [
 ];
 scheduler.attachEvent("onEventCreated", function(id, e) {
     const ev = scheduler.getEvent(id);
-    ev.my_template = "<b>Holder:</b>"+ ev.holder+"
-
-<b>Room:</b>"+ ev.room;
+    ev.my_template = "<b>Holder:</b>"+ ev.holder+"<br><b>Room:</b>"+ ev.room;
 });
 ~~~
 
@@ -45,9 +43,7 @@ scheduler.locale.labels.section_template = 'Details';
 ~~~js
 scheduler.attachEvent("onBeforeLightbox", function(id) {
     const ev = scheduler.getEvent(id);
-    ev.my_template = "<b>Holder:</b>"+ ev.holder+"
-
-<b>Room:</b>"+ ev.room;
+    ev.my_template = "<b>Holder:</b>"+ ev.holder+"<br><b>Room:</b>"+ ev.room;
     return true;
 });
 ~~~

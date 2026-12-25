@@ -12,7 +12,7 @@ The Week view displays one or more weeks at a time.
 
 ## Initialization
 
-The Week view is added to the [basic scheduler's markup]([Scheduler Markup](guides/scheduler-markup.md)) by default. That's why you don't need to provide any extra code for adding the view to the scheduler. 
+The Week view is added to the [basic scheduler's markup](guides/scheduler-markup.md) by default. That's why you don't need to provide any extra code for adding the view to the scheduler. 
 
 ~~~js
 //just usual initialization. The Week view will be added by default

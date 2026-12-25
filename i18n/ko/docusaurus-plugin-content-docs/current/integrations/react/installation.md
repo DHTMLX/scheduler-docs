@@ -67,6 +67,10 @@ npm install @dhx/react-scheduler
 yarn add @dhx/react-scheduler
 ~~~
 
+:::note
+구독이 만료된 후에도, 구독이 유효했던 동안 사용할 수 있었던 패키지 버전은 계속 설치할 수 있습니다. 최신 버전을 받으려면 구독을 갱신하세요. 자세한 내용은 [구독 만료 후 패키지 사용](guides/using-packages-after-subscription-expires.md)을 참조하세요.
+:::
+
 ## 다음 단계
 
 설치 후에는 다음을 계속 진행합니다:

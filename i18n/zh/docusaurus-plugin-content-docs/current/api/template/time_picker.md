@@ -26,4 +26,4 @@ scheduler.date.date_to_str(scheduler.config.hour_date);
 - [hour_date](api/config/hour_date.md)
 
 ### Related Guides
-- [공통 템플릿](guides/common-templates.md#lightbox)
+- [通用模板](guides/common-templates.md#lightbox)

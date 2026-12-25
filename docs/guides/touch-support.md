@@ -22,7 +22,7 @@ _The scheduler will work on smartphones as well, but due to the lack of screen s
 + We recommend adding the meta tag below on the page. It will automatically make all elements of the scheduler larger, which will make it so much easier for the end users
   
 ~~~js
-<meta name="viewport" content="width="device-width," initial-scale="1"">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 ~~~
 
 ## Responsive layout
@@ -159,7 +159,7 @@ To activate the big-buttons scheduler, include the ["Quick Info"](guides/extensi
     });
     scheduler.init('scheduler_here',new Date(2019,5,30),"day");
       ...
-<script>
+</script>
 ~~~
 
 

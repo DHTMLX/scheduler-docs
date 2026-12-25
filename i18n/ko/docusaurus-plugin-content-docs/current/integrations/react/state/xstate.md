@@ -65,7 +65,7 @@ npm run dev
 ~~~
 
 :::note
-Scheduler를 전체 페이지에 차지하도록 하려면 `src/App.css`의 기본 스타일을 제거하고 다음을 추가합니다:
+Scheduler가 전체 페이지를 차지하도록 하려면 `src/App.css`의 기본 스타일을 제거하고 다음을 추가합니다:
 
 ~~~css
 #root {
@@ -280,21 +280,21 @@ export const schedulerMachine = createMachine({
 
 이 시점에서 이 머신은 다음을 제공합니다:
 
-- Scheduler 속성의 단일 소스
+- Scheduler 속성을 위한 단일 상태 소스
 - 스냅샷 기반 Undo/Redo(히스토리는 참조가 아닌 복사본을 포함)
-- 단일 `SET_DATE` 이벤트 — 전/다음/오늘 탐색 로직은 컴포넌트에 있습니다
+- 단일 `SET_DATE` 이벤트 — 이전/다음/오늘 탐색 로직은 컴포넌트에 있습니다
 
 :::tip
-현대 브라우저만 대상으로 한다면, `deepClone()` 헬퍼는 이미 `structuredClone()`을 우선적으로 사용하고, 더 오래된 환경에서는 JSON 복제를 대체로 사용합니다.
+현대 브라우저만 대상으로 한다면, `deepClone()` 헬퍼는 이미 `structuredClone()`을 우선적으로 사용하고, 더 오래된 환경에서는 JSON 복제로 대체합니다.
 :::
 
 ## 제어 도구 모음 컴포넌트 빌드
 
-`src/components/Toolbar.tsx`를 만듭니다. 이 컴포넌트는 작고 MUI 툴바로:
+`src/components/Toolbar.tsx`를 만듭니다. 이 컴포넌트는 작은 MUI 툴바이며 다음을 수행합니다:
 
 - 뷰를 전환합니다 (일/주/월)
 - 이전/오늘/다음으로 탐색
-- Undo/Redo를 비활성 상태로 표시하며 동작합니다
+- 히스토리가 비어 있으면 Undo/Redo를 비활성 상태로 표시하며 동작합니다
 
 ~~~tsx title="src/components/Toolbar.tsx"
 import { ButtonGroup, Button, Typography, Stack } from '@mui/material';
@@ -358,7 +358,7 @@ export default React.memo(function Toolbar({ currentView, currentDate, canUndo, 
 
 - XState 머신 컨텍스트에서 `events/view/date/config`를 읽습니다
 - 머신 이벤트를 보내는 `data.save` 콜백을 노출합니다
-- Undo/Redo 및 내비게이션을 연결합니다
+- `undo/redo` 및 내비게이션을 연결합니다
 - 기본 내비게이션 바를 숨기고 커스텀 툴바를 사용합니다
 - `event_class` 템플릿을 통해 색상 클래스를 적용합니다
 
@@ -448,7 +448,7 @@ export default function DemoXStateScheduler() {
         setView={handleSetView}
       />
       <ReactScheduler
-        events={state.context events}
+        events={state.context.events}
         view={state.context.view}
         date={activeDate}
         xy={memoizedXY}
@@ -467,8 +467,8 @@ export default function DemoXStateScheduler() {
 
 - 머신 컨텍스트는 `events`, `view`, `date`에 대한 단일 진실의 원천입니다.
 - `data.save` 핸들러는 엔터티 기반의 Scheduler 변경을 머신 이벤트로 변환합니다.
-- 기본 Scheduler 탐색 모음을 숨기고(내비게이션 바를 제거) 커스텀 툴바로 대체합니다.
-- `event_class` 템플릿은 각 이벤트의 `classname` 필드를 읽어 CSS 클래스으로 적용합니다.
+- 기본 Scheduler 내비게이션 바(`xy={{ nav_height: 0 }}`)를 숨기고 커스텀 툴바로 대체합니다.
+- `event_class` 템플릿은 각 이벤트의 `classname` 필드를 읽어 CSS 클래스로 적용합니다.
 
 ## 이벤트 색상 스타일
 

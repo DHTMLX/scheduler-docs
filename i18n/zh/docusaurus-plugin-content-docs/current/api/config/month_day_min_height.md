@@ -27,7 +27,7 @@ scheduler.init('scheduler_here', new Date(2027,5,30), "month");
 ### Details
 
 :::note
- 该属性仅在启用 [container_autoresize](guides/extensions-list.md#containerautoresize) 插件时生效。 
+ 该属性仅在启用 [container_autoresize](guides/extensions-list.md#container-autoresize) 插件时生效。 
 :::
 
 ### Related API

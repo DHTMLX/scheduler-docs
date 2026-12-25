@@ -19,8 +19,8 @@ scheduler.plugins({
     tooltip: true
 });
 
-scheduler.config.tooltip_hide_timeout = 5000;
-scheduler.init('scheduler_here',new Date(2027,10,20),"week");
+scheduler.config.tooltip_timeout = 1000;
+scheduler.init("scheduler_here", new Date(2027, 10, 20), "week");
 ~~~
 
 **Default value:** 30
@@ -28,11 +28,11 @@ scheduler.init('scheduler_here',new Date(2027,10,20),"week");
 ### Details
 
 :::note
- 이 설정은 **tooltip** 확장의 일부이므로, 반드시 [tooltip](guides/extensions-list.md#tooltip) 플러그인을 활성화해야 합니다. 자세한 내용은 ["툴팁 (Tooltips)"](guides/tooltips.md) 문서를 참고하세요. 
+ 이 설정은 **tooltip** 확장의 일부이므로, 반드시 [tooltip](guides/extensions-list.md#tooltip) 플러그인을 활성화해야 합니다. 자세한 내용은 ["툴팁"](guides/tooltips.md) 문서를 참고하세요. 
 :::
 
 ### Related API
 - [tooltip_hide_timeout](api/config/tooltip_hide_timeout.md)
 
 ### Related Guides
-- ["툴팁 (Tooltips)"](guides/tooltips.md)
+- ["툴팁"](guides/tooltips.md)

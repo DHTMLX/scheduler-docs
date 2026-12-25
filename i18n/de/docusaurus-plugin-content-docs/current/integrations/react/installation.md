@@ -67,6 +67,10 @@ Oder, mit Yarn:
 yarn add @dhx/react-scheduler
 ~~~
 
+:::note
+Nach Ablauf Ihres Abonnements können Sie weiterhin die Paketversionen installieren, auf die Sie während der Gültigkeit Ihres Abonnements Zugriff hatten. Um neuere Versionen zu erhalten, verlängern Sie Ihr Abonnement. Siehe [Verwendung von Paketen nach Ablauf Ihres Abonnements](guides/using-packages-after-subscription-expires.md).
+:::
+
 ## Nächste Schritte
 
 Nach der Installation fortfahren mit:

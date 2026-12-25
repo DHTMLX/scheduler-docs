@@ -41,5 +41,5 @@ scheduler2.init('scheduler_here_2', new Date(2027,05,30), "week");
 - [drag_in](api/config/drag_in.md)
 
 ### Related Guides
-- [드래그 앤 드롭(Drag-and-Drop) 작업](guides/drag-between.md)
-- [페이지에서 여러 개의 Scheduler 생성하기](guides/multiple-per-page.md)
+- [拖放操作](guides/drag-between.md)
+- [在页面上创建多个 Scheduler](guides/multiple-per-page.md)

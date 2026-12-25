@@ -12,7 +12,7 @@ sidebar_label: "周视图"
 
 ## 初始化
 
-周视图默认包含在[basic scheduler's markup](guides/scheduler-markup.md)中。因此，无需添加额外代码即可在调度器中使用该视图。
+周视图默认包含在[基础调度器标记](guides/scheduler-markup.md)中。因此，无需添加额外代码即可在调度器中使用该视图。
 
 ~~~js
 //标准初始化。周视图会自动添加
@@ -27,17 +27,17 @@ scheduler.load("/data/events");
 
 ## 移除周视图标签
 
-如果你想从调度器中移除周视图标签，只需从[scheduler's markup](guides/scheduler-markup.md)中删除相应的div元素:
+如果你想从调度器中移除周视图标签，只需从[调度器标记](guides/scheduler-markup.md)中删除相应的 div 元素：
 
 ~~~js
 //移除此div即可删除Week标签
-<div class="dhx_cal_tab" name="week_tab"></div>
+<div class="dhx_cal_tab" name="week_tab" style="right:204px;"></div>
 ~~~
 
 
 ## 隐藏视图X轴中的指定日期
 
-如果你想从时间刻度中排除某些日期，例如只保留工作日并跳过周末，可以使用**ignore_week()**方法。
+如果你想从时间刻度中排除某些日期，例如只保留工作日并排除节假日，可以使用**ignore_week()**方法。
 
 
 该方法是一个函数，接收日期参数，对于需要隐藏的日期应返回*true*。
@@ -56,9 +56,9 @@ scheduler.ignore_week = function(date){
 
 ## 相关指南
 
-- [일반 설정 안내](guides/configuration.md)
-- [주간 뷰 템플릿](views/week-view-templates.md)
-- [데이터 불러오기](guides/loading-data.md)
-- [이벤트 객체 작업](guides/event-object-operations.md)
-- [Blocking and Marking Dates](guides/limits.md)
-- [스킨(Skins)](guides/skins.md)
+- [通用配置说明](guides/configuration.md)
+- [周视图模板](views/week-view-templates.md)
+- [加载数据](guides/loading-data.md)
+- [事件对象操作](guides/event-object-operations.md)
+- [阻塞与标记日期](guides/limits.md)
+- [皮肤（Skins）](guides/skins.md)

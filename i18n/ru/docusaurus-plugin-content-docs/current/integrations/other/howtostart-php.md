@@ -89,7 +89,7 @@ $ composer require illuminate/database "~5.1"
         </div>
         <script>
             scheduler.config.xml_date="%Y-%m-%d %H:%i";
-            scheduler.init('scheduler_here', new Date(2019,0,20), "week");
+            scheduler.init('scheduler_here', new Date(2027,0,20), "week");
             scheduler.load("/events");
 
             var dp = scheduler.createDataProcessor("/events");
@@ -133,7 +133,7 @@ CREATE TABLE `events` (
   `end_date` datetime NOT NULL,
   `text` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`id`)
-) DEFAULT CHARSET="utf8;"
+) DEFAULT CHARSET=utf8;
 ~~~
 
 Чтобы импортировать через консоль MySQL, сохраните вышеуказанный код в файл *dump.sql* и выполните:
@@ -169,8 +169,8 @@ $ mysql -uuser -ppass scheduler < mysql_dump.sql
 $container['database'] = function($container) {
 
    $config = $container->get('settings')['pdo'];
-   $dsn = "{$config['engine']}:host="{$config["'host']};dbname="{$config["'database']};
-   charset="{$config["'charset']}";
+   $dsn = "{$config['engine']}:host={$config['host']};dbname={$config['database']};
+   charset={$config['charset']}";
    $username = $config['username'];
    $password = $config['password'];
 
@@ -214,7 +214,7 @@ $app->group('/events', function () {
 
 ~~~js
 scheduler.config.xml_date="%Y-%m-%d %H:%i";
-scheduler.init("scheduler_here", new Date(2019, 0, 20), "week");
+scheduler.init("scheduler_here", new Date(2027, 0, 20), "week");
 scheduler.setLoadMode("day");
 scheduler.load("/events");
 ~~~
@@ -347,7 +347,7 @@ $this->delete('/{id}', function (Request $request, Response $response, array $ar
 ~~~js title="templates/basic.phtml"
 ~~~js
 scheduler.config.xml_date="%Y-%m-%d %H:%i";
-scheduler.init("scheduler_here", new Date(2019, 0, 20), "week");
+scheduler.init("scheduler_here", new Date(2027, 0, 20), "week");
 scheduler.setLoadMode("day");
 
 // загрузка данных с backend
@@ -377,7 +377,7 @@ dp.setTransactionMode("REST");/*!*/
   scheduler.plugins({
   recurring: true /*!*/
   });
-  scheduler.init('scheduler_here', new Date(2019,0,20), "week");
+  scheduler.init('scheduler_here', new Date(2027,0,20), "week");
   ...
   </script> 
 </body>
@@ -399,7 +399,7 @@ CREATE TABLE `events` (
   `event_length` bigint(20) unsigned DEFAULT 0,
   `rec_type` varchar(25) DEFAULT '',
   PRIMARY KEY (`id`)
-) DEFAULT CHARSET="utf8;"
+) DEFAULT CHARSET=utf8;
 ~~~
 
 Либо вы можете обновить существующую таблицу events из предыдущего шага следующими командами:
@@ -412,7 +412,7 @@ ALTER TABLE `events` ADD COLUMN `rec_type` varchar(25) DEFAULT '';
 
 ###  Обновление backend
 
-Также необходимо обновить обработчики на сервере, как описано в [этом разделе](guides/recurring-events.md#editingdeletingacertainoccurrenceintheseries).
+Также необходимо обновить обработчики на сервере, как описано в [этом разделе](guides/recurring-events.md#editingdeleting-a-certain-occurrence-in-the-series).
 
 Начнем с маршрута `POST`: обновите SQL-запрос, чтобы добавить новые столбцы.
 
@@ -522,7 +522,7 @@ $this->delete('/{id}', function (Request $request, Response $response, array $ar
 
   // логика поддержки повторяющихся событий
   // https://docs.dhtmlx.com/scheduler/server_integration.html#recurringevents
-    $subQueryText = 'SELECT * FROM `recurring_events` WHERE id="?" LIMIT 1;';/*!*/
+    $subQueryText = 'SELECT * FROM `recurring_events` WHERE id=? LIMIT 1;';/*!*/
   $subQuery = $db->prepare($subQueryText);/*!*/
   $subQuery->execute([$id]);/*!*/
   $event = $subQuery->fetch(PDO::FETCH_ASSOC);/*!*/
@@ -530,7 +530,7 @@ $this->delete('/{id}', function (Request $request, Response $response, array $ar
   if ($event['event_pid']) {/*!*/
   // удаление измененного экземпляра из серии повторяющихся событий
   // Вместо удаления обновляем rec_type на 'none' для этого события
-       $subQueryText='UPDATE `recurring_events` SET `rec_type`='none' WHERE `id`=?;';
+       $subQueryText='UPDATE `recurring_events` SET `rec_type`=\'none\' WHERE `id`=?;';
   $subQuery = $db->prepare($subQueryText);
   $subQuery->execute([$id]);
 
@@ -597,7 +597,7 @@ $schedulerApiMiddleware = function ($request, $response, $next) {
   $response = $next($request, $response);
   } catch (Exception $e) {
   // Сбросить ответ и отправить детали ошибки
-  $response = new SlimHttpResponse();
+  $response = new \Slim\Http\Response();
   return $response->withJson([
   'action' => 'error',
   'message' => $e->getMessage()

@@ -33,11 +33,11 @@ scheduler.templates.week_agenda_date = function(start, end){
 ### Details
 
 :::note
- 该模板仅在启用 [week_agenda](guides/extensions-list.md#weekagenda) 插件时生效。 
+ 该模板仅在启用 [week_agenda](guides/extensions-list.md#week-agenda) 插件时生效。 
 :::
 
 ### Related Guides
-- [WeekAgenda 뷰 템플릿](views/weekagenda-view-templates.md)
+- [周日程视图模板](views/weekagenda-view-templates.md)
 
 ### Change log
 - 在 v6.0 中添加

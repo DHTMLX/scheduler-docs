@@ -32,7 +32,7 @@ scheduler.plugins({
 <div id="scheduler_here" class="dhx_cal_container" ...>
     <div class="dhx_cal_navline">
        ...
-       <div class="dhx_cal_tab" name="grid_tab"></div>
+       <div class="dhx_cal_tab" name="grid_tab" style="right:300px;"></div>
     </div>
     ...    
 </div>
@@ -40,7 +40,7 @@ scheduler.plugins({
 3. Установите название вкладки:
 ~~~js
 //'grid_tab' - это имя нашего div
-scheduler.locale.labels.grid_tab = "Грид";
+scheduler.locale.labels.grid_tab = "Grid";
 ~~~
 4. Вызовите метод [createGridView](api/method/creategridview.md): 
 ~~~js
@@ -64,15 +64,15 @@ scheduler.createGridView({
 
 Это расширение позволяет ограничить активные даты, чтобы пользователи не могли выходить за указанные рамки.
 
-Например, если вы хотите ограничить активные даты с **1 января 2024** по **1 января 2025**, настройте конфигурацию следующим образом:
+Например, если вы хотите ограничить активные даты с **1 января 2026** по **1 января 2027**, настройте конфигурацию следующим образом:
 
 
 ~~~js
 scheduler.createGridView({
      name:"grid",
     ..
-    from:new Date(2024, 0, 1),
-    to:new Date(2025, 0, 1)
+    from:new Date(2026, 0, 1),
+    to:new Date(2027, 0, 1)
 });
 
 ~~~

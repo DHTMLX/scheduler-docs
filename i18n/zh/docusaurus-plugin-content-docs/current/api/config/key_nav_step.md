@@ -37,5 +37,5 @@ scheduler.config.key_nav_step = 40;
 - [removeShortcut](api/method/removeshortcut.md)
 
 ### Related Guides
-- [전체 확장 기능 목록](guides/extensions-list.md#keyboard-navigation)
-- [키보드 내비게이션](guides/keyboard-navigation.md)
+- [全部扩展列表](guides/extensions-list.md#keyboard-navigation)
+- [键盘导航](guides/keyboard-navigation.md)

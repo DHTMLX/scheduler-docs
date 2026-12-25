@@ -31,4 +31,4 @@ scheduler.templates.week_date_class = function(start, today){
 **Applicable views:** [Week view](views/week.md), [Units view](views/units.md)
 
 ### Related Guides
-- [주간 뷰 템플릿](views/week-view-templates.md)
+- [周视图模板](views/week-view-templates.md)

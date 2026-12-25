@@ -7,6 +7,42 @@ sidebar_label: "Что нового"
 
 Если вы обновляете Scheduler с более старой версии, ознакомьтесь с [Миграция с более ранних версий](migration.md) для получения дополнительной информации.
 
+7.2.16
+-------------
+<span class='release_date'>26 ноября 2026 г. Выпуск с исправлениями</span>
+
+### Исправления
+
+- Исправлена проблема, когда событие, пересекавшее переход на летнее время, получало лишний час в дате окончания
+- Исправлена проблема, когда перетаскивание события через переход на летнее время в [Month view](views/month.md) делало событие на один день длиннее
+- Исправлено некорректное перетаскивание событий через переход на летнее время в видах [Week](views/week.md) и [Timeline](views/timeline.md)
+- Исправлено некорректное отображение событий на весь день в день перехода на летнее время в часовых поясах, где этот день длится 23 часа
+- Исправлена проблема, когда создание события в день перехода на летнее время с [мини-календарём в Lightbox](guides/minicalendar.md#in-the-lightbox) сдвигало время события на один час
+
+
+7.2.15
+-------------
+<span class='release_date'>17 августа 2026 г. Выпуск с исправлениями</span>
+
+### Исправления
+
+- Исправлена проблема, когда клавиша Option на macOS не распознавалась как Alt, из-за чего не работали сочетания клавиш [клавиатурной навигации](guides/keyboard-navigation.md) для переключения видов
+- Исправлена проблема, когда преобразование [повторяющегося события](guides/recurring-events.md) в обычное заменяло дату окончания события датой окончания всей серии
+- Исправлены некорректные цвета фона и границ событий в примере [событий с несколькими секциями](views/timeline.md#assignmentofeventstoseveralsections)
+- Исправлено узкое место производительности: перерисовка одного события сканировала все отрисованные узлы событий, что замедляло виды, перерисовывающие много событий за кадр
+
+
+7.2.14
+-------------
+<span class='release_date'>29 мая 2026 г. Выпуск с исправлениями</span>
+
+### Исправления
+
+- Исправлена некорректная зависимость `@dhx/scheduler`, указанная в опубликованном пакете [React Scheduler](integrations/react/overview.md)
+- Исправлена проблема, когда не все изменения применялись при редактировании первого повторения [повторяющегося события](guides/recurring-events.md) в режиме "All events"
+- Обновлён плагин [url](guides/extensions-list.md#url), чтобы избежать ложного срабатывания статического анализа
+
+
 7.2.13
 -------------
 <span class='release_date'>31 марта 2026 г. Выпуск с исправлениями</span>
@@ -27,7 +63,7 @@ sidebar_label: "Что нового"
 - Исправлена регрессия, при которой URL `save` в свойстве `data` применялся некорректно в [React Scheduler](integrations/react/overview.md)
 - Исправлена проблема, когда редактирование не первого повторения [recurring event](guides/recurring-events.md) в режиме "This and following events" не применяло все изменения полей [Lightbox](guides/configuring-the-lightbox.md)
 - Исправлена проблема, когда динамическое изменение кнопок [Quick Info](guides/quick-info.md) в зависимости от условий события не обновляло попап должным образом
-- Исправлена проблема, когда изменение текста одного повторяющегося события в последующем повторении в режиме "This and following events" приводило к перезаписи
+- Исправлена проблема, когда изменение текста одного [повторяющегося события](guides/recurring-events.md) в последующем повторении в режиме "This and following events" приводило к перезаписи
 - Исправлены стили переполнения попапа [Quick Info](guides/quick-info.md) для корректной обработки длинных описаний событий
 - Исправлена ошибка скрипта в [React Scheduler](integrations/react/overview.md), которая возникала при добавлении событий в существующий набор данных через функцию `useState`
 
@@ -46,10 +82,10 @@ sidebar_label: "Что нового"
 - Исправлена проблема, когда в [Timeline view](views/timeline.md) не применялись шаблоны в [React Scheduler](integrations/react/overview.md)
 - Исправлено некорректное связывание событий с секциями в [Timeline view](views/timeline.md) при использовании фильтрации в [React Scheduler](integrations/react/overview.md)
 - Исправлена ошибка скрипта в [Agenda view](views/agenda.md) когда секция `date` не включена в [header configuration](guides/initialization.md#initializing-scheduler-via-header-config)
-- Исправлено некорректное отображение элементов заголовка во видах [Year](views/year.md) и [Agenda](views/agenda.md) при использовании скина [Material skin](guides/skins.md#material-skin)
+- Исправлено некорректное отображение элементов заголовка во видах [Year](views/year.md) и [Agenda](views/agenda.md) при использовании скина [Material skin](guides/skins.md#materialskin)
 - Исправлена проблема разметки в [React Scheduler](integrations/react/overview.md) при переключении с начального вида на основе плагинов на стандартные виды
 - Исправлена проблема, когда призрачный блок события появлялся у всем-дневного [recurring event](guides/recurring-events.md) с длительностью ровно 24 часа
-- Исправлена проблема, когда [Lightbox](guides/configuring-the-lightbox.md) не открывался при создании нескольких событий перетаскиваанием на один и тот же день в [Month view](views/month.md) с активированным плагином `year_view`
+- Исправлена проблема, когда [Lightbox](guides/configuring-the-lightbox.md) не открывался при создании нескольких событий перетаскиванием на один и тот же день в [Month view](views/month.md) с активированным плагином `year_view`
 
 7.2.10
 -------------
@@ -57,7 +93,7 @@ sidebar_label: "Что нового"
 
 ### Исправления
 
-- Исправлена проблема, когда события смещались влево при перетаскивании из последнего столбца в [multiday Units view](views/units.md#displaying-units-for-multiple-days)
+- Исправлена проблема, когда события смещались влево при перетаскивании из последнего столбца в [multiday Units view](views/units.md#displayingunitsformultipledays)
 - Исправлена проблема, когда некоторые ячейки дат отсутствовали в конкретных месяцах в [Month view](views/month.md)
 - Исправлена проблема перетаскивания/создания на мобильных устройствах при использовании плагина [container_autoresize](guides/extensions-list.md#container-autoresize)
 - Исправлена проблема, которая препятствовала созданию события при двойном клике после горизонтального прокручивания в [Units view](views/units.md)
@@ -86,7 +122,7 @@ sidebar_label: "Что нового"
 ### Исправления
 
 - Исправлена проблема, когда перетаскивание [recurring event](guides/recurring-events.md) после удаления последующих повторений вело себя неправильно
-- Обеспечено отключение элемента управления “Repeat Event” в [Lightbox](guides/lightbox-editors.md) для изменённых экземпляров серии
+- Обеспечено отключение элемента управления “Repeat Event” в [Lightbox](guides/lightbox-editors.md) для [изменённых экземпляров серии](guides/recurring-events.md#editingdeleting-a-certain-occurrence-in-the-series)
 - Исправлено некорректное отображение устаревших меток для [recurring events](guides/recurring-events.md)
 - Исправлен конфликт между настройкой [max_month_events](api/config/max_month_events.md) и [multi-day events](views/month.md), который приводил к исчезновению или перекрытию событий в [Month view](views/month.md)
 - Обеспечено включение атрибута **Secure** у cookies, устанавливаемых Scheduler через HTTPS
@@ -103,7 +139,7 @@ sidebar_label: "Что нового"
 - Исправлена проблема с секундной точностью во времени событий
 - Исправлено неверное поведение перетаскивания в [Timeline view](views/timeline.md) во время коротких месяцев
 - Исправлено неверное округление событий в [Timeline view](views/timeline.md)
-- Предотвращено добавление свойства `!nativeeditor_status` в аргументы [custom router](guides/server-integration.md#custom-routing) DataProcessor
+- Предотвращено добавление [DataProcessor](guides/server-integration.md) свойства `!nativeeditor_status` в аргументы [custom router](guides/server-integration.md#customrouting)
 
 ## 7.2.5
 
@@ -121,10 +157,10 @@ sidebar_label: "Что нового"
 
 ### Исправления
 
-- Исправлена некорректная работа настройки [ignore_timeline](views/timeline.md) при перемещении или изменении размера событий в [Timeline view](views/timeline.md).
-- Скорректирован расчет `end_date` при создании новых событий с включенным [ignore_timeline](views/timeline.md).
+- Исправлена некорректная работа настройки [ignore_timeline](views/timeline.md#timeintervalforviewcells) при перемещении или изменении размера событий в [Timeline view](views/timeline.md).
+- Скорректирован расчет `end_date` при создании новых событий с включенным [ignore_timeline](views/timeline.md#timeintervalforviewcells).
 - Исправлена проблема, при которой конфигурации кнопок [lightbox](guides/lightbox-editors.md) путались после сохранения в хранилище.
-- Решена проблема, из-за которой плагин [container_autoresize](guides/extensions-list.md#containerautoresize) неожиданно увеличивал размер контейнера в пустом [Agenda view](views/agenda.md).
+- Решена проблема, из-за которой плагин [container_autoresize](guides/extensions-list.md#container-autoresize) неожиданно увеличивал размер контейнера в пустом [Agenda view](views/agenda.md).
 - Исправлена ошибка скрипта в [Units view](views/units.md), связанная с некоторыми значениями настройки `size` при включенной опции [mark_now](api/config/mark_now.md).
 - Скорректировано горизонтальное прокручивание в [Timeline view](views/timeline.md), когда `smart_rendering` установлен в `false`.
 
@@ -183,7 +219,7 @@ sidebar_label: "Что нового"
 ### Обновления
 
 - Улучшено отображение [ночных событий](api/config/all_timed.md).
-- Обновлены [обработчики событий для Мини-календаря](guides/minicalendar.md#eventhandling).
+- Обновлены [обработчики событий для Мини-календаря](guides/minicalendar.md#event-handling).
 - [Функции работы с датой](api/other/date.md) теперь не изменяют исходные данные.
 
 ### Исправления
@@ -203,7 +239,7 @@ sidebar_label: "Что нового"
 - Исправлена проблема, когда начальные позиции событий не [подсвечивались при drag and drop](api/config/drag_highlight.md) в [Timeline](views/timeline.md) и [Units](views/units.md).
 - Скорректировано поведение drag and drop, связанное с настройкой `last_hour` в [Timeline view](views/timeline.md).
 - Предотвращено исчезновение [повторяющихся экземпляров](guides/recurring-events.md) в определённых часовых поясах при переходе на летнее/зимнее время.
-- Исправлено повторное увеличение даты окончания при переключении [Full day](api/config/full_day.md) в контроле lightbox [Мини-календаря](guides/minicalendar.md#inthelightbox).
+- Исправлено повторное увеличение даты окончания при переключении [Full day](api/config/full_day.md) в контроле lightbox [Мини-календаря](guides/minicalendar.md#in-the-lightbox).
 - Восстановлена работа методов [ignore_year](guides/custom-scales.md) и [ignore_agenda](guides/custom-scales.md).
 
 ## 7.1.2
@@ -224,7 +260,7 @@ sidebar_label: "Что нового"
 - Исправлена проблема, когда [DataProcessor](api/method/createdataprocessor.md) не позволял отправлять значения false.
 - Исправлено исчезновение [тултипа](guides/tooltips.md) на мобильных устройствах после клика.
 - Скорректировано позиционирование [тултипа](guides/tooltips.md) при прокрутке страницы.
-- Исправлено скрытие секции multiday плагином [container_autoresize](guides/extensions-list.md#containerautoresize).
+- Исправлено скрытие секции multiday плагином [container_autoresize](guides/extensions-list.md#container-autoresize).
 - Исправлено появление [Quick Info](guides/touch-support.md#quickinfoextension) вне контейнера.
 - Предотвращено исчезновение неподтверждённых событий при прокрутке с включённым smart rendering в [Timeline view](views/timeline.md).
 - Исправлены некорректные высоты секций в [Timeline view](views/timeline.md) после вызова [scheduler.updateCollection()](api/method/updatecollection.md) с активным smart rendering.
@@ -280,7 +316,7 @@ sidebar_label: "Что нового"
 - Исправлены проблемы выделения ячеек в [Клавиатурной навигации](guides/keyboard-navigation.md)
 - Исправлено отображение попапа [Quick Info](guides/touch-support.md#quickinfoextension) в [Agenda view](views/agenda.md)
 - Скорректированы определения типов для шаблонов [Agenda view](views/agenda.md)
-- Решены проблемы отображения многодневных событий в [Месячном виде](views/month.md) при отключённом [start_on_monday](api/config/start_on_monday.md) и скрытии нескольких колонок в [[Скрытие единиц времени на оси X в представлении](guides/custom-scales.md)](guides/custom-scales.md)
+- Решены проблемы отображения многодневных событий в [Месячном виде](views/month.md) при отключённом [start_on_monday](api/config/start_on_monday.md) и скрытии нескольких колонок [в представлении](guides/custom-scales.md)
 
 ## 7.0.3
 
@@ -367,7 +403,7 @@ sidebar_label: "Что нового"
 ### Исправления
 
 - Исправлена проблема, из-за которой [lightbox](guides/lightbox-editors.md) не работал в SalesForce LWC
-- Исправлена проблема с [container_autoresize](guides/extensions-list.md#containerautoresize) при использовании [ignore_week](guides/custom-scales.md), когда неделя начиналась с скрытого дня
+- Исправлена проблема с [container_autoresize](guides/extensions-list.md#container-autoresize) при использовании [ignore_week](guides/custom-scales.md), когда неделя начиналась с скрытого дня
 
 ### Улучшения
 
@@ -381,7 +417,7 @@ sidebar_label: "Что нового"
 
 - Исправлено некорректное поведение [dataProcessor](guides/server-integration.md) при редактировании экземпляра [Recurring series](guides/recurring-events.md)
  - Устранена проблема, из-за которой [Recurring series](guides/recurring-events.md) теряли пользовательские свойства
- - Исправлена ошибка скрипта после вызова [scheduler.destructor()](api/method/destructor.md) при включённом [container_autoresize](guides/extensions-list.md#containerautoresize)
+ - Исправлена ошибка скрипта после вызова [scheduler.destructor()](api/method/destructor.md) при включённом [container_autoresize](guides/extensions-list.md#container-autoresize)
  - Исправлена регрессия в [Timeline view](views/timeline.md), блокировавшая автоскролл при перетаскивании событий
  - Обработчик события [onContextMenu](api/event/oncontextmenu.md) теперь автоматически предотвращает открытие стандартного контекстного меню
 
@@ -415,8 +451,8 @@ sidebar_label: "Что нового"
 ### Исправления
 
 - Улучшена совместимость с Salesforce LWC
-- Исправлены проблемы с размещением тултипа, из-за которых он иногда обрезался
-- Исправлено отображение [колонок](views/timeline.md) в [Tree Timeline](views/timeline.md)
+- Исправлены проблемы с размещением [тултипа](guides/tooltips.md), из-за которых он иногда обрезался
+- Исправлено отображение [колонок](views/timeline.md#specifying-columns-of-the-left-hand-panel) в [Tree Timeline](views/timeline.md)
 - Отключение [show_quick_info](api/config/show_quick_info.md) теперь предотвращает появление всплывающего окна [Quick Info](guides/touch-support.md#quickinfoextension) при клике мышью, но позволяет открывать его через метод [showQuickInfo](api/method/showquickinfo.md)
 - Исправлено некорректное поведение настроек [repeat_date](api/config/repeat_date.md) в отдельных случаях
 
@@ -432,10 +468,10 @@ sidebar_label: "Что нового"
 
 ### Новая функциональность
 
-- Добавлены [деструкторы для экземпляров Scheduler и DataProcessor](guides/multiple-per-page.md#destructorofscheduleranddataprocessorinstances)
+- Добавлены [деструкторы для экземпляров Scheduler и DataProcessor](guides/multiple-per-page.md#destructor-of-scheduler-and-dataprocessor-instances)
 - Возможность задавать [высоту секций Timeline](views/timeline.md#changingheightsofsections)
-- Поддержка указания [нескольких колонок](views/timeline.md) в левой панели Timeline
-- Добавлены новые методы **resolvePosition**, **dateFromPos**, **getEventTop** в [Timeline object](views/timeline.md)
+- Поддержка указания [нескольких колонок](views/timeline.md#specifying-columns-of-the-left-hand-panel) в левой панели [Timeline](views/timeline.md)
+- Добавлены новые методы **resolvePosition**, **dateFromPos**, **getEventTop** в [Timeline object](views/timeline.md#getting-coordinates-of-a-specific-position)
 
 ### API
 
@@ -455,7 +491,7 @@ sidebar_label: "Что нового"
 
 - Все расширения теперь требуют активации через метод [plugins()](api/method/plugins.md)
 - Файлы локализаций удалены; для локализации Scheduler представлен новый [API](api/other/i18n.md)
-- `Scheduler.getSchedulerInstance` теперь может принимать объект конфигурации при создании нового экземпляра Scheduler
+- `Scheduler.getSchedulerInstance` теперь [может принимать объект конфигурации](guides/multiple-per-page.md#scheduler-instance-configuration) при создании нового экземпляра Scheduler
 - Расширение CSP удалено; [режим csp включён по умолчанию](api/config/csp.md)
 - В метод [attachEvent()](api/method/attachevent.md) добавлен третий параметр `settings`
 - Добавлены [опции маршрутизации для DataProcessor](guides/server-integration.md#customrouting)
@@ -482,10 +518,10 @@ sidebar_label: "Что нового"
 
 - Исправлено исчезновение отредактированных [серийных событий](guides/recurring-events.md) после закрытия [Lightbox](guides/configuring-the-lightbox.md) с помощью [scheduler.hideLightbox](api/method/hidelightbox.md).
 - Скорректировано динамическое отключение конфигурации [auto_end_date](api/config/auto_end_date.md).
-- Улучшена обработка [изменённых экземпляров](guides/recurring-events.md#editingdeletingacertainoccurrenceintheseries) в серийных событиях, когда у события серии в `start_date` присутствуют миллисекунды.
+- Улучшена обработка [изменённых экземпляров](guides/recurring-events.md#editingdeleting-a-certain-occurrence-in-the-series) в серийных событиях, когда у события серии в `start_date` присутствуют миллисекунды.
 - Исправлены смещения позиции скролла, возникающие при использовании модуля [Клавиатурная навигация](guides/keyboard-navigation.md) во время изменения размера события.
 - Улучшено поведение фокуса при включённой [Клавиатурной навигации](guides/keyboard-navigation.md): теперь модальный фокус учитывает tabindex для [Lightbox](guides/configuring-the-lightbox.md) и `dhtmlx.modalbox`.
-- Скорректировано поведение кнопки "Сегодня" - теперь фокус переходит на первую ячейку колонки "Сегодня", а не на первую ячейку первой колонки в [Неделя](views/week.md).
+- Скорректировано поведение кнопки "Сегодня" - теперь [навигация с клавиатуры](guides/keyboard-navigation.md) переводит фокус на первую ячейку колонки "Сегодня", а не на первую ячейку первой колонки в [Неделя](views/week.md).
 - Решены проблемы с работой [scheduler.showEvent](api/method/showevent.md) в [Timeline view](views/timeline.md#horizontalscroll) при включённом [Smart Rendering](api/method/createtimelineview.md).
 
 ## 5.3.12
@@ -497,7 +533,7 @@ sidebar_label: "Что нового"
 - Исправлен бесконечный цикл в представлении [Tree Timeline](views/timeline.md#dataforyaxissectionsinthetreemode), возникавший из-за повторяющихся ключей в списке секций.
 - Скорректировано поведение ежемесячных [серийных событий](guides/recurring-events.md) при использовании ограничения `After N occurrences`.
 - Исправлена работа конфигурации [recurring_overflow_instances](api/config/recurring_overflow_instances.md) в режиме `lastDay` для сохранения минут и секунд в экземплярах событий.
-- Решена проблема, не позволявшая перемещать перетаскиваемые события за пределы планировщика при возврате `false` из [onBeforeEventDragOut](api/event/onbeforeeventdragout.md).
+- Решена проблема, не позволявшая перемещать [перетаскиваемые события за пределы планировщика](guides/drag-between.md) при возврате `false` из [onBeforeEventDragOut](api/event/onbeforeeventdragout.md).
 - Обновлены стандартные CSS-стили для [Tree Timeline](views/timeline.md#dataforyaxissectionsinthetreemode) секций [labels](api/template/timelinename_scale_label.md) для предотвращения нежелательных переносов строк при длинных подписях.
 
 ## 5.3.11
@@ -558,7 +594,7 @@ sidebar_label: "Что нового"
 
 <span class='release_date'>30 апреля 2020. Bugfix release</span>
 
-- Исправлены проблемы с расширением [Container Autoresize](guides/extensions-list.md#containerautoresize) при наличии горизонтального скроллбара в Timeline view [Вид 'Timeline'](views/timeline.md#horizontalscroll).
+- Исправлены проблемы с расширением [Container Autoresize](guides/extensions-list.md#container-autoresize) при наличии горизонтального скроллбара в Timeline view [Вид 'Timeline'](views/timeline.md#horizontalscroll).
 - Скорректирована опция [show_unassigned](api/method/createtimelineview.md) в [Timeline view](views/timeline.md).
 
 ## 5.3.6
@@ -567,8 +603,8 @@ sidebar_label: "Что нового"
 
 - Исправлены проблемы отображения событий в [Day Timeline view](views/timeline.md#viewmodes) при включённых `scrollable:true` или `smart_rendering:true`.
 - Решена ошибка скрипта в [Day Timeline view](views/timeline.md#viewmodes) после перетаскивания нового события при использовании `scrollable:true` вместе с [dataProcessor](guides/server-integration.md).
-- Исправлена ошибка скрипта из-за отсутствия элементов `date` в [header config](guides/initialization.md#initializingschedulerviaheaderconfig).
-- Улучшено отображение вкладки `day` в [Material skin](guides/skins.md#materialskin) при отсутствии вкладок `week` или `month` в [header config](guides/initialization.md#initializingschedulerviaheaderconfig).
+- Исправлена ошибка скрипта из-за отсутствия элементов `date` в [header config](guides/initialization.md#initializing-scheduler-via-header-config).
+- Улучшено отображение вкладки `day` в [Material skin](guides/skins.md#materialskin) при отсутствии вкладок `week` или `month` в [header config](guides/initialization.md#initializing-scheduler-via-header-config).
 
 ## 5.3.5
 
@@ -576,13 +612,13 @@ sidebar_label: "Что нового"
 
 ### Исправления
 
-- Исправлено оформление кнопки "вперёд" справа на панели навигации в [Terrace skin](guides/skins.md) при использовании [header config](guides/initialization.md#initializingschedulerviaheaderconfig).
+- Исправлено оформление кнопки "вперёд" справа на панели навигации в [Terrace skin](guides/skins.md#terrace-skin) при использовании [header config](guides/initialization.md#initializing-scheduler-via-header-config).
 - Решены проблемы с расширением [URL](guides/extensions-list.md#url), приводившие к ошибкам подсветки событий по URL в некоторых случаях.
 - Исправлены ошибки с [Material skin](guides/skins.md#materialskin) при загрузке стилей планировщика через `@import`.
 
 ### Обновления
 
-- Добавлен автоматический заголовок планировщика по умолчанию, если ни [header config](guides/initialization.md#initializingschedulerviaheaderconfig), ни [default markup](guides/initialization.md#initializingschedulerviamarkup) не заданы при инициализации, что предотвращает ошибки скрипта.
+- Добавлен автоматический заголовок планировщика по умолчанию, если ни [header config](guides/initialization.md#initializing-scheduler-via-header-config), ни [default markup](guides/initialization.md#initializing-scheduler-via-markup) не заданы при инициализации, что предотвращает ошибки скрипта.
 
 ## 5.3.4
 
@@ -628,19 +664,19 @@ sidebar_label: "Что нового"
 
 ### Изменения, влияющие на совместимость
 
-Это обновление изменяет поведение некоторых частей компонента. Хотя разрывов совместимости не ожидается, рекомендуется ознакомиться с [заметками по миграции](migration.md) для плавного перехода.
+Это обновление изменяет поведение некоторых частей компонента. Хотя разрывов совместимости не ожидается, рекомендуется ознакомиться с [заметками по миграции](migration.md#53---60) для плавного перехода.
 
 ### Новая функциональность
 
 1. Добавлена [поддержка RTL](guides/rtl-mode.md).
-2. Улучшена мобильная адаптивность ([[Мобильная адаптивность Scheduler](guides/touch-support.md)]).
-3. Интеграция с DHTMLX Suite 6 Layout [Интеграция с dhtmlxLayout](integrations/other/dhxlayout-integration.md#dhtmlxsuite-v6).
+2. [Улучшена мобильная адаптивность](guides/touch-support.md).
+3. [Интеграция с DHTMLX Suite 6 Layout](integrations/other/dhxlayout-integration.md#dhtmlxsuite-v6).
 
 ### Обновления
 
 1. Добавлена настройка [year range](guides/time.md#properties) для элемента управления датой/временем в Lightbox.
 2. По умолчанию отключён горизонтальный свайп для смены дат планировщика ([Мобильная адаптивность Scheduler](guides/touch-support.md#touch-gestures-in-the-scheduler)).
-3. Теперь заголовок планировщика можно задать через конфигурацию, а не только через разметку [dhtmlxScheduler на чистом JS/HTML](guides/initialization.md#initializingschedulerviaheaderconfig).
+3. Теперь [заголовок планировщика можно задать через конфигурацию](guides/initialization.md#initializing-scheduler-via-header-config), а не только через разметку.
 4. Представлен метод [render](api/method/render.md) как более очевидный алиас для setCurrentView() и updateView().
 5. Метод [hideLightbox](api/method/hidelightbox.md) добавлен в публичный API.
 
@@ -662,7 +698,7 @@ sidebar_label: "Что нового"
 
 ### Исправления
 
-- Решена проблема с [readonly формой](guides/readonly.md#readonlymodefortheentirelightbox), не позволявшая изменять [конфигурацию lightbox](guides/lightbox-editors.md) после [инициализации](api/method/init.md) Scheduler.
+- Решена проблема с [readonly формой](guides/readonly.md#read-only-mode-for-the-entire-lightbox), не позволявшая изменять [конфигурацию lightbox](guides/lightbox-editors.md) после [инициализации](api/method/init.md) Scheduler.
 - Исправлена совместимость с Angular 8.
 
 ## 5.2.3
@@ -684,7 +720,7 @@ sidebar_label: "Что нового"
 ### Исправления
 
 - Добавлены более информативные сообщения об ошибках для типовых ошибок конфигурации.
-- Исправлена ошибка скрипта при двойном клике по любой подписи в [readonly форме](guides/readonly.md#readonlymodefortheentirelightbox).
+- Исправлена ошибка скрипта при двойном клике по любой подписи в [readonly форме](guides/readonly.md#read-only-mode-for-the-entire-lightbox).
 - Исправлены проблемы отображения в [Timeline view](views/timeline.md) при использовании `smart_rendering:true` вместе с `section_autoheight:false`.
 - Исправлена ошибка скрипта в [Year view](views/year.md) при скрытии дней с событиями с помощью метода [scheduler.ignore_year](guides/custom-scales.md).
 
@@ -789,7 +825,7 @@ HTML-структура Timeline view была значительно обнов
 
 - Обновлён [API объекта Timeline](views/timeline.md#timelineobjectapi).
 - Добавлена поддержка [автопрокрутки в Timeline view](views/timeline.md#autoscrollconfiguration).
-- В шапку колонки с секциями в таймлайне теперь можно добавить метку.
+- В [шапку колонки с секциями](views/timeline.md#headerofthesectionscolumn) в таймлайне теперь можно добавить метку.
 
 ## <b>5.0</b>
 
@@ -852,12 +888,12 @@ HTML-структура Timeline view была значительно обнов
 
 ### Минорные изменения
 
-- Включена возможность использовать markTimespan для Month view.
-- Добавлена возможность удаления маркеров повторяемости с конкретных дат.
-- В Year view появилась опция пропуска дней.
-- В Multiselect добавлена опция *delimiter*.
-- Обновлена совместимость внешнего drag-n-drop с последней версией dhtmlxSuite.
-- Включены улучшения CSP из публичного репозитория.
+- Включена возможность использовать [markTimespan](api/method/marktimespan.md) для Month view.
+- Добавлена возможность удаления [маркеров повторяемости](guides/limits.md) с конкретных дат.
+- В Year view появилась [опция пропуска дней](guides/custom-scales.md).
+- В Multiselect добавлена [опция *delimiter*](guides/multiselect.md#properties).
+- Обновлена совместимость [внешнего drag-n-drop](integrations/legacy/dhtmlx-dnd.md) с последней версией dhtmlxSuite.
+- Включены [улучшения CSP](https://github.com/DHTMLX/scheduler/pull/11/) из публичного репозитория.
 - Незначительно повышена производительность [Timeline](views/timeline.md).
 - Нормализованы значения z-index и обновлены стили для последней версии [dhtmlxCombo](guides/combo.md).
 
@@ -925,14 +961,14 @@ HTML-структура Timeline view была значительно обнов
 6. Реализована возможность связывать события с помощью расширения URL ([details](guides/extensions-list.md#url))
 7. Исправлены проблемы, связанные с переходом на летнее время
 8. Решена проблема создания новых событий на сенсорных устройствах в представлении Timeline
-9. Добавлены Week Agenda, Grid View, Timeline view, Units View и Multisection события (PRO версия) ([details](views/weekagenda.md), [details](views/grid.md), [details](views/timeline.md), [details](views/units.md), [details](api/config/multisection.md))
+9. Добавлены [Week Agenda](views/weekagenda.md), [Grid View](views/grid.md), [Timeline view](views/timeline.md), [Units View](views/units.md) и [Multisection события](api/config/multisection.md) (PRO версия).
 
 ## 4.2
 
 <span class='release_date'>12 ноября 2014. Минорное обновление</span>
 
-1. Добавлена возможность настраивать форму повторяющихся событий ([details](guides/recurring-events.md))
-2. DataProcessor обновлён: добавлен режим REST и поддержка JSON-ответов ([details](guides/server-integration.md))
+1. Добавлена возможность настраивать форму повторяющихся событий ([details](guides/recurring-events.md#custom-control-for-the-lightboxs-recurring-block))
+2. DataProcessor обновлён: добавлен режим REST и поддержка JSON-ответов ([details](guides/server-integration.md#rest-json-mode))
 3. Улучшено drag-and-drop для multisection событий (PRO версия) ([details](api/config/multisection_shift_all.md))
 4. Добавлены события API для обработки ошибок Ajax и сервера ([details](api/event/onloaderror.md))
 5. Повышена производительность Timeline view
@@ -946,7 +982,7 @@ HTML-структура Timeline view была значительно обнов
 <span class='release_date'>13 июня 2014. Минорное обновление</span>
 
 1. Представлен новый стиль "Flat" ([details](guides/skins.md#flatskin))
-2. Реализована привязка событий к нескольким секциям в Timeline и Units Views (PRO версия) ([details](views/timeline.md), [details](views/units.md#assigningeventstoseveralunits))
+2. Реализована привязка событий к нескольким секциям в Timeline и Units Views (PRO версия) ([details](views/timeline.md#assignmentofeventstoseveralsections), [details](views/units.md#assigningeventstoseveralunits))
 3. Добавлена возможность изменения размера многодневных событий в Month view с помощью drag-and-drop ([details](views/month.md#resizingeventsbydragndropver41))
 4. Реализовано drag-and-drop между несколькими планировщиками ([details](guides/drag-between.md))
 5. Добавлен экспорт данных в PNG ([details](export/png.md))
@@ -992,12 +1028,12 @@ HTML-структура Timeline view была значительно обнов
 <span class='release_date'>24 августа 2012. Минорное обновление</span>
 
 1. Реализовано отображение нескольких планировщиков на одной странице ([details](guides/multiple-per-page.md))
-2. Добавлена поддержка загрузки JSON напрямую из Connectors ([details](guides/server-integration.md))
+2. Добавлена поддержка загрузки JSON напрямую из Connectors ([details](guides/server-integration.md#json-mode))
 3. Улучшена отрисовка пользовательских событий ([details](guides/custom-events-display.md))
 4. В Timeline view реализовано drag, resize и контроль высоты событий
-5. Представлен новый стиль 'dhx_terrace' ([details](guides/skins.md))
-6. Добавлены новые опции для блокировки дат ([details](guides/limits.md#howtoblockcertaindates))
-7. Реализовано выделение временных интервалов ([details](guides/limits.md#howtomarkcertaindates))
+5. Представлен новый стиль 'dhx_terrace' ([details](guides/skins.md#contrastwhiteskin))
+6. Добавлены новые опции для блокировки дат ([details](guides/limits.md#how-to-block-certain-dates))
+7. Реализовано выделение временных интервалов ([details](guides/limits.md#how-to-mark-certain-dates))
 8. Добавлена подсветка временных интервалов ([details](api/method/marktimespan.md))
 9. Добавлены новые методы API: updateView, showEvent, getRenderedEvent, getActionData ([details](api/method/updateview.md), [details](api/method/showevent.md), [details](api/method/getrenderedevent.md), [details](api/method/getactiondata.md))
 10. Добавлен JSMessage
@@ -1011,14 +1047,14 @@ HTML-структура Timeline view была значительно обнов
 <span class='release_date'>27 июля 2011. Крупное обновление</span>
 
 1. Добавлен WeekAgenda view (PRO версия) ([details](views/weekagenda.md))
-2. Представлен lightbox, удобный для нетбуков ([details](guides/lightbox-editors-manipulations.md#linkingselectcontrols))
+2. Представлен lightbox, удобный для нетбуков ([details](guides/lightbox-editors-manipulations.md#types-of-lightbox))
 3. Добавлено каскадное отображение событий ([details](api/config/cascade_event_display.md))
 4. Упрощено назначение цветов событиям ([details](guides/custom-events-color.md))
 5. Реализовано drag and drop для формы деталей
 6. Добавлены пользовательские кнопки для формы деталей ([details](guides/changing-lightbox-buttons.md))
 7. Добавлен маркер текущего времени в представлениях day и week
 8. Добавлен многострочный заголовок для Timeline view
-9. Сделаны настраиваемыми границы рабочего времени ([details](guides/collisions.md))
+9. Сделаны настраиваемыми границы рабочего времени ([details](guides/custom-scales.md#technique))
 10. Добавлен API для доступа к значениям lightbox ([details](guides/lightbox-editors-manipulations.md))
 
 ## 2.3
@@ -1038,10 +1074,10 @@ HTML-структура Timeline view была значительно обнов
 ### Мелкие изменения
 
 - Добавлена опция формата номера недели ([details](guides/settings-format.md))
-- Добавлена опция full_day ([details](guides/custom-details-form.md))
-- Добавлены опции event_duration и auto_end_date ([details](guides/custom-details-form.md))
-- Добавлен multiselect-секция для формы деталей ([details](guides/custom-details-form.md))
-- Добавлены секции checkbox, combo и radio для формы деталей ([details](guides/custom-details-form.md))
+- Добавлена опция full_day ([details](guides/lightbox-editors-manipulations.md#automatic-end-date-in-the-time-control))
+- Добавлены опции event_duration и auto_end_date ([details](guides/lightbox-editors-manipulations.md#automatic-end-date-in-the-time-control))
+- Добавлен multiselect-секция для формы деталей ([details](guides/lightbox-editors.md#sections-controls))
+- Добавлены секции checkbox, combo и radio для формы деталей ([details](guides/lightbox-editors.md#sections-controls))
 - Реализована возможность предотвращать коллизии для повторяющихся событий
 - Добавлены дополнительные параметры для обработчиков, связанных с Timeline
 - Расширен API расширения mini-calendar ([details](guides/minicalendar.md))
@@ -1062,10 +1098,10 @@ HTML-структура Timeline view была значительно обнов
 2. Добавлен экспорт в PDF ([details](export/pdf.md))
 3. Реализована загрузка данных из JSON ([details](guides/data-formats.md))
 4. Добавлено расширение 'Collision detection' ([details](guides/collisions.md))
-5. Добавлено расширение 'Date-scale limitation' ([details](guides/collisions.md))
+5. Добавлено расширение 'Date-scale limitation' ([details](guides/limits.md))
 6. Добавлено расширение mini-calendar ([details](guides/minicalendar.md))
 7. Добавлен Timeline view ([details](views/timeline.md))
-8. Реализована авто-загрузка списков опций с сервера ([details](guides/select.md))
+8. Реализована авто-загрузка списков опций с сервера ([details](guides/select.md#populating-the-control-with-data))
 
 ### Мелкие изменения
 

@@ -31,7 +31,7 @@ scheduler.load("/data/events");
 
 ~~~js
 //Day 탭을 숨기려면 이 div를 삭제하세요.
-<div class="dhx_cal_tab" name="day_tab"></div>
+<div class="dhx_cal_tab" name="day_tab" style="right:204px;"></div>
 ~~~
 
 ## 관련 가이드
@@ -40,5 +40,5 @@ scheduler.load("/data/events");
 - ["Day View Templates"](views/day-view-templates.md)
 - ["데이터 불러오기"](guides/loading-data.md)
 - ["이벤트 객체 작업"](guides/event-object-operations.md)
-- ["Blocking and Marking Dates"](guides/limits.md)
+- ["날짜 차단 및 표시"](guides/limits.md)
 - ["스킨(Skins)"](guides/skins.md)

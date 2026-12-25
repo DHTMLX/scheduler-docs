@@ -9,7 +9,7 @@ description: 了解如何在 Next.js 中使用 App Router 将 DHTMLX React Sched
 本教程演示如何创建一个简单的 **Next.js** 应用，并在页面上渲染一个 **DHTMLX React Scheduler**。
 
 :::note
-完整的源代码可在 [GitHub](https://github.com/dhtmlx/react-scheduler-nextjs-starter) 获取。
+完整的源代码可在 [GitHub](https://github.com/DHTMLX/react-scheduler-nextjs-starter) 获取。
 :::
 
 ## 前置条件

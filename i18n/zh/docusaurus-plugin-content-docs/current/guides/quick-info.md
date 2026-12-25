@@ -19,7 +19,7 @@ sidebar_label: "更易导航的大按钮"
     });
     scheduler.init('scheduler_here',new Date(2027,5,30),"day");
     ...
-<script>
+</script>
 ~~~
 
 [面向触控的调度器](https://docs.dhtmlx.com/scheduler/samples/03_extensions/29_quick_info.html)

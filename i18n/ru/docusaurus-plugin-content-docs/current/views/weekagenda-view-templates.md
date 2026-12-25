@@ -5,7 +5,7 @@ sidebar_label: "Шаблоны WeekAgenda View"
 
 # Шаблоны WeekAgenda View
 
-![view_templates_week_agenda](/img/view_templates_week_agenda.png)
+![view_templates_week_agenda](/img/weekAgenda_view_templates.png)
 
 - [week_agenda_event_text](api/template/week_agenda_event_text.md) - определяет текст, отображаемый для каждого события
 - [week_agenda_scale_date](api/template/week_agenda_scale_date.md) - задаёт дату, отображаемую в каждой ячейке дня представления

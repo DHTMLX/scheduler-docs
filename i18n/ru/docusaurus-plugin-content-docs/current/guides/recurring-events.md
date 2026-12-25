@@ -145,7 +145,7 @@ scheduler.config.lightbox.sections = [
 
 **text**, **start_date**, и **end_date** удалённых экземпляров также игнорируются, и значения этих полей не будут влиять на поведение Scheduler.
 
-## Редактирование/удаление конкретного экземпляра в серии
+## Редактирование/удаление конкретного экземпляра в серии {#editingdeleting-a-certain-occurrence-in-the-series}
 
 Существует возможность удалить или отредактировать конкретный экземпляр в серии.
 
@@ -164,14 +164,14 @@ scheduler.config.lightbox.sections = [
 - Если серия была изменена, все изменённые и удалённые экземпляры серии должны быть удалены.
   - Серия идентифицируется по непустому значению свойства **rrule** и пустому значению свойства **recurring_event_id**.
   - Изменённые экземпляры серии — это все записи, в которых **recurring_event_id** совпадает с **id** серии.
-- Если событие с непустым значением **recurring_event_id** было удалено, его нужно обновить до deleted="true" вместо удаления.
+- Если событие с непустым значением **recurring_event_id** было удалено, его нужно обновить до **deleted="true"** вместо удаления.
 
 :::note
 Вы можете найти полные примеры кода [здесь](integrations/howtostart-guides.md)
 :::
 
 
-## Пользовательское управление блоком recurring lightbox
+## Пользовательское управление блоком recurring lightbox {#custom-control-for-the-lightboxs-recurring-block}
 
 Начиная с версии 4.2, Scheduler позволяет задать собственный HTML для блока 'recurring' в lightbox.
 
@@ -494,7 +494,7 @@ scheduler.ext.recurring.confirm = (context) => {
 
 Функция должна вернуть `occurrence`, `following`, `series`, или `null` для отмены. Можно вернуть значение напрямую или как Promise.
 
-Для реализации на React смотрите документацию [React Scheduler](integrations/react/overview.md#customizing-the-recurrence-confirmation-modal).
+Для реализации на React смотрите документацию [React Scheduler](integrations/react/overview.md#customizingtherecurrenceconfirmationmodal).
 
 
 ## Устаревший формат повторяющихся событий

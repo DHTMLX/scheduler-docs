@@ -25,7 +25,7 @@ Die Markup des Standard-Schedulers sieht so aus:
 
 ![markup](/img/markup.png)
 
-## Tabs-Positionierung
+## Tabs-Positionierung {#tabs-positioning}
 
 Ab Version 7.0 ist das Element **.dhx_cal_navline** ein Flex-Container und Tabs befinden sich entsprechend der **order**-Eigenschaft.
 
@@ -74,6 +74,8 @@ Um einen neuen Tab in der Kopfzeile hinzuzufügen, fügen Sie ein Div-Element mi
 </div>
 ~~~
 
+Welche Ansicht beim Klick auf einen Tab geöffnet wird, legt das Attribut **data-tab** fest; sie wird als **(viewName)** angegeben.
+
 :::note
 Hinweis, dem Tab können mehrere CSS-Klassen zugewiesen werden, aber die **"dhx_cal_tab"**-Klasse muss zuerst stehen.
 :::
@@ -121,7 +123,7 @@ Ausblenden der Navigations-Schaltflächen in der Kopfzeile:
 ~~~
 
 
-## Verbergen des Scheduler-Headers
+## Verbergen des Scheduler-Headers {#hiding-the-header-of-scheduler}
 
 Um den gesamten Scheduler-Header zu verbergen, setzen Sie *'display:none'*: 
 

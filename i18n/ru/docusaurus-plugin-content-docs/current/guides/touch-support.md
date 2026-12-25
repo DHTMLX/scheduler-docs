@@ -18,16 +18,16 @@ _Сcheduler также работает на смартфонах, но из-з�
 
 + Поддержка сенсорных экранов включена по умолчанию и работает во всех режимах Scheduler.
 + Для приложений, ориентированных на сенсорные устройства, настоятельно рекомендуется использовать ['material' skin](guides/skins.md#materialskin), поскольку он предлагает крупные, удобные для нажатия кнопки.
-+ Если вы ожидаете пользователей с мобильных устройств, обычно разумно добавить [Quick Info](guides/extensions-list.md#quickinfo).
++ Если вы ожидаете пользователей с мобильных устройств, обычно разумно добавить [Quick Info](guides/extensions-list.md#quick-info).
 + Добавление следующего meta-тега на страницу увеличит элементы Scheduler и упростит взаимодействие с ними:
   
 ~~~js
-<meta name="viewport" content="width="device-width," initial-scale="1"">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 ~~~
 
 ## Адаптивный макет {#responsivelayout}
 
-Когда вы [инициализируете Scheduler с помощью свойства конфигурации header](guides/initialization.md#initializingschedulerviaheaderconfig), вы можете выбрать макет header, который подходит для размера экрана клиента.
+Когда вы [инициализируете Scheduler с помощью свойства конфигурации header](guides/initialization.md#initializing-scheduler-via-header-config), вы можете выбрать макет header, который подходит для размера экрана клиента.
 Также применяются стили, корректирующие размеры элементов и шрифтов для небольших экранов.
 
 
@@ -144,11 +144,11 @@ scheduler.config.responsive_lightbox = true; //по умолчанию выкл�
 
 ## Расширение 'Quick info' {#quickinfoextension}
 
-Для улучшения работы на сенсорных устройствах библиотека включает расширение ["Quick Info"](guides/extensions-list.md#quickinfo).
+Для улучшения работы на сенсорных устройствах библиотека включает расширение ["Quick Info"](guides/extensions-list.md#quick-info).
 
 Это расширение заменяет стандартные кнопки боковой панели и маленькую форму редактирования (которые трудно нажимать на сенсорных устройствах) на более крупные и удобные элементы управления.
 
-Чтобы включить режим Scheduler с большими кнопками, добавьте расширение ["Quick Info"](guides/extensions-list.md#quickinfo) на страницу:
+Чтобы включить режим Scheduler с большими кнопками, добавьте расширение ["Quick Info"](guides/extensions-list.md#quick-info) на страницу:
 
 ~~~js
 <script>
@@ -157,7 +157,7 @@ scheduler.config.responsive_lightbox = true; //по умолчанию выкл�
     });
     scheduler.init('scheduler_here',new Date(2019,5,30),"day");
       ...
-<script>
+</script>
 ~~~
 
 

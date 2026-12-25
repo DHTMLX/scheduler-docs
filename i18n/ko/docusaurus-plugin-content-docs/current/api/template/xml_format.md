@@ -35,11 +35,11 @@ scheduler.templates.xml_format = function(date){
 ### Details
 
 :::note
- 이 템플릿은 더 이상 사용되지 않습니다. 대신 [format_date](api/template/format_date.md) 문서를 참고하세요: 
+ 이 템플릿은 더 이상 사용되지 않습니다. 대신 [format_date](api/template/format_date.md) 를 사용하세요: 
 :::
 
 ~~~js
-var dateToStr = scheduler.date.date_to_str("%Y-%m-%d %H:%i");
+const dateToStr = scheduler.date.date_to_str("%Y-%m-%d %H:%i");
 scheduler.templates.format_date = function(date){
     return dateToStr (date);
 };

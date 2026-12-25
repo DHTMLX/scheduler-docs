@@ -39,4 +39,4 @@ scheduler.init('scheduler_here', new Date(2027, 7, 5), "week");
 - [event_bar_date](api/template/event_bar_date.md)
 
 ### Related Guides
-- [날짜 형식 지정](guides/settings-format.md)
+- [日期格式规范](guides/settings-format.md)

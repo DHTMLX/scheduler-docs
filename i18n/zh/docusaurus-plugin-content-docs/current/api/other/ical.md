@@ -21,18 +21,18 @@ const icalString = scheduler.ical.parse(
     PRODID:-//dhtmlXScheduler//NONSGML v2.2//EN
     DESCRIPTION:
     BEGIN:VEVENT
-    DTSTART:20270411T140000
-    DTEND:20270411T170000
+    DTSTART:20220411T140000
+    DTEND:20220411T170000
     SUMMARY:Meeting
     END:VEVENT
     BEGIN:VEVENT
-    DTSTART:20270415
-    DTEND:20270418
+    DTSTART:20220415
+    DTEND:20220418
     SUMMARY:Conference
     END:VEVENT
     BEGIN:VEVENT
-    DTSTART:20270424T090000
-    DTEND:20270424T100000
+    DTSTART:20220424T090000
+    DTEND:20220424T100000
     SUMMARY:Interview
     END:VEVENT
     END:VCALENDAR`
@@ -49,4 +49,4 @@ const icalString = scheduler.ical.parse(
 - [parse](api/method/parse.md)
 
 ### Related Guides
-- [데이터 포맷 예시](guides/data-formats.md)
+- [数据格式示例](guides/data-formats.md)

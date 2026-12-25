@@ -14,7 +14,7 @@ Week Agenda 뷰는 Week 뷰와 Agenda 뷰의 요소를 결합하여, 한 주 동
 ![weekagenda_view](/img/weekagenda_view.png)
 
 
-[WeekAgenda view](https://docs.dhtmlx.com/scheduler/samples/03_extensions/24_week_agenda.html)
+[Week Agenda view](https://docs.dhtmlx.com/scheduler/samples/03_extensions/24_week_agenda.html)
 
 
 ## 초기화
@@ -32,7 +32,7 @@ scheduler.plugins({
 <div id="scheduler_here" class="dhx_cal_container" ...>
     <div class="dhx_cal_navline">
        ...
-       <div class="dhx_cal_tab" name="week_agenda_tab"></div>
+       <div class="dhx_cal_tab" name="week_agenda_tab" style="right:280px;"></div>
     </div>
     ...    
 </div>
@@ -44,7 +44,7 @@ scheduler.locale.labels.week_agenda_tab = "Week Agenda";
 ~~~
 
 
-[WeekAgenda view](https://docs.dhtmlx.com/scheduler/samples/03_extensions/24_week_agenda.html)
+[Week Agenda view](https://docs.dhtmlx.com/scheduler/samples/03_extensions/24_week_agenda.html)
 
 
 ## GUI 세부사항 
@@ -57,7 +57,7 @@ scheduler.locale.labels.week_agenda_tab = "Week Agenda";
 ## 관련 가이드
 
 - ["일반 설정 안내"](guides/configuration.md)
-- ["WeekAgenda 뷰 템플릿"](views/weekagenda-view-templates.md)
+- ["Week Agenda 뷰 템플릿"](views/weekagenda-view-templates.md)
 - ["데이터 불러오기"](guides/loading-data.md)
 - ["스킨(Skins)"](guides/skins.md)
 - ["Localization"](guides/localization.md)

@@ -22,8 +22,9 @@ description: "применяет CSS-класс к указанной дате"
 
 ~~~jsx
 <style>
-my_style{
-    color:red !important;//используйте ключевое слово 'important', чтобы гарантировать применение стиля к дате
+.my_style{
+    /* используйте ключевое слово 'important', чтобы гарантировать применение стиля к дате */
+    color:red !important;
 }
 </style>
 <script>
@@ -36,7 +37,7 @@ my_style{
     var calendar = document.querySelector(".dhx_mini_calendar");
     
     ...
-    scheduler.markCalendar(calendar, new Date(2010,3,1), "my_style");
+    scheduler.markCalendar(calendar, new Date(2027,3,1), "my_style");
 </script>
 ~~~
 

@@ -10,7 +10,7 @@ sidebar_label: "完全自定义灯箱"
 ~~~js
 scheduler.showLightbox = (id) => {
     // id - 事件的 id
-    ... 用于显示任何自定义表单的代码 ...
+    ... code to show any custom form ...
 };
 ~~~
 
@@ -27,14 +27,14 @@ const customForm = document.getElementById("custom_form");
 scheduler.showLightbox = (id) => {
     const event = scheduler.getEvent(id);
     scheduler.startLightbox(id, customForm);
-    ...'此处需要将事件值设置到表单中'...
+    ...'here you need to set values in the form'...
     // document.getElementById("some_input").value = event.text;
 };
 
 // 需要绑定到“保存”按钮
 const saveForm = () => {
     const event = scheduler.getEvent(scheduler.getState().lightbox_id);
-    ...'此处需要从表单中获取值'...
+    ...'here you need to retrieve values from the form'...
     // event.text = document.getElementById("some_input").value;
     scheduler.endLightbox(true, customForm);
 };

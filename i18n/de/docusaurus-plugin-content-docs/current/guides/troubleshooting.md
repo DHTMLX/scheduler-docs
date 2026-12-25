@@ -61,7 +61,7 @@ In der Regel enthält die Fehlerantwort genügend Details, um die Ursache zu ide
 
 - `start_date`, `end_date` - Stellen Sie sicher, dass die Datumsformate mit dem in der [date_format](api/config/date_format.md)-Konfiguration des Schedulers angegebenen Format übereinstimmen.
 
-[Weitere Details zu den Dateneigenschaften](guides/loading-data.md#dataproperties).
+[Weitere Details zu den Dateneigenschaften](guides/loading-data.md#data-properties).
 
 Wenn das Datumsformat nicht den Erwartungen des Schedulers entspricht, können Events ungültige Daten haben und nicht angezeigt werden oder auf falsche Daten verschoben werden.
 

@@ -7,7 +7,7 @@ sidebar_label: "Lightbox 컨트롤"
 
 Lightbox는 이벤트의 세부 정보를 수정하기 위해 설계된 편집 폼입니다. 기본 Lightbox는 아래 이미지와 같습니다.
 
-![lightbox](/img/lightbox.png)
+![lightbox](/img/standard_form.png)
 
 ## Lightbox 구조
 
@@ -16,7 +16,7 @@ Lightbox의 레이아웃은 [lightbox](api/config/lightbox.md) 객체의 **secti
 
 ~~~js
 // 기본 lightbox 정의
-scheduler.config.lightbox.sections="["
+scheduler.config.lightbox.sections = [
     {name:"description", height:200, map_to:"text", type:"textarea" , focus:true},
     {name:"time", height:72, type:"time", map_to:"auto"}
 ];
@@ -25,7 +25,7 @@ scheduler.config.lightbox.sections="["
 **sections** 배열의 각 항목은 lightbox 내의 특정 섹션을 정의하는 객체입니다 ([사용 가능한 섹션 속성](api/config/lightbox.md)).
 
 
-### 섹션 컨트롤
+### 섹션 컨트롤 {#sections-controls}
 Lightbox의 각 섹션은 특정 컨트롤을 중심으로 구성됩니다. Lightbox에서 사용할 수 있는 컨트롤 타입은 다음과 같습니다:
 
 - ["Textarea"](guides/textarea.md) - 여러 줄의 텍스트 입력 필드

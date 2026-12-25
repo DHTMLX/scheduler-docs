@@ -12,6 +12,10 @@ description: "사용할 지도 제공자를 정의합니다"
 
 @signature: map_view_provider: string
 
+### 값
+
+- "googleMap"|"openStreetMaps"|"mapbox"
+
 ### Example
 
 ~~~jsx
@@ -19,6 +23,8 @@ scheduler.config.map_view_provider = "googleMap";
 ...
 scheduler.init('scheduler_here', new Date(2027, 05, 11), "map");
 ~~~
+
+**Default value:** googleMap
 
 **Applicable views:** [Map view](views/map.md)
 

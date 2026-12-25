@@ -7,7 +7,7 @@ sidebar_label: "Agenda View (v6.0)"
 
 *Эта статья относится к dhtmlxScheduler версии 6.0 и ниже. Для dhtmlxScheduler 7.0 и выше смотрите детали [здесь](views/agenda.md).*
 
-Вид Gantt "Agenda" отображает список предстоящих событий.
+Agenda view отображает список предстоящих событий.
 
 ![agenda_view_old](/img/agenda_view_old.png)
 
@@ -37,7 +37,7 @@ scheduler.plugins({
 <div id="scheduler_here" class="dhx_cal_container" ...>
     <div class="dhx_cal_navline">
        ...
-       <div class="dhx_cal_tab" name="agenda_tab"></div>
+       <div class="dhx_cal_tab" name="agenda_tab" style="right:280px;"></div>
     </div>
     ...    
 </div>
@@ -47,7 +47,7 @@ scheduler.plugins({
 
 ~~~js
 //'agenda_tab' — это имя div. По умолчанию заголовок — 'Agenda' 
-scheduler.locale.labels.agenda_tab = "Моя Agenda"; 
+scheduler.locale.labels.agenda_tab="My Agenda"; 
 ~~~
 
 

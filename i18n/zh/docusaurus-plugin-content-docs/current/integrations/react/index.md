@@ -41,4 +41,9 @@ React Scheduler 支持两种数据绑定方法：
 
 ## 示例与评估资源
 
+浏览公开的 React Scheduler 示例，获取该封装的可运行演示：
+
+- [在线演示](https://dhtmlx.github.io/react-scheduler-examples/)
+- [GitHub 仓库](https://github.com/DHTMLX/react-scheduler-examples)
+
 如果您正在评估 React Scheduler，评估页在评估期间提供技术支持。请参阅 [安装](integrations/react/installation.md)。

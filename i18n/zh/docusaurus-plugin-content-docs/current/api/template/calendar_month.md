@@ -31,7 +31,7 @@ scheduler.templates.calendar_month = function (date) {
 ### Details
 
 :::note
- 该模板仅在启用 [minical](guides/extensions-list.md#minicalendardatepicker) 插件时有效。 
+ 该模板仅在启用 [minical](guides/extensions-list.md#mini-calendar-date-picker) 插件时有效。 
 ::: 
 
 ![mini_calendar_templates](/img/mini_calendar_templates.png)
@@ -43,4 +43,4 @@ scheduler.templates.calendar_month = function (date) {
 
 ### Related Guides
 - [Mini Calendar Templates](guides/mini-calendar-templates.md)
-- [미니 캘린더(날짜 선택기)](guides/minicalendar.md)
+- [迷你日历（日期选择器）](guides/minicalendar.md)

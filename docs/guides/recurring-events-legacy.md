@@ -247,7 +247,7 @@ whole block for specifying the recurrence end.
 
 Lets start with an example. Let's imagine you want to remove the 'monthly' and 'yearly' repeat types and have the 'no end date' option for all events (i.e. remove the block for specifying the recurrence end). 
 
-1. Define the markup of a custom form and place it somewhere on the page (you can start by copying the default template, which can be found at <b>'schedulersourceslocalerecurring'</b>):
+1. Define the markup of a custom form and place it somewhere on the page (you can start by copying the default template, which can be found at <b>'scheduler\sources\locale\recurring\\'</b>):
 ~~~html
 <div class="dhx_form_repeat" id="my_recurring_form"> /*!*/
   <form>
@@ -263,7 +263,7 @@ Lets start with an example. Let's imagine you want to remove the 'monthly' and '
         <input type="hidden" name="day_count" value="1" />
       </div>
       <div style="display:none;" id="dhx_repeat_week">
-        Repeat every week next days:
+        Repeat every week next days:<br />
        <label><input type="checkbox" name="week_day" value="1" />Monday</label>
        <label><input type="checkbox" name="week_day" value="2" />Tuesday</label>
        <label><input type="checkbox" name="week_day" value="3" />Wednesday</label>
@@ -294,10 +294,10 @@ scheduler.config.lightbox.sections = [
 
 ### Main parts
 
-You can find the default HTML structure of the lightbox's recurring block for different languages at the <b>'schedulersourceslocalerecurring'</b> directory.
+You can find the default HTML structure of the lightbox's recurring block for different languages at the <b>'scheduler\sources\locale\recurring\\'</b> directory.
 
 
-For example,for the English locale you need to see the <b>'schedulersourceslocalerecurringrepeat_template_en.htm'</b> file.
+For example,for the English locale you need to see the <b>'scheduler\sources\locale\recurring\repeat_template_en.htm'</b> file.
 
 Basically, the recurring block of the lightbox contains 3 groups of controls:
 
@@ -309,15 +309,9 @@ Consider the following examples, each of those is a valid way for selecting the 
 - Radiobuttons
 
 ~~~html
-<label><input type="radio" name="repeat" value="day" />Daily</label>
-
-
-<label><input type="radio" name="repeat" value="week"/>Weekly</label>
-
-
-<label><input type="radio" name="repeat" value="month" />Monthly</label>
-
-
+<label><input type="radio" name="repeat" value="day" />Daily</label><br />
+<label><input type="radio" name="repeat" value="week"/>Weekly</label><br />
+<label><input type="radio" name="repeat" value="month" />Monthly</label><br />
 <label><input type="radio" name="repeat" value="year" />Yearly</label>
 ~~~
 
@@ -346,9 +340,7 @@ Consider the following examples, each of those is a valid way for selecting the 
                name="day_type" value="d"/>Every
      </label>
        <input class="dhx_repeat_text" type="text" 
-               name="day_count" value="1" />day
-
-
+               name="day_count" value="1" />day<br>
      <label>
        <input class="dhx_repeat_radio" type="radio" 
                name="day_type" checked value="w"/>Every workday
@@ -373,15 +365,11 @@ Similar to the 'repeat' controls, the form must have at least one input of this 
 <div class="dhx_repeat_right">
   <label>
     <input type="radio" name="end" value="no" checked/>No end date
-  </label>
-
-
+  </label><br />
   <label>
     <input type="radio" name="end" value="date_of_end" />After</label>
     <input type="text" name="date_of_end" />
-  
-
-
+  <br />
   <label>
     <input type="radio" name="end" value="occurences_count" />After</label>
     <input type="text" name="occurences_count" value="1" />Occurrences

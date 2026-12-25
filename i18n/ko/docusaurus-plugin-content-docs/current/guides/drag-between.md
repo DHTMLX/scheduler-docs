@@ -14,7 +14,8 @@ sidebar_label: "스케줄러 간 드래그 앤 드롭"
 
 스케줄러에 드래그 앤 드롭 지원을 활성화하려면 페이지에 **"drag_between"** 확장 기능을 포함시키면 됩니다:
 
-[여러 스케줄러에 대한 드래그 앤 드롭 지원 활성화](Enabling drag-and-drop support for several schedulers)
+여러 스케줄러에 대한 드래그 앤 드롭 지원 활성화:
+
 ~~~html
 <script src="codebase/dhtmlxscheduler.js"></script>
 <link rel="stylesheet" href="codebase/dhtmlxscheduler.css" type="text/css">
@@ -61,7 +62,7 @@ scheduler2.init('scheduler_here_2',new Date(2027, 5, 30),"week");
 
 샘플 **"samples/20_multiple/06_drag_between_layout.html"** 은 [Scheduler PRO 패키지](https://dhtmlx.com/docs/products/dhtmlxScheduler/)에 포함되어 있습니다.
 
-### 드래그 이벤트
+### 드래그 이벤트 {#drag-events}
 
 - [onBeforeEventDragOut](api/event/onbeforeeventdragout.md) -  드래그된 이벤트가 스케줄러 밖으로 이동하기 전에 발생합니다
 - [onEventDragOut](api/event/oneventdragout.md) -  드래그된 이벤트가 스케줄러 밖으로 이동할 때 발생합니다

@@ -13,7 +13,7 @@ sidebar_label: "Общие шаблоны"
 Шаблоны позволяют настраивать текст и цвет событий. Подробнее см. в:
 
 - [Пользовательское содержимое события](guides/custom-events-content.md)
-- [Пользовательский цвет события](guides/custom-events-color.md#attachingadditionalcssclassestoanevent)
+- [Пользовательский цвет события](guides/custom-events-color.md#attaching-additional-css-classes-to-an-event)
 
 ## Lightbox
 
@@ -122,7 +122,7 @@ scheduler.plugins({
 - [tooltip_date_format](api/template/tooltip_date_format.md) - определяет формат даты, используемый в шаблоне текста тултипа
 
   ~~~js
-  scheduler.templates.tooltip_date_format="function" (date){
+  scheduler.templates.tooltip_date_format = function(date){
   const formatFunc = scheduler.date.date_to_str("%Y-%m-%d %H:%i");
   return formatFunc(date);
   }
@@ -136,9 +136,9 @@ scheduler.plugins({
 
   ~~~js
   scheduler.templates.tooltip_text = function(start,end,ev){
-  return "<b>Event:</b> "+ev.text+"
-  <b>Start date:</b> " + scheduler.templates.tooltip_date_format(start)+ "
-  <b>End date:</b> "+scheduler.templates.tooltip_date_format(end)"
+  return "<b>Event:</b> "+ev.text+"<br/><b>Start date:</b> " + 
+            scheduler.templates.tooltip_date_format(start)+ 
+            "<br/><b>End date:</b> "+scheduler.templates.tooltip_date_format(end);
   };
   ~~~
 

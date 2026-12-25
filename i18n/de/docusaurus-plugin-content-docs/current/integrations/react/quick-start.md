@@ -15,7 +15,7 @@ Wenn Sie die **Individual**- oder **GPL**-Edition verwenden, folgen Sie der alte
 Der **React Scheduler**-Komponenten ist der offizielle Wrapper für **DHTMLX Scheduler**.
 Diese Anleitung führt Sie durch die Erstellung einer kleinen React-Anwendung und das Rendern eines Basis-Schedulers mit dem Trial-Paket.
 
-Wenn Sie neu bei React sind, beginnen Sie mit der offiziellen [React-Dokumentation](https://react.dev/learn). Prüfen Sie [ein vollständiges funktionsfähiges Projekt, das dieser Anleitung folgt auf GitHub](https://github.com/dhtmlx/react-scheduler-quick-start).
+Wenn Sie neu bei React sind, beginnen Sie mit der offiziellen [React-Dokumentation](https://react.dev/learn). Prüfen Sie [ein vollständiges funktionsfähiges Projekt, das dieser Anleitung folgt auf GitHub](https://github.com/DHTMLX/react-scheduler-quick-start).
 
 ## Versionsanforderungen
 
@@ -195,7 +195,7 @@ Dieses Setup repräsentiert die **minimale Konfiguration**, die benötigt wird, 
 - die Scheduler-Instanz über ein React-Ref zu attachen
 - Ereignisse über den `data.save`-Callback zu empfangen
 
-Dies ist dasselbe minimale Beispiel, das im [GitHub-Demo-Projekt](https://github.com/dhtmlx/react-scheduler-quick-start) verwendet wird.
+Dies ist dasselbe minimale Beispiel, das im [GitHub-Demo-Projekt](https://github.com/DHTMLX/react-scheduler-quick-start) verwendet wird.
 
 Von hier aus können Sie mit weiteren fortgeschrittenen Funktionen fortfahren:
 
@@ -304,7 +304,7 @@ Siehe den vollständigen Abschnitt hier: [React Scheduler Templates Documentatio
 
 ## GitHub-Demo-Repository
 
-Ein vollständiges funktionsfähiges Projekt, das dieser Anleitung folgt, ist [auf GitHub verfügbar](https://github.com/dhtmlx/react-scheduler-quick-start).
+Ein vollständiges funktionsfähiges Projekt, das dieser Anleitung folgt, ist [auf GitHub verfügbar](https://github.com/DHTMLX/react-scheduler-quick-start).
 
 ## Nächste Schritte
 

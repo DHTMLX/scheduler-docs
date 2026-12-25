@@ -5,6 +5,9 @@ description: "устанавливает дату, отображаемую в �
 ---
 
 # GRID_date
+:::info
+ Эта функциональность доступна только в редакции PRO. 
+:::
 
 ### Description
 
@@ -31,12 +34,12 @@ scheduler.templates.grid_date = function(start, end){
 };
 ~~~
 
-**Доступные представления:** [Grid view](views/grid.md)
+**Доступные представления:** [Грид View](views/grid.md)
 
 ### Details
 
 :::note
- Этот шаблон работает только при включенном плагине [grid_view](guides/extensions-list.md#gridview). 
+ Этот шаблон работает только при включенном плагине [grid_view](guides/extensions-list.md#grid-view). 
 :::
 
 ### Related Guides

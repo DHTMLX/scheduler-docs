@@ -34,11 +34,11 @@ scheduler.templates.grid_single_date = function(date){
 ### Details
 
 :::note
- 该模板在启用 [grid_view](guides/extensions-list.md#gridview) 插件时生效。 
+ 该模板在启用 [grid_view](guides/extensions-list.md#grid-view) 插件时生效。 
 :::
 
 ### Related API
 - [GRID_full_date](api/template/gridname_full_date.md)
 
 ### Related Guides
-- [그리드 뷰 템플릿](views/grid-view-templates.md)
+- [Grid 视图模板](views/grid-view-templates.md)

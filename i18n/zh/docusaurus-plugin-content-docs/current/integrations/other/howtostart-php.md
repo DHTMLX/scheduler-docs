@@ -13,15 +13,15 @@ sidebar_label: "dhtmlxScheduler 与 PHP:Slim 3"
 
 我们还提供了与其他平台和框架集成的教程:
 
-- [dhtmlxScheduler와 ASP.NET Core](integrations/dotnet/howtostart-dotnet-core.md)
-- [dhtmlxScheduler와 ASP.NET MVC](integrations/dotnet/howtostart-dotnet.md)
-- [dhtmlxScheduler와 Node.js](integrations/node/howtostart-nodejs.md)
-- [dhtmlxScheduler와 PHP](integrations/php/howtostart-plain-php.md)
-- [dhtmlxScheduler와 PHP:Laravel 연동하기](integrations/php/howtostart-php-laravel.md)
-- [dhtmlxScheduler와 PHP:Slim](integrations/php/howtostart-php-slim4.md)
-- [dhtmlxScheduler와 SalesForce LWC 통합하기](integrations/salesforce/howtostart-salesforce.md)
-- [dhtmlxScheduler와 Ruby on Rails 연동하기](integrations/other/howtostart-ruby.md)
-- [dhtmlxScheduler와 dhtmlxConnector 연동하기](integrations/other/howtostart-connector.md)
+- [dhtmlxScheduler 与 ASP.NET Core](integrations/dotnet/howtostart-dotnet-core.md)
+- [dhtmlxScheduler 与 ASP.NET MVC](integrations/dotnet/howtostart-dotnet.md)
+- [dhtmlxScheduler 与 Node.js](integrations/node/howtostart-nodejs.md)
+- [dhtmlxScheduler 与 PHP](integrations/php/howtostart-plain-php.md)
+- [dhtmlxScheduler 与 PHP:Laravel](integrations/php/howtostart-php-laravel.md)
+- [dhtmlxScheduler 与 PHP:Slim](integrations/php/howtostart-php-slim4.md)
+- [dhtmlxScheduler 与 SalesForce LWC](integrations/salesforce/howtostart-salesforce.md)
+- [dhtmlxScheduler 与 Ruby on Rails](integrations/other/howtostart-ruby.md)
+- [dhtmlxScheduler 与 dhtmlxConnector](integrations/other/howtostart-connector.md)
 
 在开发 PHP 应用程序时，通常会使用成熟的框架，而不是从零开始开发所有内容。
 
@@ -62,7 +62,7 @@ $ composer require illuminate/database "~5.1"
     <title> Getting started with dhtmlxScheduler</title>
       <meta charset="utf-8">
        <script src="https://cdn.dhtmlx.com/scheduler/edge/dhtmlxscheduler.js"></script>
-       <link href="https://cdn.dhtmlx.com/scheduler/edge/dhtmlxscheduler.css" 
+       <link href="https://cdn.dhtmlx.com/scheduler/edge/dhtmlxscheduler.css"
                rel="stylesheet" type="text/css" charset="utf-8">
         <style>
             html, body{
@@ -74,7 +74,8 @@ $ composer require illuminate/database "~5.1"
         </style>
     </head>
     <body>
-        <div id="scheduler_here" class="dhx_cal_container">
+        <div id="scheduler_here" class="dhx_cal_container"
+            style='width:100%; height:100%;'>
             <div class="dhx_cal_navline">
                 <div class="dhx_cal_prev_button">&nbsp;</div>
                 <div class="dhx_cal_next_button">&nbsp;</div>
@@ -89,7 +90,7 @@ $ composer require illuminate/database "~5.1"
         </div>
         <script>
             scheduler.config.xml_date="%Y-%m-%d %H:%i";
-            scheduler.init('scheduler_here', new Date(2019,0,20), "week");
+            scheduler.init('scheduler_here', new Date(2027,0,20), "week");
             scheduler.load("/events");
 
             var dp = scheduler.createDataProcessor("/events");
@@ -133,7 +134,7 @@ CREATE TABLE `events` (
   `end_date` datetime NOT NULL,
   `text` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`id`)
-) DEFAULT CHARSET="utf8;"
+) DEFAULT CHARSET=utf8;
 ~~~
 
 如需通过 MySQL 控制台导入，可将上述内容保存为 *dump.sql* 文件并运行:
@@ -169,8 +170,8 @@ $ mysql -uuser -ppass scheduler < mysql_dump.sql
 $container['database'] = function($container) {
 
    $config = $container->get('settings')['pdo'];
-   $dsn = "{$config['engine']}:host="{$config["'host']};dbname="{$config["'database']};
-   charset="{$config["'charset']}";
+   $dsn = "{$config['engine']}:host={$config['host']};dbname={$config['database']};
+   charset={$config['charset']}";
    $username = $config['username'];
    $password = $config['password'];
 
@@ -213,7 +214,7 @@ $app->group('/events', function () {
 
 ~~~js
 scheduler.config.xml_date="%Y-%m-%d %H:%i";
-scheduler.init("scheduler_here", new Date(2019, 0, 20), "week");
+scheduler.init("scheduler_here", new Date(2027, 0, 20), "week");
 scheduler.setLoadMode("day");
 scheduler.load("/events");
 ~~~
@@ -250,7 +251,7 @@ $app->group('/events', function () {
 此时 scheduler 已能从后端读取数据，接下来需要把更改保存到数据库。
 
 客户端以 REST 模式工作，对事件操作分别发送 POST、PUT 和 DELETE 请求。
-[参考 scheduler 使用的请求格式和路由](guides/server-integration.md#request-and-response-details)。
+[参考 scheduler 使用的请求格式和路由](guides/server-integration.md#request-parameters)。
 
 定义控制器处理这些操作，配置路由，并在客户端启用保存功能。
 
@@ -345,7 +346,7 @@ $this->delete('/{id}', function (Request $request, Response $response, array $ar
 
 ~~~js title="templates/basic.phtml"
 scheduler.config.xml_date="%Y-%m-%d %H:%i";
-scheduler.init("scheduler_here", new Date(2019, 0, 20), "week");
+scheduler.init("scheduler_here", new Date(2027, 0, 20), "week");
 scheduler.setLoadMode("day");
 
 // 从后端加载数据
@@ -376,7 +377,7 @@ dp.setTransactionMode("REST");/*!*/
         scheduler.plugins({
             recurring: true /*!*/
         });
-        scheduler.init('scheduler_here', new Date(2019,0,20), "week");
+        scheduler.init('scheduler_here', new Date(2027,0,20), "week");
         ...
        </script> 
 </body>
@@ -398,7 +399,7 @@ CREATE TABLE `events` (
   `event_length` bigint(20) unsigned DEFAULT 0,
   `rec_type` varchar(25) DEFAULT '',
   PRIMARY KEY (`id`)
-) DEFAULT CHARSET="utf8;"
+) DEFAULT CHARSET=utf8;
 ~~~
 
 或者，也可以使用以下命令在之前的 events 表基础上添加这些字段:
@@ -411,7 +412,7 @@ ALTER TABLE `events` ADD COLUMN `rec_type` varchar(25) DEFAULT '';
 
 ### 更新后端
 
-后端处理逻辑也需要相应更新，详细说明请参考[本节](guides/recurring-events.md#editingdeletingacertainoccurrenceintheseries)。
+后端处理逻辑也需要相应更新，详细说明请参考[本节](guides/recurring-events.md#editingdeleting-a-certain-occurrence-in-the-series)。
 
 首先，更新 `POST` 路由的 SQL 语句以包含新增字段。
 
@@ -520,7 +521,7 @@ $this->delete('/{id}', function (Request $request, Response $response, array $ar
 
     // 循环事件相关逻辑
     // https://docs.dhtmlx.com/scheduler/server_integration.html#recurringevents
-    $subQueryText = 'SELECT * FROM `recurring_events` WHERE id="?" LIMIT 1;';/*!*/
+    $subQueryText = 'SELECT * FROM `recurring_events` WHERE id=? LIMIT 1;';/*!*/
     $subQuery = $db->prepare($subQueryText);/*!*/
     $subQuery->execute([$id]);/*!*/
     $event = $subQuery->fetch(PDO::FETCH_ASSOC);/*!*/
@@ -528,7 +529,7 @@ $this->delete('/{id}', function (Request $request, Response $response, array $ar
     if ($event['event_pid']) {/*!*/
         // 删除循环系列中的某个已修改事件
         // 实际操作是将 rec_type 更新为 'none'
-       $subQueryText='UPDATE `recurring_events` SET `rec_type`='none' WHERE `id`=?;';
+       $subQueryText='UPDATE `recurring_events` SET `rec_type`=\'none\' WHERE `id`=?;';
        $subQuery = $db->prepare($subQueryText);
        $subQuery->execute([$id]);
 
@@ -593,7 +594,7 @@ $schedulerApiMiddleware = function ($request, $response, $next) {
         $response = $next($request, $response);
     } catch (Exception $e) {
         // 重置响应并发送错误详情
-        $response = new SlimHttpResponse();
+        $response = new \Slim\Http\Response();
         return $response->withJson([
             'action' => 'error',
             'message' => $e->getMessage()
@@ -624,7 +625,7 @@ dp.attachEvent("onAfterUpdate", function(id, action, tid, response){
 
 ## 故障排查
 
-如果你已按步骤操作但 Scheduler 页面未显示事件，请参考 [백엔드 통합 문제 해결](guides/troubleshooting.md) 文章获取定位问题的指导。
+如果你已按步骤操作但 Scheduler 页面未显示事件，请参考 [后端集成问题排查](guides/troubleshooting.md) 文章获取定位问题的指导。
 
 
 ## 后续步骤

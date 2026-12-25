@@ -167,7 +167,7 @@ In addition to extra fields, a specific logic needs to be added to the server-si
 - If a series was modified, all the modified and deleted occurrences of the series should be deleted.
   - Series can be identified by the non-empty value of the **rrule** property and the empty value of the **recurring_event_id** one.
   - Modified occurrences of the series are all the records in which **recurring_event_id** matches the **id** of the series.
-- If an event with the non-empty **recurring_event_id** was deleted, it needs to be updated with **deleted="true**" instead of deleting.
+- If an event with the non-empty **recurring_event_id** was deleted, it needs to be updated with **deleted="true"** instead of deleting.
 
 :::note
 You can find the complete code examples [here](integrations/howtostart-guides.md)

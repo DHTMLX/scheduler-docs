@@ -14,7 +14,7 @@ description: "markiert oder blockiert spezifische Daten, indem entweder ein Stan
 
 ### Parameters
 
-- `config` - (required) *object* - Konfigurationsdetails für den zu markierenden oder blockierenden Zeitraum
+- `config` - (required) *object* - Konfigurationsobjekt der Zeitspanne, die markiert oder blockiert werden soll
 
 ### Returns
 - ` divs` - (array) - ein Array von HTML-Elementen wird zurückgegeben
@@ -136,13 +136,13 @@ css:"gray" // erzeugt ein DIV mit der angewandten CSS-Klasse 'gray'
   <tr>
   <td colspan="2" >
 ~~~js
-html:"<b>Blocked</b>" // fügt diesen Text innerhalb des DIV für den markierten Bereich hinzu  
+html:"<b>Blocked</b>"//erzeugt ein DIV mit diesem Text über dem markierten Bereich  
 ~~~
   </td>
   </tr>
   <tr>
   <td rowspan="2"><b id="type">type</b></td>
-  <td> legt den Typ des Zeitraums fest. Wird er auf 'dhx_time_block' gesetzt, wird der Zeitraum blockiert. Jeder andere Wert markiert den Zeitraum nur, ohne ihn zu blockieren </td>
+  <td> legt den Typ der Zeitspanne fest. Wird er auf 'dhx_time_block' gesetzt, wird die Zeitspanne blockiert. Jeder andere Wert markiert die Zeitspanne nur, ohne ihn zu blockieren </td>
   </tr>
   <tr>
   <td colspan="2" >
@@ -167,7 +167,7 @@ zones: [0, 8*60, 17*60, 24*60], invert_zones: false
   </tr> 
   <tr>
   <td rowspan="2"><b id="sections">sections</b></td>
-  <td> beschränkt das Blockieren auf bestimmte Items innerhalb bestimmter Views. Die Blockierung gilt nur in diesen zugehörigen Views</td>
+  <td> beschränkt das Blockieren auf bestimmte Elemente innerhalb bestimmter Ansichten. Die Blockierung gilt nur in diesen zugehörigen Ansichten</td>
   </tr>
   <tr>
   <td colspan="2" >
@@ -185,7 +185,7 @@ sections: { unit: 5, timeline: [2,3]}
 
 :::note
 
-Beachte, dass *days*, *zones* und *start_date*, *end_date* gepaart sind, um das Blockierungsintervall zu definieren und nicht anders kombiniert werden sollten.
+Beachten Sie, dass *days*, *zones* und *start_date*, *end_date* gepaart sind, um das Blockierungsintervall zu definieren und nicht anders kombiniert werden sollten.
 Zum Beispiel kann *zones* nicht mit *start_date* verwendet werden, und *days* darf nicht gleichzeitig mit *start_date* und *end_date* kombiniert werden.
  
 :::
@@ -251,17 +251,17 @@ addMarkedTimespan
 markTimespan 
 </td></tr>
 <tr><td markdown='1'>
-erfordert den Aufruf der [updateView](api/method/updateview.md) Methode, um ein DIV für den Zeitraum zu rendern 
+erfordert den Aufruf der [updateView](api/method/updateview.md) Methode, um ein DIV für die Zeitspanne zu rendern 
 </td><td markdown='1'>
-rendert automatisch ein DIV für den Zeitraum 
+rendert automatisch ein DIV für die Zeitspanne 
 </td></tr>
 <tr><td markdown='1'>
-der/die Zeitraum(e) bleiben dauerhaft sichtbar 
+die Zeitspanne(n) bleibt/bleiben dauerhaft bestehen 
 </td><td markdown='1'>
-der/die Zeitraum(e) werden unmittelbar nach jeder internen Aktualisierung in der App ausgeblendet 
+die Zeitspanne(n) wird/werden unmittelbar nach jeder internen Aktualisierung in der App ausgeblendet 
 </td></tr>
 <tr><td markdown='1'>
-gibt die ID des/der erstellten Zeitraums/Zeitspannen zurück 
+gibt die ID der konfigurierten Zeitspanne(n) zurück 
 </td><td markdown='1'>
 gibt ein DIV oder ein Array von DIVs zurück 
 </td></tr>

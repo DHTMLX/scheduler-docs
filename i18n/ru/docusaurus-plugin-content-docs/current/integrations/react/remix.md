@@ -9,7 +9,7 @@ description: Узнайте, как интегрировать DHTMLX React Sche
 Это руководство показывает, как создать простое приложение **Remix** и отрисовать **DHTMLX React Scheduler** на странице.
 
 :::note
-Полный исходный код доступен на GitHub: [GitHub](https://github.com/dhtmlx/react-scheduler-remix-starter).
+Полный исходный код доступен на GitHub: [GitHub](https://github.com/DHTMLX/react-scheduler-remix-starter).
 :::
 
 ## Необходимые условия

@@ -21,7 +21,7 @@ _Der Scheduler läuft auch auf Smartphones, aber aufgrund des begrenzten Bildsch
 + Das Hinzufügen des folgenden Meta-Tags zu Ihrer Seite sorgt dafür, dass alle Scheduler-Elemente größer und leichter bedienbar werden:
 
 ~~~js
-<meta name="viewport" content="width="device-width," initial-scale="1"">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 ~~~
 
 ## Responsives Layout {#responsivelayout}
@@ -156,7 +156,7 @@ Um den Scheduler mit großen Schaltflächen zu aktivieren, fügen Sie die ["Quic
     });
     scheduler.init('scheduler_here',new Date(2019,5,30),"day");
       ...
-<script>
+</script>
 ~~~
 
 

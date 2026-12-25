@@ -34,4 +34,4 @@ scheduler.init('scheduler_here', new Date(2027, 5, 30), "timeline");
 
 ### Related Guides
 - [Units View](views/units.md#assigningeventstoseveralunits)
-- [타임라인 뷰](views/timeline.md#assignmentofeventstoseveralsections)
+- [Timeline 视图](views/timeline.md#assignmentofeventstoseveralsections)

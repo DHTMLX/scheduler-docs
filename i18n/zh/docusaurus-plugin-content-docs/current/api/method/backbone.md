@@ -31,4 +31,4 @@ scheduler.backbone(events);
 - [Backbone integration](https://docs.dhtmlx.com/scheduler/samples/10_integration/07_backbone.html)
 
 ### Related Guides
-- [Backbone 통합](integrations/legacy/backbone-integration.md)
+- [Backbone 集成](integrations/legacy/backbone-integration.md)

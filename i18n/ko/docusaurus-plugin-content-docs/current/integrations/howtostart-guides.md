@@ -16,16 +16,16 @@ sidebar_label: "dhtmlxScheduler 시작하기"
   <td>[![scheduler_plainjs](/img/scheduler_plainjs.png)](/guides/initialization/)</td>
   </tr> 
   <tr>
-  <td><span>["dhtmlxScheduler와 Angular 연동"](integrations/angular/js-scheduler-angular.md)</span> Angular로 Scheduler를 구축하는 방법을 자세히 설명하는 가이드입니다.</td> 
-  <td>[![scheduler_angular](/img/scheduler_angular.png)](/integrations/angular/js-scheduler-angular/)</td>
+  <td><span>["dhtmlxScheduler와 Angular 연동"](integrations/angular/quick-start.md)</span> Angular로 Scheduler를 구축하는 방법을 자세히 설명하는 가이드입니다.</td> 
+  <td>[![scheduler_angular](/img/scheduler_angular.png)](/integrations/angular/quick-start/)</td>
   </tr> 
   <tr>
-  <td><span>["dhtmlxScheduler와 React"](integrations/react/js-scheduler-react.md)</span> React를 사용하여 Scheduler를 만드는 과정을 다루는 자세한 튜토리얼입니다.</td> 
-  <td>[![scheduler_react](/img/scheduler_react.png)](/integrations/react/js-scheduler-react/)</td>
+  <td><span>["dhtmlxScheduler와 React"](integrations/react/quick-start.md)</span> React를 사용하여 Scheduler를 만드는 과정을 다루는 자세한 튜토리얼입니다.</td> 
+  <td>[![scheduler_react](/img/scheduler_react.png)](/integrations/react/quick-start/)</td>
   </tr>
   <tr>
-  <td><span>["dhtmlxScheduler와 Vue.js"](integrations/vue/js-scheduler-vue.md)</span> Vue.js와 함께 Scheduler를 설정하는 방법을 안내하는 심층 가이드입니다.</td> 
-  <td>[![scheduler_vue](/img/scheduler_vue.png)](/integrations/vue/js-scheduler-vue/)</td>
+  <td><span>["dhtmlxScheduler와 Vue.js"](integrations/vue/quick-start.md)</span> Vue.js와 함께 Scheduler를 설정하는 방법을 안내하는 심층 가이드입니다.</td> 
+  <td>[![scheduler_vue](/img/scheduler_vue.png)](/integrations/vue/quick-start/)</td>
   </tr>
   <tr>
   <td><span>["dhtmlxScheduler와 Svelte 연동"](integrations/svelte/howtostart-svelte.md)</span> Svelte를 이용해 Scheduler를 만드는 단계별 가이드입니다.</td> 
@@ -51,6 +51,10 @@ sidebar_label: "dhtmlxScheduler 시작하기"
   <tr>
   <td><span>["dhtmlxScheduler와 ASP.NET MVC"](integrations/dotnet/howtostart-dotnet.md)</span> ASP.NET MVC와 ASP.NET WebAPI 2로 Scheduler를 구현하는 방법을 다루는 심층 튜토리얼입니다.</td>
   <td>[![dotnet_mvc_tutorial](/img/dotnet_mvc_tutorial.png)](/integrations/dotnet/howtostart-dotnet/)</td>
+  </tr>
+  <tr>
+  <td><span>["dhtmlxScheduler와 Blazor"](integrations/dotnet/howtostart-blazor.md)</span> JavaScript interop을 통해 Blazor Web App에서 Scheduler를 호스팅하는 방법을 단계별로 보여주는 튜토리얼입니다.</td>
+  <td>[![dotnet_core_tutorial](/img/dotnet_core_tutorial.png)](/integrations/dotnet/howtostart-blazor/)</td>
   </tr>
   <tr>
   <td><span>["dhtmlxScheduler와 PHP"](integrations/php/howtostart-plain-php.md)</span> 별도의 프레임워크 없이 순수 PHP로 Scheduler를 사용하는 방법을 단계별로 설명합니다.</td>

@@ -5,11 +5,11 @@ sidebar_label: "管理调度器事件"
 
 # 管理调度器事件
 
-- [이벤트 객체 작업](guides/event-object-operations.md)
-- [이벤트 추가/삭제](guides/adding-events.md)
-- [이벤트 필터링](guides/filtering.md)
-- [드래그 앤 드롭(Drag-and-Drop) 작업](guides/drag-between.md)
-- [반복 이벤트](guides/recurring-events.md)
-- [읽기 전용 모드](guides/readonly.md)
+- [事件对象操作](guides/event-object-operations.md)
+- [添加/删除事件](guides/adding-events.md)
+- [筛选事件](guides/filtering.md)
+- [拖放操作](guides/drag-between.md)
+- [重复事件](guides/recurring-events.md)
+- [只读模式](guides/readonly.md)
 - [Validation](guides/validation.md)
-- [타임 슬롯에서 중복 이벤트 방지하기](guides/collisions.md)
+- [防止在同一时间段内安排重复事件](guides/collisions.md)

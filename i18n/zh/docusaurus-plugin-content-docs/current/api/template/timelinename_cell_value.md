@@ -49,4 +49,4 @@ scheduler.templates.timeline_cell_value = function(evs, date, section){
 - [`TIMELINE_row_class`](api/template/timelinename_row_class.md)
 
 ### Related Guides
-- [타임라인 뷰 템플릿](views/timeline-view-templates.md)
+- [时间线视图模板](views/timeline-view-templates.md)

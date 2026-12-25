@@ -13,7 +13,7 @@ sidebar_label: "페이지에서 여러 개의 스케줄러 만들기"
 
 이제 PRO 버전에서는 이 진술을 재구성하여: 페이지에 _여러 개의 인스턴스_가 존재할 수 있다고 말해야 합니다. 기본 인스턴스인 scheduler는 여전히 전역 객체 **scheduler** 를 통해 접근할 수 있지만, 새 스케줄러 객체를 생성할 수도 있습니다.
 
-## Scheduler 인스턴스 구성
+## Scheduler 인스턴스 구성 {#scheduler-instance-configuration}
 
 새로운 dhtmlxScheduler 인스턴스를 생성하려면 `Scheduler.getSchedulerInstance()` 메서드를 사용합니다:
 
@@ -99,7 +99,7 @@ window.addEventListener("DOMContentLoaded", () => {
 </body>
 ~~~
 
-## Scheduler 및 DataProcessor 인스턴스의 소멸자
+## Scheduler 및 DataProcessor 인스턴스의 소멸자 {#destructor-of-scheduler-and-dataprocessor-instances}
 
 버전 6.0부터 dhtmlxScheduler 객체에는 필요 없는 Scheduler 인스턴스를 해제하는 데 사용할 수 있는 [`destructor()`](api/method/destructor.md) 메서드가 있습니다.
 

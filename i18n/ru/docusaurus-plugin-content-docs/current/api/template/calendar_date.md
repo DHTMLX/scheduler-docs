@@ -34,7 +34,7 @@ scheduler.templates.calendar_date = function (date) {
 ### Details
 
 :::note
- Шаблон работает только если включён плагин [minical](guides/extensions-list.md#minicalendardatepicker). 
+ Шаблон работает только если включён плагин [minical](guides/extensions-list.md#mini-calendar-date-picker). 
 ::: 
 
 ![mini_calendar_templates](/img/mini_calendar_templates.png)

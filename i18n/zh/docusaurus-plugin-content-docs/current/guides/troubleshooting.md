@@ -61,7 +61,7 @@ sidebar_label: "后端集成问题排查指南"
 
 - `start_date`、`end_date` -- 确认日期格式与 [date_format](api/config/date_format.md) 中调度器配置的格式一致。
 
-[关于数据属性的更多细节](guides/loading-data.md#dataproperties)。
+[关于数据属性的更多细节](guides/loading-data.md#data-properties)。
 
 如果日期格式与调度器预期不符，事件可能因无效日期而无法显示，或显示在错误的日期上。
 

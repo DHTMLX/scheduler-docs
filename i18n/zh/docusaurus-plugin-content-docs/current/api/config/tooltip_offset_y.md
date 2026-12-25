@@ -25,11 +25,11 @@ scheduler.init('scheduler_here',new Date(2027,10,20),"week");
 ### Details
 
 :::note
- 该选项属于 **tooltip** 扩展的一部分，因此请确保启用 [tooltip](guides/extensions-list.md#tooltip) 插件。更多详情请参考 [툴팁 (Tooltips)](guides/tooltips.md) 文章。 
+ 该选项属于 **tooltip** 扩展的一部分，因此请确保启用 [tooltip](guides/extensions-list.md#tooltip) 插件。更多详情请参考 [工具提示](guides/tooltips.md) 文章。 
 :::
 
 ### Related API
 - [tooltip_offset_x](api/config/tooltip_offset_x.md)
 
 ### Related Guides
-- [툴팁 (Tooltips)](guides/tooltips.md)
+- [工具提示](guides/tooltips.md)

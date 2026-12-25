@@ -14,7 +14,7 @@ sidebar_label: "Неделя-Агенда (Week Agenda View)"
 ![weekagenda_view](/img/weekagenda_view.png)
 
 
-[WeekAgenda view](https://docs.dhtmlx.com/scheduler/samples/03_extensions/24_week_agenda.html)
+[Week Agenda view](https://docs.dhtmlx.com/scheduler/samples/03_extensions/24_week_agenda.html)
 
 
 ## Инициализация
@@ -44,7 +44,7 @@ scheduler.locale.labels.week_agenda_tab = "Week Agenda";
 ~~~
 
 
-[WeekAgenda view](https://docs.dhtmlx.com/scheduler/samples/03_extensions/24_week_agenda.html)
+[Week Agenda view](https://docs.dhtmlx.com/scheduler/samples/03_extensions/24_week_agenda.html)
 
 
 ## Особенности интерфейса 
@@ -57,7 +57,7 @@ scheduler.locale.labels.week_agenda_tab = "Week Agenda";
 ## Связанные руководства
 
 - [Общие инструкции по настройке](guides/configuration.md)
-- [Шаблоны WeekAgenda View](views/weekagenda-view-templates.md)
+- [Шаблоны Week Agenda View](views/weekagenda-view-templates.md)
 - [Загрузка данных](guides/loading-data.md)
 - [Скины](guides/skins.md)
 - [Локализация](guides/localization.md)

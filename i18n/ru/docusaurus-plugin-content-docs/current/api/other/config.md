@@ -18,9 +18,9 @@ description: "определяет параметры конфигурации �
 //устанавливает формат отображения элементов оси Y
 scheduler.config.hour_date = "%H:%i:%s";
 ...
-scheduler.init('scheduler_here', new Date(2027, 7, 5), "month");
+scheduler.init('scheduler_here', new Date(2013, 7, 5), "month");
 ~~~
 
 ### Details
 
-Свойства объекта **config** подробно описаны в отдельном разделе основной страницы API [Scheduler API: Properties](api/overview/properties_overview.md).
+Свойства объекта **config** подробно описаны в отдельном разделе основной страницы API [Properties Overview](api/overview/properties_overview.md).

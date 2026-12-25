@@ -38,8 +38,6 @@ scheduler.locale.labels.{viewName}_tab = "someName"
 - **뷰 헤더** - scheduler.templates.(viewName)_date = function(start_date, end_date)(...)
 - **X축** - scheduler.templates.(viewName)_scale_date = function(date)(...)
 
-예시:
-
 ~~~js
 scheduler.templates.workweek_date = scheduler.templates.week_date;
 scheduler.templates.workweek_scale_date = scheduler.templates.week_scale_date;
@@ -57,7 +55,7 @@ scheduler.templates.workweek_scale_date = scheduler.templates.week_scale_date;
 <div id="scheduler_here" class="dhx_cal_container" ...>
    <div class="dhx_cal_navline">
        ...
-       <div class="dhx_cal_tab" name="workweek_tab"></div>
+       <div class="dhx_cal_tab" name="workweek_tab" style="right:280px;"></div>
    </div>
 </div>
 ~~~
@@ -74,14 +72,14 @@ scheduler.date.workweek_start = function(date) {
 여기서는 Week 뷰와 동일하게 week_start() 메서드를 재사용합니다. 두 뷰 모두 시작 날짜가 동일하기 때문입니다.
 4. 뷰 구간의 종료 날짜(활성 주의 금요일)를 반환하는 메서드 정의:
 ~~~js
-scheduler.date.get_workweek_end="function(start_date){" 
+scheduler.date.get_workweek_end=function(start_date){ 
     return scheduler.date.add(start_date,5,"day"); 
 }
 ~~~
 add() 메서드는 지정한 시간 구간만큼 날짜를 더하거나 뺍니다. 자세한 내용은 [여기](api/other/date.md)에서 확인할 수 있습니다.
 5. 'Next' 또는 'Prev' 버튼 클릭 시 활성 날짜 변경 방식을 정의하는 메서드:
 ~~~js
-scheduler.date.add_workweek="function(date,inc){" 
+scheduler.date.add_workweek=function(date,inc){ 
     return scheduler.date.add(date,inc*7,"day");
 }
 ~~~
@@ -90,12 +88,12 @@ add() 메서드는 시간 구간을 더하거나 빼는 역할을 합니다. 자
 ~~~js
 scheduler.templates.workweek_date = scheduler.templates.week_date;
 ~~~
-이 템플릿은 Week 뷰와 동일하므로 기본 Week 뷰 템플릿을 재사용합니다 - [week_date](api/template/week_date.md)
+이 템플릿은 Week 뷰에서 사용하는 것과 유사하므로 기본 Week 뷰 템플릿을 재사용합니다 - [week_date](api/template/week_date.md)
 7. 뷰의 X축 템플릿 정의:
 ~~~js
 scheduler.templates.workweek_scale_date = scheduler.templates.week_scale_date;
 ~~~
-이 템플릿 역시 Week 뷰에서 가져와 일관성을 유지합니다 - [week_scale_date](api/template/week_scale_date.md)
+이 템플릿은 Week 뷰에서 사용하는 것과 유사하므로 기본 Week 뷰 템플릿을 재사용합니다 - [week_scale_date](api/template/week_scale_date.md)
 
 
 [Custom view](https://docs.dhtmlx.com/scheduler/samples/02_customization/07_custom_view.html)

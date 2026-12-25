@@ -15,121 +15,150 @@ DHTMLX React Scheduler представляет собой комплектну�
 
 ### Шрифт Inter
 
-Авторские права 2020 The Inter Project Authors ([https://github.com/rsms/inter](https://github.com/rsms/inter))
+Copyright 2020 The Inter Project Authors ([https://github.com/rsms/inter](https://github.com/rsms/inter))
 
-Это программное обеспечение шрифта лицензировано по SIL Open Font License, версия 1.1.
-Эта лицензия приведена ниже и также доступна с FAQ по адресу:
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
 [https://openfontlicense.org](https://openfontlicense.org)
 
-#### SIL OPEN FONT LICENSE Version 1.1 - 26 февраля 2007 г.
 
-Преамбула
-Цели лицензии Open Font License (OFL) заключаются в стимулировании всемирной
-разработки совместных проектов по созданию шрифтов, поддержке efforts
-по созданию шрифтов в академических и лингвистических сообществах и в
-предоставлении свободной и открытой основы, в рамках которой шрифты могут
-распределяться и улучшаться в партнерстве с другими.
 
-OFL позволяет использовать лицензионные шрифты, изучать, изменять и
-распространять их свободно, пока они не продаются сами по себе. Шрифты,
-включая любые производные работы, могут быть упакованы, внедрены,
-распространяться и/или продаваться с любым программным обеспечением, при условии,
-что любые зарезервированные имена не используются производными работами. Шрифты и их производные,
-однако, не могут выпускаться под иным типом лицензии. Требование о том, чтобы шрифты оставались под этой лицензией,
-не распространяется на любой документ, созданный с использованием шрифтов или их производных.
+#### SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
 
-ОПРЕДЕЛЕНИЯ
-"Font Software" относится к набору файлов, опубликованных Правообладателем(ями) по этой лицензии и явно помеченных как таковые. Это может
-включать исходники, сборочные скрипты и документацию.
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
 
-"Reserved Font Name" относится к любым именам, указанным как зарезервированные после
-авторского заявления(й).
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
 
-"Original Version" относится к коллекции компонентов Font Software, как
-распространяется Правообладателем(ями).
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
 
-"Modified Version" относится к любому производному, созданному путем добавления, удаления
-или замены — частично или полностью — любых компонентов Original Version, смены форматов
-или портирования Font Software в новую среду.
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
 
-"Author" относится к любому дизайнеру, инженеру, программисту, техническому
-писателю или другому лицу, внесшему вклад в Font Software.
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
 
-РАЗРЕШЕНИЕ И УСЛОВИЯ
-Настоящим предоставляется бесплатное разрешение любому лицу, получившему
-копию Font Software, использовать, изучать, копировать, объединять, внедрять,
-изменять, распространять и продавать измененные и неизмененные копии Font
-Software, при условии соблюдения следующих условий:
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
 
-1) Ни Font Software, ни любой из его отдельных компонентов,
-в оригинальной или измененной версиях, не может продаваться сам по себе.
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
 
-2) Оригинальные или измененные версии Font Software могут быть упакованы,
-распространяться и/или продаваться вместе с любым программным обеспечением, при условии, что каждая копия
-содержит вышеуказанное уведомление об авторских правах и эту лицензию. Их можно
-включать либо как автономные текстовые файлы, либо в читаемые человеком заголовки, либо
-в соответствующие машинно-читаемые метаданные в текстовых или двоичных файлах, при условии что эти поля
-легко просматриваются пользователем.
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
 
-3) Никакая измененная версия Font Software не может использовать Зарезервированное имя(ена) шрифта, если не получено явное письменное разрешение соответствующего
-Правообладателя. Это ограничение применяется только к основному имени шрифта, представленному пользователям.
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
 
-4) Имя(я) Правообладателя(ей) или Автора(ов) Font Software не должны использоваться для продвижения, поддержки или рекламы любой
-измененной версии, за исключением упоминания вклада(ов) Правообладателя(ей) и Автора(ов) или с их явным письменным
-разрешением.
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
 
-5) Font Software, измененное или неизмененное, частично или полностью,
-должно распространяться исключительно под этой лицензией и не должно
-распространяться под любую другую лицензию. Требование к тому, чтобы шрифты
-оставались под этой лицензией, не распространяется на любой документ, созданный
-с использованием Font Software.
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
 
-Прекращение
-Лицензия становится недействительной, если какое-либо из вышеуказанных условий не выполнено.
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
 
-Отказ от гарантий
-FONT SOFTWARE ПРЕДОСТАВЛЯЕТСЯ "КАК ЕСТЬ", БЕЗ ГАРАНТИИ НИКАКИХ ТИПОВ,
-ЯВНОЙ ИЛИ НЕЯВНОЙ, ВКЛЮЧАЯ, НО НЕ ОГРАНИВАЯСЬ ТЕМ, ЧТО МОЖЕТ БЫТЬ ГАРАНТИЕЙ ПРИГОДНОСТИ
-ДЛЯ ПРОЧЕГО ЦЕЛЕПРИИ; НАРЕЧЕНЫЕ НАРУШЕНИЯ, НАРУШЕНИЕ ПРАВ И Т.Д. НИКЕМ НЕ НЕСЕТ
-ОТВЕТСТВЕННОСТИ, ВКЛЮЧАЯ ОБЩИЕ, ОСОБЫЕ, КОСВЕННЫЕ, СЛУЧАЙНЫЕ И ПОСЛЕДСТВЕННЫЕ
-УЩЕРБЫ, ВОЗНИКАЮЩИЕ В НАДЕЖДЫ ИЛИ В РЕЗУЛЬТАТЕ ИСПОЛЬЗОВАНИЯ FONT SOFTWARE ИЛИ
-ДРУГИХ ОПЕРАЦИЙ С FONT SOFTWARE.
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
 
 ### lodash-es
 
 Обёртка React Scheduler включает **[lodash-es](https://www.npmjs.com/package/lodash-es)** для функциональности во время выполнения.
 
-Авторские права OpenJS Foundation и другие участники https://openjsf.org/
+Copyright OpenJS Foundation and other contributors https://openjsf.org/
 
-Основано на Underscore.js, авторское право Джереми Эшкенаса,
-DocumentCloud и Investigative Reporters & Editors http://underscorejs.org/
+Based on Underscore.js, copyright Jeremy Ashkenas,
+DocumentCloud and Investigative Reporters & Editors http://underscorejs.org/
 
-Это программное обеспечение состоит из добровольных вкладов многих
-лиц. Точное историческое участие смотрите в истории изменений,
-доступной на https://github.com/lodash/lodash
+This software consists of voluntary contributions made by many
+individuals. For exact contribution history, see the revision history
+available at https://github.com/lodash/lodash
 
-Следующая лицензия распространяется на все части этого программного обеспечения, кроме тех случаев, когда об этом указано ниже:
+The following license applies to all parts of this software except as
+documented below:
 
 #### MIT License
 
-Разрешение предоставляется безвозмездно любому лицу, получившему копию данного программного обеспечения и связанных с ним файлов документации (далее именуемых «Программное обеспечение»), для обращения с Программным обеспечением без ограничений, включая без ограничений право использовать, копировать, изменять, объединять, публиковать, распространять, сублицензировать и/или продавать копии Программного обеспечения, и разрешать лицам, которым оно предоставлено, делать то же самое, при соблюдении следующих условий:
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
 
-1) Вышеупомянутое уведомление об авторских правах и настоящее предупреждение должны содержаться во всех копиях или существенных частях Программного обеспечения.
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
 
-ПРОГРАММНОЕ ОБЕСПЕЧЕНИЕ ПРЕДОСТАВЛЯЕТСЯ "КАК ЕСТЬ", БЕЗ ЛЮБОГО РАННЕГО ОБЕСПЕЧЕНИЯ, ЯВНОГО ИЛИ НЕЯВНОГО, ВКЛЮЧАЯ НО НЕ ОГРАНИЧИВАЯСЬ ГАРАНТИЯМИ ТОВАРНОЙ ПРИГОДНОСТИ, ПРИГОДНОСТИ ДЛЯ ОПРЕДЕЛЕННОЙ ЦЕЛИ И НЕДЕПОВЕРЖЕННОСТИ
-ПРАВОПИСЕЙ, ПАТЕНТОВ, ТОВАРНЫХ ЗНАКОВ ИЛИ ДРУГИХ ПРАВ. НИ В КОЕМ СЛУЧАЕ АВТОРЫ ИЛИ COPYRIGHT HOLDERS НЕ НЕСУТ ОТВЕТСТВЕННОСТИ С ПО ЛЮБОМУ ИСКУ, УЩЕРБАМ ИЛИ ДРУГОЙ ОТВЕТСТВЕННОСТИ,
-ВКЛЮЧАЯ ОБЩИЕ, СПЕЦИАЛЬНЫЕ, КОСВЕННЫЕ, СЛУЧАЙНЫЕ И ПОСЛЕДСТВЕННЫЕ
-УЩЕРБЫ, ВОЗНИКАЮЩИЕ В ДЕЙСТВИИ ДОГОВОРА, ДЕЛА ИЛИ ИНЫХ, В СВЯЗИ С ПРОГРАММНЫМ ОБЕСПЕЧЕНИЕМ ИЛИ ИХ ИСПОЛЬЗОВАНИЕМ.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-==== 
+====
 
-Авторские права и связанные с ними права на примеры кода освобождаются посредством CC0. Пример кода определяется как весь исходный код, оформленный в рамках текста документации.
+Copyright and related rights for sample code are waived via CC0. Sample
+code is defined as all source code displayed within the prose of the
+documentation.
 
 CC0: http://creativecommons.org/publicdomain/zero/1.0/
 
 ====
 
-Файлы, расположенные в каталогах node_modules и vendor, являются внешними поддерживаемыми библиотеками, используемыми этим программным обеспечением и имеющими собственные лицензии; рекомендуем вам ознакомиться с ними, так как их условия могут отличаться от приведённых выше.
+Files located in the node_modules and vendor directories are externally
+maintained libraries used by this software which have their own
+licenses; we recommend you read them, as their terms may differ from the
+terms above.
 
 ## Компоненты, используемые в приложении примеров React Scheduler
 

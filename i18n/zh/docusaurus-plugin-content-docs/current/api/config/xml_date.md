@@ -30,7 +30,7 @@ gantt.load("../data/tasks.json");
 - [Setting the Y-Axis format](https://docs.dhtmlx.com/scheduler/samples/01_initialization_loading/02_hour_scale_format.html)
 
 ### Related Guides
-- [날짜 형식 지정](guides/settings-format.md)
+- [日期格式规范](guides/settings-format.md)
 
 ### Change log
 - 自 v5.2 起弃用

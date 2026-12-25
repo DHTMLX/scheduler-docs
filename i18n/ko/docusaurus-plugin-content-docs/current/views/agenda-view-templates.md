@@ -5,6 +5,8 @@ sidebar_label: "Agenda View Templates"
 
 # Agenda View Templates 
 
+![agenda_view_templates](/img/agenda_view_templates.png)
+
 *dhtmlxScheduler 6.0 이하 버전을 사용하는 경우, 추가 정보는 [여기](views/agenda-view-templates-legacy.md)에서 확인할 수 있습니다.
 
 - [agenda_date](api/template/agenda_date.md) - 뷰의 헤더에 표시되는 날짜를 정의합니다.

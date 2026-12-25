@@ -31,7 +31,7 @@ scheduler.load("/data/events");
 
 ~~~js
 // удалите этот div, чтобы скрыть вкладку Day
-<div class="dhx_cal_tab" name="day_tab"></div>
+<div class="dhx_cal_tab" name="day_tab" style="right:204px;"></div>
 ~~~
 
 ## Связанные руководства

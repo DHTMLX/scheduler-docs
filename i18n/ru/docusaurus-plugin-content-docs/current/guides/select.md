@@ -82,7 +82,7 @@ scheduler.locale.labels.section_select = "Alert";
 </table>
 
 
-## Заполнение элемента управления данными
+## Заполнение элемента управления данными {#populating-the-control-with-data}
 
 Обычно, чтобы задать значения для элемента управления Select, следует использовать параметр [options](api/config/lightbox.md):
 

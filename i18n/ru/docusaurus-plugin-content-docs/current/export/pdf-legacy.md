@@ -7,11 +7,9 @@ sidebar_label: "Экспорт в PDF (версия 4.0)"
 
 *Эта статья описывает экспорт в dhtmlxScheduler версии 4.0 и более ранних. Для версий 4.1 и выше смотрите подробности [здесь](export/pdf.md).*
 
-Начиная с версии 4.1, dhtmlxScheduler внедрил новый способ экспорта расписания в PDF - [онлайн сервис экспорта](export/pdf.md#defaultexporttopdf).
+Начиная с версии 4.1, dhtmlxScheduler внедрил новый способ экспорта расписания в PDF - [онлайн сервис экспорта](export/pdf.md#default-export-to-pdf).
 
 ## Установка
-
-Доступны пакеты для различных платформ:
 
 - PHP версия: [https://github.com/DHTMLX/scheduler-to-pdf-php](https://github.com/DHTMLX/scheduler-to-pdf-php)  
 - Java версия: [https://github.com/DHTMLX/scheduler-to-pdf-java](https://github.com/DHTMLX/scheduler-to-pdf-java)  
@@ -37,7 +35,9 @@ scheduler.plugins({
 
 ~~~html
 <input type="button" name="save" value="save" 
-onclick="scheduler.toPDF('path/to/folder/generate.php')">
+onclick="scheduler.toPDF('path/to/folder/generate.php')" 
+style="right:300px; width:80px; position:absolute; top:1px;">
+
 ~~~
 
 ## Настройка сервиса
@@ -169,7 +169,7 @@ scheduler.toPDF(url, "color", true, true);
 
 Если генерация PDF завершилась неудачей, будет создан файл с именем "error_report_xxxx.xml". Пожалуйста, приложите этот файл при сообщении об ошибках.
 
-Если вывод не завершился ошибкой, но есть проблемы, можно включить режим отладки в _generate.php_, изменив:
+Если вывод не завершился ошибкой, но есть проблемы, можно отредактировать _generate.php_, изменив:
 
 ~~~php
 $debug = false;

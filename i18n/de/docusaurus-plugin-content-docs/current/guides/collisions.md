@@ -5,11 +5,11 @@ sidebar_label: "Verhindern von doppelten Ereignissen in einem Zeitfenster"
 
 # Verhindern von doppelten Ereignissen in einem Zeitfenster
 
-In vielen Anwendungsfällen müssen Sie möglicherweise die Anzahl der Termine pro Zeitfenster begrenzen. Beispielsweise müssen Sie eventuell die Erstellung des 2. Termins verweigern, falls zu diesem Zeitpunkt bereits ein anderer Termin definiert wurde.
+In vielen Anwendungsfällen müssen Sie möglicherweise die Anzahl der Ereignisse pro Zeitfenster begrenzen. Beispielsweise müssen Sie eventuell die Erstellung des 2. Ereignisses verweigern, falls zu diesem Zeitpunkt bereits ein anderes Ereignis definiert wurde.
 
 ## Aktivierung der Kollisionsüberwachung
 
-Um die Anzahl der Termine in einem Zeitfenster zu steuern, verwenden Sie die [**collision**](guides/extensions-list.md#collision)-Erweiterung.
+Um die Anzahl der Ereignisse in einem Zeitfenster zu steuern, verwenden Sie die [**collision**](guides/extensions-list.md#collision)-Erweiterung.
 
 Aktivierung der 'collision'-Erweiterung:
 ~~~js
@@ -19,46 +19,51 @@ scheduler.plugins({
 ~~~
 
 *Einmal aktiviert, wird die Erweiterung auf der Seite aktiv sein.
-Von diesem Moment an wird der Scheduler nicht zulassen, dass Benutzer 2 Termine im selben Zeitfenster platzieren (erstellen oder verschieben).*
+Von diesem Moment an wird der Scheduler nicht zulassen, dass Benutzer 2 Ereignisse im selben Zeitfenster platzieren (erstellen oder verschieben).*
 
-## Verwaltung der zulässigen Anzahl von Terminen in einem Zeitfenster
+## Verwaltung der zulässigen Anzahl von Ereignissen in einem Zeitfenster
 
-Standardmäßig beträgt die zulässige Anzahl von Terminen in einem Zeitfenster 1. Um diese Zahl zu regeln, verwenden Sie die Eigenschaft [collision_limit](api/config/collision_limit.md):
+Standardmäßig beträgt die zulässige Anzahl von Ereignissen in einem Zeitfenster 1. Um diese Zahl zu regeln, verwenden Sie die Eigenschaft [collision_limit](api/config/collision_limit.md):
 
-[Denying creating more than 2 events per time slot](Denying creating more than 2 events per time slot)
+Das Erstellen von mehr als 2 Ereignissen pro Zeitfenster verhindern:
+
 ~~~js
 scheduler.config.collision_limit = 2;      //allows creating 2 events per time slot
 ~~~
 
-[Kontrolle der Anzahl der Termine in einem Zeitfenster](https://docs.dhtmlx.com/scheduler/samples/03_extensions/15_collision.html)
+[Kontrolle der Anzahl der Ereignisse in einem Zeitfenster](https://docs.dhtmlx.com/scheduler/samples/03_extensions/15_collision.html)
 
-*Mit der ['collision'-Erweiterung](guides/extensions-list.md#collision) aktiviert, ruft der Scheduler jedes Mal das [onEventCollision](api/event/oneventcollision.md) Event auf, wenn der Benutzer versucht, einen neuen Termin zu erstellen oder einen vorhandenen innerhalb eines bereits belegten Zeitfensters zu ändern. Das Event prüft den Wert der Eigenschaft [collision_limit](api/config/collision_limit.md).*
+*Mit der ['collision'-Erweiterung](guides/extensions-list.md#collision) aktiviert, ruft der Scheduler jedes Mal das Ereignis [onEventCollision](api/event/oneventcollision.md) auf, wenn der Benutzer versucht, ein neues Ereignis zu erstellen oder einen vorhandenen innerhalb eines bereits belegten Zeitfensters zu ändern. Das Ereignis prüft den Wert der Eigenschaft [collision_limit](api/config/collision_limit.md).*
 
-Aber denken Sie daran, dass das [onEventCollision](api/event/oneventcollision.md) Event beim Laden von Daten nicht ausgelöst wird. Um also die Anzahl der Items in einem Zeitfenster während des Ladens von Daten in den Scheduler zu kontrollieren, müssen Sie den vorherigen Code etwas erweitern:
+Aber denken Sie daran, dass das Ereignis [onEventCollision](api/event/oneventcollision.md) beim Laden von Daten nicht ausgelöst wird. Um also die Anzahl der Elemente in einem Zeitfenster während des Ladens von Daten in den Scheduler zu kontrollieren, müssen Sie den vorherigen Code etwas erweitern:
 
-~~~js title="Verhindern, dass mehr als 2 Ereignisse pro Zeitfenster erstellt/geladen werden"
+Das Erstellen/Laden von mehr als 2 Ereignissen pro Zeitfenster verhindern:
+
+~~~js
 scheduler.config.collision_limit = 2; // erlaubt das Erstellen von 2 Ereignissen pro Zeitfenster
 scheduler.attachEvent("onEventLoading", function(ev){ /*!*/
     return scheduler.checkCollision(ev);             /*!*/
 });                                                   /*!*/
 
 ~~~
-Die [checkCollision](api/method/checkcollision.md) Methode prüft, ob ein Termin zu einer Zeit erfolgt, die bereits von einem anderen Termin(en) belegt ist, und löst das [onEventCollision](api/event/oneventcollision.md) Event aus. 
+Die [checkCollision](api/method/checkcollision.md) Methode prüft, ob ein Ereignis zu einem Zeitpunkt stattfindet, der bereits von einem oder mehreren anderen Ereignissen belegt ist, und löst das Ereignis [onEventCollision](api/event/oneventcollision.md) aus. 
 
 
-## Die Anzahl der in einem Zeitfenster vorhandenen Termine ermitteln
+## Die Anzahl der in einem Zeitfenster vorhandenen Ereignisse ermitteln
 
-Um die Anzahl der Termine in einem Zeitfenster zu ermitteln, verwenden Sie die [getEvents](api/method/getevents.md)-Methode: 
+Um die Anzahl der Ereignisse in einem Zeitfenster zu ermitteln, verwenden Sie die [getEvents](api/method/getevents.md)-Methode: 
 
-~~~js title="Ermitteln der Anzahl der Ereignisse in einem Zeitfenster"
+Ermitteln der Anzahl der Ereignisse in einem Zeitfenster:
+
+~~~js
 const count = scheduler.getEvents(ev.start_date, ev.end_date).length;
 ~~~
 
-Beachten Sie, dass die [getEvents](api/method/getevents.md)-Methode alle Termine durchläuft und deren Daten vergleicht, wodurch es etwas dauern kann, wenn Sie Tausende von Terminen verwenden. 
+Beachten Sie, dass die [getEvents](api/method/getevents.md)-Methode alle Ereignisse durchläuft und deren Daten vergleicht, wodurch es etwas dauern kann, wenn Sie Tausende von Ereignissen verwenden. 
 
-## Vollständige Checkliste zur Verhinderung doppelter Belegungen von Terminen
+## Vollständige Checkliste zur Verhinderung doppelter Buchungen/Ereignisse
 
-Nachfolgend finden Sie eine Liste der Schritte, die Sie ausführen sollten, um Kollisionen von Terminen in einem Zeitfenster zu vermeiden: 
+Nachfolgend finden Sie eine Liste der Schritte, die Sie ausführen sollten, um Kollisionen von Ereignissen in einem Zeitfenster zu vermeiden: 
 
 1) Die *collision*-Erweiterung auf der Seite einbinden:
 
@@ -68,9 +73,9 @@ scheduler.plugins({
 });
 ~~~
 
-2) Das Erstellen neuer Termine blockieren, während Daten vom Server geladen werden. 
+2) Das Erstellen neuer Ereignisse blockieren, während Daten vom Server geladen werden. 
 
-Auf diese Weise kann der Benutzer keinen Termin erstellen, solange die Daten noch nicht geladen wurden und der Kalender leer ist.
+Auf diese Weise kann der Benutzer kein Ereignis erstellen, solange die Daten noch nicht geladen wurden und der Kalender leer ist.
 Dazu verwenden Sie die Event-Handler [onLoadEnd](api/event/onloadend.md) und [onLoadStart](api/event/onloadstart.md) sowie die Eigenschaft [readonly](api/config/readonly.md), wie folgt:
 
 ~~~js
@@ -91,13 +96,14 @@ scheduler.attachEvent("onLoadEnd", function(){
 
 Um das dynamische Laden zu aktivieren, rufen Sie die Methode [setLoadMode](api/method/setloadmode.md) auf und laden danach Ihr Skript:
 
-[Enabling the dynamic loading](Enabling the dynamic loading)
+Aktivierung des dynamischen Ladens:
+
 ~~~js
 scheduler.setLoadMode("month");
 scheduler.load("/some");
 ~~~
 
-4) Konfliktierende Termine serverseitig in Ihrer API validieren. Wenn ein Konflikt erkannt wird, geben Sie einen Fehlerstatus in der Antwort zurück und behandeln Sie ihn auf dem Client.
+4) Konfliktierende Ereignisse serverseitig in Ihrer API validieren. Wenn ein Konflikt erkannt wird, geben Sie einen Fehlerstatus in der Antwort zurück und behandeln Sie ihn auf dem Client.
 
 Sie können auch Daten auf der Client-Seite neu laden, falls die Prüfung fehlschlägt. 
 

@@ -59,7 +59,7 @@ scheduler.locale.labels.section_userselect = "Participants";
 [灯箱中的多选控件](https://docs.dhtmlx.com/scheduler/samples/03_extensions/21_multiselect_options.html)
 
 
-## 属性
+## 属性 {#properties}
 
 以下属性对 'multiselect' 控件来说最为重要且常被设置（完整列表请参见 [这里](api/config/lightbox.md)）：
 

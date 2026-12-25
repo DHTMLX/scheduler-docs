@@ -9,7 +9,7 @@ description: 了解如何将 DHTMLX React Scheduler 与 Remix（React Router v7�
 本教程展示如何创建一个简单的 **Remix** 应用并在页面上渲染一个 **DHTMLX React Scheduler**。
 
 :::note
-完整的源代码可在 [GitHub 上获取](https://github.com/dhtmlx/react-scheduler-remix-starter)。
+完整的源代码可在 [GitHub 上获取](https://github.com/DHTMLX/react-scheduler-remix-starter)。
 :::
 
 ## 前提条件

@@ -43,79 +43,79 @@ scheduler.init('scheduler_here', new Date(), "month");
   </thead>
   <tbody>
   <tr>
-  <td>bar_height</td>
+  <td>[bar_height](#month)</td>
   <td>월별 뷰에서 작업 바의 높이</td>
   <td>20</td>
   <td>month</td>
   </tr>
   <tr>
-  <td>editor_width</td>
+  <td>[editor_width](#week)</td>
   <td>이벤트 텍스트 입력 필드의 너비</td>
   <td>140</td>
   <td>day, week, units</td>
   </tr>
   <tr>
-  <td>lightbox_additional_height</td>
+  <td>[lightbox_additional_height](#lightbox)</td>
   <td>라이트박스에 추가되는 높이</td>
   <td>50</td>
   <td>모든 뷰</td>
   </tr>
   <tr>
-  <td>map_date_width</td>
-  <td>맵 뷰에서 날짜 열의 너비</td>
+  <td>[map_date_width](#map)</td>
+  <td>Map 뷰에서 날짜 열의 너비</td>
   <td>188</td>
   <td>map</td>
   </tr>
   <tr>
-  <td>map_description_width</td>
-  <td>맵 뷰에서 설명 열의 너비</td>
+  <td>[map_description_width](#map)</td>
+  <td>Map 뷰에서 설명 열의 너비</td>
   <td>400</td>
   <td>map</td>
   </tr>
   <tr>
-  <td>margin_left</td>
+  <td>[margin_left](#month)</td>
   <td>메인 스케줄러 영역의 왼쪽 여백</td>
   <td>0</td>
   <td>모든 뷰</td>
   </tr>
   <tr>
-  <td>margin_top</td>
+  <td>[margin_top](#month)</td>
   <td>메인 스케줄러 영역의 상단 여백</td>
   <td>0</td>
   <td>모든 뷰</td>
   </tr>
   <tr>
-  <td>menu_width</td>
+  <td>[menu_width](#week)</td>
   <td>선택 메뉴의 너비</td>
   <td>25</td>
   <td>day, week, units</td>
   </tr>
   <tr>
-  <td>min_event_height</td>
+  <td>[min_event_height](#week)</td>
   <td>이벤트 박스의 최소 높이</td>
   <td>40</td>
   <td>day, week, units</td>
   </tr>
   <tr>
-  <td>month_scale_height</td>
-  <td>월별 뷰에서 셀 내부 이벤트의 수직 오프셋</td>
+  <td>[month_scale_height](#month)</td>
+  <td>월별 뷰에서 셀 내부 이벤트의 상단 오프셋</td>
   <td>20</td>
   <td>month</td>
   </tr>
   <tr>
-  <td>scale_height</td>
+  <td>[scale_height](#day)</td>
   <td>X축의 높이</td>
   <td>20</td>
   <td>모든 뷰</td>
   </tr>
   <tr>
-  <td>scale_width</td>
+  <td>[scale_width](#day)</td>
   <td>Y축의 너비</td>
   <td>50</td>
   <td>day, week, timeline, units</td>
   </tr>
   <tr>
-  <td>scroll_width</td>
+  <td>[scroll_width](#day)</td>
   <td>스크롤바 영역의 너비</td>
   <td>18</td>
   <td>모든 뷰</td>
@@ -129,21 +129,21 @@ scheduler.init('scheduler_here', new Date(), "month");
  
 :::
 
-## Illustration images
+## 예시 이미지 {#illustration-images}
 
-<h3 id="month">월별 뷰</h3> 
+### 월별 뷰 {#month} 
 ![month_xy_property](/img/month_xy_property.png)
 
-<h3 id="week">주별 뷰</h3> 
+### 주간 뷰 {#week} 
 ![week_xy_property](/img/week_xy_property.png)
 
-<h3 id="day">일별 뷰</h3> 
+### Day 뷰 {#day} 
 ![day_xy_property](/img/day_xy_property.png)
 
-<h3 id="map">맵 뷰</h3> 
+### Map 뷰 {#map} 
 ![map_xy_property](/img/map_xy_property.png)
 
-<h3 id="lightbox">라이트박스</h3> 
+### 라이트박스 {#lightbox} 
 ![lightbox_xy_property](/img/lightbox_xy_property.png)
 
 ### Change log

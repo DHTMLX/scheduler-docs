@@ -16,16 +16,16 @@ Hier finden Sie einen schnellen Überblick über Anleitungen, die die Grundlagen
   <td>[![scheduler_plainjs](/img/scheduler_plainjs.png)](/guides/initialization/)</td>
   </tr> 
   <tr>
-  <td><span>[dhtmlxScheduler mit Angular](/integrations/angular/js-scheduler-angular.md)</span> Eine ausführliche Anleitung zum Aufbau des Schedulers mit Angular.</td> 
-  <td>[![scheduler_angular](/img/scheduler_angular.png)](/integrations/angular/js-scheduler-angular/)</td>
+  <td><span>[dhtmlxScheduler mit Angular](/integrations/angular/quick-start.md)</span> Eine ausführliche Anleitung zum Aufbau des Schedulers mit Angular.</td> 
+  <td>[![scheduler_angular](/img/scheduler_angular.png)](/integrations/angular/quick-start/)</td>
   </tr> 
   <tr>
-  <td><span>[dhtmlxScheduler mit React](/integrations/react/js-scheduler-react.md)</span> Eine umfassende Anleitung zur Erstellung des Schedulers mit React.</td> 
-  <td>[![scheduler_react](/img/scheduler_react.png)](/integrations/react/js-scheduler-react/)</td>
+  <td><span>[dhtmlxScheduler mit React](/integrations/react/quick-start.md)</span> Eine umfassende Anleitung zur Erstellung des Schedulers mit React.</td> 
+  <td>[![scheduler_react](/img/scheduler_react.png)](/integrations/react/quick-start/)</td>
   </tr>
   <tr>
-  <td><span>[dhtmlxScheduler mit Vue.js](/integrations/vue/js-scheduler-vue.md)</span> Eine detaillierte Anleitung zum Einrichten des Schedulers mit Vue.js.</td> 
-  <td>[![scheduler_vue](/img/scheduler_vue.png)](/integrations/vue/js-scheduler-vue/)</td>
+  <td><span>[dhtmlxScheduler mit Vue.js](/integrations/vue/quick-start.md)</span> Eine detaillierte Anleitung zum Einrichten des Schedulers mit Vue.js.</td> 
+  <td>[![scheduler_vue](/img/scheduler_vue.png)](/integrations/vue/quick-start/)</td>
   </tr>
   <tr>
   <td><span>[dhtmlxScheduler mit Svelte](/integrations/svelte/howtostart-svelte.md)</span> Eine Schritt-für-Schritt-Anleitung zur Erstellung des Schedulers mit Svelte.</td> 
@@ -51,6 +51,10 @@ Hier finden Sie einen kurzen Überblick über Tutorials, die erklären, wie Sie 
   <tr>
   <td><span>[dhtmlxScheduler mit ASP.NET MVC](/integrations/dotnet/howtostart-dotnet.md)</span> Eine detaillierte Anleitung zur Implementierung des Schedulers mit ASP.NET MVC und ASP.NET WebAPI 2.</td>
   <td>[![dotnet_mvc_tutorial](/img/dotnet_mvc_tutorial.png)](/integrations/dotnet/howtostart-dotnet/)</td>
+  </tr>
+  <tr>
+  <td><span>[dhtmlxScheduler mit Blazor](/integrations/dotnet/howtostart-blazor.md)</span> Eine Schritt-für-Schritt-Anleitung, die zeigt, wie Sie den Scheduler über JavaScript-Interop in einer Blazor Web App hosten.</td>
+  <td>[![dotnet_core_tutorial](/img/dotnet_core_tutorial.png)](/integrations/dotnet/howtostart-blazor/)</td>
   </tr>
   <tr>
   <td><span>[dhtmlxScheduler mit PHP](/integrations/php/howtostart-plain-php.md)</span> Eine klare Schritt-für-Schritt-Anleitung zur Verwendung des Schedulers mit reinem PHP ohne Frameworks.</td>

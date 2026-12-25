@@ -29,14 +29,14 @@ Map View를 스케줄러에 추가하려면 아래 단계를 따라주세요:
 1. 아래와 같이 페이지에 지도 공급자 코드 파일을 포함합니다:
 
 ~~~html
-<-- Google Maps를 포함하려면 자신의 Google API 키를 사용하세요 -->
-<script src="//maps.google.com/maps/api/js?key="[your" Google API key]&sensor="false"" 
+<!-- use your own Google API key to include Google Maps-->
+<script src="//maps.google.com/maps/api/js?key=[your Google API key]&sensor=false" 
     type="text/javascript"></script>
 ~~~
 
 [지도 공급자를 변경하거나 설정을 조정](views/map.md#settingthemapprovider)할 수 있습니다. 변경 사항은 다음 지도 렌더링 시 적용됩니다.
 
-2. **Map view** 플러그인을 활성화합니다:
+2. **Map view** 확장 기능을 활성화합니다:
 
 ~~~js
 scheduler.plugins({
@@ -66,7 +66,7 @@ scheduler.locale.labels.map_tab = "Map";
 5. 이벤트 위치를 처리할 라이트박스 섹션을 추가합니다:
 
 ~~~js
-scheduler.config.lightbox.sections="["
+scheduler.config.lightbox.sections=[
     {name:"description", height:50,map_to:"text", type:"textarea", focus:true},
     {name:"location", height:43, map_to:"event_location", type:"textarea"},
     {name:"time", height:72, type:"time", map_to:"auto"}    
@@ -83,7 +83,7 @@ scheduler.locale.labels.section_location = "Location";
 
 ~~~js
 //'map'은 Map View의 기본 이름입니다
-scheduler.init('scheduler_here',new Date(2024,5,11),"map");
+scheduler.init('scheduler_here',new Date(2027,5,11),"map");
 ~~~
   
 
@@ -99,8 +99,8 @@ dhtmlxScheduler는 Google Maps, OpenStreetMaps, Mapbox를 지도 공급자로 �
 1. 예를 들어 Google Maps의 경우, 지도 라이브러리를 페이지에 포함합니다:
 
 ~~~html
-<-- Google Maps를 포함하려면 자신의 Google API 키를 사용하세요 -->
-<script src="//maps.google.com/maps/api/js?key="[your" Google API key]&sensor="false"" 
+<!-- use your own Google API key to include Google Maps-->
+<script src="//maps.google.com/maps/api/js?key=[your Google API key]&sensor=false" 
     type="text/javascript"></script>
 ~~~
 
@@ -149,7 +149,7 @@ scheduler.init('scheduler_here',new Date(2027,5,11),"map");
 - [map_start](api/config/map_start.md) - 이벤트 표시 시작 날짜 지정
 
 
-v7.1부터 대부분의 지도 구성 옵션은 [map_settings](api/config/map_settings.md) 속성 내에서 설정됩니다. 기본 설정은 다음과 같습니다:
+v7.1부터 그 외 지도 구성 옵션은 [map_settings](api/config/map_settings.md) 속성 내에서 설정됩니다. 기본 설정은 다음과 같습니다:
 
 ~~~js
 scheduler.config.map_settings = {
@@ -172,7 +172,7 @@ scheduler.config.map_settings = {
 scheduler.init('scheduler_here',new Date(2027,5,11),"map");
 ~~~
 
-이 속성들은 다음을 포함합니다:
+구성 객체에는 다음 속성이 포함됩니다:
 
 - **initial_position** - 지도의 시작 위치
 - **error_position** - 이벤트 위치를 찾을 수 없을 때 표시되는 위치
@@ -289,6 +289,6 @@ https://developers.google.com/maps/documentation/javascript/advanced-markers/bas
 
 - ["일반 설정 안내"](guides/configuration.md)
 - ["Map View 템플릿"](views/map-view-templates.md)
-- ["데이터 불러오기"](guides/loading-data.md)
+- ["데이터 로딩"](guides/loading-data.md)
 - ["스킨(Skins)"](guides/skins.md)
-- ["Localization"](guides/localization.md)
+- ["현지화"](guides/localization.md)

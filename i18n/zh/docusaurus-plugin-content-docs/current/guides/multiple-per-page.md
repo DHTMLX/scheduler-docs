@@ -13,7 +13,7 @@ sidebar_label: "在页面上创建多个 Scheduler"
 
 现在，对于 PRO 版本，我们应将该说法改写为：在页面上可以存在 _多个实例_ 的 dhtmlxScheduler。您仍然拥有一个默认的 Scheduler 实例，可以通过全局 **scheduler** 对象访问，但您也可以创建新的 Scheduler 对象。
 
-## Scheduler 实例配置
+## Scheduler 实例配置 {#scheduler-instance-configuration}
 
 要创建一个新的 dhtmlxScheduler 实例，请使用 `Scheduler.getSchedulerInstance()` 方法：
 
@@ -99,7 +99,7 @@ window.addEventListener("DOMContentLoaded", () => {
 </body>
 ~~~
 
-## Scheduler 与 DataProcessor 实例的 destructor
+## Scheduler 与 DataProcessor 实例的 destructor {#destructor-of-scheduler-and-dataprocessor-instances}
 
 从版本 6.0 开始，dhtmlxScheduler 对象具备 [`destructor()`](api/method/destructor.md) 方法，可用于销毁不再需要的 Scheduler 实例。
 

@@ -43,4 +43,4 @@ const isOccupied = scheduler.checkCollision(event); // 返回 'true' 或 'false'
 - [](api/event/oneventcollision.md)
 
 ### Related Guides
-- [타임 슬롯에서 중복 이벤트 방지하기](guides/collisions.md)
+- [防止在同一时间段内安排重复事件](guides/collisions.md)

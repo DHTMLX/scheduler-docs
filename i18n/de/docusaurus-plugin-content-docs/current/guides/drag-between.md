@@ -14,7 +14,8 @@ Wenn Sie mehrere Scheduler-Instanzen auf einer Seite anzeigen [guides/multiple-p
 
 Um Drag-and-Drop-Unterstützung für Scheduler zu aktivieren, fügen Sie einfach die Erweiterung "**drag_between**" auf der Seite hinzu:
 
-[Aktivierung der Drag-and-Drop-Unterstützung für mehrere Scheduler-Instanzen](Enabling drag-and-drop support for several schedulers)
+Aktivierung der Drag-and-Drop-Unterstützung für mehrere Scheduler-Instanzen:
+
 ~~~html
 <script src="codebase/dhtmlxscheduler.js"></script>
 <link rel="stylesheet" href="codebase/dhtmlxscheduler.css" type="text/css">

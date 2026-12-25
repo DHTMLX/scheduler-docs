@@ -15,13 +15,21 @@ description: "\"React Scheduler\"의 래퍼 props 전체 참조로, Scheduler �
 | `events` | `Event[]` | 렌더링할 Scheduler 이벤트들. |
 | `view` | `"day" \| "week" \| "month" \| "year" \| ...` | 활성 Scheduler 뷰. |
 | `date` | `Date` | 선택된 보기를 렌더링하는 데 사용되는 활성 날짜. |
+| `markers` | `Marker[]` | 시간 마커(예: 비근무 시간 블록). |
+| `plugins` | `SchedulerPlugins` | `recurring`, `collision`, `timeline`, `units`, `tooltip`, `quick_info` 등과 같은 Scheduler 플러그인을 활성화합니다. `{ recurring: true, collision: true }` 형태로 전달합니다. |
+| `data` | `{ load?: string \| (() => Promise<any>); save?: string \| SaveHandler; batchSave?: BatchSaveHandler }` | 데이터 로딩 및 변경 처리 콜백/URL. |
+| `locale` | `string \| Locale` | 활성 로케일(예: `"en"`, `"es"`). 기본값은 `"en"`입니다. |
+| `theme` | `string` | 활성 스킨: `"terrace"`(기본값), `"dark"`, `"material"`, `"flat"`, `"contrast_black"`, `"contrast_white"`. |
 | `templates` | `SchedulerTemplates` | Scheduler 템플릿에 매핑합니다(예: 이벤트 스타일/텍스트 렌더링). |
 | `config` | `SchedulerConfig` | Scheduler 구성 옵션에 매핑됩니다. |
 | `xy` | `Record<string, number>` | UI 크기 조정 설정(예: 내장 내비게이션 숨김 `nav_height: 0`). |
-| `data` | `{ load?: string \| (() => Promise<any>); save?: string \| SaveHandler; batchSave?: BatchSaveHandler }` | 데이터 로딩 및 변경 처리 콜백/URL. |
-| `customLightbox` | `ReactElement \| null` | 내장 Lightbox를 사용자의 React 컴포넌트로 교체합니다. |
-| `modals` | `SchedulerModals` | 내장 확인 대화상자를 재정의합니다(예: 이벤트 삭제 확인). |
 | `filter` | `(event: Event) => boolean` | Scheduler에 표시될 이벤트를 필터링합니다. |
+| `modals` | `SchedulerModals` | 내장 확인 대화상자를 재정의합니다(예: 이벤트 삭제 및 반복 확인). |
+| `eventBoxRenderer` | `EventBoxRenderer \| null` | 이벤트 박스 요소를 위한 사용자 정의 렌더러. |
+| `views` | `any[]` | 사용 가능한 뷰의 구성을 등록합니다. `TimelineViewConfig`, `UnitsViewConfig` 또는 `GridViewConfig` 형태를 사용합니다. |
+| `customViews` | `any[]` | 사용자 정의 뷰 정의를 등록합니다. |
+| `customLightbox` | `ReactElement \| null` | 내장 Lightbox를 사용자의 React 컴포넌트로 교체합니다. |
+| `templateWrapper` | `(element: ReactElement) => ReactElement` | 서버 사이드 렌더링 중 깜박임을 방지하기 위해 템플릿 React 요소를 앱 수준 프로바이더(예: ThemeProvider)로 감쌉니다. |
 | `on<EventName>` props | `(...args) => any` | Scheduler 이벤트에 매핑된 이벤트 핸들러들(`onViewChange`, `onBeforeLightbox` 등). |
 
 ## 기본 예제

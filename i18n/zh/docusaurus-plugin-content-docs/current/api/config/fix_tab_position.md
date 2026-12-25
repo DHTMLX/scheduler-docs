@@ -34,4 +34,4 @@ scheduler.init('scheduler_here', new Date(2027,05,11), "week");
 默认情况下，['dhx_terrace' 皮肤](guides/skins.md#terrace-skin) 的 scheduler 会将视图的 tabs 显示在左侧。若要将 tabs 移动到右侧，只需将此选项设置为 *false*。
 
 ### Related Guides
-- [스케줄러 마크업](guides/scheduler-markup.md#tabs-positioning)
+- [调度器标记](guides/scheduler-markup.md#tabs-positioning)

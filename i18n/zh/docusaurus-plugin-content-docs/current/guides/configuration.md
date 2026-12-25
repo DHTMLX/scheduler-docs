@@ -92,4 +92,4 @@ scheduler.plugins({
 [Work with cookies](https://docs.dhtmlx.com/scheduler/samples/03_extensions/08_cookies_plugin.html)
 
 
-可用调度器扩展的列表请参见文章 [전체 확장 기능 목록](guides/extensions-list.md)。
+可用调度器扩展的列表请参见文章 [全部扩展列表](guides/extensions-list.md)。

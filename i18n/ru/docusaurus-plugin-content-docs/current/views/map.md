@@ -29,8 +29,8 @@ Map View отображает список предстоящих событий
 1. Подключите файл кода для провайдера карты на вашу страницу, как показано ниже:
 
 ~~~html
-<-- используйте свой собственный Google API ключ для подключения Google Maps-->
-<script src="//maps.google.com/maps/api/js?key="[your" Google API key]&sensor="false"" 
+<!-- use your own Google API key to include Google Maps-->
+<script src="//maps.google.com/maps/api/js?key=[your Google API key]&sensor=false" 
     type="text/javascript"></script>
 ~~~
 
@@ -66,7 +66,7 @@ scheduler.locale.labels.map_tab = "Map";
 5. Добавьте секцию в lightbox для ввода местоположения события:
 
 ~~~js
-scheduler.config.lightbox.sections="["
+scheduler.config.lightbox.sections=[
     {name:"description", height:50,map_to:"text", type:"textarea", focus:true},
     {name:"location", height:43, map_to:"event_location", type:"textarea"},
     {name:"time", height:72, type:"time", map_to:"auto"}    
@@ -99,8 +99,8 @@ dhtmlxScheduler поддерживает Google Maps, OpenStreetMaps и Mapbox �
 1. Подключите библиотеку карты на вашу страницу, например, Google Maps:
 
 ~~~html
-<-- используйте свой собственный Google API ключ для подключения Google Maps-->
-<script src="//maps.google.com/maps/api/js?key="[your" Google API key]&sensor="false"" 
+<!-- use your own Google API key to include Google Maps-->
+<script src="//maps.google.com/maps/api/js?key=[your Google API key]&sensor=false" 
     type="text/javascript"></script>
 ~~~
 
@@ -149,7 +149,7 @@ scheduler.init('scheduler_here',new Date(2027,5,11),"map");
 - [map_start](api/config/map_start.md) - устанавливает начальную дату отображения событий
 
 
-Начиная с v7.1, большинство параметров карты настраиваются через свойство [map_settings](api/config/map_settings.md). Значения по умолчанию:
+Начиная с v7.1, остальные параметры карты настраиваются через свойство [map_settings](api/config/map_settings.md). Значения по умолчанию:
 
 ~~~js
 scheduler.config.map_settings = {
@@ -172,7 +172,7 @@ scheduler.config.map_settings = {
 scheduler.init('scheduler_here',new Date(2027,5,11),"map");
 ~~~
 
-Эти свойства включают:
+Объект конфигурации содержит следующие свойства:
 
 - **initial_position** - начальное положение карты
 - **error_position** - положение, отображаемое если местоположение события не определено
@@ -257,7 +257,7 @@ Map View использует четыре подписи в локали:
 
 Обычно первые две подписи задаются при добавлении вкладки, последние две рекомендуется менять только при локализации на язык, отличный от английского.
 
-## Кастомизация маркеров {#customizingmarkers}
+## Настройка маркеров {#customizingmarkers}
 
 Начиная с v7.0, вы можете настраивать форму маркеров, переопределяя метод **`createMarker()`** Map View:
 

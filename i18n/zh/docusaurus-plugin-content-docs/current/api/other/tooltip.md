@@ -27,4 +27,4 @@ tooltip.show(event, text);
 :::
 
 ### Related Guides
-- [툴팁 (Tooltips)](guides/tooltips.md)
+- [工具提示](guides/tooltips.md)

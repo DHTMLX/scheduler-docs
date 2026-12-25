@@ -11,7 +11,7 @@ Um Tooltips für Ereignisse anzuzeigen, sollten Sie die **Tooltip**-Erweiterung 
 
 ~~~js
 scheduler.plugins({
-    tooltip: true;
+    tooltip: true
 });
 ~~~
 
@@ -38,13 +38,13 @@ tooltip.show(event, text);
 ~~~
 
 
-## Konfigurationsparameter
+## Konfigurationseigenschaften
 
 - **className** - der Name der CSS-Klasse, die auf Tooltips angewendet wird
-- **timeout_to_display** - die Verzögerung in Millisekunden, bevor das Tooltip für ein Ereignis angezeigt wird (Standardmäßig 50)
-- **timeout_to_hide** - die Verzögerung in Millisekunden, bevor das Tooltip verschwindet (Standardmäßig 50)
-- **delta_x** - der rechtsseitige (bei positiver Zahl) Versatz der Cursor-Position (Standardmäßig 15)
-- **delta_y** - der oberer (bei positiver Zahl) Versatz der Cursor-Position (Standardmäßig -20)
+- **timeout_to_display** - die Verzögerung in Millisekunden, bevor das Tooltip für ein Ereignis angezeigt wird (standardmäßig 50)
+- **timeout_to_hide** - die Verzögerung in Millisekunden, bevor das Tooltip verschwindet (standardmäßig 50)
+- **delta_x** - der rechtsseitige (bei positiver Zahl) Versatz der Cursor-Position (standardmäßig 15)
+- **delta_y** - der obere (bei positiver Zahl) Versatz der Cursor-Position (standardmäßig -20)
 
 ~~~js
 scheduler.config.className = 'dhtmlXTooltip tooltip'; 
@@ -62,11 +62,7 @@ scheduler.config.delta_y = -20;
 ~~~js
 const format = scheduler.date.date_to_str("%Y-%m-%d %H:%i"); 
 scheduler.templates.tooltip_text = function(start,end,event) {
-    return "<b>Event:</b> "+event.text+"
-
-<b>Start date:</b> "+ 
-    format(start)+"
-
-<b>End date:</b> "+format(end);
+    return "<b>Event:</b> "+event.text+"<br/><b>Start date:</b> "+ 
+    format(start)+"<br/><b>End date:</b> "+format(end);
 };
 ~~~

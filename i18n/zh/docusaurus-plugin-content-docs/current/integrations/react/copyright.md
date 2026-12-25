@@ -15,89 +15,150 @@ DHTMLX React Scheduler 是一个捆绑发行版，其中包含 DHTMLX Scheduler 
 
 ### Inter 字体
 
-版权所有 2020 The Inter Project Authors（[https://github.com/rsms/inter](https://github.com/rsms/inter)）
+Copyright 2020 The Inter Project Authors ([https://github.com/rsms/inter](https://github.com/rsms/inter))
 
-本字体软件采用 SIL Open Font License（开放字体许可），版本 1.1。该许可的原文如下，也可在 FAQ 中获取：
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
 [https://openfontlicense.org](https://openfontlicense.org)
 
-#### SIL OPEN FONT LICENSE Version 1.1 - 2007 年 2 月 26 日
 
-前言
-开放字体许可证（OFL）的目标是在全球范围内促进协作字体项目的发展，支持学术与语言社区的字体创作工作，并提供一个自由开放的框架，在其中字体可以与他人共同分享与改进。
 
-OFL 允许对被许可的字体进行自由使用、学习、修改和再分发，前提是不能单独出售字体本身。字体及其任何派生作品可以与任何软件捆绑、嵌入、再分发和/或出售，但前提是派生作品不得使用保留名称。字体及其派生物不能以任何其他许可证进行发布。然而，使用该字体或其派生物创建的文档不受此许可的约束。
+#### SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
 
-定义
-"Font Software" 指按本许可由版权所有者发布并清楚标注为此的字体软件集合，可能包括源文件、构建脚本和文档。
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
 
-"Reserved Font Name" 指版权声明之后以此标注的任何名称。
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
 
-"Original Version" 指版权所有者按本许可分发的字体软件组件集合。
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
 
-"Modified Version" 指通过增加、删除、或在整体或部分上替换 Original Version 的组件、改变格式或将字体软件移植到新环境所产生的任何派生版本。
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
 
-"Author" 指为字体软件做出贡献的设计师、工程师、程序员、技术作者或其他人员。
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
 
-权限与条件
-特此免费授权给任何获得字体软件副本的人员使用、学习、复制、合并、嵌入、修改、再分发，并出售修改和未修改的字体软件副本，需符合以下条件：
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
 
-1) 字体软件及其任何单独组件的原始版本或修改版本不得单独出售。
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
 
-2) 字体软件的原始版本或修改版本可与任何软件捆绑、再分发和/或出售，前提是每个副本都包含上述版权声明和本许可。可将其作为独立文本文件、易读的头部信息，或在文本或二进制文件中的适当机器可读元数据字段中包含，只要用户能够轻松查看这些字段。
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
 
-3) 除非获得相应版权持有者的明确书面许可，否则任何修改版本不得使用保留的字体名称。该限制仅适用于呈现给用户的主字体名称。
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
 
-4) 版权持有者或字体软件作者的名称不得用于宣传、背书或推广任何修改版本，除非用于确认版权持有者和作者的贡献，或获得他们的明确书面许可。
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
 
-5) 字体软件，无论是否经过修改，整体或部分地，必须完全在本许可下分发，且不得在任何其他许可下分发。对使用字体软件创建的文档不适用保持在此许可下的要求。
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
 
-终止
-若不符合上述任何条件，本许可即告无效。
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
 
-免责声明
-字体软件“按原样”提供，未附带任何形式的保证，无论是明示还是暗示，包括但不限于对适销性、特定用途适用性和非侵权性的保证。在任何情况下，版权持有者均不对因使用或无法使用字体软件或与字体软件相关的其他交易而产生的任何索赔、损害或其他责任负责。
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
 
 ### lodash-es
 
 React Scheduler 封装包含用于运行时功能的 **[lodash-es](https://www.npmjs.com/package/lodash-es)**。
 
-版权所有 OpenJS Foundation 及其他贡献者 https://openjsf.org/
+Copyright OpenJS Foundation and other contributors https://openjsf.org/
 
-基于 Underscore.js，版权所有 Jeremy Ashkenas、DocumentCloud 与 Investigative Reporters & Editors http://underscorejs.org/
+Based on Underscore.js, copyright Jeremy Ashkenas,
+DocumentCloud and Investigative Reporters & Editors http://underscorejs.org/
 
-本软件由许多个人自愿贡献而成。有关确切的贡献历史，请参阅在 https://github.com/lodash/lodash 的修订历史。
+This software consists of voluntary contributions made by many
+individuals. For exact contribution history, see the revision history
+available at https://github.com/lodash/lodash
 
-以下许可适用于本软件的所有部分，除非下文另有说明：
+The following license applies to all parts of this software except as
+documented below:
 
-#### MIT 许可证
+#### MIT License
 
-特此免费授权任何获得本软件及相关文档文件（以下称“软件”）副本的人员，在不受限制的情况下处理本软件，包括但不限于使用、复制、修改、合并、出版、分发、再许可和/或销售软件的副本，并允许向其提供软件的人员执行上述操作，但须遵守以下条件：
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
 
-1) 无论原始版本还是修改版本， Font Software 或其任何单独组件不得单独出售。
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
 
-2) Font Software 的原始版本或修改版本可以与任何软件捆绑、再分发和/或出售，前提是每份副本都包含上述版权声明和本许可。这些可以作为独立的文本文件、易读的头部信息，或在文本或二进制文件中的适当机器可读元数据字段中包含，只要这些字段对用户可轻松查看。
-
-3) 任何修改版本不得使用保留的字体名称，除非获得相应版权持有者的明确书面许可。该限制仅适用于提供给用户的主字体名称。
-
-4) 不得将字体软件的版权持有者或作者的名称用于宣传、背书或推广任何修改版本，除非用于对版权持有者和作者的贡献表示致谢，或获得他们的明确书面许可。
-
-5) 字体软件，无论是否修改，整体或部分地，必须完全在本许可下分发，且不得在任何其他许可下分发。对使用字体软件创建的文档不适用保持在此许可下的要求。
-
- termination
-如未满足上述任何条件，本许可即失效。
-
-免责声明
-本软件按“原样”提供，不提供任何形式的保证（无论是明示、暗示或法定的），包括但不限于对适销性、特定用途适用性和非侵权性的保证。在任何情况下，作者或版权持有者都不对因本软件的使用或无法使用本软件、或与本软件相关的其他交易而引起的任何索赔、损害或其他责任承担责任。
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ====
 
-本示例代码的版权及相关权利通过 CC0 放弃。示例代码定义为文档正文中显示的所有源代码。
+Copyright and related rights for sample code are waived via CC0. Sample
+code is defined as all source code displayed within the prose of the
+documentation.
 
 CC0: http://creativecommons.org/publicdomain/zero/1.0/
 
 ====
 
-位于 node_modules 和 vendor 目录中的文件是本软件使用的外部维护库，它们有自己的许可证；我们建议您阅读它们，因为它们的条款可能与上述条款不同。
+Files located in the node_modules and vendor directories are externally
+maintained libraries used by this software which have their own
+licenses; we recommend you read them, as their terms may differ from the
+terms above.
 
 
 ## 用于 React Scheduler 示例应用程序的组件

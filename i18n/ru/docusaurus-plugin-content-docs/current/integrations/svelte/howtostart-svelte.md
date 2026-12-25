@@ -56,7 +56,7 @@ npm run dev
 ## Шаг 1. Установка пакета
 
 PRO-версии библиотеки доступны через **npm/yarn** из нашего приватного репозитория. Следуйте 
-[этой инструкции](guides/installation.md#npmevaluationandproversions) для получения доступа.
+[этой инструкции](guides/installation.md#npm---evaluation-and-pro-versions) для получения доступа.
 
 После получения Evaluation-версии установите её с помощью:
 
@@ -114,13 +114,13 @@ import "@dhx/trial-scheduler/codebase/dhtmlxscheduler.css";
     onMount(() => {
         scheduler = Scheduler.getSchedulerInstance();
         scheduler.skin = "terrace";
-        scheduler.init(container, new Date(2023, 9, 6), "week");
+        scheduler.init(container, new Date(2027, 9, 6), "week");
 
         return () => scheduler.destructor();
     });
 </script>
 
-<div bind:this="{container}"></div>
+<div bind:this={container} style="width: 100%; height: 100vh;"></div>
 ~~~
 
 Чтобы контейнер Scheduler занимал всю область body, удалите стандартные стили из ***app.css*** в ***src/*** и добавьте:
@@ -158,14 +158,14 @@ body {
 export function getData() {
     const data = [
         {
-            start_date: "2024-06-10 6:00",
-            end_date: "2024-06-10 8:00",
+            start_date: "2027-06-10 6:00",
+            end_date: "2027-06-10 8:00",
             text: "Event 1",
             id: 1,
         },
         {
-            start_date: "2024-06-13 10:00",
-            end_date: "2024-06-13 18:00",
+            start_date: "2027-06-13 10:00",
+            end_date: "2027-06-13 18:00",
             text: "Event 2",
             id: 2,
         },
@@ -182,7 +182,7 @@ export function getData() {
   import { getData } from "./data.js";
 </script>
 
-<Scheduler data="{getData()}" />
+<Scheduler data={getData()} />
 ~~~
 
 Внутри ***Scheduler.svelte*** используйте prop с помощью **scheduler.parse()**:
@@ -200,7 +200,7 @@ export function getData() {
     onMount(() => {
         scheduler = Scheduler.getSchedulerInstance();
         scheduler.skin = "terrace"
-        scheduler.init(container, new Date(2024, 5, 10), "week");
+        scheduler.init(container, new Date(2027, 5, 10), "week");
 
         return () => scheduler.destructor();
     });
@@ -208,7 +208,7 @@ export function getData() {
     $: scheduler?.parse(data); /*!*/
 </script>
 
-<div bind:this="{container}"></div>
+<div bind:this={container} style="width: 100%; height: 100vh;"></div>
 ~~~
 
 После перезагрузки приложения Scheduler будет заполнен событиями:
@@ -222,8 +222,8 @@ export function getData() {
 Создайте **DataProcessor** с помощью **createDataProcessor()** и обрабатывайте изменения так:
 
 ~~~js
-scheduler.createDataProcessor(function(entity, action, data, id) {​
-    scheduler.message(`${​entity} ${​action}`);
+scheduler.createDataProcessor(function(entity, action, data, id) {
+    scheduler.message(`${entity} ${action}`);
 });
 ~~~
 

@@ -5,7 +5,7 @@ sidebar_label: "키보드 네비게이션"
 
 # 키보드 네비게이션
 
-스케줄러와 그 요소에 키나 키 조합으로 접근할 수 있습니다. 이 문서는 Scheduler의 키보드 탐색 특성에 대한 모든 필요한 정보를 제공합니다. 포커스 동작, 준비된 단축키의 사용 및 사용자 정의 단축키 생성 등
+스케줄러와 그 요소에 키나 키 조합으로 접근할 수 있습니다. 이 문서는 Scheduler의 키보드 탐색 특성에 대한 모든 필요한 정보를 제공합니다. 여기에는 포커스 동작, 준비된 단축키의 사용 및 사용자 정의 단축키 생성의 특성이 포함됩니다.
 
 ## 기능 활성화 방법
 
@@ -13,7 +13,7 @@ sidebar_label: "키보드 네비게이션"
 
 ~~~js
 scheduler.plugins({
-    key_nav: true;
+    key_nav: true
 });
 ~~~
 
@@ -56,15 +56,15 @@ Scheduler가 다시 포커스를 얻으면 내부의 활성 요소, 또는 첫 �
 </style>
 ~~~
 
-## 스코프
+## 스코프 {#scopes}
 
 키 클릭 시 호출되는 동작은 컨텍스트에 따라 달라집니다. 즉, 서로 다른 요소들(스코프)에 서로 다른 동작을 연결할 수 있습니다. Scheduler에는 다음과 같은 컨텍스트 요소(스코프)가 있습니다:
 
 - **"scheduler"** - 전체 스케줄러
 - **"timeSlot"** - 하나의 시간 슬롯
 - **"event"** - 하나의 이벤트
-- **"minicalDate"** - 미니 달력의 날짜
-- **"minicalButton"** - 미니 달력의 화살표 버튼
+- **"minicalDate"** - 미니 캘린더의 날짜
+- **"minicalButton"** - 미니 캘린더의 화살표 버튼
 
 동일한 단축키가 여러 스코프에 연결된 경우, 더 구체적인 단축키가 작동합니다. 즉, 같은 단축키가 Scheduler와 그 요소에 모두 연결된 경우, 요소에 연결된 단축키가 우선적으로 호출됩니다.
 
@@ -79,8 +79,9 @@ Scheduler가 다시 포커스를 얻으면 내부의 활성 요소, 또는 첫 �
 ~~~js
 scheduler.addShortcut("shift+w", function(e){ 
     const target = e.target;
+    let eventId;
     if(target.closest("[event_id]"))
-        const eventId = target.getAttribute("event_id");
+        eventId = target.getAttribute("event_id");
 
     if(eventId) 
         scheduler.showQuickInfo(eventId);
@@ -91,7 +92,7 @@ scheduler.addShortcut("shift+w", function(e){
 
 스코프에서 단축키를 제거하려면 [removeShortcut](api/method/removeshortcut.md) 메서드를 사용해야 합니다. 이 메서드는 두 개의 매개변수를 받습니다:
 
-- **shortcut** - (*string*) 단축키의 이름
+- **shortcut** - (*string*) 단축키에 사용하는 키 또는 키 조합의 이름
 - **scope** - (*string*) 단축키가 연결된 컨텍스트 요소의 이름
 
 ~~~js
@@ -102,7 +103,7 @@ scheduler.removeShortcut("shift+w","event");
 
 키보드 단축키의 핸들러를 얻으려면 [getShortcutHandler](api/method/getshortcuthandler.md) 메서드를 사용합니다. 이 메서드는 두 매개변수를 받습니다:
 
-- **shortcut** - (*string*) 단축키의 이름
+- **shortcut** - (*string*) 단축키에 사용하는 키 또는 키 조합의 이름
 - **scope** - (*string*) 단축키가 연결된 컨텍스트 요소의 이름
 
 ~~~js
@@ -111,7 +112,7 @@ const shortcut_handler = scheduler.getShortcutHandler("shift+w","event");
 
 이 메서드는 단축키 호출의 핸들러를 담은 함수를 반환합니다. 
 
-## 단축키 구문
+## 단축키 구문 {#shortcut-syntax}
 
 키보드 단축키는 다음 키 또는 키 조합으로 구성될 수 있습니다:
 
@@ -135,7 +136,7 @@ const shortcut_handler = scheduler.getShortcutHandler("shift+w","event");
 ### 일반 키보드 단축키
 
 - **Tab** - 스케줄러에 포커스 설정
-- **Alt+1,Alt+2,Alt+3,...** - 보기 간 전환
+- **Alt+1,Alt+2,Alt+3,...** - 뷰 간 전환
 - **Ctrl+Left/Right** - 다음/이전 날짜로 이동
 - **Ctrl+Up/Down** - 데이터 영역 스크롤
 - **Ctrl+Enter** - 새 이벤트 생성
@@ -154,9 +155,9 @@ const shortcut_handler = scheduler.getShortcutHandler("shift+w","event");
 - **Up/Down/Left/Right Arrow Keys** - 시간 슬롯으로 이동
 - **Enter** - 라이트박스 열기
 
-### 미니 달력 단축키
+### 미니 캘린더 단축키
 
-- **Tab** - 미니 달력에 포커스 설정
+- **Tab** - 미니 캘린더에 포커스 설정
 - **Up/Down/Left/Right Arrow Keys** - 버튼/셀 간 탐색
 - **Enter** - 버튼/셀 클릭
 

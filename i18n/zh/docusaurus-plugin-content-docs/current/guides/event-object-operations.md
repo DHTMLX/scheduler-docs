@@ -48,9 +48,9 @@ evs.sort(function(a,b){ return (a.start_date > b.start_date ? 1 : -1); });
 
 ## 获取事件的 id
 
-要根据事件的某个属性值查找该事件的 id，可以使用如下方法:
+要根据事件的某个属性值查找该事件的 id，可以使用如下方法：
 
-~~~js title="Getting the event's id by the event's text"
+~~~js
 scheduler.parse([
    {id:1, start_date:"2027-05-13 6:00", end_date:"2027-05-13 8:00", text:"Event 1"},
    {id:2, start_date:"2027-06-09 6:00", end_date:"2027-06-09 8:00", text:"Event 2"}
@@ -58,19 +58,23 @@ scheduler.parse([
 ...
 
 const evs = scheduler.getEvents(); //获取调度器中的所有事件
-for(let i="0;i<evs.length;" i++){  //遍历所有事件以查找目标事件
+let eventId;
+for(let i = 0; i < evs.length; i++){  //遍历所有事件以查找目标事件
     if (evs[i].text == "Event 2") 
-        var eventId = evs[i].id;// -> 2
+        eventId = evs[i].id;// -> 2
 };
 ~~~
 
- 如果你大致知道所需事件的大致时间，最好对返回的事件集合进行限制，以提高应用速度：
+示例：根据事件的文本获取事件的 id。
+
+如果你大致知道所需事件的大概时间，最好对返回的事件集合进行限制，以提高应用速度：
 
 ~~~js
 const evs = scheduler.getEvents(new Date(2027,05,01),new Date(2027,05,10)); 
+let eventId;
 for(let i = 0; i < evs.length; i++){  
     if (evs[i].text == "Event 2") 
-        const eventId = evs[i].id;// -> 2
+        eventId = evs[i].id;// -> 2
 };
 ~~~
 
@@ -123,7 +127,7 @@ scheduler.templates.event_text = scheduler.templates.event_bar_text = function(s
 
 关于上述代码，有若干注意事项：
 
-- [serverList](api/method/serverlist.md) 方法用于为组合框提供选项并在模板内检索它们。你可以通过 JSON 集合将选项与事件数据一起加载（见 [Data formats](guides/data-formats.md#json-with-collections)）并稍后使用 [updateCollection](api/method/updatecollection.md) 更新它们。
+- [serverList](api/method/serverlist.md) 方法用于为组合框提供选项并在模板内检索它们。你可以通过 JSON 集合将选项与事件数据一起加载（见 [数据格式示例](guides/data-formats.md#json-with-collections)）并稍后使用 [updateCollection](api/method/updatecollection.md) 更新它们。
 
 - 模板内部有对所选项的线性搜索。在某些情况下，当你有大量事件/选项时，可能会对性能产生明显影响，因为这些模板会被频繁调用。为解决此问题，你可以为快速搜索创建一个哈希表，而不是不停地遍历数组。
 

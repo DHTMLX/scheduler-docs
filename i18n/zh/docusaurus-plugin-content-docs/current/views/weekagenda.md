@@ -14,7 +14,7 @@ sidebar_label: "周议程视图"
 ![weekagenda_view](/img/weekagenda_view.png)
 
 
-[WeekAgenda view](https://docs.dhtmlx.com/scheduler/samples/03_extensions/24_week_agenda.html)
+[Week Agenda view](https://docs.dhtmlx.com/scheduler/samples/03_extensions/24_week_agenda.html)
 
 
 ## 初始化
@@ -32,9 +32,9 @@ scheduler.plugins({
 <div id="scheduler_here" class="dhx_cal_container" ...>
     <div class="dhx_cal_navline">
        ...
-       <div class="dhx_cal_tab" name="week_agenda_tab"></div>
+       <div class="dhx_cal_tab" name="week_agenda_tab" style="right:280px;"></div>
     </div>
-    ...    
+    ...
 </div>
 ~~~
 3. 为标签分配文本:
@@ -44,7 +44,7 @@ scheduler.locale.labels.week_agenda_tab = "Week Agenda";
 ~~~
 
 
-[WeekAgenda view](https://docs.dhtmlx.com/scheduler/samples/03_extensions/24_week_agenda.html)
+[Week Agenda view](https://docs.dhtmlx.com/scheduler/samples/03_extensions/24_week_agenda.html)
 
 
 ## 界面细节
@@ -56,8 +56,8 @@ scheduler.locale.labels.week_agenda_tab = "Week Agenda";
 
 ## 相关指南
 
-- [일반 설정 안내](guides/configuration.md)
-- [WeekAgenda 뷰 템플릿](views/weekagenda-view-templates.md)
-- [데이터 불러오기](guides/loading-data.md)
-- [스킨(Skins)](guides/skins.md)
+- [通用配置说明](guides/configuration.md)
+- [Week Agenda 视图模板](views/weekagenda-view-templates.md)
+- [加载数据](guides/loading-data.md)
+- [皮肤（Skins）](guides/skins.md)
 - [Localization](guides/localization.md)

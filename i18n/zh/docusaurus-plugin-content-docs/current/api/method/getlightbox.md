@@ -18,7 +18,7 @@ description: "获取 lightbox 的 HTML 元素"
 ### Example
 
 ~~~jsx
-scheduler.getLightbox(); //-><div class=​"dhx_cal_light">​...</div>
+scheduler.getLightbox(); //-><div class="dhx_cal_light">...</div>
 ~~~
 
 ### Related samples

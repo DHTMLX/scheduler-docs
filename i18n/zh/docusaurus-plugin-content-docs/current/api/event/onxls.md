@@ -27,7 +27,7 @@ scheduler.attachEvent("onXLS", function (){
 - [load](api/method/load.md)
 
 ### Related Guides
-- [데이터 불러오기](guides/loading-data.md)
+- [加载数据](guides/loading-data.md)
 
 ### Change log
 - 自 v5.2 起废弃

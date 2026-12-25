@@ -118,7 +118,7 @@ scheduler.locale.labels.section_holders = "Holder";
 일반적으로 Combo 컨트롤에 값을 설정하려면 [options] 매개변수를 사용해야 합니다:
 
 ~~~js
-scheduler.config.lightbox.sections = 
+scheduler.config.lightbox.sections = [
     { 
         name:"holders", type:"combo", 
         ...
@@ -160,7 +160,7 @@ URL은 두 가지 경우에 요청됩니다:
 요청에는 **id** 쿼리 매개변수가 포함됩니다:
 
 ~~~ 
-GET /url?id="1"
+GET /url?id=1
 ~~~
 
 응답은 다음 형식으로 지정된 id를 가진 항목만 포함하는 배열을 반환해야 합니다:
@@ -176,7 +176,7 @@ GET /url?id="1"
 클라이언트는 쿼리의 **mask** 매개변수에 입력한 텍스트를 포함하여 요청을 보냅니다:
 
 ~~~ 
-GET /url?mask="al"
+GET /url?mask=al
 ~~~
 
 서버 응답은 마스크 값과 일치하는 모든 항목을 반환해야 합니다:

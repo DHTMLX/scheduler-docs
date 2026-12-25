@@ -15,25 +15,25 @@ sidebar_label: "年视图"
 
 ## 初始化
 
-要在调度器中启用年视图，请按照以下步骤操作:
+要在调度器中启用年视图，请按照以下步骤操作：
 
-1. 在页面上激活 Year 扩展:
+1. 在页面上激活 Year 扩展：
 ~~~js
 scheduler.plugins({
     year_view: true
 });
 ~~~
-2. 在调度器的标记中添加视图的标签(tab):
+2. 在调度器的标记中添加视图的标签：
 ~~~html
 <div id="scheduler_here" class="dhx_cal_container" ...>
     <div class="dhx_cal_navline">
        ...
-       <div class="dhx_cal_tab" name="year_tab"></div>
+       <div class="dhx_cal_tab" name="year_tab" style="right:280px;"></div>
     </div>
     ...    
 </div>
 ~~~
-3. 为标签设置显示文本:
+3. 为标签设置显示文本：
 ~~~js
 //'year_tab' 是我们 div 的名称
 scheduler.locale.labels.year_tab = "Year"; 
@@ -51,7 +51,7 @@ scheduler.locale.labels.year_tab = "Year";
 
 ## 设置视图中的月份数量
 
-要控制每行和每列中显示多少个月份，请调整 [year_x](api/config/year_x.md) 和 [year_y](api/config/year_y.md) 属性:
+要控制每行和每列中显示多少个月份，请调整 [year_x](api/config/year_x.md) 和 [year_y](api/config/year_y.md) 属性：
 
 ~~~js
 //年视图将只显示 6 个月
@@ -63,9 +63,9 @@ scheduler.config.year_y = 3; //每列显示 3 个月
 
 ## 相关指南
 
-- [일반 설정 안내](guides/configuration.md)
-- [Year View Templates](views/year-view-templates.md)
-- [데이터 불러오기](guides/loading-data.md)
-- [이벤트 객체 작업](guides/event-object-operations.md)
-- [Blocking and Marking Dates](guides/limits.md)
-- [스킨(Skins)](guides/skins.md)
+- [通用配置说明](guides/configuration.md)
+- [年视图模板](views/year-view-templates.md)
+- [加载数据](guides/loading-data.md)
+- [事件对象操作](guides/event-object-operations.md)
+- [阻塞与标记日期](guides/limits.md)
+- [皮肤（Skins）](guides/skins.md)

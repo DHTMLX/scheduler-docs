@@ -14,7 +14,7 @@ description: "移除键盘快捷键"
 
 ### Parameters
 
-- `shortcut` - (required) *string* - 快捷键的按键名称或组合键名称（[快捷键语法](guides/keyboard-navigation.md#shortcutsyntax)）
+- `shortcut` - (required) *string* - 快捷键的按键名称或组合键名称（[快捷键语法](guides/keyboard-navigation.md#shortcut-syntax)）
 - `scope` - (optional) *object* - （可选）快捷键绑定的元素范围（[范围列表](guides/keyboard-navigation.md#scopes)）
 
 ### Example
@@ -48,4 +48,4 @@ scheduler.removeShortcut("shift+w","event");
 - [key_nav_step](api/config/key_nav_step.md)
 
 ### Related Guides
-- [키보드 내비게이션](guides/keyboard-navigation.md)
+- [键盘导航](guides/keyboard-navigation.md)

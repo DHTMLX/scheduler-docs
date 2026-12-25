@@ -120,7 +120,7 @@ scheduler.init('scheduler_here', new Date(), "month");
 
 默认的刻度单元高度（每小时高度）为 44px，事件最小高度为 40px（material 皮肤下）。因此 15 分钟和 1 小时事件显示尺寸一样。
 
-如需调整事件大小以适应刻度，可参考 [스케일 및 이벤트 박스 크기 조정](guides/sizing.md) 文章，里面提供了多种方案。
+如需调整事件大小以适应刻度，可参考 [刻度和事件框的尺寸](guides/sizing.md) 文章，里面提供了多种方案。
 
 ## 日历背景网格与时间刻度错位
 
@@ -153,7 +153,7 @@ scheduler.init('scheduler_here', new Date(), "month");
 
 2. 你在将更改保存到后端时遇到问题。
 
-请查阅 [백엔드 통합 문제 해결](guides/troubleshooting.md) 文章，获取诊断这些问题的指导。
+请查阅 [后端集成问题排查指南](guides/troubleshooting.md) 文章，获取诊断这些问题的指导。
 
 ## 右上角出现错误提示 {#an-error-alert-appears-in-the-right-top-corner}
 

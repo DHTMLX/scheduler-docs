@@ -13,7 +13,7 @@ Für detaillierte Informationen zu jeder Vorlage lesen Sie bitte die verlinkten 
 Vorlagen ermöglichen es, den Text und die Farbe von Events anzupassen. Weitere Details finden Sie in:
 
 - [Individuelle Inhalte für Events](guides/custom-events-content.md)
-- [Farbe für benutzerdefinierte Events](guides/custom-events-color.md#attachingadditionalcssclassestoanevent)
+- [Farbe für benutzerdefinierte Events](guides/custom-events-color.md#attaching-additional-css-classes-to-an-event)
 
 ## Lightbox
 
@@ -122,7 +122,7 @@ scheduler.plugins({
 - [tooltip_date_format](api/template/tooltip_date_format.md) - definiert das Datumsformat, das von der Tooltip-Textvorlage verwendet wird
 
   ~~~js
-  scheduler.templates.tooltip_date_format="function" (date){
+  scheduler.templates.tooltip_date_format = function(date){
   const formatFunc = scheduler.date.date_to_str("%Y-%m-%d %H:%i");
   return formatFunc(date);
   }
@@ -136,9 +136,9 @@ scheduler.plugins({
 
   ~~~js
   scheduler.templates.tooltip_text = function(start,end,ev){
-  return "<b>Event:</b> "+ev.text+"
-  <b>Start date:</b> " + scheduler.templates.tooltip_date_format(start)+ "
-  <b>End date:</b> "+scheduler.templates.tooltip_date_format(end)"
+  return "<b>Event:</b> "+ev.text+"<br/><b>Start date:</b> " + 
+            scheduler.templates.tooltip_date_format(start)+ 
+            "<br/><b>End date:</b> "+scheduler.templates.tooltip_date_format(end);
   };
   ~~~
 

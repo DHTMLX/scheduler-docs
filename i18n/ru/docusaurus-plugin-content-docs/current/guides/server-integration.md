@@ -49,7 +49,7 @@ dp.init(scheduler);
 
 Более подробная информация приведена в следующем разделе.
 
-### Создание DataProcessor {#createdp}
+<h3 id="createdp">Создание DataProcessor</h3>
 
 При создании DataProcessor через API-метод [createDataProcessor](api/method/createdataprocessor.md) вы можете передать параметры несколькими способами.
 
@@ -130,7 +130,8 @@ const router = function(entity, action, data, id) {
 
 Таким образом, DataProcessor можно использовать для сохранения данных в localStorage или любом хранилище, не привязанном к определённому URL, либо когда создание и удаление объектов обрабатываются разными серверами (URL).
   
-### Детали запросов и ответов {#requestresponsedetails}
+
+<h3 id="requestresponsedetails">Детали запросов и ответов</h3>
 
 URL строится по следующему шаблону:
 
@@ -182,7 +183,7 @@ const dp = scheduler.createDataProcessor({
   </tr>
 </table>
 
-#### Режим REST-JSON
+#### Режим REST-JSON {#rest-json-mode}
 
 Чтобы использовать режим REST-JSON, установите свойство `mode` объекта конфигурации [createDataProcessor](api/method/createdataprocessor.md) в значение "REST-JSON":
 ~~~js
@@ -264,7 +265,7 @@ const dp = scheduler.createDataProcessor({
   </tr>
 </table>
 
-#### Режим JSON
+#### Режим JSON {#json-mode}
 
 Чтобы использовать режим JSON, установите свойство `mode` объекта конфигурации [createDataProcessor](api/method/createdataprocessor.md) в значение "JSON":
 
@@ -326,7 +327,7 @@ const dp = scheduler.createDataProcessor({
   </tr>
 </table>
 
-### Параметры запроса
+### Параметры запроса {#request-parameters}
 
 Запросы на создание/обновление/удаление содержат все публичные свойства клиентского объекта события:
 
@@ -348,12 +349,12 @@ const dp = scheduler.createDataProcessor({
 Каждый запрос содержит все необходимые данные для сохранения изменений в базе данных. Поскольку dataProcessor настроен в режиме REST, он использует разные HTTP-методы в зависимости от типа операции.
 
 :::note
-Если вы по каким-либо причинам предпочитаете не использовать REST API, хорошей альтернативой является [использование библиотеки dhtmlxConnector](integrations/other/howtostart-connector.md).
+Если REST API не подходит, используйте [пользовательский маршрутизатор](#customrouting) с `createDataProcessor()` или сохраняйте изменения вручную (см. [Сохранение изменений без DataProcessor](#savingchangeswithoutdataprocessor)).
 :::
 
 ## Повторяющиеся события {#recurringevents}
 
-Повторяющиеся события сохраняются в базе данных как записи, которые включают все [поля обычного события](guides/loading-data.md#dataproperties), а также ряд дополнительных полей: **rrule**, **duration**, **recurring_event_id**, **original_start** и **deleted**.
+Повторяющиеся события сохраняются в базе данных как записи, которые включают все [поля обычного события](guides/loading-data.md#data-properties), а также ряд дополнительных полей: **rrule**, **duration**, **recurring_event_id**, **original_start** и **deleted**.
 
 Подробнее об этом можно узнать в статье [Recurring Events](guides/recurring-events.md).
 
@@ -368,7 +369,7 @@ const dp = scheduler.createDataProcessor({
   - если **event.recurring_event_id** не пустое, событие должно быть обновлено с **event.deleted = true** вместо удаления
 
 :::note
-Подробный пример редактирования и удаления повторяющихся событий вы можете найти в [соответствующем разделе статьи Recurring Events](guides/recurring-events.md#editingdeletingacertainoccurrenceintheseries).
+Подробный пример редактирования и удаления повторяющихся событий вы можете найти в [соответствующем разделе статьи Recurring Events](guides/recurring-events.md#editingdeleting-a-certain-occurrence-in-the-series).
 :::
 
 
@@ -450,7 +451,7 @@ Payload будет добавлен к строке запроса.
 Другой способ - использовать событие [onBeforeUpdate](https://docs.dhtmlx.com/api__dataprocessor_onbeforeupdate_event.html) объекта DataProcessor:
 
 ~~~js
-const dp = scheduler.createDataProcessor("data/events.php");
+const dp = scheduler.createDataProcessor("/api/events");
 
 dp.attachEvent("onBeforeUpdate", function(id, state, data){
     data.productName = "Product 2";
@@ -523,13 +524,13 @@ scheduler.attachEvent('onEventDeleted', function(id) {
 });
 ~~~
 
-## Кастомные маршруты {#customrouting}
+## Пользовательские маршруты {#customrouting}
 
-Если RESTful AJAX API не подходит для вашего backend или вы хотите вручную контролировать, какие данные отправляются на сервер, можно использовать кастомные маршруты.
+Если RESTful AJAX API не подходит для вашего backend или вы хотите вручную контролировать, какие данные отправляются на сервер, можно использовать пользовательские маршруты.
 
 Например, во фреймворках Angular или React компоненты могут не отправлять изменения напрямую на сервер, а передавать их другому компоненту, ответственному за сохранение данных.
 
-Для настройки кастомных маршрутов для DataProcessor используйте метод [**createDataProcessor()**](#createdp):
+Для настройки пользовательских маршрутов для DataProcessor используйте метод [**createDataProcessor()**](api/method/createdataprocessor.md):
 
 ~~~js
 const server = "/api";
@@ -557,11 +558,11 @@ scheduler.createDataProcessor(function(entity, action, data, id) {
 });
 ~~~
 
-### Использование AJAX для настройки кастомных роутеров
+### Использование AJAX для настройки пользовательских роутеров
 
-[AJAX-модуль Scheduler](api/other/ajax.md) может быть полезен для кастомных маршрутов. Scheduler ожидает, что кастомный роутер вернёт Promise, представляющий результат операции, что помогает определить момент завершения действия.
+[AJAX-модуль Scheduler](api/other/ajax.md) может быть полезен для пользовательских маршрутов. Scheduler ожидает, что пользовательский роутер вернёт Promise, представляющий результат операции, что помогает определить момент завершения действия.
 
-AJAX-модуль поддерживает promises и хорошо работает внутри кастомных роутеров. Scheduler обработает Promise после его выполнения.
+AJAX-модуль поддерживает promises и хорошо работает внутри пользовательских роутеров. Scheduler обработает Promise после его выполнения.
 
 В примере ниже создаётся новая задача. Если ответ сервера содержит id только что созданной задачи, Scheduler сможет его применить.
 

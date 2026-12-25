@@ -60,7 +60,7 @@ scheduler.locale.labels.section_userselect = "Participants";
 [Контроль Multiselect в лайтбоксе](https://docs.dhtmlx.com/scheduler/samples/03_extensions/21_multiselect_options.html)
 
 
-## Свойства
+## Свойства {#properties}
 
 Следующие свойства в основном важны и обычно задаются для элемента управления 'multiselect' (полный список см. [здесь](api/config/lightbox.md)):
 

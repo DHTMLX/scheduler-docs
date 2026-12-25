@@ -21,19 +21,19 @@ import { FrameworkIcon } from '@site/src/components/FrameworkIcon';
     </div>
   </a>
 
-  <a className="framework-card" href="../../integrations/angular/js-scheduler-angular/">
+  <a className="framework-card" href="../../integrations/angular/quick-start/">
     <FrameworkIcon name="angular" className="framework-icon" />
     <div className="framework-title">Angular</div>
     <div className="framework-desc">
-      얇은 래퍼를 사용하여 Angular 프로젝트에 Scheduler를 통합합니다.
+      이미 만들어진 래퍼를 사용하여 Angular 프로젝트에 Scheduler를 통합합니다.
     </div>
   </a>
 
-  <a className="framework-card" href="../../integrations/vue/js-scheduler-vue/">
+  <a className="framework-card" href="../../integrations/vue/quick-start/">
     <FrameworkIcon name="vue" className="framework-icon" />
     <div className="framework-title">Vue</div>
     <div className="framework-desc">
-      작은 래퍼와 반응형 구성을 가진 Vue 앱 내에서 Scheduler를 사용합니다.
+      <code>VueGantt</code> 컴포넌트와 반응형 구성을 가진 Vue 앱 내에서 Scheduler를 사용합니다.
     </div>
   </a>
 
@@ -61,7 +61,7 @@ import { FrameworkIcon } from '@site/src/components/FrameworkIcon';
 - [마크업을 통한 Scheduler 초기화](#initializing-scheduler-via-markup)
 - [헤더 구성 속성을 통한 초기화](#initializing-scheduler-via-header-config)
 
-## 마크업을 통한 Scheduler 초기화
+## 마크업을 통한 Scheduler 초기화 {#initializing-scheduler-via-markup}
 
 마크업을 통해 기본 Scheduler를 페이지에 표시하려면 3단계를 따르세요:
 
@@ -105,7 +105,7 @@ import { FrameworkIcon } from '@site/src/components/FrameworkIcon';
 [Basic initialization](https://docs.dhtmlx.com/scheduler/samples/01_initialization_loading/01_basic_init.html)
 
 
-## 헤더 구성 속성을 통한 Scheduler 초기화
+## 헤더 구성 속성을 통한 Scheduler 초기화 {#initializing-scheduler-via-header-config}
 
 이 방법으로 초기화해야만 [반응형](guides/initialization.md#making-scheduler-responsive)으로 작동합니다.
 
@@ -224,7 +224,7 @@ Scheduler는 위의 예제에서처럼 컨테이너 요소의 전체 크기를 �
 <div id="scheduler_here" class="dhx_cal_container" style="width:100%; height:800px;">
 ~~~
 
-### Scheduler 자동 크기 조정
+### Scheduler 자동 크기 조정 {#scheduler-autoresizing}
 
 dhtmlxScheduler의 기본 재사이징 동작을 바꾸는 확장인 **container_autoresize**가 Scheduler에 적용되면 가로/세로가 컨테이너에 맞춰 자동으로 조정됩니다. 이 경우 내부 스크롤바 없이 모든 이벤트와 데이터를 표시할 수 있도록 Scheduler의 높이와 너비가 확장될 수 있습니다.
 
@@ -295,14 +295,14 @@ scheduler.attachEvent("onViewChange", function(){
 
 관련 샘플  [Container autoresize and sticky header](https://snippet.dhtmlx.com/syo8wm9s)
 
-## Scheduler를 반응형으로 만들기
+## Scheduler를 반응형으로 만들기 {#making-scheduler-responsive}
 
 헤더 구성 속성으로 Scheduler를 초기화하면 클라이언트의 화면 크기에 맞는 헤더 구조를 선택할 수 있습니다.
 또한 작은 화면에서 요소와 글꼴 크기를 반응형으로 만드는 특정 스타일이 적용됩니다.
 
 자세한 내용은 별도의 기사에서 확인할 수 있습니다: [Mobile Responsive Scheduler](guides/touch-support.md).
 
-## ES6/7 및 TypeScript 앱에 파일 가져오기
+## ES6/7 및 TypeScript 앱에 파일 가져오기 {#import-files-into-es67-and-typescript-apps}
 
 다음 명령을 사용해 파일을 가져옵니다:
 

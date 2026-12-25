@@ -31,7 +31,7 @@ const value1 = descr.getValue();
 
 //赋值  
 descr.setValue('abc'); //针对只有单个控件的section  
-time.setValue(null,{start_date:new Date(2025,03,10),end_date:new Date(2027,03,10)});  
+time.setValue(null,{start_date:new Date(2026,03,10),end_date:new Date(2027,03,10)}); 
 //针对含有多个控件的section：第一个参数为null，第二个为数据对象
 ~~~
 
@@ -40,9 +40,9 @@ time.setValue(null,{start_date:new Date(2025,03,10),end_date:new Date(2027,03,10
 
 ### Details
 
-section对象包含以下成员:
+section对象包含以下成员：
 
-### 属性
+## 属性
 
 - **section** - (*object*) section的配置对象  
   - **id** -  (*string*) section的id  
@@ -51,7 +51,7 @@ section对象包含以下成员:
   - **map_to** - (*string*) 映射到编辑器的属性名  
 - **control** - (*HTML collection*) section中使用的控件集合  
 
-### 方法
+## 方法
 
 - **getValue()** - 返回包含section数据的对象  
 - **setValue()** - 给section赋值。该方法接受一个值（如果section有多个控件，则接受包含多个值的对象）进行设置

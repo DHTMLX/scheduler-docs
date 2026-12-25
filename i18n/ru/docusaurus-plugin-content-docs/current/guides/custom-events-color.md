@@ -13,7 +13,7 @@ sidebar_label: "Цвет пользовательского события"
 
 ![custom_event_color](/img/custom_event_color.png)
 
-## Указание цвета в свойствах объекта события
+## Указание цвета в свойствах объекта события {#specifying-colors-in-properties-of-the-event-object}
 
 Чтобы задать произвольный цвет для события, достаточно добавить в объект данных два дополнительных свойства (или только одно из них):
 
@@ -43,7 +43,7 @@ ev.color = "red";
 ev.color = "rgb(255,0,0)";
 ~~~
 
-## Применение дополнительных CSS‑классов к событию
+## Применение дополнительных CSS‑классов к событию {#attaching-additional-css-classes-to-an-event}
 Второй способ окрасить событие — применить к нему дополнительные CSS‑классы.
 
 ### Метод
@@ -72,7 +72,7 @@ scheduler.templates.event_class = function(start, end, ev){
  ![extended_data_model](/img/extended_data_model.png)
 2. Укажите связанные CSS‑классы для этих типов, например, назвав их 'manager_event' и 'employee_event'. Для таких названий определение CSS будет выглядеть так:
 
-[Redefining the default CSS classes](Redefining the default CSS classes)
+Переопределение стандартных CSS‑классов:
 
 ~~~html
 
@@ -123,7 +123,8 @@ scheduler.templates.event_class = function(start, end, ev){
 ~~~
 3. И, наконец, переопределите шаблон [event_class](api/template/event_class.md)
 
-[Applying additional CSS classes to events:](Applying additional CSS classes to events:)
+Применение дополнительных CSS‑классов к событиям:
+
 ~~~js
 scheduler.templates.event_class = function (start, end, event) {
     if (event.type == 'manager') return "manager_event";
@@ -137,7 +138,7 @@ scheduler.templates.event_class = function (start, end, event) {
 [Styling events with templates](https://docs.dhtmlx.com/scheduler/samples/02_customization/06_templates.html)
 
 
-## Загрузка цветов из данных
+## Загрузка цветов из данных {#loading-colors-with-data}
 
 Если цвета являются частью данных, поступающих из бэкенда, например когда цвет задачи связан с этапом или ресурсом, назначенным задаче и которые не могут быть зашиты непосредственно на странице, возможно распространить решение — генерировать стили из ваших данных вручную.
 

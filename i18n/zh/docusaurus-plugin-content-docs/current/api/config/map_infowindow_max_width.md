@@ -27,7 +27,7 @@ scheduler.init('scheduler_here',new Date(2027,05,11),"week");
 ### Details
 
 :::note
- 此属性需要启用 [map_view](guides/extensions-list.md#mapview) 插件。 
+ 此属性需要启用 [map_view](guides/extensions-list.md#map-view) 插件。 
 :::
 
 **infowindow_max_width** 选项也可以在 [map_settings](api/config/map_settings.md) 配置对象中设置。

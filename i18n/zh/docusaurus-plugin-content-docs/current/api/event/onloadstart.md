@@ -31,5 +31,5 @@ scheduler.attachEvent("onLoadEnd", function(){
 - [onParse](api/event/onparse.md)
 
 ### Related Guides
-- [데이터 불러오기](guides/loading-data.md)
+- [加载数据](guides/loading-data.md)
 - [Server-Side Integration](guides/server-integration.md)

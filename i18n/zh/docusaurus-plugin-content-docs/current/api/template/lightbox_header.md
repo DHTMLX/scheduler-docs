@@ -35,5 +35,5 @@ scheduler.templates.lightbox_header = function(start,end,ev){
 如果未定义 [lightbox_header](api/template/lightbox_header.md) 模板，头部的日期部分将默认使用 [event_header](api/template/event_header.md) 模板中指定的格式。
 
 ### Related Guides
-- [공통 템플릿](guides/common-templates.md#lightbox)
+- [通用模板](guides/common-templates.md#lightbox)
 

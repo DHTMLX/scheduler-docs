@@ -55,7 +55,7 @@ scheduler.markTimespan({
 
 ## 配置对象属性
 
-配置对象支持以下属性:
+配置对象支持以下属性：
 
 <table class="list" cellspacing="0" cellpadding="5" border="0">
   <thead>
@@ -136,7 +136,7 @@ css:"gray" // 创建一个带有 'gray' CSS 类的 DIV
   <tr>
   <td colspan="2" >
 ~~~js
-html:"<b>Blocked</b>" // 在标记范围的 DIV 内添加此文本  
+html:"<b>Blocked</b>"//在标记范围上渲染带有此文本的 DIV  
 ~~~
   </td>
   </tr>
@@ -190,7 +190,7 @@ sections: { unit: 5, timeline: [2,3]}
  
 :::
 
-有效的属性组合有两种:
+有效的属性组合有两种：
 
 <table class="list" cellspacing="0" cellpadding="5" border="0">
   <thead>
@@ -218,7 +218,7 @@ sections: { unit: 5, timeline: [2,3]}
   </td>
   <td>
 ~~~js
-var config ={
+const config ={
     days:  1, 
     zones: [9*60, 15*60], 
     css: "cssClassName", 
@@ -243,7 +243,7 @@ var config ={
   </td>
   <td>
 ~~~js
-var config ={
+const config ={
     start_date: new Date(2027,7,13),
     end_date:   new Date(2027,7,14),
     css: "cssClassName",
@@ -283,4 +283,4 @@ markTimespan
 </table>
 
 ### Related Guides
-- [Blocking and Marking Dates](guides/limits.md)
+- [阻塞与标记日期](guides/limits.md)

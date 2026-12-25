@@ -143,7 +143,7 @@ iCalendar 형식에서 반복 시리즈의 시작일과 종료일은 일반적�
 
 삭제된 인스턴스의 **text**, **start_date**, 및 **end_date** 역시 무시되며, 이들 필드의 값은 Scheduler의 동작에 영향을 주지 않습니다.
 
-## 시리즈의 특정 발생을 편집/삭제하기
+## 시리즈의 특정 발생을 편집/삭제하기 {#editingdeleting-a-certain-occurrence-in-the-series}
 
 시리즈의 특정 발생을 삭제하거나 편집하는 것이 가능합니다.
 
@@ -153,7 +153,7 @@ iCalendar 형식에서 반복 시리즈의 시작일과 종료일은 일반적�
 - 특정 발생은 **recurring_event_id** 속성으로 상위 이벤트를 참조합니다.
 - 시리즈의 특정 발생을 편집한 경우, 이 업데이트에 대해 **original_start** 필드가 수정되었을 때 원래 발생해야 했던 시점을 저장합니다. 예를 들어 2027년 7월 27일 15:00에 발생한 발생이 7월 30일 15:00으로 이동했다면, 타임스탬프는 첫 날짜를 반영합니다.
 
-### 서버 측 로직
+### 서버 측 로직 {#server-side-logic}
 
 추가 필드 외에도 서버 측 컨트롤러에 특정 로직이 필요합니다:
 
@@ -168,7 +168,7 @@ iCalendar 형식에서 반복 시리즈의 시작일과 종료일은 일반적�
 전체 코드 예제는 [여기](integrations/howtostart-guides.md)에서 확인할 수 있습니다.
 :::
 
-## 라이트박스의 반복 블록에 대한 사용자 정의 컨트롤
+## 라이트박스의 반복 블록에 대한 사용자 정의 컨트롤 {#custom-control-for-the-lightboxs-recurring-block}
 
 버전 4.2부터 Scheduler는 라이트박스의 반복 블록에 대한 사용자 정의 HTML을 지정할 수 있습니다.
 
@@ -486,7 +486,7 @@ context 객체는 다음 속성을 가집니다:
 
 함수는 `"occurrence"`, `"following"`, `"series"`, 또는 취소를 뜻하는 `null`을 반환해야 합니다. 값을 직접 반환하거나 Promise로 반환할 수 있습니다.
 
-React 구현에 대해서는 [React Scheduler 문서](integrations/react/overview.md#customizing-the-recurrence-confirmation-modal)를 참조하십시오.
+React 구현에 대해서는 [React Scheduler 문서](integrations/react/overview.md#customizingtherecurrenceconfirmationmodal)를 참조하십시오.
 
 
 ## 레거시 형식의 반복 이벤트

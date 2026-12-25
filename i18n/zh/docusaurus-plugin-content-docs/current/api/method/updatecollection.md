@@ -36,11 +36,11 @@ scheduler.config.lightbox.sections=[
 - 此方法会触发 [onOptionsLoad](api/event/onoptionsload.md) 事件并刷新 lightbox。 
 - Collections 可通过 [serverList](api/method/serverlist.md) 方法初始创建。
 
-### 示例
+## 示例
 
 #### Select 控件
 
-假设有如下配置的 lightbox:
+假设有如下配置的 lightbox：
 
 ~~~js
 scheduler.config.lightbox.sections = [
@@ -52,7 +52,7 @@ scheduler.config.lightbox.sections = [
 ~~~
 
 通过此配置，可以通过修改名为 'sections' 的列表来更新 select 控件中的选项。<br>
-要更新 'sections' 列表，可以执行如下操作:
+要更新 'sections' 列表，可以执行如下操作：
 ~~~js
 scheduler.updateCollection("sections", [
     { key: 5, label: "Section E" },
@@ -63,7 +63,7 @@ scheduler.updateCollection("sections", [
 
 
 #### Units 视图
-假设有如下配置的 Units 视图:
+假设有如下配置的 Units 视图：
 
 ~~~js
 scheduler.createUnitsView({
@@ -73,7 +73,7 @@ scheduler.createUnitsView({
 });
 ~~~
 
-要更改显示的单位列表，可以使用:
+要更改显示的单位列表，可以使用：
 
 ~~~js
 scheduler.updateCollection("sections", [

@@ -37,7 +37,7 @@ scheduler.templates.map_date = function(start, end) {
 ### Details
 
 :::note
- Этот шаблон работает только если включен плагин [map_view](guides/extensions-list.md#mapview). 
+ Этот шаблон работает только если включен плагин [map_view](guides/extensions-list.md#map-view). 
 :::
 
 ### Related Guides

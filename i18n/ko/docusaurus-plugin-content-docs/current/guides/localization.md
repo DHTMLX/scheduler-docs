@@ -29,7 +29,7 @@ scheduler.init("scheduler_here");
 ### 관련 샘플
 - [Localization](https://docs.dhtmlx.com/scheduler/samples/01_initialization_loading/07_locale_usage.html)
 
-## 포함된 로케일들
+## 포함된 로케일들 {#included-locales}
 
 :::note
 Common 로케일 파일과 Recurring 로케일 파일은 모두 `dhtmlxscheduler.js` 파일에 포함되어 있습니다.

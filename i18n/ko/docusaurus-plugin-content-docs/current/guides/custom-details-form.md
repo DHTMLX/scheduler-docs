@@ -5,12 +5,12 @@ sidebar_label: "완전히 커스텀 라이트박스"
 
 # 완전히 커스텀 라이트박스
 
-스케줄러에 대해 완전히 커스텀 라이트박스를 지정하려면, [`showLightbox()`](api/method/showlightbox.md) 메서드를 재정의하십시오:
+스케줄러에 대해 완전히 커스텀 라이트박스를 지정하려면, [`showLightbox()`](api/method/showlightbox.md) 메서드를 재정의하세요:
 
 ~~~js
 scheduler.showLightbox = (id) => {
     // id - 이벤트의 id
-    ... 커스텀 폼을 표시하는 코드 ...
+    ... code to show any custom form ...
 };
 ~~~
 

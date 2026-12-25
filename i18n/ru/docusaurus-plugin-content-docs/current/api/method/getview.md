@@ -32,7 +32,7 @@ scheduler.setCurrentView();
 
 ### Details
 
-Возвращает только те виды, которые имеют собственное объектное представление. В настоящее время это виды [timeline](views/timeline.md#timeline-object-api) и [units](views/units.md), поэтому метод вернет *null* для любого другого вида.
+Возвращает только те виды, которые имеют собственное объектное представление. В настоящее время это виды [timeline](views/timeline.md#timelineobjectapi) и [units](views/units.md), поэтому метод вернет *null* для любого другого вида.
 
 ### Related Guides
 - [Timeline View](views/timeline.md)

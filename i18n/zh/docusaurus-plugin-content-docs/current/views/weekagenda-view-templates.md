@@ -5,7 +5,7 @@ sidebar_label: "周日程视图模板"
 
 # 周日程视图模板
 
-![view_templates_week_agenda](/img/view_templates_week_agenda.png)
+![view_templates_week_agenda](/img/weekAgenda_view_templates.png)
 
 - [week_agenda_event_text](api/template/week_agenda_event_text.md) - 定义每个事件显示的文本
 - [week_agenda_scale_date](api/template/week_agenda_scale_date.md) - 设置视图中每日单元格显示的日期

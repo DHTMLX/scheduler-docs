@@ -5,12 +5,12 @@ sidebar_label: "Пользовательский элемент управлен
 
 # Пользовательский элемент управления лайтбокс
 
-Чтобы создать пользовательский контрол (редактор), определите новый объект следующим образом:
+Чтобы создать пользовательский элемент управления (редактор), определите новый объект следующим образом:
 
 ~~~js
 scheduler.form_blocks["my_editor"]={
     render:function(config){ // config- section configuration object
-        const height="(config.height||50)+""px";
+        const height=(config.height||50)+"px";
         return "<div class='dhx_cal_ltext' style='height:"+height+";'>" + 
             "<textarea></textarea></div>";
     },
@@ -34,11 +34,11 @@ scheduler.form_blocks["my_editor"]={
 };
 ~~~
 
-Usage:
+Использование:
 
 ~~~js
 scheduler.locale.labels.section_details = "Details";
-scheduler.config.lightbox.sections="["    
+scheduler.config.lightbox.sections = [ 
     { name:"details", height:35, map_to:"text", type:"my_editor", focus:true},
     { name:"time", height:72, type:"time", map_to:"auto"}    
 ];
@@ -73,9 +73,7 @@ render:function(){
 scheduler.form_blocks["my_editor"]={
     render:function(sns){
         return "<div class='dhx_cal_ltext' style='height:60px;'>" +
-            "Text&nbsp;<input name='text' type='text'>
-
-" +
+            "Text&nbsp;<input name='text' type='text'><br/>" +
             "Details&nbsp;<input name='location' type='text'></div>";
     },
     set_value:function(node,value,ev){
@@ -94,7 +92,7 @@ scheduler.form_blocks["my_editor"]={
 };
 
 scheduler.locale.labels.section_description = "Details";
-scheduler.config.lightbox.sections="["    
+scheduler.config.lightbox.sections = [    
     { name:"description", map_to:"text", type:"my_editor" , focus:true},
     { name:"time", height:72, type:"time", map_to:"auto"}    
 ];

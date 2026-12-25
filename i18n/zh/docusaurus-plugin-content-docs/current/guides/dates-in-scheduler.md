@@ -5,5 +5,5 @@ sidebar_label: "使用日期"
 
 # 使用日期
 
-- [날짜 작업](guides/date-formats.md)
-- [날짜 형식 지정](guides/settings-format.md)
+- [日期操作](guides/date-formats.md)
+- [日期格式规范](guides/settings-format.md)

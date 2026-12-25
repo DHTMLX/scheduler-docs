@@ -38,7 +38,7 @@ scheduler.toPDF("./service/generate.php","color");
 - **'color'** - 以全彩色打印（默认）
 - **'gray'** - 以灰度打印
 - **'bw'** - 以严格的黑白打印，不包含任何颜色选项
-- **'custom'** - 允许使用自定义配色方案，需要进行 PHP 编码（[详情](export/pdf.md#usingexportservices)）
+- **'custom'** - 允许使用自定义配色方案，需要进行 PHP 编码（[详情](export/pdf.md#using-export-services)）
 - **'fullcolor'** - 导出时使用实际的背景色和文本颜色
 
 ### Related API

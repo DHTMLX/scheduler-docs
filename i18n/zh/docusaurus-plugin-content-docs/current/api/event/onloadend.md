@@ -15,7 +15,6 @@ description: "当数据源的数据加载完成时触发"
 ### Example
 
 ~~~jsx
-```javascript
 scheduler.attachEvent("onLoadStart", function(){
     scheduler.config.readonly = true;
 });
@@ -23,7 +22,6 @@ scheduler.attachEvent("onLoadStart", function(){
 scheduler.attachEvent("onLoadEnd", function(){
     scheduler.config.readonly = false;
 });
-```
 ~~~
 
 ### Related API
@@ -33,5 +31,5 @@ scheduler.attachEvent("onLoadEnd", function(){
 - [onParse](api/event/onparse.md)
 
 ### Related Guides
-- [데이터 불러오기](guides/loading-data.md)
-- [Server-Side Integration](guides/server-integration.md)
+- [加载数据](guides/loading-data.md)
+- [服务器端集成](guides/server-integration.md)

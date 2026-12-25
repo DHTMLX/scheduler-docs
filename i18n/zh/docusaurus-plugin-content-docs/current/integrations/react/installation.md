@@ -68,6 +68,10 @@ npm install @dhx/react-scheduler
 yarn add @dhx/react-scheduler
 ~~~
 
+:::note
+订阅到期后，您仍可安装订阅有效期内可用的包版本。如需获取新版本，请续订订阅。参见[订阅到期后使用软件包](guides/using-packages-after-subscription-expires.md)。
+:::
+
 ## 下一步
 
 安装后，请继续：

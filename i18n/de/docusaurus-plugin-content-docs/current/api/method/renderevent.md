@@ -1,7 +1,7 @@
 ---
 sidebar_label: "renderEvent"
 title: "renderEvent method"
-description: "erstellt den HTML-Inhalt für eine benutzerdefinierte Event-Box"
+description: "erstellt den HTML-Inhalt für eine benutzerdefinierte Ereignisbox"
 ---
 
 # renderEvent
@@ -14,8 +14,8 @@ description: "erstellt den HTML-Inhalt für eine benutzerdefinierte Event-Box"
 
 ### Parameters
 
-- `container` - (required) *HTMLElement* - das Container-Element für das Event
-- `event` - (required) *object* - das Event-Datenobjekt
+- `container` - (required) *HTMLElement* - das Container-Element für das Ereignis
+- `event` - (required) *object* - das Ereignisobjekt
 
 ### Returns
 - ` display` - (boolean) - <ul><li><b>true</b> - der Scheduler verwendet ein benutzerdefiniertes Formular</li><li><b>false</b> - der Scheduler verwendet das Standardformular</li></ul>
@@ -25,7 +25,7 @@ description: "erstellt den HTML-Inhalt für eine benutzerdefinierte Event-Box"
 ~~~jsx
 scheduler.renderEvent = function(container, ev) {
     const container_width = container.style.width;
-    let html = "<div class='dhx_event_move my_event_move' style='width:" +
+    const html = "<div class='dhx_event_move my_event_move' style='width:" +
     + container_width + "'></div>";
     ...
     container.innerHTML = html;
@@ -38,7 +38,7 @@ scheduler.renderEvent = function(container, ev) {
 
 ### Details
 
-Beachten Sie, dass diese Methode nur für Views mit einer vertikalen Skala gilt, wie z.B. Day oder Week Views.
+Beachten Sie, dass diese Methode nur für Ansichten mit einer vertikalen Skala gilt, wie z.B. die Tages- oder Wochenansicht.
 
 ### Related Guides
-- [Benutzerdefiniertes Ereignisfeld](guides/custom-events-display.md)
+- [Benutzerdefinierte Ereignis-Box](guides/custom-events-display.md)

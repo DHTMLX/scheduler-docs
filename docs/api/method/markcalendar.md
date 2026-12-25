@@ -22,9 +22,11 @@ description: "applies a css class to the specified date"
 
 ~~~jsx
 <style>
-my_style{
-    color:red !important;//use the 'important' keyword to make sure that 
-}                        // the css property will be applied to the specified date
+.my_style{
+    /* use the 'important' keyword to make sure that 
+    the css property will be applied to the specified date */
+    color:red !important;
+}
 </style>
 <script>
     // you can get the calendar object in one of two ways:

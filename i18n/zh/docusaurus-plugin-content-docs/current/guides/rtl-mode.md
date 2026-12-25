@@ -19,7 +19,7 @@ scheduler.config.rtl = true;
 
 要重新排序调度程序头部的元素，你需要重新定义元素的 CSS 类，如下所示：
 
-~~~css
+~~~js
 <style type="text/css" >
     html, body{
         margin:0px;
@@ -47,7 +47,7 @@ scheduler.config.rtl = true;
 
 <b>在 RTL 模式下的月视图</b>
 
-让我们看看在 RTL 模式下 Month View 的外观。事件的标题和详情现在位于事件框的右侧。
+让我们看看在 RTL 模式下 月视图 的外观。事件的标题和详情现在位于事件框的右侧。
 
 ![month_view_rtl](/img/month_view_rtl.png)
 
@@ -57,9 +57,9 @@ scheduler.config.rtl = true;
 
 ![window_with_details](/img/window_with_details.png)
 
-<b>在 RTL 模式下的时间线</b>
+<b>在 RTL 模式下的 Timeline</b>
 
-RTL 模式会自动将调度程序中的时间线从右向左排列。
+RTL 模式会自动将调度程序中的 Timeline 从右向左排列。
 
 ![timeline_rtl](/img/timeline_rtl.png)
 
@@ -71,7 +71,7 @@ RTL 模式会自动将调度程序中的时间线从右向左排列。
 
 - <b>dhx_cal_container_rtl</b> - 将样式应用于整个容器
 - <b>dhx_tooltip_rtl</b> - 将样式应用于工具提示
-- <b>dhx_quick_info_rtl</b> - 将样式应用于“快速信息”弹出
+- <b>dhx_quick_info_rtl</b> - 将样式应用于“Quick Info”弹出框
 - <b>dhx_cal_light_rtl</b> - 将样式应用于灯箱
 
 例如：

@@ -19,12 +19,12 @@ description: "получает дату начала события"
 - `id` - (required) *string* - идентификатор события
 
 ### Returns
-- `start_date` - (Date) - дата начала события
+- ` start_date` - (Date) - дата начала события
 
 ### Example
 
 ~~~jsx
-var eventId = scheduler.addEvent({
+const eventId = scheduler.addEvent({
     start_date: "16-05-2027 09:00",
     end_date:   "16-05-2027 12:00",
     text:   "Meeting"
