@@ -21,7 +21,7 @@ _스케줄러는 스마트폰에서도 동작하지만, 화면 공간이 제한�
 + 아래 meta 태그를 페이지에 추가하면 스케줄러의 모든 요소가 더 커지고 터치하기 쉬워집니다:
   
 ~~~js
-<meta name="viewport" content="width="device-width," initial-scale="1"">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 ~~~
 
 ## 반응형 레이아웃 {#responsive-layout}
@@ -157,7 +157,7 @@ scheduler.config.responsive_lightbox = true; //disabled by default
     });
     scheduler.init('scheduler_here',new Date(2019,5,30),"day");
       ...
-<script>
+</script>
 ~~~
 
 

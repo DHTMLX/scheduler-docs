@@ -29,8 +29,8 @@ Fügen Sie die Kartenansicht wie folgt zum Scheduler hinzu:
 1. Binden Sie die Code-Datei des Kartenanbieters wie unten gezeigt auf Ihrer Seite ein:
 
 ~~~html
-<-- use your own Google API key to include Google Maps-->
-<script src="//maps.google.com/maps/api/js?key="[your" Google API key]&sensor="false"" 
+<!-- use your own Google API key to include Google Maps-->
+<script src="//maps.google.com/maps/api/js?key=[your Google API key]&sensor=false" 
     type="text/javascript"></script>
 ~~~
 
@@ -99,8 +99,8 @@ Um einen Kartenanbieter einzurichten, gehen Sie wie folgt vor:
 1. Binden Sie die Kartenbibliothek auf Ihrer Seite ein, zum Beispiel Google Maps:
 
 ~~~html
-<-- use your own Google API key to include Google Maps-->
-<script src="//maps.google.com/maps/api/js?key="[your" Google API key]&sensor="false"" 
+<!-- use your own Google API key to include Google Maps-->
+<script src="//maps.google.com/maps/api/js?key=[your Google API key]&sensor=false" 
     type="text/javascript"></script>
 ~~~
 

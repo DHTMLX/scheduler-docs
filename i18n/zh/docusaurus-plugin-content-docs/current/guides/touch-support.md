@@ -21,7 +21,7 @@ _调度器同样可以在智能手机上运行，但由于屏幕空间有限，�
 + 在页面中添加如下 meta 标签，可让所有调度器元素变大，更易于操作:
 
 ~~~js
-<meta name="viewport" content="width="device-width," initial-scale="1"">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 ~~~
 
 ## 自适应布局 {#responsivelayout}
@@ -156,7 +156,7 @@ scheduler.config.responsive_lightbox = true; // 默认关闭
     });
     scheduler.init('scheduler_here',new Date(2019,5,30),"day");
       ...
-<script>
+</script>
 ~~~
 
 

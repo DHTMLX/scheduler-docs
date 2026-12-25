@@ -74,7 +74,7 @@ scheduler.config.auto_end_date = true;
 'Time period' 섹션 내 날짜-시간 컨트롤의 순서를 변경하거나 일부 선택기를 제거할 수 있습니다. 이는 [time_format](api/config/lightbox.md) 속성을 사용하여 설정합니다:
 
 ~~~js
-scheduler.config.lightbox.sections="["
+scheduler.config.lightbox.sections=[
   {name:"description", height:130, map_to:"text", type:"textarea", focus:true},
   {name:"time", ..., time_format:["%H:%i","%m","%d","%Y"]}
 ];
@@ -115,7 +115,7 @@ scheduler.plugins({
 2. time 섹션의 type을 time에서 calendar_time으로 변경하세요:
 ~~~js
 //기본 lightbox 설정
-scheduler.config.lightbox.sections="["
+scheduler.config.lightbox.sections=[
   {name:"description", height:200, map_to:"text", type:"textarea", focus:true},
   {name:"time", height:72, type:"time", map_to:"auto"}
 ];

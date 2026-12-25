@@ -718,7 +718,7 @@ Alternativ können Sie auch den [OptionsConnector](https://docs.dhtmlx.com/conne
 <?php
     include('connector-php/codebase/scheduler_connector.php');// Datei einbinden
 
-    $res="mysql_connect(""localhost","root","");// Verbindung zum DB-Server
+    $res=mysql_connect("localhost","root","");// Verbindung zum DB-Server
     mysql_select_db("sampleDB");// Datenbank auswählen
 
     $list = new OptionsConnector($res, $dbtype);
@@ -1037,6 +1037,7 @@ scheduler.createTimelineView({
         {key: 3, label: "Room 3", height: 120},
         {key: 4, label: "Room 4", height: 900},
     ],
+});
 ~~~
 
 Sie können die **height**-Eigenschaft auch nach der Initialisierung des Schedulers dynamisch ändern.

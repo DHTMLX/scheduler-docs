@@ -120,7 +120,7 @@ Um den Scheduler anzuzeigen, definieren Sie ein Containerelement, in dem er gere
     });
 </script>
 
-<div bind:this="{container}"></div>
+<div bind:this={container} style="width: 100%; height: 100vh;"></div>
 ~~~
 
 Damit der Scheduler-Container den gesamten Body ausfüllt, entfernen Sie die Standard-Styles aus ***app.css*** in ***src/*** und fügen Sie Folgendes hinzu:
@@ -182,7 +182,7 @@ export function getData() {
   import { getData } from "./data.js";
 </script>
 
-<Scheduler data="{getData()}" />
+<Scheduler data={getData()} />
 ~~~
 
 Verwenden Sie in ***Scheduler.svelte*** das Prop mit **scheduler.parse()**:
@@ -208,7 +208,7 @@ Verwenden Sie in ***Scheduler.svelte*** das Prop mit **scheduler.parse()**:
     $: scheduler?.parse(data); /*!*/
 </script>
 
-<div bind:this="{container}"></div>
+<div bind:this={container} style="width: 100%; height: 100vh;"></div>
 ~~~
 
 Nach dem Neuladen der App wird der Scheduler mit Terminen angezeigt:
@@ -222,8 +222,8 @@ Um Änderungen im Scheduler zu verarbeiten, verwenden Sie den [dataProcessor](ht
 Erstellen Sie einen **DataProcessor** mit **createDataProcessor()** und erfassen Sie Änderungen wie folgt:
 
 ~~~js
-scheduler.createDataProcessor(function(entity, action, data, id) {​
-    scheduler.message(`${​entity} ${​action}`);
+scheduler.createDataProcessor(function(entity, action, data, id) {
+    scheduler.message(`${entity} ${action}`);
 });
 ~~~
 

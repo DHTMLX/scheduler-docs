@@ -279,8 +279,7 @@ Erstellen Sie die Datei *appsettings.json* (oder öffnen Sie sie, falls sie bere
 ~~~js title="appsettings.json"
 {
   "ConnectionStrings": {
-    "DefaultConnection":"Server="(localdb)mssqllocaldb;"
-        Database=SchedulerDatabase;Trusted_Connection=True;"  }
+    "DefaultConnection":"Server=(localdb)\\mssqllocaldb;Database=SchedulerDatabase;Trusted_Connection=True;"  }
 }
 ~~~
 

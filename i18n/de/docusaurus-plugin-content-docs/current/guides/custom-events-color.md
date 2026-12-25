@@ -71,7 +71,7 @@ Nehmen wir an, Sie möchten, dass die Ereignisse Managern und Mitarbeitenden in 
 ![extended_data_model](/img/extended_data_model.png)
 2. Definieren Sie die zugehörigen CSS-Klassen für diese Typen, z. B. benannt als 'manager_event' und 'employee_event'. Für solche Namen sieht die CSS-Definition wie folgt aus:
 
-[Redefining the default CSS classes](Redefining the default CSS classes)
+Neudefinieren der Standard-CSS-Klassen:
 
 ~~~html
 
@@ -123,7 +123,8 @@ Für ältere Scheduler-Versionen (v6.0 und älter) sind CSS-Variablen nicht verf
 
 3. Und schließlich überschreiben Sie die [event_class](api/template/event_class.md) Vorlage
 
-[Applying additional CSS classes to events:](Applying additional CSS classes to events:)
+Anwenden zusätzlicher CSS-Klassen auf Ereignisse:
+
 ~~~js
 scheduler.templates.event_class = function (start, end, event) {
     if (event.type == 'manager') return "manager_event";

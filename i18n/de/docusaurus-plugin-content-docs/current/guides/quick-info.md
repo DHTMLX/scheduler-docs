@@ -19,7 +19,7 @@ Um den Scheduler mit großen Buttons zu aktivieren, aktivieren Sie die ["Quick I
     });
     scheduler.init('scheduler_here',new Date(2027,5,30),"day");
     ...
-<script>
+</script>
 ~~~
 
 [Touch-orientierter Scheduler](https://docs.dhtmlx.com/scheduler/samples/03_extensions/29_quick_info.html)

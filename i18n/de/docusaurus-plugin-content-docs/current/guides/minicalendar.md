@@ -430,7 +430,7 @@ Um das Format der im Mini-Kalender (Datumswähler) dargestellten Daten anzupasse
 scheduler.templates.calendar_month = scheduler.date.date_to_str("%M, %Y");
 scheduler.init('scheduler_here',new Date(2027,2,1),"day");
 ...
-const calendar = scheduler.renderCalendar({..});
+const calendar = scheduler.renderCalendar({...});
 ~~~
 
 ![mini_calendar_custom_template](/img/mini_calendar_custom_template.png)

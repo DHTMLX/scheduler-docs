@@ -54,7 +54,7 @@ Nachdem Sie die Erweiterung auf der Seite aktiviert haben, können Sie Vorlagen 
 
 ~~~html
 <div class="template:event_text">
-    <a href='http://some.com/details.php?for="{event.id}"'>{event.text}</a>
+    <a href='http://some.com/details.php?for={event.id}'>{event.text}</a>
 </div>
 ~~~
 

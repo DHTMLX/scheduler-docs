@@ -120,7 +120,7 @@ import "@dhx/trial-scheduler/codebase/dhtmlxscheduler.css";
     });
 </script>
 
-<div bind:this="{container}"></div>
+<div bind:this={container} style="width: 100%; height: 100vh;"></div>
 ~~~
 
 Чтобы контейнер Scheduler занимал всю область body, удалите стандартные стили из ***app.css*** в ***src/*** и добавьте:
@@ -182,7 +182,7 @@ export function getData() {
   import { getData } from "./data.js";
 </script>
 
-<Scheduler data="{getData()}" />
+<Scheduler data={getData()} />
 ~~~
 
 Внутри ***Scheduler.svelte*** используйте prop с помощью **scheduler.parse()**:
@@ -208,7 +208,7 @@ export function getData() {
     $: scheduler?.parse(data); /*!*/
 </script>
 
-<div bind:this="{container}"></div>
+<div bind:this={container} style="width: 100%; height: 100vh;"></div>
 ~~~
 
 После перезагрузки приложения Scheduler будет заполнен событиями:
@@ -222,8 +222,8 @@ export function getData() {
 Создайте **DataProcessor** с помощью **createDataProcessor()** и обрабатывайте изменения так:
 
 ~~~js
-scheduler.createDataProcessor(function(entity, action, data, id) {​
-    scheduler.message(`${​entity} ${​action}`);
+scheduler.createDataProcessor(function(entity, action, data, id) {
+    scheduler.message(`${entity} ${action}`);
 });
 ~~~
 

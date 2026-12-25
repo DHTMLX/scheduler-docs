@@ -14,7 +14,8 @@ sidebar_label: "스케줄러 간 드래그 앤 드롭"
 
 스케줄러에 드래그 앤 드롭 지원을 활성화하려면 페이지에 **"drag_between"** 확장 기능을 포함시키면 됩니다:
 
-[여러 스케줄러에 대한 드래그 앤 드롭 지원 활성화](Enabling drag-and-drop support for several schedulers)
+여러 스케줄러에 대한 드래그 앤 드롭 지원 활성화:
+
 ~~~html
 <script src="codebase/dhtmlxscheduler.js"></script>
 <link rel="stylesheet" href="codebase/dhtmlxscheduler.css" type="text/css">

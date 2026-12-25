@@ -296,7 +296,7 @@ const CustomLightbox: React.FC<CustomLightboxProps> = ({
     const nodeRef = React.useRef(null);
     return (
       <Draggable
-        nodeRef={nodeRef"
+        nodeRef={nodeRef}
         handle="#draggable-dialog-title"
         cancel={'[class*="MuiDialogContent-root"], input,textarea'}
       >
@@ -314,13 +314,13 @@ const CustomLightbox: React.FC<CustomLightboxProps> = ({
         id="event_text"
         hiddenLabel
         multiline
-        value="{description}"
+        value={description}
         autoFocus
-        onChange="{(e)" => {
+        onChange={(e) => {
           updatedEventText = e.target.value;
           setDescription(e.target.value)
         }}
-        sx="{{" width: '100%', padding: '8px', marginTop: '10px' }}
+        sx={{ width: '100%', padding: '8px', marginTop: '10px' }}
       />
     )
   }

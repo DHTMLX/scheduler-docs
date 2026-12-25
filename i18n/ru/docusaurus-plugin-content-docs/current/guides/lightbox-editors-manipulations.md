@@ -165,8 +165,8 @@ time_format:["%H:%i", "%M", "%d", "%Y"] //"%m" изменено на "%M"
 scheduler.form_blocks.textarea.set_value = function(node,value,ev){
     node.firstChild.value= value || "";
     let style = ev.some_property ? "" : "none";
-    node.style.display = "style;" // область редактора
-    node.previousSibling.style.display = "style;" // заголовок секции
+    node.style.display = style; // область редактора
+    node.previousSibling.style.display = style; // заголовок секции
     scheduler.setLightboxSize(); // корректный размер lightbox
 }
 ~~~

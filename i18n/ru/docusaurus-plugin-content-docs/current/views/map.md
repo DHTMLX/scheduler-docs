@@ -29,8 +29,8 @@ Map View отображает список предстоящих событий
 1. Подключите файл кода для провайдера карты на вашу страницу, как показано ниже:
 
 ~~~html
-<-- use your own Google API key to include Google Maps-->
-<script src="//maps.google.com/maps/api/js?key="[your" Google API key]&sensor="false"" 
+<!-- use your own Google API key to include Google Maps-->
+<script src="//maps.google.com/maps/api/js?key=[your Google API key]&sensor=false" 
     type="text/javascript"></script>
 ~~~
 
@@ -66,7 +66,7 @@ scheduler.locale.labels.map_tab = "Map";
 5. Добавьте секцию в lightbox для ввода местоположения события:
 
 ~~~js
-scheduler.config.lightbox.sections="["
+scheduler.config.lightbox.sections=[
     {name:"description", height:50,map_to:"text", type:"textarea", focus:true},
     {name:"location", height:43, map_to:"event_location", type:"textarea"},
     {name:"time", height:72, type:"time", map_to:"auto"}    
@@ -99,8 +99,8 @@ dhtmlxScheduler поддерживает Google Maps, OpenStreetMaps и Mapbox �
 1. Подключите библиотеку карты на вашу страницу, например, Google Maps:
 
 ~~~html
-<-- use your own Google API key to include Google Maps-->
-<script src="//maps.google.com/maps/api/js?key="[your" Google API key]&sensor="false"" 
+<!-- use your own Google API key to include Google Maps-->
+<script src="//maps.google.com/maps/api/js?key=[your Google API key]&sensor=false" 
     type="text/javascript"></script>
 ~~~
 

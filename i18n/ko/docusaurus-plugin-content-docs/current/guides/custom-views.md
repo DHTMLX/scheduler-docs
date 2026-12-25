@@ -72,14 +72,14 @@ scheduler.date.workweek_start = function(date) {
 여기서는 Week 뷰와 동일하게 week_start() 메서드를 재사용합니다. 두 뷰 모두 시작 날짜가 동일하기 때문입니다.
 4. 뷰 구간의 종료 날짜(활성 주의 금요일)를 반환하는 메서드 정의:
 ~~~js
-scheduler.date.get_workweek_end="function(start_date){" 
+scheduler.date.get_workweek_end=function(start_date){ 
     return scheduler.date.add(start_date,5,"day"); 
 }
 ~~~
 add() 메서드는 지정한 시간 구간만큼 날짜를 더하거나 뺍니다. 자세한 내용은 [여기](api/other/date.md)에서 확인할 수 있습니다.
 5. 'Next' 또는 'Prev' 버튼 클릭 시 활성 날짜 변경 방식을 정의하는 메서드:
 ~~~js
-scheduler.date.add_workweek="function(date,inc){" 
+scheduler.date.add_workweek=function(date,inc){ 
     return scheduler.date.add(date,inc*7,"day");
 }
 ~~~

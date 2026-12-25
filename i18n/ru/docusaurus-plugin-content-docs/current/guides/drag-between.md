@@ -13,7 +13,8 @@ sidebar_label: "Перетаскивание между расписаниями
 
 Чтобы включить поддержку перетаскивания между расписаниями, достаточно на странице подключить расширение "**drag_between**":
 
-[Enabling drag-and-drop support for several schedulers](Enabling drag-and-drop support for several schedulers)
+Включение поддержки перетаскивания для нескольких планировщиков:
+
 ~~~html
 <script src="codebase/dhtmlxscheduler.js"></script>
 <link rel="stylesheet" href="codebase/dhtmlxscheduler.css" type="text/css">

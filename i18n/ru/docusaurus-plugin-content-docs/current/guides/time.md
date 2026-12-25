@@ -74,7 +74,7 @@ scheduler.config.auto_end_date = true;
 Порядок контролов даты и времени в секции 'Time period' можно изменить, а также удалить некоторые селекторы. Это делается с помощью свойства [time_format](api/config/lightbox.md):
 
 ~~~js
-scheduler.config.lightbox.sections="["
+scheduler.config.lightbox.sections=[
   {name:"description", height:130, map_to:"text", type:"textarea", focus:true},
   {name:"time", ..., time_format:["%H:%i","%m","%d","%Y"]}
 ];
@@ -115,7 +115,7 @@ scheduler.plugins({
 2. Измените type секции time с time на calendar_time:
 ~~~js
 //настройка lightbox по умолчанию
-scheduler.config.lightbox.sections="["
+scheduler.config.lightbox.sections=[
   {name:"description", height:200, map_to:"text", type:"textarea", focus:true},
   {name:"time", height:72, type:"time", map_to:"auto"}
 ];

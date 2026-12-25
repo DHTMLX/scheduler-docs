@@ -243,7 +243,7 @@ scheduler.attachEvent("onBeforeEventChanged",function(dev){
 Начнем с примера. Представим, что вы хотите удалить типы повторения 'monthly' и 'yearly' и сделать опцию 'no end date' для всех событий
 (то есть убрать блок для указания конца повторения). 
 
-1. Определите разметку своей пользовательской формы и разместите её на странице (вы можете начать с копирования шаблона по умолчанию, который можно найти в <b>'schedulersourceslocalerecurring'</b>):
+1. Определите разметку своей пользовательской формы и разместите её на странице (вы можете начать с копирования шаблона по умолчанию, который можно найти в <b>'scheduler\sources\locale\recurring\\'</b>):
 ~~~html
 <div class="dhx_form_repeat" id="my_recurring_form"> /*!*/
   <form>
@@ -259,7 +259,7 @@ scheduler.attachEvent("onBeforeEventChanged",function(dev){
         <input type="hidden" name="day_count" value="1" />
       </div>
       <div style="display:none;" id="dhx_repeat_week">
-        Repeat every week next days:
+        Repeat every week next days:<br />
        <label><input type="checkbox" name="week_day" value="1" />Monday</label>
        <label><input type="checkbox" name="week_day" value="2" />Tuesday</label>
        <label><input type="checkbox" name="week_day" value="3" />Wednesday</label>
@@ -290,9 +290,9 @@ scheduler.config.lightbox.sections = [
 
 ### Основные элементы
 
-Вы можете найти стандартную HTML-структуру блока recurring лайтбокса для различных языков в директории <b>'schedulersourceslocalerecurring'</b>.
+Вы можете найти стандартную HTML-структуру блока recurring лайтбокса для различных языков в директории <b>'scheduler\sources\locale\recurring\\'</b>.
 
-Например, для английской локали вам нужно увидеть файл <b>'schedulersourceslocalerecurringrepeat_template_en.htm'</b>.
+Например, для английской локали вам нужно увидеть файл <b>'scheduler\sources\locale\recurring\repeat_template_en.htm'</b>.
 
 В основном, блок повторяющегося лайтбокса содержит 3 группы элементов управления:
 
@@ -303,15 +303,9 @@ scheduler.config.lightbox.sections = [
 - Радиокнопки
 
 ~~~html
-<label><input type="radio" name="repeat" value="day" />Daily</label>
-
-
-<label><input type="radio" name="repeat" value="week"/>Weekly</label>
-
-
-<label><input type="radio" name="repeat" value="month" />Monthly</label>
-
-
+<label><input type="radio" name="repeat" value="day" />Daily</label><br />
+<label><input type="radio" name="repeat" value="week"/>Weekly</label><br />
+<label><input type="radio" name="repeat" value="month" />Monthly</label><br />
 <label><input type="radio" name="repeat" value="year" />Yearly</label>
 ~~~
 
@@ -340,9 +334,7 @@ scheduler.config.lightbox.sections = [
                name="day_type" value="d"/>Every
      </label>
        <input class="dhx_repeat_text" type="text" 
-               name="day_count" value="1" />day
-
-
+               name="day_count" value="1" />day<br>
      <label>
        <input class="dhx_repeat_radio" type="radio" 
                name="day_type" checked value="w"/>Every workday
@@ -366,15 +358,11 @@ scheduler.config.lightbox.sections = [
 <div class="dhx_repeat_right">
   <label>
     <input type="radio" name="end" value="no" checked/>No end date
-  </label>
-
-
+  </label><br />
   <label>
     <input type="radio" name="end" value="date_of_end" />After</label>
     <input type="text" name="date_of_end" />
-  
-
-
+  <br />
   <label>
     <input type="radio" name="end" value="occurences_count" />After</label>
     <input type="text" name="occurences_count" value="1" />Occurrences

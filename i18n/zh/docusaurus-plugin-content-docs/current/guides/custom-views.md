@@ -74,14 +74,14 @@ scheduler.date.workweek_start = function(date) {
 这里我们复用了周视图的 week_start() 方法，因为两个视图的起始日期相同。
 4. 定义返回视图区间结束日期的方法，即当前周的周五：
 ~~~js
-scheduler.date.get_workweek_end="function(start_date){" 
+scheduler.date.get_workweek_end=function(start_date){ 
     return scheduler.date.add(start_date,5,"day"); 
 }
 ~~~
 add() 方法通过加减指定的时间间隔来调整日期。详细说明请参见 [这里](api/other/date.md)。
 5. 定义在点击 'Next' 或 'Prev' 按钮时，激活日期变化的方法：
 ~~~js
-scheduler.date.add_workweek="function(date,inc){" 
+scheduler.date.add_workweek=function(date,inc){ 
     return scheduler.date.add(date,inc*7,"day");
 }
 ~~~

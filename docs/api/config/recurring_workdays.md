@@ -1,14 +1,14 @@
 ---
 sidebar_label: recurring_workdays
 title: "recurring_workdays config"
-description: "specifies working days that will affect the recurring event when the user selects the ''Every workday' option in the lightbox"
+description: "specifies working days that will affect the recurring event when the user selects the 'Every workday' option in the lightbox"
 ---
 
 # recurring_workdays
 
 ### Description
 
-@short: Specifies working days that will affect the recurring event when the user selects the ""Every workday" option in the lightbox
+@short: Specifies working days that will affect the recurring event when the user selects the "Every workday" option in the lightbox
 
 @signature: recurring_workdays: any[]
 

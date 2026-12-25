@@ -164,7 +164,7 @@ export default function SchedulerView( ) {
     }, []);
 
     return (
-        <div ref="{container}" style="{{" width: "100%", height: "100%" }}></div>
+        <div ref={container} style={{ width: "100%", height: "100%" }}></div>
     );
 }
 ~~~
@@ -227,7 +227,7 @@ import "./App.css";
 function App() {
     return (
         <div className="scheduler-container">
-               <Scheduler events="{getData()}/">
+               <Scheduler events={getData()}/>
         </div>
     );
 }
@@ -266,7 +266,7 @@ export default function SchedulerView({events}) {
     }, []);
 
     return (
-        <div ref="{container}" style="{{" width: "100%", height: "100%" }}></div>
+        <div ref={container} style={{ width: "100%", height: "100%" }}></div>
     );
 }
 ~~~
@@ -284,8 +284,8 @@ dhtmlxScheduler accepts Promise response from the handler, so your Scheduler wil
 You can create a **DataProcessor** via the **createDataProcessor()** API method and capture changes like this:
 
 ~~~
-scheduler.createDataProcessor(function(entity, action, data, id) {​
-    scheduler.message(`${​entity} ${​action}`);
+scheduler.createDataProcessor(function(entity, action, data, id) {
+    scheduler.message(`${entity} ${action}`);
 });
 ~~~
 

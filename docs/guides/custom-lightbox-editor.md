@@ -10,7 +10,7 @@ To create a custom control (editor), define a new object in the next way:
 ~~~js
 scheduler.form_blocks["my_editor"]={
     render:function(config){ // config- section configuration object
-        const height="(config.height||50)+""px";
+        const height=(config.height||50)+"px";
         return "<div class='dhx_cal_ltext' style='height:"+height+";'>" + 
             "<textarea></textarea></div>";
     },
@@ -74,9 +74,7 @@ Let's consider how to create the following custom editor:
 scheduler.form_blocks["my_editor"]={
     render:function(sns){
         return "<div class='dhx_cal_ltext' style='height:60px;'>" +
-            "Text&nbsp;<input name='text' type='text'>
-
-" +
+            "Text&nbsp;<input name='text' type='text'><br/>" +
             "Details&nbsp;<input name='location' type='text'></div>";
     },
     set_value:function(node,value,ev){

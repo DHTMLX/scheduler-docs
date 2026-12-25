@@ -88,7 +88,7 @@ Als n√§chstes erstellen Sie die Index-Seite. Navigieren Sie zu Views/Home und f√
 
 <html>
 <head>
-    <meta name="viewport" content="width="device-width"" />
+    <meta name="viewport" content="width=device-width" />
     <title>Index</title>
     <link href="https://cdn.dhtmlx.com/scheduler/edge/dhtmlxscheduler.css"
           rel="stylesheet" type="text/css" />

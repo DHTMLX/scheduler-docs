@@ -103,7 +103,7 @@ CREATE TABLE `events` (
   `end_date` datetime NOT NULL,
   `text` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`id`)
-) DEFAULT CHARSET="utf8;"
+) DEFAULT CHARSET=utf8;
 ~~~
 
 Если вы предпочитаете использовать консоль MySQL, сохраните приведённый выше SQL в файл *dump.sql*, затем выполните команду:

@@ -45,7 +45,8 @@ Here is an example of some custom look:
 
 ![custom_event_box](/img/custom_event_box.png)
 
-[Specifying a custom look for the event's box](Specifying a custom look for the event's box)
+Specifying a custom look for the event's box:
+
 ~~~js
 scheduler.templates.event_class = function(start, end, event) {
     return "my_event";
@@ -64,9 +65,7 @@ scheduler.renderEvent = function(container, ev) {
     //two options here:show only start date for short events or start+end for long ones
     if ((ev.end_date - ev.start_date)/60000>40){//if an event is longer than 40 minutes
         html += scheduler.templates.event_header(ev.start_date, ev.end_date, ev);
-        html += "</span>
-
-";
+        html += "</span><br/>";
     } else {
         html += scheduler.templates.event_date(ev.start_date) + "</span>";
     }

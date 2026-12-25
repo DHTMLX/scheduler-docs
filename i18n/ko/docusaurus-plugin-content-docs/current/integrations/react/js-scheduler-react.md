@@ -155,7 +155,7 @@ export default function SchedulerView( ) {
     }, []);
 
     return (
-        <div ref="{container}" style="{{" width: "100%", height: "100%" }}></div>
+        <div ref={container} style={{ width: "100%", height: "100%" }}></div>
     );
 }
 ~~~
@@ -216,7 +216,7 @@ import "./App.css";
 function App() {
     return (
         <div className="scheduler-container">
-               <Scheduler events="{getData()}/">
+               <Scheduler events={getData()}/>
         </div>
     );
 }
@@ -254,7 +254,7 @@ export default function SchedulerView({events}) {
     }, []);
 
     return (
-        <div ref="{container}" style="{{" width: "100%", height: "100%" }}></div>
+        <div ref={container} style={{ width: "100%", height: "100%" }}></div>
     );
 }
 ~~~
@@ -270,8 +270,8 @@ Scheduler에서 수행된 변경 사항을 캡처하려면 서버 측 백엔드�
 다음과 같이 API 메서드인 **createDataProcessor()**를 통해 **DataProcessor**를 생성하고 변경 사항을 캡처할 수 있습니다:
 
 ~~~ 
-scheduler.createDataProcessor(function(entity, action, data, id) {​
-    scheduler.message(`${​entity} ${​action}`);
+scheduler.createDataProcessor(function(entity, action, data, id) {
+    scheduler.message(`${entity} ${action}`);
 });
 ~~~
 

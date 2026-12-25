@@ -241,7 +241,7 @@ Ab Version 4.2 erlaubt dhtxmlScheduler Ihnen, ein benutzerdefiniertes HTML-Formu
 
 Lassen Sie uns mit einem Beispiel beginnen. Stellen Sie sich vor, Sie möchten die Wiederholungsarten 'monthly' und 'yearly' entfernen und die Option 'no end date' für alle Ereignisse haben (d. h. den Block zum Festlegen des Wiederholungsendes entfernen).
 
-1. Definieren Sie das Markup eines benutzerdefinierten Formulars und platzieren Sie es irgendwo auf der Seite (Sie können damit beginnen, das Standard-Template zu kopieren, das sich im <b>'schedulersourceslocalerecurring'</b>-Verzeichnis befindet):
+1. Definieren Sie das Markup eines benutzerdefinierten Formulars und platzieren Sie es irgendwo auf der Seite (Sie können damit beginnen, das Standard-Template zu kopieren, das sich im <b>'scheduler\sources\locale\recurring\\'</b>-Verzeichnis befindet):
 ~~~html
 <div class="dhx_form_repeat" id="my_recurring_form"> /*!*/
   <form>
@@ -257,7 +257,7 @@ Lassen Sie uns mit einem Beispiel beginnen. Stellen Sie sich vor, Sie möchten d
         <input type="hidden" name="day_count" value="1" />
       </div>
       <div style="display:none;" id="dhx_repeat_week">
-        Repeat every week next days:
+        Repeat every week next days:<br />
        <label><input type="checkbox" name="week_day" value="1" />Monday</label>
        <label><input type="checkbox" name="week_day" value="2" />Tuesday</label>
        <label><input type="checkbox" name="week_day" value="3" />Wednesday</label>
@@ -287,9 +287,9 @@ scheduler.config.lightbox.sections = [
 
 ### Hauptteile
 
-Sie finden die Standard-HTML-Struktur des Recurring-Blocks der Lightbox für verschiedene Sprachen im Verzeichnis <b>'schedulersourceslocalerecurring'</b>.
+Sie finden die Standard-HTML-Struktur des Recurring-Blocks der Lightbox für verschiedene Sprachen im Verzeichnis <b>'scheduler\sources\locale\recurring\\'</b>.
 
-Beispielsweise, für die englische Lokalisierung, sehen Sie die Datei <b>'schedulersourceslocalerecurringrepeat_template_en.htm'</b>.
+Beispielsweise, für die englische Lokalisierung, sehen Sie die Datei <b>'scheduler\sources\locale\recurring\repeat_template_en.htm'</b>.
 
 Grundsätzlich enthält der Recurring-Block der Lightbox drei Gruppen von Steuerelementen:
 
@@ -301,15 +301,9 @@ Betrachten Sie die folgenden Beispiele; jeder davon ist eine gültige Methode zu
 - Radiobuttons
 
 ~~~html
-<label><input type="radio" name="repeat" value="day" />Daily</label>
-
-
-<label><input type="radio" name="repeat" value="week"/>Weekly</label>
-
-
-<label><input type="radio" name="repeat" value="month" />Monthly</label>
-
-
+<label><input type="radio" name="repeat" value="day" />Daily</label><br />
+<label><input type="radio" name="repeat" value="week"/>Weekly</label><br />
+<label><input type="radio" name="repeat" value="month" />Monthly</label><br />
 <label><input type="radio" name="repeat" value="year" />Yearly</label>
 ~~~
 
@@ -338,9 +332,7 @@ Betrachten Sie die folgenden Beispiele; jeder davon ist eine gültige Methode zu
                name="day_type" value="d"/>Every
      </label>
        <input class="dhx_repeat_text" type="text" 
-               name="day_count" value="1" />day
-
-
+               name="day_count" value="1" />day<br>
      <label>
        <input class="dhx_repeat_radio" type="radio" 
                name="day_type" checked value="w"/>Every workday
@@ -364,15 +356,11 @@ Analog zu den 'repeat'-Steuerelementen muss das Formular mindestens eine Eingabe
 <div class="dhx_repeat_right">
   <label>
     <input type="radio" name="end" value="no" checked/>No end date
-  </label>
-
-
+  </label><br />
   <label>
     <input type="radio" name="end" value="date_of_end" />After</label>
     <input type="text" name="date_of_end" />
-  
-
-
+  <br />
   <label>
     <input type="radio" name="end" value="occurences_count" />After</label>
     <input type="text" name="occurences_count" value="1" />Occurrences

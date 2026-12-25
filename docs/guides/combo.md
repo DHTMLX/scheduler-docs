@@ -120,7 +120,7 @@ The following properties are mostly important and commonly set for the 'combo' c
 In general, to set values for the Combo control you should use the [options](api/config/lightbox.md) parameter:
 
 ~~~js
-scheduler.config.lightbox.sections = 
+scheduler.config.lightbox.sections = [
     { 
         name:"holders", type:"combo", 
         ...
@@ -163,7 +163,7 @@ The URL is requested in two cases:
 The request will have an **id** query param:
 
 ~~~
-GET /url?id="1"
+GET /url?id=1
 ~~~
 
 The response should return an array containing only the item with the specified id in the following format:
@@ -180,7 +180,7 @@ The response should return an array containing only the item with the specified 
 The client will send a request with an entered text in a **mask** param of the query:
 
 ~~~
-GET /url?mask="al"
+GET /url?mask=al
 ~~~
 
 The server response should return all items that match the mask value:

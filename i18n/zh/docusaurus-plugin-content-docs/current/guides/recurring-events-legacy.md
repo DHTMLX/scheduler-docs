@@ -242,7 +242,7 @@ scheduler.attachEvent("onBeforeEventChanged",function(dev){
 
 先从一个例子开始。设想你想删除 'monthly' 与 'yearly' 重复类型，并为所有事件设置 'no end date' 选项（即删除用于指定重复结束的整块）。 
 
-1. 定义自定义表单的标记并将其放在页面的某处（你可以先复制默认模板，该模板位于 <b>'schedulersourceslocalerecurring'</b>）：
+1. 定义自定义表单的标记并将其放在页面的某处（你可以先复制默认模板，该模板位于 <b>'scheduler\sources\locale\recurring\\'</b>）：
 ~~~html
 <div class="dhx_form_repeat" id="my_recurring_form"> /*!*/
   <form>
@@ -258,7 +258,7 @@ scheduler.attachEvent("onBeforeEventChanged",function(dev){
         <input type="hidden" name="day_count" value="1" />
       </div>
       <div style="display:none;" id="dhx_repeat_week">
-        Repeat every week next days:
+        Repeat every week next days:<br />
        <label><input type="checkbox" name="week_day" value="1" />Monday</label>
        <label><input type="checkbox" name="week_day" value="2" />Tuesday</label>
        <label><input type="checkbox" name="week_day" value="3" />Wednesday</label>
@@ -289,10 +289,10 @@ scheduler.config.lightbox.sections = [
 
 ### 主要部分
 
-你可以在 <b>'schedulersourceslocalerecurring'</b> 目录中找到不同语言的默认 lightbox 的 recurring 区块的 HTML 结构。
+你可以在 <b>'scheduler\sources\locale\recurring\\'</b> 目录中找到不同语言的默认 lightbox 的 recurring 区块的 HTML 结构。
 
 
-例如，对于英文 locale，你需要查看 <b>'schedulersourceslocalerecurringrepeat_template_en.htm'</b> 文件。
+例如，对于英文 locale，你需要查看 <b>'scheduler\sources\locale\recurring\repeat_template_en.htm'</b> 文件。
 
 基本上，lightbox 的 recurring 区块包含 3 组控件：
 
@@ -304,15 +304,9 @@ scheduler.config.lightbox.sections = [
 - 单选按钮
 
 ~~~html
-<label><input type="radio" name="repeat" value="day" />Daily</label>
-
-
-<label><input type="radio" name="repeat" value="week"/>Weekly</label>
-
-
-<label><input type="radio" name="repeat" value="month" />Monthly</label>
-
-
+<label><input type="radio" name="repeat" value="day" />Daily</label><br />
+<label><input type="radio" name="repeat" value="week"/>Weekly</label><br />
+<label><input type="radio" name="repeat" value="month" />Monthly</label><br />
 <label><input type="radio" name="repeat" value="year" />Yearly</label>
 ~~~
 
@@ -341,9 +335,7 @@ scheduler.config.lightbox.sections = [
                name="day_type" value="d"/>Every
      </label>
        <input class="dhx_repeat_text" type="text" 
-               name="day_count" value="1" />day
-
-
+               name="day_count" value="1" />day<br>
      <label>
        <input class="dhx_repeat_radio" type="radio" 
                name="day_type" checked value="w"/>Every workday
@@ -368,15 +360,11 @@ scheduler.config.lightbox.sections = [
 <div class="dhx_repeat_right">
   <label>
     <input type="radio" name="end" value="no" checked/>No end date
-  </label>
-
-
+  </label><br />
   <label>
     <input type="radio" name="end" value="date_of_end" />After</label>
     <input type="text" name="date_of_end" />
-  
-
-
+  <br />
   <label>
     <input type="radio" name="end" value="occurences_count" />After</label>
     <input type="text" name="occurences_count" value="1" />Occurrences

@@ -23,7 +23,7 @@ import "@dhtmlx/trial-vue-scheduler/dist/vue-scheduler.css";
 </script>
 
 <template>
-  <div :style="{ height: 600px; }">
+  <div :style="{ height: '600px' }">
     <VueScheduler :events="events" />
   </div>
 </template>

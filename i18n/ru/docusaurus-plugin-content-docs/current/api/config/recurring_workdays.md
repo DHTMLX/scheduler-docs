@@ -1,14 +1,14 @@
 --- 
 sidebar_label: recurring_workdays
 title: "Конфигурация recurring_workdays"
-description: "указывается рабочие дни, которые будут влиять на повторяющееся событие, когда пользователь выбирает опцию ''Every workday' в окне lightbox"
+description: "указываются рабочие дни, которые будут влиять на повторяющееся событие, когда пользователь выбирает опцию 'Every workday' в окне lightbox"
 ---
 
 # recurring_workdays
 
 ### Description
 
-@short: Указывает рабочие дни, которые будут влиять на повторяющееся событие, когда пользователь выбирает опцию ""Every workday" в окне lightbox
+@short: Указывает рабочие дни, которые будут влиять на повторяющееся событие, когда пользователь выбирает опцию "Every workday" в окне lightbox
 
 @signature: recurring_workdays: any[]
 

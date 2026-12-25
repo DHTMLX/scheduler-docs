@@ -14,7 +14,8 @@ If you display [multiple schedulers on a page](guides/multiple-per-page.md), you
 
 To enable drag-and-drop support for scheduler, just include the "**drag_between**" extension on the page:
 
-[Enabling drag-and-drop support for several schedulers](Enabling drag-and-drop support for several schedulers)
+Enabling drag-and-drop support for several schedulers:
+
 ~~~html
 <script src="codebase/dhtmlxscheduler.js"></script>
 <link rel="stylesheet" href="codebase/dhtmlxscheduler.css" type="text/css">

@@ -120,7 +120,7 @@ import "@dhx/trial-scheduler/codebase/dhtmlxscheduler.css";
     });
 </script>
 
-<div bind:this="{container}" style="width: 100%; height: 100vh;"></div>
+<div bind:this={container} style="width: 100%; height: 100vh;"></div>
 ~~~
 
 如需让 Scheduler 容器填满整个页面，请移除 ***src/*** 下 ***app.css*** 的默认样式，并添加:
@@ -208,7 +208,7 @@ export function getData() {
     $: scheduler?.parse(data); /*!*/
 </script>
 
-<div bind:this="{container}" style="width: 100%; height: 100vh;"></div>
+<div bind:this={container} style="width: 100%; height: 100vh;"></div>
 ~~~
 
 重新加载应用后，Scheduler 中将显示事件:
@@ -222,8 +222,8 @@ export function getData() {
 使用 **createDataProcessor()** 创建 **DataProcessor** 并捕获更改:
 
 ~~~js
-scheduler.createDataProcessor(function(entity, action, data, id) {​
-    scheduler.message(`${​entity} ${​action}`);
+scheduler.createDataProcessor(function(entity, action, data, id) {
+    scheduler.message(`${entity} ${action}`);
 });
 ~~~
 

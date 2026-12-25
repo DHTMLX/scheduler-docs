@@ -79,8 +79,9 @@ Um eine neue Tastenkombination zu erstellen, müssen Sie die [addShortcut](api/m
 ~~~js
 scheduler.addShortcut("shift+w", function(e){ 
     const target = e.target;
+    let eventId;
     if(target.closest("[event_id]"))
-        const eventId = target.getAttribute("event_id");
+        eventId = target.getAttribute("event_id");
 
     if(eventId) 
         scheduler.showQuickInfo(eventId);

@@ -180,7 +180,7 @@ Let's consider an example when the initial set (presented [above](guides/data-fo
         "id":"1", 
         "text":"Meeting", 
         "start_date":"2027-04-11 14:00",
-        "end_date":"2027-04-11 17:00"
+        "end_date":"2027-04-11 17:00",
         "room":327,
         "holder":"James"
     }

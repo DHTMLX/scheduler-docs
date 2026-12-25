@@ -71,7 +71,7 @@ const templates = defineSchedulerTemplates({
 </script>
 
 <template>
-  <div :style="{ height: 600px; }">
+  <div :style="{ height: '600px' }">
     <VueScheduler
       :events="events"
       :date="new Date('2026-05-18T00:00:00')"

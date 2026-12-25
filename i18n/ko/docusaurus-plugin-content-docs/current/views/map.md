@@ -29,8 +29,8 @@ Map View를 스케줄러에 추가하려면 아래 단계를 따라주세요:
 1. 아래와 같이 페이지에 지도 공급자 코드 파일을 포함합니다:
 
 ~~~html
-<-- use your own Google API key to include Google Maps-->
-<script src="//maps.google.com/maps/api/js?key="[your" Google API key]&sensor="false"" 
+<!-- use your own Google API key to include Google Maps-->
+<script src="//maps.google.com/maps/api/js?key=[your Google API key]&sensor=false" 
     type="text/javascript"></script>
 ~~~
 
@@ -66,7 +66,7 @@ scheduler.locale.labels.map_tab = "Map";
 5. 이벤트 위치를 처리할 라이트박스 섹션을 추가합니다:
 
 ~~~js
-scheduler.config.lightbox.sections="["
+scheduler.config.lightbox.sections=[
     {name:"description", height:50,map_to:"text", type:"textarea", focus:true},
     {name:"location", height:43, map_to:"event_location", type:"textarea"},
     {name:"time", height:72, type:"time", map_to:"auto"}    
@@ -99,8 +99,8 @@ dhtmlxScheduler는 Google Maps, OpenStreetMaps, Mapbox를 지도 공급자로 �
 1. 예를 들어 Google Maps의 경우, 지도 라이브러리를 페이지에 포함합니다:
 
 ~~~html
-<-- use your own Google API key to include Google Maps-->
-<script src="//maps.google.com/maps/api/js?key="[your" Google API key]&sensor="false"" 
+<!-- use your own Google API key to include Google Maps-->
+<script src="//maps.google.com/maps/api/js?key=[your Google API key]&sensor=false" 
     type="text/javascript"></script>
 ~~~
 

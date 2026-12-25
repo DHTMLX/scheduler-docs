@@ -279,8 +279,7 @@ namespace SchedulerApp.Models
 ~~~js title="appsettings.json"
 {
   "ConnectionStrings": {
-    "DefaultConnection":"Server="(localdb)mssqllocaldb;"
-        Database=SchedulerDatabase;Trusted_Connection=True;"  }
+    "DefaultConnection":"Server=(localdb)\\mssqllocaldb;Database=SchedulerDatabase;Trusted_Connection=True;"  }
 }
 ~~~
 

@@ -258,8 +258,8 @@ export default {
 您可以通过 **createDataProcessor()** API 方法创建 **DataProcessor**，并像这样捕获更改：
 
 ~~~
-scheduler.createDataProcessor(function(entity, action, data, id) {​
-    scheduler.message(`${​entity} ${​action}`);
+scheduler.createDataProcessor(function(entity, action, data, id) {
+    scheduler.message(`${entity} ${action}`);
 });
 ~~~
 

@@ -253,8 +253,8 @@ dhtmlxScheduler принимает ответ-Promise от обработчик�
 Вы можете создать **DataProcessor** через API-метод **createDataProcessor()** и перехватывать изменения, например, так:
 
 ~~~
-scheduler.createDataProcessor(function(entity, action, data, id) {​
-    scheduler.message(`${​entity} ${​action}`);
+scheduler.createDataProcessor(function(entity, action, data, id) {
+    scheduler.message(`${entity} ${action}`);
 });
 ~~~
 

@@ -22,7 +22,7 @@ _Сcheduler также работает на смартфонах, но из-з�
 + Добавление следующего meta-тега на страницу увеличит элементы Scheduler и упростит взаимодействие с ними:
   
 ~~~js
-<meta name="viewport" content="width="device-width," initial-scale="1"">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 ~~~
 
 ## Адаптивный макет {#responsivelayout}
@@ -157,7 +157,7 @@ scheduler.config.responsive_lightbox = true; //по умолчанию выкл�
     });
     scheduler.init('scheduler_here',new Date(2019,5,30),"day");
       ...
-<script>
+</script>
 ~~~
 
 

@@ -128,15 +128,15 @@ Rails.application.config.assets.precompile += %w( dhtmlxscheduler.js )
 <html>
 <head>
  <title>SchedulerRubyRest</title>
- (= stylesheet_link_tag 'application',media:'all','data-turbolinks-track'=>true )
- (= javascript_include_tag 'application', 'data-turbolinks-track' => true )
- (= stylesheet_link_tag 'dhtmlxscheduler',media:'all','data-turbolinks-track'=>true )
- (= javascript_include_tag 'dhtmlxscheduler', 'data-turbolinks-track' => true )
- (= csrf_meta_tags )
+ <%= stylesheet_link_tag 'application',media:'all','data-turbolinks-track'=>true %>
+ <%= javascript_include_tag 'application', 'data-turbolinks-track' => true %>
+ <%= stylesheet_link_tag 'dhtmlxscheduler',media:'all','data-turbolinks-track'=>true %>
+ <%= javascript_include_tag 'dhtmlxscheduler', 'data-turbolinks-track' => true %>
+ <%= csrf_meta_tags %>
 </head>
 <body>
 
-(= yield )
+<%= yield %>
 
 </body>
 </html>
@@ -201,10 +201,10 @@ rails c
 2. 아래와 같이 이벤트를 추가하세요:
 
 ~~~js
-Event.create 
+Event.create(
     :start_date => "2016-05-27 10:00:00", 
     :end_date => "2016-05-27 15:00:00", 
-    :text => "Test";
+    :text => "Test")
 ~~~
 
 3. 모든 이벤트를 확인하려면 다음을 입력하세요:
@@ -255,11 +255,11 @@ class EventController < ApplicationController
     end
     
     def add
-        event = Event.create 
+        event = Event.create(
             :text=>params["text"], 
             :start_date=>params["start_date"], 
             :end_date=>params["end_date"]
-            
+        )
         render :json=>{:action => "inserted", :tid => event.id}
     end
     
@@ -299,9 +299,9 @@ Task Controller 코드는 여러 요청 타입을 지원합니다:
 ~~~js
 scheduler.config.xml_date="%Y-%m-%d %H:%i";
 scheduler.init("scheduler_here", new Date(2016,4,27), "week");
-scheduler.load("(= data_path )/");
+scheduler.load("<%= data_path %>/");
 
-var dp = scheduler.createDataProcessor("(= data_path )/");
+var dp = scheduler.createDataProcessor("<%= data_path %>/");
 dp.init(scheduler);
 dp.setTransactionMode("REST");
 ~~~
@@ -333,7 +333,7 @@ rails destroy model Event
 그리고 다음과 같이 추가 필드를 포함한 새 모델을 생성합니다:
 
 ~~~
-rails generate model Event start_date:datetime end_date:datetime text:string 
+rails generate model Event start_date:datetime end_date:datetime text:string \
 rec_type:string event_length:integer event_pid:integer
 ~~~
 
@@ -431,10 +431,10 @@ scheduler.plugins({
 });
 
 scheduler.init("scheduler_here", new Date(2016,4,27), "week");
-scheduler.load("(= data_path )/");
+scheduler.load("<%= data_path %>/");
 
 var dp = scheduler.createDataProcessor({
-    url: "(= data_path )/",
+    url: "<%= data_path %>/",
     mode: "REST"
 });
 ~~~

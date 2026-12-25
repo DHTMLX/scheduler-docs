@@ -255,8 +255,8 @@ Scheduler에서 발생한 변경을 캡처하려면 [dataProcessor](https://docs
 **createDataProcessor()** API 메서드로 **DataProcessor**를 만들고 다음과 같이 변경 사항을 캡처할 수 있습니다:
 
 ~~~
-scheduler.createDataProcessor(function(entity, action, data, id) {​
-    scheduler.message(`${​entity} ${​action}`);
+scheduler.createDataProcessor(function(entity, action, data, id) {
+    scheduler.message(`${entity} ${action}`);
 });
 ~~~
 

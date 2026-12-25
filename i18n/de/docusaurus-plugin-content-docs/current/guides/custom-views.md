@@ -74,14 +74,14 @@ scheduler.date.workweek_start = function(date) {
 Hier wird die Methode week_start() aus der Wochenansicht wiederverwendet, da beide Ansichten das gleiche Startdatum haben.
 4. Definieren Sie die Methode, die das Enddatum des Ansichtsintervalls zurückgibt, also den Freitag der aktiven Woche:
 ~~~js
-scheduler.date.get_workweek_end="function(start_date){" 
+scheduler.date.get_workweek_end=function(start_date){ 
     return scheduler.date.add(start_date,5,"day"); 
 }
 ~~~
 Die Methode add() passt das Datum an, indem das angegebene Zeitintervall hinzugefügt oder abgezogen wird. Weitere Details [hier](api/other/date.md).
 5. Definieren Sie die Methode, die bestimmt, wie sich das aktive Datum ändert, wenn auf die Schaltflächen 'Next' oder 'Prev' geklickt wird:
 ~~~js
-scheduler.date.add_workweek="function(date,inc){" 
+scheduler.date.add_workweek=function(date,inc){ 
     return scheduler.date.add(date,inc*7,"day");
 }
 ~~~

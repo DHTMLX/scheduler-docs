@@ -59,11 +59,7 @@ scheduler.config.delta_y = -20;
 ~~~js
 const format = scheduler.date.date_to_str("%Y-%m-%d %H:%i"); 
 scheduler.templates.tooltip_text = function(start,end,event) {
-    return "<b>Event:</b> "+event.text+"
-
-<b>Start date:</b> "+
-    format(start)+"
-
-<b>End date:</b> "+format(end);
+    return "<b>Event:</b> "+event.text+"<br/><b>Start date:</b> "+
+    format(start)+"<br/><b>End date:</b> "+format(end);
 };
 ~~~

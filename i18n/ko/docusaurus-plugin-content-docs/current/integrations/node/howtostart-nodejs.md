@@ -244,7 +244,7 @@ CREATE TABLE `events` (
  `end_date` datetime NOT NULL,
  `text` varchar(255) DEFAULT NULL,
  PRIMARY KEY (`id`)
-) DEFAULT CHARSET="utf8;"
+) DEFAULT CHARSET=utf8;
 ~~~
 
 또는 위 SQL을 *dump.sql* 파일로 저장한 후 MySQL 콘솔에서 아래와 같이 임포트할 수 있습니다:
@@ -515,7 +515,7 @@ CREATE TABLE `events` (
  `event_length` bigint(20) unsigned DEFAULT '0',
  `rec_type` varchar(25) DEFAULT '""',
  PRIMARY KEY (`id`)
-) DEFAULT CHARSET="utf8;"
+) DEFAULT CHARSET=utf8;
 ~~~
 
 ### 백엔드 업데이트
@@ -606,7 +606,7 @@ async delete(id) {
     // 반복 이벤트 지원을 위한 로직
     // https://docs.dhtmlx.com/scheduler/server_integration.html#recurringevents
     let event = await this._db.query(
-        "SELECT * FROM ?? WHERE id="?" LIMIT 1;",
+        "SELECT * FROM ?? WHERE id=? LIMIT 1;",
         [this.table, id]);
 
     if (event.event_pid) {

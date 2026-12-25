@@ -120,7 +120,7 @@ Scheduler를 표시하려면 렌더링할 컨테이너 엘리먼트를 정의해
     });
 </script>
 
-<div bind:this="{container}" style="width: 100%; height: 100vh;"></div>
+<div bind:this={container} style="width: 100%; height: 100vh;"></div>
 ~~~
 
 Scheduler 컨테이너가 전체 body를 채우도록 하려면, ***src/***의 ***app.css***에서 기본 스타일을 제거하고 아래와 같이 추가하세요:
@@ -208,7 +208,7 @@ export function getData() {
     $: scheduler?.parse(data); /*!*/
 </script>
 
-<div bind:this="{container}" style="width: 100%; height: 100vh;"></div>
+<div bind:this={container} style="width: 100%; height: 100vh;"></div>
 ~~~
 
 앱을 새로고침하면 이벤트가 표시된 Scheduler가 나타납니다:
@@ -222,8 +222,8 @@ Scheduler에서 변경된 내용을 처리하려면 [dataProcessor](https://docs
 **createDataProcessor()**로 **DataProcessor**를 생성하고 변경 사항을 다음과 같이 감지할 수 있습니다:
 
 ~~~js
-scheduler.createDataProcessor(function(entity, action, data, id) {​
-    scheduler.message(`${​entity} ${​action}`);
+scheduler.createDataProcessor(function(entity, action, data, id) {
+    scheduler.message(`${entity} ${action}`);
 });
 ~~~
 

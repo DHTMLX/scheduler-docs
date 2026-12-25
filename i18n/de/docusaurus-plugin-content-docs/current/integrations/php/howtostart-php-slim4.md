@@ -135,7 +135,7 @@ CREATE TABLE `events` (
   `end_date` datetime NOT NULL,
   `text` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`id`)
-) DEFAULT CHARSET="utf8;"
+) DEFAULT CHARSET=utf8;
 ~~~
 
 Um dies über die MySQL-Konsole zu importieren, speichern Sie das obige SQL in einer Datei namens *dump.sql* und führen Sie aus:
@@ -171,8 +171,8 @@ Danach aktualisieren Sie *app/dependencies.php*, um eine PDO-Instanz in den Anwe
 $containerBuilder->addDefinitions([
   PDO::class => function (ContainerInterface $container) {
     $config = $container->get('settings')['pdo'];
-    $dsn = "{$config['engine']}:host="{$config["'host']};dbname="{$config["'database']};
-        charset="{$config["'charset']}";
+    $dsn = "{$config['engine']}:host={$config['host']};dbname={$config['database']};
+        charset={$config['charset']}";
     $username = $config['username'];
     $password = $config['password'];
     return new PDO($dsn, $username, $password, $config['options']);
@@ -405,7 +405,7 @@ CREATE TABLE `events` (
   `event_length` bigint(20) unsigned DEFAULT 0,
   `rec_type` varchar(25) DEFAULT '',
   PRIMARY KEY (`id`)
-) DEFAULT CHARSET="utf8;"
+) DEFAULT CHARSET=utf8;
 ~~~
 
 Alternativ können Sie die bestehende events-Tabelle wie folgt aktualisieren:
@@ -527,7 +527,7 @@ $group->delete('/{id}', function (Request $request, Response $response, array $a
     $id = $request->getAttribute('route')->getArgument('id');
     // Logik speziell für die Unterstützung wiederkehrender Ereignisse
     // https://docs.dhtmlx.com/scheduler/server_integration.html#recurringevents
-    $subQueryText = 'SELECT * FROM `recurring_events` WHERE id="?" LIMIT 1;';
+    $subQueryText = 'SELECT * FROM `recurring_events` WHERE id=? LIMIT 1;';
     $subQuery = $db->prepare($subQueryText);
     $subQuery->execute([$id]);
     $event = $subQuery->fetch(PDO::FETCH_ASSOC);
@@ -535,7 +535,7 @@ $group->delete('/{id}', function (Request $request, Response $response, array $a
     if ($event['event_pid']) {
         // Löschen einer geänderten Instanz aus einer wiederkehrenden Serie
         // Statt zu löschen, rec_type auf 'none' setzen, um dieses Vorkommen zu überspringen
-        $subQueryText='UPDATE `recurring_events` SET `rec_type`='none' WHERE `id`=?;';
+        $subQueryText='UPDATE `recurring_events` SET `rec_type`=\'none\' WHERE `id`=?;';
         $subQuery = $db->prepare($subQueryText);
         $query->execute($queryParams);
 
@@ -624,6 +624,7 @@ $app->group('/events', function ($group) {
         $response->getBody()->write($payload);
         return $response->withHeader('Content-Type', 'application/json');
     });
+});
 ~~~
 
 ## Fehlerbehandlung

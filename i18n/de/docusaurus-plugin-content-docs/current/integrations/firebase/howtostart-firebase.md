@@ -103,7 +103,7 @@ Zu Beginn bereiten Sie den HTML-Container vor. Ersetzen Sie den Inhalt von `inde
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width="device-width," initial-scale="1.0"" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Scheduler Firebase demo</title>
   </head>
   <body>

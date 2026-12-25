@@ -72,7 +72,7 @@ scheduler.templates.event_class = function(start, end, ev){
  ![extended_data_model](/img/extended_data_model.png)
 2. Укажите связанные CSS‑классы для этих типов, например, назвав их 'manager_event' и 'employee_event'. Для таких названий определение CSS будет выглядеть так:
 
-[Redefining the default CSS classes](Redefining the default CSS classes)
+Переопределение стандартных CSS‑классов:
 
 ~~~html
 
@@ -123,7 +123,8 @@ scheduler.templates.event_class = function(start, end, ev){
 ~~~
 3. И, наконец, переопределите шаблон [event_class](api/template/event_class.md)
 
-[Applying additional CSS classes to events:](Applying additional CSS classes to events:)
+Применение дополнительных CSS‑классов к событиям:
+
 ~~~js
 scheduler.templates.event_class = function (start, end, event) {
     if (event.type == 'manager') return "manager_event";

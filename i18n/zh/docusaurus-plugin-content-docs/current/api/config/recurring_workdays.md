@@ -1,14 +1,14 @@
 ---
 sidebar_label: "recurring_workdays"
 title: "recurring_workdays config"
-description: "定义在 lightbox 中选择 'Every workday' 选项时，哪些天被视为工作日的数组。"
+description: "指定当用户在 lightbox 中选择 'Every workday' 选项时将影响重复事件的工作日。"
 ---
 
 # recurring_workdays
 
 ### Description
 
-@short: 定义在 lightbox 中选择 "Every workday" 选项时，哪些天被视为工作日的数组。
+@short: 指定当用户在 lightbox 中选择 "Every workday" 选项时将影响重复事件的工作日。
 
 @signature: recurring_workdays: any[]
 

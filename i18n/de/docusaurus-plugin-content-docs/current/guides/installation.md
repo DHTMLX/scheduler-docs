@@ -159,8 +159,8 @@ grep -rin evaluation
 **Für Windows** können Sie die folgenden Befehle in der Eingabeaufforderung verwenden:
 
 ~~~js
-findstr /mis "dhtmlxScheduler v" path_to_your_app*
-findstr /mis "evaluation" path_to_your_app*
+findstr /mis "dhtmlxScheduler v" path_to_your_app\*
+findstr /mis "evaluation" path_to_your_app\*
 ~~~
 
 Danach können Sie die Pro-Version des Schedulers wie oben beschrieben installieren.

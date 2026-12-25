@@ -718,7 +718,7 @@ scheduler.createTimelineView({
 <?php
     include('connector-php/codebase/scheduler_connector.php');// 파일 포함
 
-    $res="mysql_connect(""localhost","root","");// DB 서버 연결
+    $res=mysql_connect("localhost","root","");// DB 서버 연결
     mysql_select_db("sampleDB");// 데이터베이스 선택
 
     $list = new OptionsConnector($res, $dbtype);
@@ -1037,6 +1037,7 @@ scheduler.createTimelineView({
         {key: 3, label: "Room 3", height: 120},
         {key: 4, label: "Room 4", height: 900},
     ],
+});
 ~~~
 
 스케줄러 초기화 후에도 **height** 속성을 동적으로 변경할 수 있습니다.

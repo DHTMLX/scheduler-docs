@@ -22,9 +22,10 @@ description: "为特定日期添加一个 CSS 类"
 
 ~~~jsx
 <style>
-my_style{
-    color:red !important; // 使用 'important' 关键字确保样式应用于该日期
-}                        
+.my_style{
+    /* 使用 'important' 关键字确保样式应用于该日期 */
+    color:red !important;
+}
 </style>
 <script>
     // 获取日历对象有两种方式：

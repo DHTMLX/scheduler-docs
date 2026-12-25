@@ -264,8 +264,8 @@ dhtmlxScheduler accepts Promise response from the handler, so your Scheduler wil
 You can create a **DataProcessor** via the **createDataProcessor()** API method and capture changes like this:
 
 ~~~
-scheduler.createDataProcessor(function(entity, action, data, id) {​
-    scheduler.message(`${​entity} ${​action}`);
+scheduler.createDataProcessor(function(entity, action, data, id) {
+    scheduler.message(`${entity} ${action}`);
 });
 ~~~
 

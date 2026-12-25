@@ -252,8 +252,8 @@ dhtmlxScheduler 接受处理程序返回的 Promise 响应，因此 Scheduler �
 你可以通过 **createDataProcessor()** API 方法创建 **DataProcessor**，并按如下方式捕获更改：
 
 ~~~
-scheduler.createDataProcessor(function(entity, action, data, id) {​
-    scheduler.message(`${​entity} ${​action}`);
+scheduler.createDataProcessor(function(entity, action, data, id) {
+    scheduler.message(`${entity} ${action}`);
 });
 ~~~
 

@@ -245,8 +245,8 @@ Scheduler에서 발생한 변경을 캡처하려면 서버 측 백엔드와 “�
 **createDataProcessor()** API 메서드를 통해 **DataProcessor**를 만들고 다음과 같이 변경을 캡처할 수 있습니다:
 
 ~~~
-scheduler.createDataProcessor(function(entity, action, data, id) {​
-    scheduler.message(`${​entity} ${​action}`);
+scheduler.createDataProcessor(function(entity, action, data, id) {
+    scheduler.message(`${entity} ${action}`);
 });
 ~~~
 

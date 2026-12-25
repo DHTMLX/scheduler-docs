@@ -134,7 +134,7 @@ CREATE TABLE `events` (
   `end_date` datetime NOT NULL,
   `text` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`id`)
-) DEFAULT CHARSET="utf8;"
+) DEFAULT CHARSET=utf8;
 ~~~
 
 MySQL 콘솔에서 위 내용을 *dump.sql* 파일로 저장한 후 다음과 같이 실행할 수 있습니다:
@@ -170,8 +170,8 @@ $ mysql -uuser -ppass scheduler < mysql_dump.sql
 $container['database'] = function($container) {
 
    $config = $container->get('settings')['pdo'];
-   $dsn = "{$config['engine']}:host="{$config["'host']};dbname="{$config["'database']};
-   charset="{$config["'charset']}";
+   $dsn = "{$config['engine']}:host={$config['host']};dbname={$config['database']};
+   charset={$config['charset']}";
    $username = $config['username'];
    $password = $config['password'];
 
@@ -400,7 +400,7 @@ CREATE TABLE `events` (
   `event_length` bigint(20) unsigned DEFAULT 0,
   `rec_type` varchar(25) DEFAULT '',
   PRIMARY KEY (`id`)
-) DEFAULT CHARSET="utf8;"
+) DEFAULT CHARSET=utf8;
 ~~~
 
 또는, 이전 단계에서 생성한 events 테이블에 아래 명령어로 컬럼을 추가할 수 있습니다:
@@ -523,7 +523,7 @@ $this->delete('/{id}', function (Request $request, Response $response, array $ar
 
     // 반복 일정 지원을 위한 로직
     // https://docs.dhtmlx.com/scheduler/server_integration.html#recurringevents
-    $subQueryText = 'SELECT * FROM `recurring_events` WHERE id="?" LIMIT 1;';/*!*/
+    $subQueryText = 'SELECT * FROM `recurring_events` WHERE id=? LIMIT 1;';/*!*/
     $subQuery = $db->prepare($subQueryText);/*!*/
     $subQuery->execute([$id]);/*!*/
     $event = $subQuery->fetch(PDO::FETCH_ASSOC);/*!*/
@@ -531,7 +531,7 @@ $this->delete('/{id}', function (Request $request, Response $response, array $ar
     if ($event['event_pid']) {/*!*/
         // 반복 시리즈에서 수정된 항목 삭제
         // 삭제 대신 해당 이벤트의 rec_type을 'none'으로 업데이트
-       $subQueryText='UPDATE `recurring_events` SET `rec_type`='none' WHERE `id`=?;';
+       $subQueryText='UPDATE `recurring_events` SET `rec_type`=\'none\' WHERE `id`=?;';
        $subQuery = $db->prepare($subQueryText);
        $query->execute($queryParams);
 
@@ -600,7 +600,7 @@ $schedulerApiMiddleware = function ($request, $response, $next) {
         $response = $next($request, $response);
     } catch (Exception $e) {
         // 응답을 초기화하고 에러 상세 정보 전송
-        $response = new SlimHttpResponse();
+        $response = new \Slim\Http\Response();
         return $response->withJson([
             'action' => 'error',
             'message' => $e->getMessage()

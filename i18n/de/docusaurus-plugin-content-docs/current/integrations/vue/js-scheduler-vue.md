@@ -250,8 +250,8 @@ Um Änderungen im Scheduler zu verfolgen, können Sie den [dataProcessor](https:
 Erstellen Sie einen **DataProcessor** mit der **createDataProcessor()** API-Methode und erfassen Sie Änderungen wie folgt:
 
 ~~~
-scheduler.createDataProcessor(function(entity, action, data, id) {​
-    scheduler.message(`${​entity} ${​action}`);
+scheduler.createDataProcessor(function(entity, action, data, id) {
+    scheduler.message(`${entity} ${action}`);
 });
 ~~~
 

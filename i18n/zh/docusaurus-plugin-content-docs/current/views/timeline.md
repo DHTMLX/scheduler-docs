@@ -711,7 +711,7 @@ scheduler.createTimelineView({
 <?php
     include('connector-php/codebase/scheduler_connector.php');// 引入文件
 
-    $res="mysql_connect(""localhost","root","");// 连接数据库服务器
+    $res=mysql_connect("localhost","root","");// 连接数据库服务器
     mysql_select_db("sampleDB");// 选择数据库
 
     $list = new OptionsConnector($res, $dbtype);
@@ -1030,6 +1030,7 @@ scheduler.createTimelineView({
         {key: 3, label: "Room 3", height: 120},
         {key: 4, label: "Room 4", height: 900},
     ],
+});
 ~~~
 
 调度器初始化后，也可以动态更改 **height** 属性。

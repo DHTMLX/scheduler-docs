@@ -251,7 +251,7 @@ CREATE TABLE `events` (
  `end_date` datetime NOT NULL,
  `text` varchar(255) DEFAULT NULL,
  PRIMARY KEY (`id`)
-) DEFAULT CHARSET="utf8;"
+) DEFAULT CHARSET=utf8;
 ~~~
 
 To import with a mysql-console, create a *dump.sql* file with the code above. And execute command in the shell:
@@ -534,7 +534,7 @@ CREATE TABLE `events` (
  `event_length` bigint(20) unsigned DEFAULT '0',
  `rec_type` varchar(25) DEFAULT '""',
  PRIMARY KEY (`id`)
-) DEFAULT CHARSET="utf8;"
+) DEFAULT CHARSET=utf8;
 ~~~
 
 ### Updating the backend
@@ -627,7 +627,7 @@ async delete(id) {
     // some logic specific to the recurring events support
     // https://docs.dhtmlx.com/scheduler/server_integration.html#recurringevents
     let event = await this._db.query(
-        "SELECT * FROM ?? WHERE id="?" LIMIT 1;",
+        "SELECT * FROM ?? WHERE id=? LIMIT 1;",
         [this.table, id]);
 
     if (event.event_pid) {

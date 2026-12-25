@@ -269,7 +269,7 @@ Alternativ können Sie auch den [OptionsConnector](https://docs.dhtmlx.com/conne
 <?php
     include('connector-php/codebase/scheduler_connector.php');//Datei einbinden
 
-    $res="mysql_connect(""localhost","root","");//Verbindung zum Server mit unserer DB
+    $res=mysql_connect("localhost","root","");//Verbindung zum Server mit unserer DB
     mysql_select_db("sampleDB");//Verbindung zur DB. 'sampleDB' ist der Name der DB
 
     $list = new OptionsConnector($res, $dbtype);

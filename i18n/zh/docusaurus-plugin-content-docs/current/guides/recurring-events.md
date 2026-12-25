@@ -162,7 +162,7 @@ scheduler.config.lightbox.sections = [
 - 如果一个系列被修改，系列的所有修改和已删除的发生都应被删除。
   - 系列可以通过 **rrule** 属性的非空值以及 **recurring_event_id** 的空值来识别。
   - 系列中的修改发生是所有 **recurring_event_id** 与系列的 **id** 相匹配的记录。
-- 如果删除了一个具有非空 **recurring_event_id** 的事件，需要将其更新为删除（即删除属性设为 true），而不是直接删除。
+- 如果删除了一个具有非空 **recurring_event_id** 的事件，需要将其更新为 **deleted="true"**，而不是直接删除。
 
 :::note
 完整代码示例请参阅 [如何开始使用 dhtmlxScheduler](integrations/howtostart-guides.md)

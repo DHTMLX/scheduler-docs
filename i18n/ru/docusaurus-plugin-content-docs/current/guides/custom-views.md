@@ -74,14 +74,14 @@ scheduler.date.workweek_start = function(date) {
 Здесь мы повторно используем метод week_start() из Week, так как оба вида имеют одинаковую начальную дату.
 4. Определите метод, возвращающий конечную дату интервала вида, то есть пятницу активной недели:
 ~~~js
-scheduler.date.get_workweek_end="function(start_date){" 
+scheduler.date.get_workweek_end=function(start_date){ 
     return scheduler.date.add(start_date,5,"day"); 
 }
 ~~~
 Метод add() изменяет дату, прибавляя или вычитая указанный временной интервал. Подробнее [здесь](api/other/date.md).
 5. Определите метод, который определяет, как изменяется активная дата при нажатии кнопок 'Next' или 'Prev':
 ~~~js
-scheduler.date.add_workweek="function(date,inc){" 
+scheduler.date.add_workweek=function(date,inc){ 
     return scheduler.date.add(date,inc*7,"day");
 }
 ~~~

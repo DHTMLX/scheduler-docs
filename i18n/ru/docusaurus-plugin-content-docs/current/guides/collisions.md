@@ -35,7 +35,8 @@ scheduler.config.collision_limit = 2;      //позволяет создават
 
 Но помните, событие [onEventCollision](api/event/oneventcollision.md) не вызывается во время загрузки данных. Поэтому, чтобы контролировать число элементов во временном слоте во время загрузки данных в планировщик, нужно слегка расширить предыдущий код:
 
-[Запрет создания/загрузки более 2 событий в одном временном слоте](Denying creating more than 2 events per time slot)
+Запрет создания/загрузки более 2 событий в одном временном слоте:
+
 ~~~js
 scheduler.config.collision_limit = 2; //позволяет создавать 2 события в одном временном слоте
 scheduler.attachEvent("onEventLoading", function(ev){ /*!*/
@@ -50,7 +51,8 @@ scheduler.attachEvent("onEventLoading", function(ev){ /*!*/
 
 Чтобы получить число событий, размещённых во временном слоте, используйте метод [getEvents](api/method/getevents.md):
 
-[Получение количества событий во временном слоте](Getting the number of events in a time slot)
+Получение количества событий во временном слоте:
+
 ~~~js
 const count = scheduler.getEvents(ev.start_date, ev.end_date).length;
 ~~~
@@ -93,7 +95,8 @@ scheduler.attachEvent("onLoadEnd", function(){
 
 Чтобы включить динамическую загрузку, вызовите метод [setLoadMode](api/method/setloadmode.md) и затем загрузите скрипт:
 
-[Включение динамической загрузки](Enabling the dynamic loading)
+Включение динамической загрузки:
+
 ~~~js
 scheduler.setLoadMode("month");
 scheduler.load("/some");

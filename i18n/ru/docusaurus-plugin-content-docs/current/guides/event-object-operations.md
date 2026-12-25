@@ -59,9 +59,10 @@ scheduler.parse([
 ...
 
 const evs = scheduler.getEvents(); //получает все события планировщика
+let eventId;
 for(let i = 0; i < evs.length; i++){  //перебираем все события, чтобы найти нужное
     if (evs[i].text == "Event 2") 
-        const eventId = evs[i].id;// -> 2
+        eventId = evs[i].id;// -> 2
 };
 ~~~
 
@@ -69,9 +70,10 @@ for(let i = 0; i < evs.length; i++){  //перебираем все событи
 
 ~~~js
 const evs = scheduler.getEvents(new Date(2027,05,01),new Date(2027,05,10)); 
+let eventId;
 for(let i = 0; i < evs.length; i++){  
     if (evs[i].text == "Event 2") 
-        const eventId = evs[i].id;// -> 2
+        eventId = evs[i].id;// -> 2
 };
 ~~~
 

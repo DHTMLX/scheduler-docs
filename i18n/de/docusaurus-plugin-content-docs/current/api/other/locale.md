@@ -83,7 +83,7 @@ scheduler.i18n.setLocale({
         hour:"Hour",
         minute:"Minute"
     }
-)};
+});
 
 console.log(scheduler.locale);
 ~~~

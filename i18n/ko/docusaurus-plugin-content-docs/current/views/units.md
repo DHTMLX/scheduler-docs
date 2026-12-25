@@ -269,7 +269,7 @@ scheduler.createUnitsView({
 <?php
     include('connector-php/codebase/scheduler_connector.php');//파일 포함
 
-    $res="mysql_connect(""localhost","root","");//DB 서버 연결
+    $res=mysql_connect("localhost","root","");//DB 서버 연결
     mysql_select_db("sampleDB");//DB 연결. 'sampleDB'는 DB 이름
 
     $list = new OptionsConnector($res, $dbtype);

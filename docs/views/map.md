@@ -29,8 +29,8 @@ To add the Map view to the scheduler, follow these steps:
 1. Include the code file of the desired map on the page as follows:
 
 ~~~html
-<-- use your own Google API key to include Google Maps-->
-<script src="//maps.google.com/maps/api/js?key="[your" Google API key]&sensor="false"" 
+<!-- use your own Google API key to include Google Maps-->
+<script src="//maps.google.com/maps/api/js?key=[your Google API key]&sensor=false" 
     type="text/javascript"></script>
 ~~~
 
@@ -66,7 +66,7 @@ scheduler.locale.labels.map_tab = "Map";
 5. Define an additional section in the lightbox to manage the event location:
 
 ~~~js
-scheduler.config.lightbox.sections="["
+scheduler.config.lightbox.sections=[
     {name:"description", height:50,map_to:"text", type:"textarea", focus:true},
     {name:"location", height:43, map_to:"event_location", type:"textarea"},
     {name:"time", height:72, type:"time", map_to:"auto"}    
@@ -99,8 +99,8 @@ To use some map provider, you need to:
 1. Include the corresponding map library on the page, for example, Google Maps:
 
 ~~~html
-<-- use your own Google API key to include Google Maps-->
-<script src="//maps.google.com/maps/api/js?key="[your" Google API key]&sensor="false"" 
+<!-- use your own Google API key to include Google Maps-->
+<script src="//maps.google.com/maps/api/js?key=[your Google API key]&sensor=false" 
     type="text/javascript"></script>
 ~~~
 

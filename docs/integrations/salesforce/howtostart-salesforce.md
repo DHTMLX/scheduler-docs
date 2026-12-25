@@ -58,25 +58,25 @@ Create a Salesforce DX project via CLI:
 ~~~js
 $ cd ~/salesforce
 $ sfdx project generate -n scheduler-salesforce-app
-    target dir = C:UsersUsersalesforce
-        create scheduler-salesforce-appconfigproject-scratch-def.json
-        create guides/scheduler-salesforce-appREADME.md
-        create scheduler-salesforce-appsfdx-project.json
-        create scheduler-salesforce-app.huskypre-commit
-        create scheduler-salesforce-app.vscodeextensions.json
-        create scheduler-salesforce-app.vscodelaunch.json
-        create scheduler-salesforce-app.vscodesettings.json
-        create scheduler-salesforce-appforce-appmaindefaultlwc.eslintrc.json
-        create scheduler-salesforce-appforce-appmaindefaultaura.eslintrc.json
-        create scheduler-salesforce-appscriptssoqlaccount.soql
-        create scheduler-salesforce-appscriptsapexhello.apex
-        create scheduler-salesforce-app.eslintignore
-        create scheduler-salesforce-app.forceignore
-        create scheduler-salesforce-app.gitignore
-        create scheduler-salesforce-app.prettierignore
-        create scheduler-salesforce-app.prettierrc
-        create scheduler-salesforce-appjest.config.js
-        create scheduler-salesforce-apppackage.json
+    target dir = C:\Users\User\salesforce
+        create scheduler-salesforce-app\config\project-scratch-def.json
+        create scheduler-salesforce-app\README.md
+        create scheduler-salesforce-app\sfdx-project.json
+        create scheduler-salesforce-app\.husky\pre-commit
+        create scheduler-salesforce-app\.vscode\extensions.json
+        create scheduler-salesforce-app\.vscode\launch.json
+        create scheduler-salesforce-app\.vscode\settings.json
+        create scheduler-salesforce-app\force-app\main\default\lwc\.eslintrc.json
+        create scheduler-salesforce-app\force-app\main\default\aura\.eslintrc.json
+        create scheduler-salesforce-app\scripts\soql\account.soql
+        create scheduler-salesforce-app\scripts\apex\hello.apex
+        create scheduler-salesforce-app\.eslintignore
+        create scheduler-salesforce-app\.forceignore
+        create scheduler-salesforce-app\.gitignore
+        create scheduler-salesforce-app\.prettierignore
+        create scheduler-salesforce-app\.prettierrc
+        create scheduler-salesforce-app\jest.config.js
+        create scheduler-salesforce-app\package.json
 ~~~
 
 Go to the created project:
@@ -212,11 +212,11 @@ To create a Lightning Web Component, run the command:
 ~~~js
 $ sfdx lightning generate component --type lwc -n scheduler -d force-app/main/default/lwc
 
-target dir = C:UsersUsersourcesalesforcescheduler-salesforce-appforce-appmaindefaultlwc
-   create force-appmaindefaultlwcschedulerscheduler.js
-   create force-appmaindefaultlwcschedulerscheduler.html
-   create force-appmaindefaultlwcscheduler__tests__scheduler.test.js
-   create force-appmaindefaultlwcschedulerscheduler.js-meta.xml
+target dir = C:\Users\User\source\salesforce\scheduler-salesforce-app\force-app\main\default\lwc
+   create force-app\main\default\lwc\scheduler\scheduler.js
+   create force-app\main\default\lwc\scheduler\scheduler.html
+   create force-app\main\default\lwc\scheduler\__tests__\scheduler.test.js
+   create force-app\main\default\lwc\scheduler\scheduler.js-meta.xml
 ~~~
 
 Change the component definition in *scheduler.js-meta.xml* to expose it in the Lightning App Builder:
@@ -380,9 +380,9 @@ The next step is to create a class that will make possible the interactions betw
 ~~~js
 $ sfdx apex generate class -n SchedulerData -d force-app/main/default/classes
 
-target dir = C:UsersUsersalesforcescheduler-salesforce-appforce-appmaindefaultclasses
-   create force-appmaindefaultclassesSchedulerData.cls
-   create force-appmaindefaultclassesSchedulerData.cls-meta.xml
+target dir = C:\Users\User\salesforce\scheduler-salesforce-app\force-app\main\default\classes
+   create force-app\main\default\classes\SchedulerData.cls
+   create force-app\main\default\classes\SchedulerData.cls-meta.xml
 ~~~
 
 After creation, open *SchedulerData.cls* and add the following code into it:
@@ -392,7 +392,7 @@ After creation, open *SchedulerData.cls* and add the following code into it:
 public with sharing class SchedulerData {
  
     @RemoteAction
-    @AuraEnabled(cacheable="true)"
+    @AuraEnabled(cacheable=true)
     public static Map<String, Object> getEvents() {
        
         // fetching the Records via SOQL

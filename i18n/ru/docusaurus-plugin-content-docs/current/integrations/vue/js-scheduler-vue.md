@@ -248,8 +248,8 @@ export default {
 Создайте **DataProcessor** с помощью API-метода **createDataProcessor()** и отслеживайте изменения так:
 
 ~~~
-scheduler.createDataProcessor(function(entity, action, data, id) {​
-    scheduler.message(`${​entity} ${​action}`);
+scheduler.createDataProcessor(function(entity, action, data, id) {
+    scheduler.message(`${entity} ${action}`);
 });
 ~~~
 

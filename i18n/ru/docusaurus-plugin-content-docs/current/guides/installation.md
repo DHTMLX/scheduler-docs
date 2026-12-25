@@ -159,8 +159,8 @@ grep -rin evaluation
 **Для Windows** можно использовать следующие команды в командной строке:
 
 ~~~js
-findstr /mis "dhtmlxScheduler v" path_to_your_app*
-findstr /mis "evaluation" path_to_your_app*
+findstr /mis "dhtmlxScheduler v" path_to_your_app\*
+findstr /mis "evaluation" path_to_your_app\*
 ~~~
 
 После этого вы можете установить Pro версию Scheduler, как описано выше.

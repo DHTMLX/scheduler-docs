@@ -70,7 +70,7 @@ scheduler.templates.event_class = function(start, end, ev){
  ![扩展数据模型](/img/extended_data_model.png)
 2. 为这些类型指定相关的 CSS 类，例如命名为 'manager_event' 和 'employee_event'。对于这样的名称，CSS 定义将如下所示：
 
-[重新定义默认的 CSS 类](Redefining the default CSS classes)
+重新定义默认的 CSS 类：
 
 ~~~html
 
@@ -121,7 +121,8 @@ scheduler.templates.event_class = function(start, end, ev){
 ~~~
 3. 并且，最终覆盖 [event_class](api/template/event_class.md) 模板
 
-[应用额外的 CSS 类到事件:](Applying additional CSS classes to events:)
+应用额外的 CSS 类到事件：
+
 ~~~js
 scheduler.templates.event_class = function (start, end, event) {
     if (event.type == 'manager') return "manager_event";

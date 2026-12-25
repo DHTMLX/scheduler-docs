@@ -138,7 +138,7 @@ CREATE TABLE `events` (
   `end_date` datetime NOT NULL,
   `text` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`id`)
-) DEFAULT CHARSET="utf8;"
+) DEFAULT CHARSET=utf8;
 ~~~
 
 To import via a mysql-console, create a *dump.sql* file with the code above. And execute the command below in the shell:
@@ -176,8 +176,8 @@ After that go to *src/dependencies.php* in order to add a PDO instance into the 
 $container['database'] = function($container) {
 
    $config = $container->get('settings')['pdo'];
-   $dsn = "{$config['engine']}:host="{$config["'host']};dbname="{$config["'database']};
-   charset="{$config["'charset']}";
+   $dsn = "{$config['engine']}:host={$config['host']};dbname={$config['database']};
+   charset={$config['charset']}";
    $username = $config['username'];
    $password = $config['password'];
 
@@ -415,7 +415,7 @@ CREATE TABLE `events` (
   `event_length` bigint(20) unsigned DEFAULT 0,
   `rec_type` varchar(25) DEFAULT '',
   PRIMARY KEY (`id`)
-) DEFAULT CHARSET="utf8;"
+) DEFAULT CHARSET=utf8;
 ~~~
 
 Or, you can update the events table from our previous step:
@@ -542,7 +542,7 @@ $this->delete('/{id}', function (Request $request, Response $response, array $ar
 
     // some logic specific to recurring events support
     // https://docs.dhtmlx.com/scheduler/server_integration.html#recurringevents
-    $subQueryText = 'SELECT * FROM `recurring_events` WHERE id="?" LIMIT 1;';/*!*/
+    $subQueryText = 'SELECT * FROM `recurring_events` WHERE id=? LIMIT 1;';/*!*/
     $subQuery = $db->prepare($subQueryText);/*!*/
     $subQuery->execute([$id]);/*!*/
     $event = $subQuery->fetch(PDO::FETCH_ASSOC);/*!*/
@@ -551,7 +551,7 @@ $this->delete('/{id}', function (Request $request, Response $response, array $ar
         // deleting a modified occurrence from a recurring series
         // If an event with the event_pid value was deleted - it needs updating 
         // with rec_type==none instead of deleting.
-       $subQueryText='UPDATE `recurring_events` SET `rec_type`='none' WHERE `id`=?;';
+       $subQueryText='UPDATE `recurring_events` SET `rec_type`=\'none\' WHERE `id`=?;';
        $subQuery = $db->prepare($subQueryText);
        $query->execute($queryParams);
 
@@ -622,7 +622,7 @@ $schedulerApiMiddleware = function ($request, $response, $next) {
         $response = $next($request, $response);
     } catch (Exception $e) {
         // Reset the response and write an error message
-        $response = new SlimHttpResponse();
+        $response = new \Slim\Http\Response();
         return $response->withJson([
             'action' => 'error',
             'message' => $e->getMessage()

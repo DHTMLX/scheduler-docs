@@ -135,7 +135,7 @@ CREATE TABLE `events` (
   `end_date` datetime NOT NULL,
   `text` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`id`)
-) DEFAULT CHARSET="utf8;"
+) DEFAULT CHARSET=utf8;
 ~~~
 
 Для импорта через консоль MySQL сохраните этот SQL в файл *dump.sql* и выполните:
@@ -171,8 +171,8 @@ $ mysql -uuser -ppass scheduler < mysql_dump.sql
 $containerBuilder->addDefinitions([
   PDO::class => function (ContainerInterface $container) {
     $config = $container->get('settings')['pdo'];
-    $dsn = "{$config['engine']}:host="{$config["'host']};dbname="{$config["'database']};
-        charset="{$config["'charset']}";
+    $dsn = "{$config['engine']}:host={$config['host']};dbname={$config['database']};
+        charset={$config['charset']}";
     $username = $config['username'];
     $password = $config['password'];
     return new PDO($dsn, $username, $password, $config['options']);
@@ -406,7 +406,7 @@ CREATE TABLE `events` (
   `event_length` bigint(20) unsigned DEFAULT 0,
   `rec_type` varchar(25) DEFAULT '',
   PRIMARY KEY (`id`)
-) DEFAULT CHARSET="utf8;"
+) DEFAULT CHARSET=utf8;
 ~~~
 
 Либо можно обновить существующую таблицу events следующим образом:
@@ -528,7 +528,7 @@ $group->delete('/{id}', function (Request $request, Response $response, array $a
   $id = $request->getAttribute('route')->getArgument('id');
   // логика для поддержки повторяющихся событий
   // https://docs.dhtmlx.com/scheduler/server_integration.html#recurringevents
-    $subQueryText = 'SELECT * FROM `recurring_events` WHERE id="?" LIMIT 1;';
+    $subQueryText = 'SELECT * FROM `recurring_events` WHERE id=? LIMIT 1;';
   $subQuery = $db->prepare($subQueryText);
   $subQuery->execute([$id]);
   $event = $subQuery->fetch(PDO::FETCH_ASSOC);
@@ -536,7 +536,7 @@ $group->delete('/{id}', function (Request $request, Response $response, array $a
   if ($event['event_pid']) {
   // удаление изменённого вхождения из серии повторяющихся событий
   // вместо удаления обновляем rec_type на 'none', чтобы пропустить это вхождение
-        $subQueryText='UPDATE `recurring_events` SET `rec_type`='none' WHERE `id`=?;';
+        $subQueryText='UPDATE `recurring_events` SET `rec_type`=\'none\' WHERE `id`=?;';
   $subQuery = $db->prepare($subQueryText);
   $query->execute($queryParams);
 
@@ -599,7 +599,7 @@ dhtmlxScheduler работает на клиентской стороне и н�
 Чтобы защититься от возможных XSS-атак, убедитесь, что все строки, вставляемые в HTML, правильно экранируются.  
 В этом примере достаточно экранировать свойство “text” событий при их загрузке на клиентской стороне:
 
-~~~js title="approutes.php"
+~~~js title="app/routes.php"
 $app->group('/events', function ($group) {
   $group->get('', function (Request $request, Response $response, array $args) {
   $db = $this->get('PDO');
@@ -624,6 +624,7 @@ $app->group('/events', function ($group) {
   $response->getBody()->write($payload);
   return $response->withHeader('Content-Type', 'application/json');
   });
+});
 ~~~
 
 ## Обработка ошибок

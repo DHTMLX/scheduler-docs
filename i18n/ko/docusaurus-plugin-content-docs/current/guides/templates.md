@@ -53,7 +53,7 @@ scheduler.templates.event_text = (start, end, event) => {
 
 ~~~html
 <div class="template:event_text">
-    <a href='http://some.com/details.php?for="{event.id}"'>{event.text}</a>
+    <a href='http://some.com/details.php?for={event.id}'>{event.text}</a>
 </div>
 ~~~
 

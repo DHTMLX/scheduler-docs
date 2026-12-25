@@ -165,8 +165,8 @@ time_format:["%H:%i", "%M", "%d", "%Y"] //"%m"이 "%M"으로 변경됨
 scheduler.form_blocks.textarea.set_value = function(node,value,ev){
     node.firstChild.value= value || "";
     let style = ev.some_property ? "" : "none";
-    node.style.display = "style;" // 편집기 영역
-    node.previousSibling.style.display = "style;" //섹션 헤더
+    node.style.display = style; // 편집기 영역
+    node.previousSibling.style.display = style; //섹션 헤더
     scheduler.setLightboxSize(); // 라이트박스의 올바른 크기 설정
 }
 ~~~

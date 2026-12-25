@@ -72,7 +72,7 @@ scheduler.templates.event_class = function(start, end, ev){
  ![extended_data_model](/img/extended_data_model.png)
 2. 이 유형들에 대해 관련 CSS 클래스를 지정합니다. 예를 들어 'manager_event'와 'employee_event'로 명명합니다. 이러한 이름에 대한 CSS 정의는 다음과 같이 보일 것입니다:
 
-[기본 CSS 클래스 재정의](Redefining the default CSS classes)
+기본 CSS 클래스 재정의:
 
 ~~~html
 
@@ -123,7 +123,8 @@ Scheduler의 이전 버전(v6.0 이하)에서는 CSS 변수 사용이 불가능�
 ~~~
 3. 그리고 마지막으로 [event_class](api/template/event_class.md) 템플릿을 재정의합니다.
 
-[Applying additional CSS classes to events:](Applying additional CSS classes to events:)
+이벤트에 추가 CSS 클래스 적용:
+
 ~~~js
 scheduler.templates.event_class = function (start, end, event) {
     if (event.type == 'manager') return "manager_event";

@@ -136,7 +136,7 @@ CREATE TABLE `events` (
   `end_date` datetime NOT NULL,
   `text` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`id`)
-) DEFAULT CHARSET="utf8;"
+) DEFAULT CHARSET=utf8;
 ~~~
 
 MySQL 콘솔을 통해 가져오려면, 위 SQL을 *dump.sql* 파일로 저장한 후 다음 명령을 실행하세요:
@@ -172,8 +172,8 @@ $ mysql -uuser -ppass scheduler < mysql_dump.sql
 $containerBuilder->addDefinitions([
   PDO::class => function (ContainerInterface $container) {
     $config = $container->get('settings')['pdo'];
-    $dsn = "{$config['engine']}:host="{$config["'host']};dbname="{$config["'database']};
-        charset="{$config["'charset']}";
+    $dsn = "{$config['engine']}:host={$config['host']};dbname={$config['database']};
+        charset={$config['charset']}";
     $username = $config['username'];
     $password = $config['password'];
     return new PDO($dsn, $username, $password, $config['options']);
@@ -406,7 +406,7 @@ CREATE TABLE `events` (
   `event_length` bigint(20) unsigned DEFAULT 0,
   `rec_type` varchar(25) DEFAULT '',
   PRIMARY KEY (`id`)
-) DEFAULT CHARSET="utf8;"
+) DEFAULT CHARSET=utf8;
 ~~~
 
 또는 기존 events 테이블을 다음과 같이 업데이트할 수 있습니다:
@@ -528,7 +528,7 @@ $group->delete('/{id}', function (Request $request, Response $response, array $a
     $id = $request->getAttribute('route')->getArgument('id');
     // 반복 이벤트 지원을 위한 로직
     // https://docs.dhtmlx.com/scheduler/server_integration.html#recurringevents
-    $subQueryText = 'SELECT * FROM `recurring_events` WHERE id="?" LIMIT 1;';
+    $subQueryText = 'SELECT * FROM `recurring_events` WHERE id=? LIMIT 1;';
     $subQuery = $db->prepare($subQueryText);
     $subQuery->execute([$id]);
     $event = $subQuery->fetch(PDO::FETCH_ASSOC);
@@ -536,7 +536,7 @@ $group->delete('/{id}', function (Request $request, Response $response, array $a
     if ($event['event_pid']) {
         // 반복 시리즈에서 수정된 발생 삭제
         // 삭제 대신, rec_type을 'none'으로 업데이트하여 해당 발생을 건너뜀
-        $subQueryText='UPDATE `recurring_events` SET `rec_type`='none' WHERE `id`=?;';
+        $subQueryText='UPDATE `recurring_events` SET `rec_type`=\'none\' WHERE `id`=?;';
         $subQuery = $db->prepare($subQueryText);
         $query->execute($queryParams);
 
@@ -624,6 +624,7 @@ $app->group('/events', function ($group) {
         $response->getBody()->write($payload);
         return $response->withHeader('Content-Type', 'application/json');
     });
+});
 ~~~
 
 ## 오류 처리

@@ -19,7 +19,7 @@ sidebar_label: "Крупные кнопки для удобной навигац
     });
     scheduler.init('scheduler_here',new Date(2027,5,30),"day");
     ...
-<script>
+</script>
 ~~~
 
 [Сенсорный планировщик](https://docs.dhtmlx.com/scheduler/samples/03_extensions/29_quick_info.html)

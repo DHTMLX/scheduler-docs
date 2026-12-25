@@ -22,8 +22,9 @@ description: "применяет CSS-класс к указанной дате"
 
 ~~~jsx
 <style>
-my_style{
-    color:red !important;//используйте ключевое слово 'important', чтобы гарантировать применение стиля к дате
+.my_style{
+    /* используйте ключевое слово 'important', чтобы гарантировать применение стиля к дате */
+    color:red !important;
 }
 </style>
 <script>

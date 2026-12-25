@@ -266,7 +266,7 @@ scheduler.createUnitsView({
 <?php
     include('connector-php/codebase/scheduler_connector.php');//包含文件
 
-    $res="mysql_connect(""localhost","root","");//连接数据库服务器
+    $res=mysql_connect("localhost","root","");//连接数据库服务器
     mysql_select_db("sampleDB");//连接数据库，'sampleDB' 为数据库名
 
     $list = new OptionsConnector($res, $dbtype);

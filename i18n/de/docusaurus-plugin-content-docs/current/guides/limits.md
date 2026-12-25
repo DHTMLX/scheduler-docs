@@ -119,7 +119,7 @@ scheduler.addMarkedTimespan({
 Als Ergebniss der Aufrufe dieser Methoden erhalten Sie Folgendes:
 
 
-1. Zuerst wird der Scheduler jedes Sonntag und Mittwoch für das Element (id="2") in der Timeline-Ansicht blockieren und diese grau färben.
+1. Zuerst wird der Scheduler **jeden Sonntag und Mittwoch für das Element (id="2") in der Timeline-Ansicht** blockieren und **diese grau färben**.
 2. Dann wird der 4. Juli 2012 blockiert und rot gefärbt.
 3. Schließlich wird jeder Sonntag, Montag und Mittwoch blockiert und blau gefärbt.
 

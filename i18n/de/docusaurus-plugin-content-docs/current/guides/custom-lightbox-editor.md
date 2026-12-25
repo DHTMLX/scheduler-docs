@@ -10,7 +10,7 @@ Um eine benutzerdefinierte Steuerung (Editor) zu erstellen, definieren Sie ein n
 ~~~js
 scheduler.form_blocks["my_editor"]={
     render:function(config){ // config- Abschnitt-Konfigurationsobjekt
-        const height="(config.height||50)+""px";
+        const height=(config.height||50)+"px";
         return "<div class='dhx_cal_ltext' style='height:"+height+";'>" + 
             "<textarea></textarea></div>";
     },
@@ -74,9 +74,7 @@ Betrachten wir, wie der folgende benutzerdefinierte Editor erstellt wird:
 scheduler.form_blocks["my_editor"]={
     render:function(sns){
         return "<div class='dhx_cal_ltext' style='height:60px;'>" +
-            "Text&nbsp;<input name='text' type='text'>
-
-" +
+            "Text&nbsp;<input name='text' type='text'><br/>" +
             "Details&nbsp;<input name='location' type='text'></div>";
     },
     set_value:function(node,value,ev){

@@ -75,7 +75,7 @@ With such configuration, each time the user changes the start event time or date
 You can change the order of date-time controls in the 'Time period' section or remove some of selectors. To do this, use the [time_format](api/config/lightbox.md) property:
 
 ~~~js
-scheduler.config.lightbox.sections="["
+scheduler.config.lightbox.sections=[
   {name:"description", height:130, map_to:"text", type:"textarea", focus:true},
   {name:"time", ..., time_format:["%H:%i","%m","%d","%Y"]}
 ];
@@ -116,7 +116,7 @@ scheduler.plugins({
 2. Set the <i>type</i> of the <b>time</b> section to <b>calendar_time</b> (instead of <b>time</b>):
 ~~~js
 //default lightbox definition
-scheduler.config.lightbox.sections="["
+scheduler.config.lightbox.sections=[
   {name:"description", height:200, map_to:"text", type:"textarea", focus:true},
   {name:"time", height:72, type:"time", map_to:"auto"}
 ];

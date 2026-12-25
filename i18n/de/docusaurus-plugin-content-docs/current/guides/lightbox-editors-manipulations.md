@@ -169,8 +169,8 @@ Um einen Abschnitt für bestimmte Ereignisse auszublenden, definieren Sie seine 
 scheduler.form_blocks.textarea.set_value = function(node,value,ev){
     node.firstChild.value= value || "";
     let style = ev.some_property ? "" : "none";
-    node.style.display = "style;" // Editorbereich
-    node.previousSibling.style.display = "style;" // Abschnittsüberschrift
+    node.style.display = style; // Editorbereich
+    node.previousSibling.style.display = style; // Abschnittsüberschrift
     scheduler.setLightboxSize(); // passt die Größe des Lightbox an
 }
 ~~~

@@ -242,7 +242,7 @@ timeline.scrollTo(500);
 - to scroll both horizontally and vertically to a specific section on a particular date, pass an object with the date and the section key:
 
 ~~~js
-timeline.scrollTo({date:new Date(), section:4);
+timeline.scrollTo({date:new Date(), section:4});
 ~~~
 
 - to scroll to a specific position both horizontally and vertically, pass an object with left/top pixel values:
@@ -326,8 +326,8 @@ It is possible to get an array of events assigned to the specified section with 
 
 ~~~js
 {
-    section: string|number 
-    date: Date
+    section: string|number,
+    date: Date,
     selectNested: boolean 
 }
 ~~~
@@ -726,7 +726,7 @@ You can also use the [OptionsConnector](https://docs.dhtmlx.com/connector__php__
 <?php
     include('connector-php/codebase/scheduler_connector.php');//includes the file
 
-    $res="mysql_connect(""localhost","root","");//connects to the server with our DB
+    $res=mysql_connect("localhost","root","");//connects to the server with our DB
     mysql_select_db("sampleDB");//connects to the DB.'sampleDB' is the DB's name
 
     $list = new OptionsConnector($res, $dbtype);
@@ -848,7 +848,8 @@ This function will be called for each pair of adjacent values and return 1,-1 or
 - **-1** - the second object goes before the first one;
 - **0** - the objects are equal.
 
-[Sorting by the text length](Sorting by the text length)
+Sorting by the text length:
+
 ~~~js
 scheduler.createTimelineView({
     name:   "timeline",
@@ -895,7 +896,7 @@ scheduler.createTimelineView({
 
 - **scrollable** - (*boolean*) enables horizontal scroll in the Timeline view, *false* by default. If *false* or undefined, date columns will shrink to fit the time scale into the viewport width.
 If *true*, date columns will not shrink less than the **column_width** value, a horizontal scroll bar will appear when necessary.
-- **column_width** - (*boolean*) optional, defines the minimal width of timeline date columns, 100 by default
+- **column_width** - (*number*) optional, defines the minimal width of timeline date columns, 100 by default
 - **scroll_position** - (*Date*) optional, renders timeline scrolled to a specific position, takes the same arguments as `timeline.scrollTo()`, i.e. the date you want timeline to be scrolled to after rendering
 
 The **smart rendering** feature is enabled in a scrollable Timeline by default. This functionality optimizes the performance of the Timeline view as it allows rendering only the rows, columns, and events
@@ -1049,6 +1050,7 @@ scheduler.createTimelineView({
         {key: 3, label: "Room 3", height: 120},
         {key: 4, label: "Room 4", height: 900},
     ],
+});
 ~~~
 
 The value of the **height** property can be changed dynamically after initialization of the scheduler.

@@ -134,7 +134,7 @@ CREATE TABLE `events` (
   `end_date` datetime NOT NULL,
   `text` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`id`)
-) DEFAULT CHARSET="utf8;"
+) DEFAULT CHARSET=utf8;
 ~~~
 
 如需通过 MySQL 控制台导入，可将上述内容保存为 *dump.sql* 文件并运行:
@@ -170,8 +170,8 @@ $ mysql -uuser -ppass scheduler < mysql_dump.sql
 $container['database'] = function($container) {
 
    $config = $container->get('settings')['pdo'];
-   $dsn = "{$config['engine']}:host="{$config["'host']};dbname="{$config["'database']};
-   charset="{$config["'charset']}";
+   $dsn = "{$config['engine']}:host={$config['host']};dbname={$config['database']};
+   charset={$config['charset']}";
    $username = $config['username'];
    $password = $config['password'];
 
@@ -399,7 +399,7 @@ CREATE TABLE `events` (
   `event_length` bigint(20) unsigned DEFAULT 0,
   `rec_type` varchar(25) DEFAULT '',
   PRIMARY KEY (`id`)
-) DEFAULT CHARSET="utf8;"
+) DEFAULT CHARSET=utf8;
 ~~~
 
 或者，也可以使用以下命令在之前的 events 表基础上添加这些字段:
@@ -521,7 +521,7 @@ $this->delete('/{id}', function (Request $request, Response $response, array $ar
 
     // 循环事件相关逻辑
     // https://docs.dhtmlx.com/scheduler/server_integration.html#recurringevents
-    $subQueryText = 'SELECT * FROM `recurring_events` WHERE id="?" LIMIT 1;';/*!*/
+    $subQueryText = 'SELECT * FROM `recurring_events` WHERE id=? LIMIT 1;';/*!*/
     $subQuery = $db->prepare($subQueryText);/*!*/
     $subQuery->execute([$id]);/*!*/
     $event = $subQuery->fetch(PDO::FETCH_ASSOC);/*!*/
@@ -529,7 +529,7 @@ $this->delete('/{id}', function (Request $request, Response $response, array $ar
     if ($event['event_pid']) {/*!*/
         // 删除循环系列中的某个已修改事件
         // 实际操作是将 rec_type 更新为 'none'
-       $subQueryText='UPDATE `recurring_events` SET `rec_type`='none' WHERE `id`=?;';
+       $subQueryText='UPDATE `recurring_events` SET `rec_type`=\'none\' WHERE `id`=?;';
        $subQuery = $db->prepare($subQueryText);
        $subQuery->execute([$id]);
 
@@ -594,7 +594,7 @@ $schedulerApiMiddleware = function ($request, $response, $next) {
         $response = $next($request, $response);
     } catch (Exception $e) {
         // 重置响应并发送错误详情
-        $response = new SlimHttpResponse();
+        $response = new \Slim\Http\Response();
         return $response->withJson([
             'action' => 'error',
             'message' => $e->getMessage()

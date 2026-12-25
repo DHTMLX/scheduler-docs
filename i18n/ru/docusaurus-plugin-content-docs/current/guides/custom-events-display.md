@@ -43,7 +43,8 @@ const html = "<div class='dhx_event_move my_event_move' "
 
 ![custom_event_box](/img/custom_event_box.png)
 
-[Задание пользовательского внешнего вида коробки события](Specifying a custom look for the event's box)
+Задание пользовательского внешнего вида блока события:
+
 ~~~js
 scheduler.templates.event_class = function(start, end, event) {
     return "my_event";
@@ -62,9 +63,7 @@ scheduler.renderEvent = function(container, ev) {
     // здесь два варианта: показать только начальную дату для коротких событий или начальную+конечную для длинных
     if ((ev.end_date - ev.start_date)/60000>40){//если событие длится более 40 минут
         html += scheduler.templates.event_header(ev.start_date, ev.end_date, ev);
-        html += "</span>
-
-";
+        html += "</span><br/>";
     } else {
         html += scheduler.templates.event_date(ev.start_date) + "</span>";
     }

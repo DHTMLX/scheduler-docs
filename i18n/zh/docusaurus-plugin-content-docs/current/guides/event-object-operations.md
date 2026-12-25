@@ -58,9 +58,10 @@ scheduler.parse([
 ...
 
 const evs = scheduler.getEvents(); //获取调度器中的所有事件
+let eventId;
 for(let i = 0; i < evs.length; i++){  //遍历所有事件以查找目标事件
     if (evs[i].text == "Event 2") 
-        const eventId = evs[i].id;// -> 2
+        eventId = evs[i].id;// -> 2
 };
 ~~~
 
@@ -70,9 +71,10 @@ for(let i = 0; i < evs.length; i++){  //遍历所有事件以查找目标事件
 
 ~~~js
 const evs = scheduler.getEvents(new Date(2027,05,01),new Date(2027,05,10)); 
+let eventId;
 for(let i = 0; i < evs.length; i++){  
     if (evs[i].text == "Event 2") 
-        const eventId = evs[i].id;// -> 2
+        eventId = evs[i].id;// -> 2
 };
 ~~~
 

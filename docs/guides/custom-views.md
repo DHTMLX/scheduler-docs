@@ -76,14 +76,14 @@ scheduler.date.workweek_start = function(date) {
 <i> we use the week_start() method that is specified for the Week view, as the views have the same start date.</i>
 4. To define the method that will return the end date of the view interval, i.e. Friday of the active week:
 ~~~js
-scheduler.date.get_workweek_end="function(start_date){" 
+scheduler.date.get_workweek_end=function(start_date){ 
     return scheduler.date.add(start_date,5,"day"); 
 }
 ~~~
 <i> The add() method adds/subtracts the specified time interval to/from the date. See details [here](api/other/date.md)</i>
 5. To define the method that will specify, what date should be added(subtracted) to(from) the currently active date, when the user clicks on the 'Next', 'Prev' navigation buttons in the view header:
 ~~~js
-scheduler.date.add_workweek="function(date,inc){" 
+scheduler.date.add_workweek=function(date,inc){ 
     return scheduler.date.add(date,inc*7,"day");
 }
 ~~~

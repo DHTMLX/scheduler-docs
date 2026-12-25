@@ -25,7 +25,8 @@ Von diesem Moment an wird der Scheduler nicht zulassen, dass Benutzer 2 Ereignis
 
 Standardmäßig beträgt die zulässige Anzahl von Ereignissen in einem Zeitfenster 1. Um diese Zahl zu regeln, verwenden Sie die Eigenschaft [collision_limit](api/config/collision_limit.md):
 
-[Denying creating more than 2 events per time slot](Denying creating more than 2 events per time slot)
+Das Erstellen von mehr als 2 Ereignissen pro Zeitfenster verhindern:
+
 ~~~js
 scheduler.config.collision_limit = 2;      //allows creating 2 events per time slot
 ~~~
@@ -95,7 +96,8 @@ scheduler.attachEvent("onLoadEnd", function(){
 
 Um das dynamische Laden zu aktivieren, rufen Sie die Methode [setLoadMode](api/method/setloadmode.md) auf und laden danach Ihr Skript:
 
-[Enabling the dynamic loading](Enabling the dynamic loading)
+Aktivierung des dynamischen Ladens:
+
 ~~~js
 scheduler.setLoadMode("month");
 scheduler.load("/some");

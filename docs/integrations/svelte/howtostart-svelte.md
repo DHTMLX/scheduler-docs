@@ -124,7 +124,7 @@ To display Scheduler on the page, we need to set the container to render the com
     });
 </script>
 
-<div bind:this="{container}" style="width: 100%; height: 100vh;"></div>
+<div bind:this={container} style="width: 100%; height: 100vh;"></div>
 ~~~
 
 To make the Scheduler container occupy the entire space of the body, you need to remove the default 
@@ -218,7 +218,7 @@ And use props in the **scheduler.parse()** method in the Scheduler component:
     $: scheduler?.parse(data); /*!*/
 </script>
 
-<div bind:this="{container}" style="width: 100%; height: 100vh;"></div>
+<div bind:this={container} style="width: 100%; height: 100vh;"></div>
 ~~~
 
 Now, if you reopen the app page, you should see a Scheduler with events:
@@ -234,8 +234,8 @@ dhtmlxScheduler accepts Promise response from the handler, so your Scheduler wil
 You can create a **DataProcessor** via the **createDataProcessor()** API method and capture changes like this:
 
 ~~~js
-scheduler.createDataProcessor(function(entity, action, data, id) {​
-    scheduler.message(`${​entity} ${​action}`);
+scheduler.createDataProcessor(function(entity, action, data, id) {
+    scheduler.message(`${entity} ${action}`);
 });
 ~~~
 

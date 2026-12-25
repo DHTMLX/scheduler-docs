@@ -27,7 +27,8 @@ scheduler.plugins({
 
 기본적으로 시간 슬롯당 허용되는 이벤트 수는 1입니다. 이 수치를 조정하려면 [collision_limit](api/config/collision_limit.md) 속성을 사용하세요:
 
-[Denying creating more than 2 events per time slot](Denying creating more than 2 events per time slot)
+시간 슬롯당 2개를 초과하는 이벤트 생성 거부:
+
 ~~~js
 scheduler.config.collision_limit = 2;      //allows creating 2 events per time slot
 ~~~
@@ -42,7 +43,8 @@ scheduler.config.collision_limit = 2;      //allows creating 2 events per time s
 
 하지만, [onEventCollision](api/event/oneventcollision.md) 이벤트는 데이터를 로드하는 동안에는 트리거되지 않는다는 점을 기억하세요. 따라서 스케줄러에 데이터를 로드하는 동안 시간 슬롯의 아이템 수를 제어하려면 이전 코드를 조금 확장해야 합니다:
 
-[Denying creating/loading more than 2 events per time slot](Denying creating/loading more than 2 events per time slot)
+시간 슬롯당 2개를 초과하는 이벤트 생성/로딩 거부:
+
 ~~~js
 scheduler.config.collision_limit = 2; //allows creating 2 events per time slot
 scheduler.attachEvent("onEventLoading", function(ev){ /*!*/
@@ -58,7 +60,8 @@ scheduler.attachEvent("onEventLoading", function(ev){ /*!*/
 
 시간 슬롯에 존재하는 이벤트 수를 얻으려면 [getEvents](api/method/getevents.md) 메서드를 사용하세요:
 
-[시간 슬롯의 이벤트 수 얻기](Getting the number of events in a time slot)
+시간 슬롯의 이벤트 수 얻기:
+
 ~~~js
 const count = scheduler.getEvents(ev.start_date, ev.end_date).length;
 ~~~
@@ -99,7 +102,8 @@ scheduler.attachEvent("onLoadEnd", function(){
 
 동적 로딩을 활성화하려면 [setLoadMode](api/method/setloadmode.md) 메서드를 호출하고 그 후 스크립트를 로드합니다:
 
-[Enabling the dynamic loading](Enabling the dynamic loading)
+동적 로딩 활성화:
+
 ~~~js
 scheduler.setLoadMode("month");
 scheduler.load("/some");

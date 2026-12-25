@@ -174,8 +174,8 @@ time_format:["%H:%i", "%M", "%d", "%Y"] //将 "%m" 改为 "%M"
 scheduler.form_blocks.textarea.set_value = function(node,value,ev){
     node.firstChild.value= value || "";
     let style = ev.some_property ? "" : "none";
-    node.style.display = "style;" // 编辑区域
-    node.previousSibling.style.display = "style;" //分区头
+    node.style.display = style; // 编辑区域
+    node.previousSibling.style.display = style; //分区头
     scheduler.setLightboxSize(); // Lightbox 的正确尺寸
 }
 ~~~

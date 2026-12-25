@@ -28,8 +28,8 @@ sidebar_label: "地图视图"
 1. 如下所示，在页面上引入地图提供商的代码文件：
 
 ~~~html
-<-- use your own Google API key to include Google Maps-->
-<script src="//maps.google.com/maps/api/js?key="[your" Google API key]&sensor="false"" 
+<!-- use your own Google API key to include Google Maps-->
+<script src="//maps.google.com/maps/api/js?key=[your Google API key]&sensor=false" 
     type="text/javascript"></script>
 ~~~
 
@@ -65,7 +65,7 @@ scheduler.locale.labels.map_tab = "Map";
 5. 在 lightbox 中添加处理事件位置的分区：
 
 ~~~js
-scheduler.config.lightbox.sections="["
+scheduler.config.lightbox.sections=[
     {name:"description", height:50,map_to:"text", type:"textarea", focus:true},
     {name:"location", height:43, map_to:"event_location", type:"textarea"},
     {name:"time", height:72, type:"time", map_to:"auto"}    
@@ -98,8 +98,8 @@ dhtmlxScheduler 支持 Google Maps、OpenStreetMaps 和 Mapbox 作为地图提�
 1. 在页面上引入地图库，例如 Google Maps：
 
 ~~~html
-<-- use your own Google API key to include Google Maps-->
-<script src="//maps.google.com/maps/api/js?key="[your" Google API key]&sensor="false"" 
+<!-- use your own Google API key to include Google Maps-->
+<script src="//maps.google.com/maps/api/js?key=[your Google API key]&sensor=false" 
     type="text/javascript"></script>
 ~~~
 
